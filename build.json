@@ -1,8 +1,8 @@
 {
-  "sha": "fab5a79e3555778a4305fb3dab42a99dfc730969",
-  "built": "2026-11-29T09:15:16Z",
-  "runUrl": "https://github.com/litlfred/folio-assistant/actions/runs/46241752747",
-  "checksUrl": "https://github.com/litlfred/folio-assistant/commit/fab5a79e3555778a4305fb3dab42a99dfc730969/checks",
+  "sha": "93ce9d3802c8582825c1447cbc135fd29858ec9d",
+  "built": "2026-11-29T11:51:54Z",
+  "runUrl": "https://github.com/litlfred/folio-assistant/actions/runs/46254421160",
+  "checksUrl": "https://github.com/litlfred/folio-assistant/commit/93ce9d3802c8582825c1447cbc135fd29858ec9d/checks",
   "mounts": {
     "attestations": "98a097ba1926bcacc9c1c19ba785242e83a9dc92",
     "beans": "1b413b4057ee15d16884ca1bc2a7eb4c96390636",
@@ -19,7 +19,7 @@
     "cat-harness-tools.health": "49f7aa6e6f549000fc3d285ea9a5427048b15fd6"
   },
   "writerVerdicts": {
-    "prev": "9784a0d5d7acff1739d93ff161de9a111769f23c",
+    "prev": "fab5a79e3555778a4305fb3dab42a99dfc730969",
     "verdicts": [
       {
         "writer": "handler:index",
@@ -39,7 +39,7 @@
       {
         "writer": "subgraph:jsonld",
         "verdict": "rerun",
-        "why": "not recorded: the trace is 849838112 bytes, more than 536870912"
+        "why": "not recorded: the trace is 853679888 bytes, more than 536870912"
       },
       {
         "writer": "library:viz",
@@ -64,7 +64,7 @@
       {
         "writer": "uploads:viz",
         "verdict": "rerun",
-        "why": "bootstrap changed (+31 more: cat-harness-tools/pipeline, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/scripts/lib/translation-nodes.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, and 24 others)"
+        "why": "bootstrap changed (+22 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, fhir-harness/ns, folio-assistant-core, and 15 others)"
       },
       {
         "writer": "smart-base:document-kinds",
@@ -74,7 +74,7 @@
       {
         "writer": "document-kinds:viz",
         "verdict": "rerun",
-        "why": "bootstrap changed (+18 more: cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, and 11 others)"
+        "why": "bootstrap changed (+14 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, and 7 others)"
       },
       {
         "writer": "skills:docs",
@@ -84,7 +84,7 @@
       {
         "writer": "node-kinds",
         "verdict": "rerun",
-        "why": "bootstrap changed (+25 more: cat-harness-tools/pipeline, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/scripts/lib/translation-nodes.ts, cat-harness/AGENTS.md, cat-harness/docs, cat-harness/ns, cat-harness/schemas, and 18 others)"
+        "why": "bootstrap changed (+14 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, and 7 others)"
       },
       {
         "writer": "node-kind:pages",
@@ -94,7 +94,7 @@
       {
         "writer": "bibliography:page",
         "verdict": "rerun",
-        "why": "its script, imports, audited environment or tools changed"
+        "why": "bootstrap changed (+15 more: cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, index.config.json, and 8 others)"
       },
       {
         "writer": "ig-ast:pages",
@@ -114,7 +114,7 @@
       {
         "writer": "jsonld:contexts",
         "verdict": "rerun",
-        "why": ".claude/commands changed (+169 more: cat-harness-tools/pipeline, cat-harness-tools/pipeline/features, cat-harness/docs, cat-harness/docs/assets, cat-harness/docs/assets/img, cat-harness/docs/cat-harness, cat-harness/docs/en, and 162 others)"
+        "why": "cat-harness/docs changed (+11 more: cat-harness/docs/assets, cat-harness/docs/assets/img, cat-harness/docs/cat-harness, cat-harness/docs/en, cat-harness/docs/en/cat-harness, cat-harness/docs/smart-base/artifact-index, cat-harness/schemas, and 4 others)"
       },
       {
         "writer": "smart-base:pages",
@@ -124,7 +124,7 @@
       {
         "writer": "smart-base:l1-extraction:pages",
         "verdict": "rerun",
-        "why": "cat-harness-tools/pipeline changed (+12 more: cat-harness-tools/pipeline/qa-criteria-registry.ts, cat-harness-tools/schemas/constraints.ts, cat-harness/docs, cat-harness/schemas, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/schemas, and 5 others)"
+        "why": "cat-harness/docs changed (+3 more: cat-harness/schemas, index.config.json, index.lock.json)"
       },
       {
         "writer": "tools:viz",
@@ -154,7 +154,7 @@
       {
         "writer": "web-apps:build",
         "verdict": "rerun",
-        "why": "cat-harness-tools/pipeline changed (+7 more: cat-harness/docs, cat-harness/schemas, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.lock.json)"
+        "why": "cat-harness-tools/scripts/lib/navbar.ts changed (+3 more: cat-harness/docs, cat-harness/schemas, index.lock.json)"
       },
       {
         "writer": "translation:status",
@@ -164,7 +164,7 @@
       {
         "writer": "openapi:viz",
         "verdict": "rerun",
-        "why": "folio-assistant-core/block-kinds/example.json changed (+4 more: folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.lock.json)"
+        "why": "cat-harness-tools/scripts/lib/navbar.ts changed (+1 more: index.lock.json)"
       },
       {
         "writer": "schema:viz",
@@ -184,7 +184,7 @@
       {
         "writer": "subscriptions:viz",
         "verdict": "rerun",
-        "why": "folio-assistant-core/typologies changed (+2 more: folio-assistant-core/validators, index.config.json)"
+        "why": "index.config.json changed"
       },
       {
         "writer": "docs:pages",
@@ -204,12 +204,13 @@
       {
         "writer": "kind:table",
         "verdict": "rerun",
-        "why": "cat-harness/schemas changed (+2 more: folio-assistant-core/typologies, folio-assistant-core/validators)"
+        "why": "cat-harness/schemas changed"
       },
       {
         "writer": "avatars:css",
-        "verdict": "rerun",
-        "why": "folio-assistant-core/typologies changed (+1 more: folio-assistant-core/validators)"
+        "verdict": "skip-safe",
+        "proof": true,
+        "outputs": 1
       },
       {
         "writer": "themes:css",
@@ -219,12 +220,12 @@
       {
         "writer": "folio:viz",
         "verdict": "rerun",
-        "why": "cat-harness-tools/scripts/lib/translation-nodes.ts changed (+7 more: cat-harness/schemas, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.config.json, index.lock.json)"
+        "why": "cat-harness-tools/scripts/lib/navbar.ts changed (+3 more: cat-harness/schemas, index.config.json, index.lock.json)"
       },
       {
         "writer": "kg:viewer",
         "verdict": "rerun",
-        "why": "cat-harness-tools/pipeline changed (+8 more: cat-harness-tools/scripts/lib/translation-nodes.ts, cat-harness/schemas, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.config.json, and 1 others)"
+        "why": "cat-harness-tools/scripts/lib/navbar.ts changed (+3 more: cat-harness/schemas, index.config.json, index.lock.json)"
       },
       {
         "writer": "state:visualizer",
@@ -259,63 +260,64 @@
       {
         "writer": "kind:json-schemas",
         "verdict": "rerun",
-        "why": "cat-harness-tools/pipeline changed (+8 more: cat-harness-tools/schemas/constraints.ts, cat-harness-tools/scripts/lib/translation-nodes.ts, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.config.json, and 1 others)"
+        "why": "cat-harness-tools/scripts/lib/navbar.ts changed (+2 more: index.config.json, index.lock.json)"
       }
     ]
   },
   "writerVerifyLog": [
     "### Writers, rerun and measure — dry run (bean `fwtz`, option B)",
     "",
-    "**safe** · records from 9784a0d5d7ac · could skip 0 of 48 · would have been stale 0 · must rerun 48",
+    "**safe** · records from fab5a79e3555 · could skip 1 of 48 · would have been stale 0 · must rerun 47",
     "",
+    "- `avatars:css` could skip: 1 output(s) matched (proof)",
     "- `handler:index` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
     "- `ig-index:build` reruns: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
     "- `uml:overview` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md)",
-    "- `subgraph:jsonld` reruns: not recorded: the trace is 849838112 bytes, more than 536870912",
+    "- `subgraph:jsonld` reruns: not recorded: the trace is 853679888 bytes, more than 536870912",
     "- `library:viz` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
     "- `library:keywords` reruns: its script, imports, audited environment or tools changed",
     "- `voices:viz` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
     "- `theme:viz` reruns: its script, imports, audited environment or tools changed",
-    "- `uploads:viz` reruns: bootstrap changed (+31 more: cat-harness-tools/pipeline, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/scripts/lib/translation-nodes.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, and 24 others)",
+    "- `uploads:viz` reruns: bootstrap changed (+22 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, fhir-harness/ns, folio-assistant-core, and 15 others)",
     "- `smart-base:document-kinds` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json)",
-    "- `document-kinds:viz` reruns: bootstrap changed (+18 more: cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, and 11 others)",
+    "- `document-kinds:viz` reruns: bootstrap changed (+14 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, and 7 others)",
     "- `skills:docs` reruns: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
-    "- `node-kinds` reruns: bootstrap changed (+25 more: cat-harness-tools/pipeline, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/scripts/lib/translation-nodes.ts, cat-harness/AGENTS.md, cat-harness/docs, cat-harness/ns, cat-harness/schemas, and 18 others)",
+    "- `node-kinds` reruns: bootstrap changed (+14 more: cat-harness-tools/scripts/lib/navbar.ts, cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, and 7 others)",
     "- `node-kind:pages` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/basic-cdn-site/index.html)",
-    "- `bibliography:page` reruns: its script, imports, audited environment or tools changed",
+    "- `bibliography:page` reruns: bootstrap changed (+15 more: cat-harness/docs, cat-harness/ns, cat-harness/schemas, fhir-harness, folio-assistant-core, folio-assistant-sci, index.config.json, and 8 others)",
     "- `ig-ast:pages` reruns: not recorded: git ls-remote is not a read-only command the cone replays",
     "- `glossary:page` reruns: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/es/folio-assistant-core/glossary/index.md)",
     "- `smart:pages` reruns: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
-    "- `jsonld:contexts` reruns: .claude/commands changed (+169 more: cat-harness-tools/pipeline, cat-harness-tools/pipeline/features, cat-harness/docs, cat-harness/docs/assets, cat-harness/docs/assets/img, cat-harness/docs/cat-harness, cat-harness/docs/en, and 162 others)",
+    "- `jsonld:contexts` reruns: cat-harness/docs changed (+11 more: cat-harness/docs/assets, cat-harness/docs/assets/img, cat-harness/docs/cat-harness, cat-harness/docs/en, cat-harness/docs/en/cat-harness, cat-harness/docs/smart-base/artifact-index, cat-harness/schemas, and 4 others)",
     "- `smart-base:pages` reruns: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
-    "- … 28 more rerun",
+    "- … 27 more rerun",
     ""
   ],
   "kgStepTimes": [
-    "1795943534 STUB=$(bun run cat-harness-tools/scripts/print-stub.ts ./cat-harness)",
-    "1795943534 bun run cat-harness-tools/scripts/kg-export.ts --scope instance --out \"./_site/${STUB}/${STUB}.jsonld\"",
-    "1795943544 bun run cat-harness-tools/scripts/harness-schema-export.ts --out-dir ./_site",
-    "1795943546 bun run cat-harness-tools/scripts/kg-viewer.ts --site ./_site",
-    "1795943547 BOOT_STUB=$(bun run cat-harness-tools/scripts/print-stub.ts ./bootstrap)",
-    "1795943547 BOOT_DIR=$(bun run cat-harness-tools/scripts/print-published-path.ts ./bootstrap)",
-    "1795943547 bun run bootstrap-tools/scripts/export-graph.ts --root ./bootstrap --base-url \"${SITE}/${BOOT_DIR}/\" --provenance --out \"./_site/${BOOT_DIR}/${BOOT_STUB}.jsonld",
-    "1795943547 bun run cat-harness-tools/scripts/instance-exports.ts --out-dir ./_site",
-    "1795943582 bun run cat-harness-tools/scripts/glossary-export.ts --out \"./_site/${STUB}/${STUB}-glossary.jsonld\"",
-    "1795943586 bun run cat-harness-tools/scripts/glossary-export.ts --instance ./bootstrap --out \"./_site/${BOOT_DIR}/${BOOT_STUB}-glossary.jsonld\"",
-    "1795943587 bun run cat-harness-tools/scripts/kg-locale-export.ts --core \"./_site/${STUB}/${STUB}.jsonld\" --out-dir \"./_site/${STUB}\"",
-    "1795943588 bun run cat-harness-tools/scripts/kg-locale-export.ts --instance ./bootstrap --out-dir \"./_site/${BOOT_DIR}\"",
-    "1795943590 bun run cat-harness-tools/scripts/publish-instance-files.ts --instance ./bootstrap --out \"./_site/${BOOT_DIR}\" --allow-collision bootstrap.json",
-    "1795943590 bun run cat-harness-tools/scripts/publish-id-lookup.ts --site ./_site",
-    "1795943591 bun run cat-harness-tools/scripts/rail-standalone-pages.ts --site ./_site --built cat-harness --theme-source ./_docs",
-    "1795943631 bun run cat-harness-tools/scripts/fsh-guts-export.ts --out \"./_site/fsh-guts.jsonld\"",
-    "1795943632 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice beans",
-    "1795943632 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice todos",
-    "1795943633 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice library",
-    "1795943635 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice kg",
-    "1795943647 bun run cat harness:state --out ./_site/assets/harnesses",
-    "1795943648 bun run cat-harness-tools/scripts/ns-export.ts --layer \"$LAYER\" --exact --out \"./_site/${DIR}/ns.jsonld\"",
-    "1795943648 bun run cat-harness-tools/scripts/ns-export.ts --layer \"$LAYER\" --exact --out \"./_site/${DIR}/ns.jsonld\"",
-    "1795943649 bun run cat-harness-tools/scripts/root-index.ts --site ./_site",
-    "1795943649 end"
+    "1795952934 STUB=$(bun run cat-harness-tools/scripts/print-stub.ts ./cat-harness)",
+    "1795952934 bun run cat-harness-tools/scripts/kg-export.ts --scope instance --out \"./_site/${STUB}/${STUB}.jsonld\"",
+    "1795952945 bun run cat-harness-tools/scripts/harness-schema-export.ts --out-dir ./_site",
+    "1795952946 bun run cat-harness-tools/scripts/kg-viewer.ts --site ./_site",
+    "1795952947 BOOT_STUB=$(bun run cat-harness-tools/scripts/print-stub.ts ./bootstrap)",
+    "1795952947 BOOT_DIR=$(bun run cat-harness-tools/scripts/print-published-path.ts ./bootstrap)",
+    "1795952947 bun run bootstrap-tools/scripts/export-graph.ts --root ./bootstrap --base-url \"${SITE}/${BOOT_DIR}/\" --provenance --out \"./_site/${BOOT_DIR}/${BOOT_STUB}.jsonld",
+    "1795952947 bun run cat-harness-tools/scripts/instance-exports.ts --out-dir ./_site",
+    "1795952982 bun run cat-harness-tools/scripts/glossary-export.ts --out \"./_site/${STUB}/${STUB}-glossary.jsonld\"",
+    "1795952985 bun run cat-harness-tools/scripts/glossary-export.ts --instance ./bootstrap --out \"./_site/${BOOT_DIR}/${BOOT_STUB}-glossary.jsonld\"",
+    "1795952987 bun run cat-harness-tools/scripts/kg-locale-export.ts --core \"./_site/${STUB}/${STUB}.jsonld\" --out-dir \"./_site/${STUB}\"",
+    "1795952988 bun run cat-harness-tools/scripts/kg-locale-export.ts --instance ./bootstrap --out-dir \"./_site/${BOOT_DIR}\"",
+    "1795952990 bun run cat-harness-tools/scripts/publish-instance-files.ts --instance ./bootstrap --out \"./_site/${BOOT_DIR}\" --allow-collision bootstrap.json",
+    "1795952990 bun run cat-harness-tools/scripts/publish-id-lookup.ts --site ./_site",
+    "1795952990 bun run cat-harness-tools/scripts/rail-standalone-pages.ts --site ./_site --built cat-harness --theme-source ./_docs",
+    "1795953031 bun run cat-harness-tools/scripts/fsh-guts-export.ts --out \"./_site/fsh-guts.jsonld\"",
+    "1795953032 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice beans",
+    "1795953032 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice todos",
+    "1795953033 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice library",
+    "1795953034 bun run cat-harness-tools/scripts/gen-slice-sqlite.ts --out ./_site/assets/slices --payload-out ./_site/payload/sha256 --slice kg",
+    "1795953047 bun run cat harness:state --out ./_site/assets/harnesses",
+    "1795953048 bun run cat-harness-tools/scripts/ns-export.ts --layer \"$LAYER\" --exact --out \"./_site/${DIR}/ns.jsonld\"",
+    "1795953048 bun run cat-harness-tools/scripts/ns-export.ts --layer \"$LAYER\" --exact --out \"./_site/${DIR}/ns.jsonld\"",
+    "1795953049 bun run cat-harness-tools/scripts/root-index.ts --site ./_site",
+    "1795953049 end"
   ]
 }
