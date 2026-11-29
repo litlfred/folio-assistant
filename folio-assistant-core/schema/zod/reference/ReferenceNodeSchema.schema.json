@@ -155,6 +155,21 @@
               "kind": {
                 "type": "string",
                 "minLength": 1
+              },
+              "format": {
+                "type": "string",
+                "minLength": 1
+              },
+              "access": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "restricted"
+                ]
+              },
+              "licence": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "required": [

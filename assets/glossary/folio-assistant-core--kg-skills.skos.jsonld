@@ -1008,6 +1008,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/realisation-layers",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "realisation-layers",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Take a statement from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and show all three side by side wherever the source is shown: the library entry's page and the bibliography. The same process for every content type: a math paper's theorem to a Lean doc comment and a Lean declaration, a guideline's decision-tree figure to a decision table (DMN) and CQL. Producers write one `library-realisation/v1` file per entry; the viewers read it. Executable form: `processes/library/realise-statements.bpmn`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "realisation-layers",
+      "dcterms:source": "folio-assistant-core/skills/library/ingestion/realisation-layers.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/registry-authority-contract",
       "@type": "skos:Concept",
       "skos:inScheme": {

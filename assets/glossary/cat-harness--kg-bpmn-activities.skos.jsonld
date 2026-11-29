@@ -13481,7 +13481,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Before translating: build the locale term base from the layered glossaries, review it, and translate with it. Precedence, within one subject area (the scheme's `subject`): the more authoritative (lower) layer fixes a term's translation; a layer only adds. A match in another subject area is a sense check, not a violation. Each layer's glossary is the directory it declares with the `glossary` graph typology. A fixed translation is an authored term with a non-empty, non-fuzzy msgstr in its scheme's catalogue.",
+          "@value": "Before translating: build the locale term base from the layered glossaries, review it, and translate with it. The document's own defined terms come first (owner, 2026-11-28): every block's defines[] reaches the document's glossary scheme, glossary:pot writes its .pot, and that catalogue is translated and reviewed before any narrative .pot of the document is translated; the narrative is then translated with it as fixed terminology. Precedence, within one subject area (the scheme's `subject`): the more authoritative (lower) layer fixes a term's translation; a layer only adds. A match in another subject area is a sense check, not a violation. Each layer's glossary is the directory it declares with the `glossary` graph typology. A fixed translation is an authored term with a non-empty, non-fuzzy msgstr in its scheme's catalogue.",
           "@language": "en"
         }
       ],

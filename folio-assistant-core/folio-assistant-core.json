@@ -367,19 +367,19 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/31edabc0f8fedd578e294b9776a9cc05d23842d2",
-  "sourceCommitSha": "31edabc0f8fedd578e294b9776a9cc05d23842d2",
-  "sourceTree": "8e32ac98cfd273e8e37366497ca7d44a14bae874",
-  "sourceCommitAt": "2026-11-29T16:55:31+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/32220d8438a5162333db434aca6ed8e925374d53",
+  "sourceCommitSha": "32220d8438a5162333db434aca6ed8e925374d53",
+  "sourceTree": "fa20912039bc579ce6c11798872e759877d24754",
+  "sourceCommitAt": "2026-11-29T19:00:42+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
-    "Skill": 58,
+    "Skill": 59,
     "Decision": 6,
-    "Process": 34,
-    "SequenceFlow": 521,
-    "Lane": 89,
-    "ProcessNode": 475,
+    "Process": 35,
+    "SequenceFlow": 528,
+    "Lane": 91,
+    "ProcessNode": 483,
     "Task": 1,
     "TranslationSource": 220,
     "GraphTypology": 29,
@@ -1031,6 +1031,19 @@
       "description": "The standard step of adding source documents to a folio's working artifact: every statement extracted from a library source is published readably in the artifact's own pages AND in the shared extraction viewer, each with a link to its library entry and to the section it came from, and CI fails when the generated pages are stale. Generic across content types; each type's adapter says only how its pages look. Executable form: `processes/library/publish-extracted-statements.bpmn`.",
       "instructionsPath": "skills/library/ingestion/publish-extracted-statements.md",
       "instructionLines": 135,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "realisation-layers",
+      "title": "Realisation layers: a source's statement beside its L2 and L3 forms",
+      "description": "Take a statement from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and show all three side by side wherever the source is shown: the library entry's page and the bibliography. The same process for every content type: a math paper's theorem to a Lean doc comment and a Lean declaration, a guideline's decision-tree figure to a decision table (DMN) and CQL. Producers write one `library-realisation/v1` file per entry; the viewers read it. Executable form: `processes/library/realise-statements.bpmn`.",
+      "instructionsPath": "skills/library/ingestion/realisation-layers.md",
+      "instructionLines": 133,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -5254,6 +5267,263 @@
       "relaxable": true,
       "incoming": [
         "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ExtractStructure#flow/Flow_e8"
+      ],
+      "outgoing": [],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Realise a source's statements in layers",
+      "summary": "Takes a statement a folio cites from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and shows the three side by side wherever the source is shown: the library entry's page and the bibliography.",
+      "description": "Takes a statement a folio cites from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and shows the three side by side wherever the source is shown: the library entry's page and the bibliography.\n\nTHE SAME PROCESS FOR EVERY CONTENT TYPE. In a math paper folio the L2 reading is the Lean doc comment (and proof sketch) and the L3 form the Lean declaration. In a guideline folio the L1 decision-tree figure becomes a decision table (DMN, L2) and CQL or a PlanDefinition (L3). What differs is the producer of the realisation file, never the file or the pages. Owner, 2026-11-28: \"same general process [as] who smart guidelines and figure of decision tree in L1 to DMN in L2. in math, lean = l3, lean comments proof is kinda like an L2. update process, make reusable/generalized\".",
+      "enforcement": "advisory",
+      "sourcePath": "processes/library/realise-statements.bpmn",
+      "sourceUrl": "https://github.com/litlfred/folio-assistant-core/blob/main/processes/library/realise-statements.bpmn",
+      "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/realise-statements.svg",
+      "startNode": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/StartEvent_Cited"
+      ],
+      "nodeCount": 8,
+      "flowCount": 7,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r1",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/StartEvent_Cited",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_CiteStatement",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_CiteStatement",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL3",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r4",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL3",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Produce",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r5",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Produce",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Show",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r6",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Show",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Check",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Check",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/EndEvent_Shown",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Folio author (person or agent)",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Ingestion Engine (agent, runs unattended)",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/StartEvent_Cited",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "A folio cites a source's statement",
+      "nodeKind": "start",
+      "bpmnType": "bpmn:StartEvent",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r1"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_CiteStatement",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Cite the statement by its claim id",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:UserTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r1"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r2"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Write the L2 reading (doc comment, DMN)",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:UserTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r2"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r3"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Write the L3 form, linked to the claim",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:UserTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r3"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r4"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Produce",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Produce the realisation file",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r4"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r5"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Show",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Show L1, L2, L3 on the entry and reference pages",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r5"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r6"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Check",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Check each form links to its page and users",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r6"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r7"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/EndEvent_Shown",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Statement shown in three layers",
+      "nodeKind": "end",
+      "bpmnType": "bpmn:EndEvent",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r7"
       ],
       "outgoing": [],
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"

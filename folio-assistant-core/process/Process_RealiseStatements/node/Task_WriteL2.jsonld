@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Write the L2 reading (doc comment, DMN)",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:UserTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "performedBy": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/folio-author",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r2"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r3"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    }
+  ]
+}

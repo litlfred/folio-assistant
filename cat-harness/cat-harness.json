@@ -363,10 +363,10 @@
   "conformsTo": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.schema.json",
   "@type": "http://www.w3.org/ns/prov#Entity",
   "repository": "cat-harness",
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/31edabc0f8fedd578e294b9776a9cc05d23842d2",
-  "sourceCommitSha": "31edabc0f8fedd578e294b9776a9cc05d23842d2",
-  "sourceTree": "8e32ac98cfd273e8e37366497ca7d44a14bae874",
-  "sourceCommitAt": "2026-11-29T16:55:31+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/32220d8438a5162333db434aca6ed8e925374d53",
+  "sourceCommitSha": "32220d8438a5162333db434aca6ed8e925374d53",
+  "sourceTree": "fa20912039bc579ce6c11798872e759877d24754",
+  "sourceCommitAt": "2026-11-29T19:00:42+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "Lane": 216,
     "ProcessNode": 1248,
     "Tool": 207,
-    "Schema": 198,
+    "Schema": 199,
     "TranslationSource": 656,
     "ExternalSchema": 33,
     "SoftwareLibrary": 11,
@@ -3034,7 +3034,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core"
       ],
       "instructionsPath": "library/skills/library-core/translation-manager.md",
-      "instructionLines": 1061,
+      "instructionLines": 1083,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -3093,12 +3093,12 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "agent-handoff",
       "title": "One task, two agents, one human between them",
-      "description": "Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's context and that a person may relay to. States who writes which work item, where the receiver reports, what the person pastes (one sentence: work item, branch, repository) and the brief the work item opens with (second person, to the executor), what the receiver checks before acting, who closes, who may grant an exception, and how to recognise and answer the five ways an executor fails. Use when writing a work item for another agent to execute, and as the receiver before acting on one. Triggers on: hand off, handoff, local agent, agy, mac agent, needs network, executor failed, agent went silent, re-hand, \"give me a branch and bean for them\", relay, the other agent, stall takeover, returning turn, pick up where they left off.",
+      "description": "Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's context and that a person may relay to. States who writes which work item, where the receiver reports, what the person pastes (one sentence: work item, branch, repository) and the brief the work item opens with (second person, to the executor), what the receiver checks before acting, who closes, who may grant an exception, and how to recognise and answer the five ways an executor fails. Use when writing a work item for another agent to execute, and as the receiver before acting on one. §0 is the HANDOFF ENVELOPE that opens EVERY agent-to-agent handoff — a spawned subagent, a child session, a message to a sibling, swarm or merge-manager session — and is the one place that rule lives; dispatch-agent, swarm-management, swarm-monitor and merge-manager-watcher point here. Triggers on: hand off, handoff, local agent, agy, mac agent, needs network, envelope, brief a subagent, launch a sibling, message a sibling, child session, executor failed, agent went silent, re-hand, \"give me a branch and bean for them\", relay, the other agent, stall takeover, returning turn, pick up where they left off.",
       "inPackage": [
         "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core"
       ],
       "instructionsPath": "sdlc/skills/sdlc-core/agent-handoff.md",
-      "instructionLines": 310,
+      "instructionLines": 355,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -3561,7 +3561,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core"
       ],
       "instructionsPath": "sdlc/skills/sdlc-core/merge-manager-watcher.md",
-      "instructionLines": 737,
+      "instructionLines": 742,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -60033,6 +60033,15 @@
       "title": "library-nodes",
       "summary": "The JSON-LD nodes a library entry holds: its `manifest.jsonld` (a",
       "module": "schemas/library/library-nodes.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/schemas"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/schema/library-realisation",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "library-realisation",
+      "title": "library-realisation",
+      "summary": "`library-realisation/v1` — a library entry's statements beside the forms a",
+      "module": "schemas/library/library-realisation.ts",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/schemas"
     },
     {

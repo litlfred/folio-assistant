@@ -5452,6 +5452,138 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_check",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Check each form links to its page and users",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every form links to its own page and to the blocks that use it; a form no block uses says so. A missing layer is shown as missing, never filled in.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Check",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_Check",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_citestatement",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Cite the statement by its claim id",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Name the statement, not the work: its claim id, entry#kind:number, with the source's own number (arabic, Roman or a letter). A citation of the whole work is realised by nothing.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_CiteStatement",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_CiteStatement",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_produce",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Produce the realisation file",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "At site build, after the library pages, the content type's producer writes library-realisation/v1, one file per entry: each statement's excerpt (L1), its forms with their L2 reading and status, and the folio blocks that formalise or cite them. For Lean: folio-assistant-sci cited-result-audit.py --realisations.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Produce",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_Produce",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_show",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Show L1, L2, L3 on the entry and reference pages",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The library entry's page and the bibliography's reference page draw the file with one shared view, beside the source's closed view panel (held, open-licence or open-access copies, tried in order as mirrors).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Show",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_Show",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_writel2",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the L2 reading (doc comment, DMN)",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "State the result in words that name its hypotheses (a Lean doc comment), or lay the figure's branches out as rows (a decision table). It sits beside the L3 form it reads.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_WriteL2",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_WriteL2",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_realisestatements.task_writel3",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the L3 form, linked to the claim",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The executable form (a Lean declaration; CQL), linked to the claim id. It starts stated (a named hypothesis, a draft) and ends proved or validated. A sorry or an axiom is a defect, not a statement.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_WriteL3",
+      "dcterms:source": "folio-assistant-core/processes/library/realise-statements.bpmn#Task_WriteL3",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_recordagentstep.task_readback",
       "@type": "skos:Concept",
       "skos:inScheme": {

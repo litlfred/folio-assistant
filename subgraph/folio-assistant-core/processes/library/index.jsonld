@@ -606,6 +606,89 @@
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_PublishExtractedStatements/node/Task_RenderViewer",
       "@type": "bootstrap:ProcessNode",
       "name": "Publish them in the shared viewer"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+      "@type": "bootstrap:Process",
+      "name": "Realise a source's statements in layers"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r4",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r5",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r6",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements#flow/Flow_r7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Folio author (person or agent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+      "@type": "cat-harness:Lane",
+      "name": "Ingestion Engine (agent, runs unattended)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/EndEvent_Shown",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Statement shown in three layers"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/StartEvent_Cited",
+      "@type": "bootstrap:ProcessNode",
+      "name": "A folio cites a source's statement"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Check",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Check each form links to its page and users"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_CiteStatement",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Cite the statement by its claim id"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Produce",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Produce the realisation file"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Show",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Show L1, L2, L3 on the entry and reference pages"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write the L2 reading (doc comment, DMN)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL3",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write the L3 form, linked to the claim"
     }
   ],
   "holdsGraph": [

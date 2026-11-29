@@ -3924,6 +3924,48 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencesourceschema.access",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ReferenceSourceSchema.access",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Whether anyone may read it there: `open` (open access: free to read at that address, whatever its licence) or `restricted`. Only an `open` PDF is offered in the viewer. Owner, 2026-11-28: the viewer opens held and open-licence PDFs, *\"or open access (and have url in biblio)\"*.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceSourceSchema.access",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencesourceschema.format",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ReferenceSourceSchema.format",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The media type the address serves when it is the work itself rather than a page about it: `application/pdf`. A reader opens such a source in its viewer; one without a format is a link.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceSourceSchema.format",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencesourceschema.kind",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -3963,6 +4005,27 @@
         }
       ],
       "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceSourceSchema.label",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencesourceschema.licence",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ReferenceSourceSchema.licence",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The licence the copy at this address carries, as an SPDX id or URL, when known (`CC-BY-4.0`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceSourceSchema.licence",
       "skos:note": "candidate"
     },
     {

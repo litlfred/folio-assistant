@@ -113,6 +113,24 @@
       "title": "Publish extracted statements with source links"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Take a statement from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and show all three side by side wherever the source is shown: the library entry's page and the bibliography. The same process for every content type: a math paper's theorem to a Lean doc comment and a Lean declaration, a guideline's decision-tree figure to a decision table (DMN) and CQL. Producers write one `library-realisation/v1` file per entry; the viewers read it. Executable form: `processes/library/realise-statements.bpmn`.",
+      "hasIOContract": false,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "instructionLines": 133,
+      "instructionsPath": "skills/library/ingestion/realisation-layers.md",
+      "name": "realisation-layers",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4df72c015562cb9eb0870b43f92e37389d7b8bf2ccc3b5d388813932bad7036f",
+        "bytes": 7135,
+        "sha256": "4df72c015562cb9eb0870b43f92e37389d7b8bf2ccc3b5d388813932bad7036f"
+      },
+      "title": "Realisation layers: a source's statement beside its L2 and L3 forms"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/tabular-metadata",
       "@type": "bootstrap:Skill",
       "ambiguous": false,

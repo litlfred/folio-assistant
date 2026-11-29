@@ -1828,6 +1828,14 @@
       "isTest": false
     },
     {
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "instance": "cat-harness-tools",
+      "name": "library-realisation",
+      "graphNode": "schema",
+      "summary": "`library-realisation/v1` — a library entry's statements beside the forms a",
+      "isTest": false
+    },
+    {
       "module": "cat-harness-tools/schemas/library/outside-software.ts",
       "instance": "cat-harness-tools",
       "name": "outside-software",
@@ -58614,6 +58622,468 @@
       "external": [],
       "source": "zod",
       "exported": false
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisation",
+      "name": "LibraryRealisation",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema",
+      "name": "LibraryRealisationSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(LIBRARY_REALISATION_SCHEMA_ID)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "LIBRARY_REALISATION_SCHEMA_ID"
+        },
+        {
+          "name": "id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The library entry's id."
+        },
+        {
+          "name": "generatedBy",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "statements",
+          "type": "z.array(RealisedStatementSchema)",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "RealisedStatementSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "LIBRARY_REALISATION_SCHEMA_ID",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#Realisation",
+      "name": "Realisation",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+      "name": "RealisationLayerSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",
+      "name": "RealisationSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "doc": "One form a statement has been given above L1.",
+      "fields": [
+        {
+          "name": "layer",
+          "type": "RealisationLayerSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "form",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The language of the form: `lean`, `dmn`, `cql`, `fhir`."
+        },
+        {
+          "name": "name",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Its name in that language: a Lean declaration, a decision table's id."
+        },
+        {
+          "name": "status",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "How far it has got, in the producer's own words (`proved`, `stated`, `defect`; `draft`, `validated`)."
+        },
+        {
+          "name": "keyword",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "source",
+          "type": "z.object({ path: z.string().min(1), line: z.number().int().positive().optional() }).passthrough().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          }
+        },
+        {
+          "name": "href",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Site-root route of the form's own page (the Lean render, the DMN viewer)."
+        },
+        {
+          "name": "description",
+          "type": "z.object({ layer: RealisationLayerSchema, text: z.string() }).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          },
+          "doc": "The form's own reading in words, a layer below it: a Lean doc comment is L2 beside its L3 declaration."
+        },
+        {
+          "name": "usedBy",
+          "type": "z.array(RealisationUserSchema).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "RealisationUserSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisationUserSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationUserSchema",
+      "name": "RealisationUserSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "doc": "A folio block that uses a realisation: it formalises it, or cites the statement.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "title",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "document",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "path",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Repository-relative path of the block's file."
+        },
+        {
+          "name": "how",
+          "type": "z.enum([\"formalises\", \"cites\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "href",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Site-root route of the block on its document's page."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatement",
+      "name": "RealisedStatement",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
+      "name": "RealisedStatementSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "doc": "A statement of the entry, with its excerpt and its realisations.",
+      "fields": [
+        {
+          "name": "claim",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The claim id, `<entry id>#<kind>:<number>`, with the source's own number."
+        },
+        {
+          "name": "kind",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "number",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "name",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "pages",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "section",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "sectionFile",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "block",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The entry's block for the statement (`<block id>` under `library/<entry>/blocks/`)."
+        },
+        {
+          "name": "excerpt",
+          "type": "z.object({ text: z.string(), truncated: z.boolean(), layer: RealisationLayerSchema }).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          }
+        },
+        {
+          "name": "snapshot",
+          "type": "z .object({ layer: RealisationLayerSchema, /** Site-root route of the PNG. */ href: z.string().min(1), /** The page of …",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ layer: RealisationLayerSchema, /** Site-root route of the PNG. */ href: string().min(1), /** The page of …",
+          "doc": "The statement as the source prints it: a PNG cropped from its page, since"
+        },
+        {
+          "name": "realisations",
+          "type": "z.array(RealisationSchema)",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "RealisationSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
     },
     {
       "id": "cat-harness-tools/schemas/library/outside-software.ts#OutsideSoftwareCore",
@@ -122515,6 +122985,42 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "What kind of place it is: `canonical`, `repository`, `pinned`, `handle`, `doi`, `arxiv`, `mirror`."
+        },
+        {
+          "name": "format",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The media type the address serves when it is the work itself rather than"
+        },
+        {
+          "name": "access",
+          "type": "z.enum([\"open\", \"restricted\"]).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          },
+          "doc": "Whether anyone may read it there: `open` (open access: free to read at"
+        },
+        {
+          "name": "licence",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The licence the copy at this address carries, as an SPDX id or URL, when known (`CC-BY-4.0`)."
         }
       ],
       "extendsNames": [],
@@ -164798,6 +165304,62 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
+      "via": "statements",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+      "via": "description",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+      "via": "layer",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationUserSchema",
+      "via": "usedBy",
+      "kind": "field",
+      "optional": true,
+      "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+      "via": "excerpt",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationLayerSchema",
+      "via": "snapshot",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",
+      "via": "realisations",
+      "kind": "field",
+      "optional": false,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/library/outside-software.ts#OutsideSoftwareCoreSchema",

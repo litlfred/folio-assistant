@@ -15030,18 +15030,18 @@
               "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/agent-handoff",
               "@type": "bootstrap:Skill",
               "ambiguous": false,
-              "description": "Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's context and that a person may relay to. States who writes which work item, where the receiver reports, what the person pastes (one sentence: work item, branch, repository) and the brief the work item opens with (second person, to the executor), what the receiver checks before acting, who closes, who may grant an exception, and how to recognise and answer the five ways an executor fails. Use when writing a work item for another agent to execute, and as the receiver before acting on one. Triggers on: hand off, handoff, local agent, agy, mac agent, needs network, executor failed, agent went silent, re-hand, \"give me a branch and bean for them\", relay, the other agent, stall takeover, returning turn, pick up where they left off.",
+              "description": "Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's context and that a person may relay to. States who writes which work item, where the receiver reports, what the person pastes (one sentence: work item, branch, repository) and the brief the work item opens with (second person, to the executor), what the receiver checks before acting, who closes, who may grant an exception, and how to recognise and answer the five ways an executor fails. Use when writing a work item for another agent to execute, and as the receiver before acting on one. §0 is the HANDOFF ENVELOPE that opens EVERY agent-to-agent handoff — a spawned subagent, a child session, a message to a sibling, swarm or merge-manager session — and is the one place that rule lives; dispatch-agent, swarm-management, swarm-monitor and merge-manager-watcher point here. Triggers on: hand off, handoff, local agent, agy, mac agent, needs network, envelope, brief a subagent, launch a sibling, message a sibling, child session, executor failed, agent went silent, re-hand, \"give me a branch and bean for them\", relay, the other agent, stall takeover, returning turn, pick up where they left off.",
               "hasIOContract": false,
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-              "instructionLines": 310,
+              "instructionLines": 355,
               "instructionsPath": "sdlc/skills/sdlc-core/agent-handoff.md",
               "name": "agent-handoff",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d74515287dd5d472e24a329211c07991b260c1600338a65dfa051d7fcceb5875",
-                "bytes": 17851,
-                "sha256": "d74515287dd5d472e24a329211c07991b260c1600338a65dfa051d7fcceb5875"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9595971aa237b5309afb23c8ac0fc582884a11995180a6b7d5789c4e73ff8e40",
+                "bytes": 20391,
+                "sha256": "9595971aa237b5309afb23c8ac0fc582884a11995180a6b7d5789c4e73ff8e40"
               },
               "title": "One task, two agents, one human between them"
             },
@@ -15248,9 +15248,9 @@
               "instructionsPath": "sdlc/skills/sdlc-core/dispatch-agent.md",
               "name": "dispatch-agent",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8fc7a14ece44d2295a048f24b8bcae9b7b0522d01a04cd59d8750a5f029dafa9",
-                "bytes": 24397,
-                "sha256": "8fc7a14ece44d2295a048f24b8bcae9b7b0522d01a04cd59d8750a5f029dafa9"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f9f619d80d9cba28fd242110e18bc5385ec298f49e2afc16b20df7b4645411b4",
+                "bytes": 24541,
+                "sha256": "f9f619d80d9cba28fd242110e18bc5385ec298f49e2afc16b20df7b4645411b4"
               },
               "title": "Parallel worker dispatch with live progress telemetry and human-consumable monitoring"
             },
@@ -15510,13 +15510,13 @@
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-              "instructionLines": 737,
+              "instructionLines": 742,
               "instructionsPath": "sdlc/skills/sdlc-core/merge-manager-watcher.md",
               "name": "merge-manager-watcher",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7a59f43998d27350cd2c0d9235667f362a9c3a194beddbc7799c10781379060b",
-                "bytes": 48177,
-                "sha256": "7a59f43998d27350cd2c0d9235667f362a9c3a194beddbc7799c10781379060b"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b8390936eab2538aac9c564122a4c21da208494e6621d435d6b62c571504e160",
+                "bytes": 48430,
+                "sha256": "b8390936eab2538aac9c564122a4c21da208494e6621d435d6b62c571504e160"
               },
               "title": "Merge manager watcher — the loop that runs the merge-steward role"
             },
@@ -16064,9 +16064,9 @@
               "instructionsPath": "sdlc/skills/sdlc-core/swarm-management.md",
               "name": "swarm-management",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/80c987d1da3460664025976e1356cd7dbe9cb06fab9e3318afba75fd02d035a6",
-                "bytes": 23277,
-                "sha256": "80c987d1da3460664025976e1356cd7dbe9cb06fab9e3318afba75fd02d035a6"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16bc515cbc6186b342836f64103fa63f9cc559398c3a500bf3a59972e5dc6504",
+                "bytes": 23516,
+                "sha256": "16bc515cbc6186b342836f64103fa63f9cc559398c3a500bf3a59972e5dc6504"
               },
               "title": "Swarm management"
             },
@@ -16083,9 +16083,9 @@
               "instructionsPath": "sdlc/skills/sdlc-core/swarm-monitor.md",
               "name": "swarm-monitor",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/53113ea4ddf099bc3074350f83cec6f34923432563b3107cb4841b8430db2e04",
-                "bytes": 41019,
-                "sha256": "53113ea4ddf099bc3074350f83cec6f34923432563b3107cb4841b8430db2e04"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0a02b9027d4932ba8bc543000c4ef91bfb5d6a0500a420c8bfc3f87d58aa4d10",
+                "bytes": 41172,
+                "sha256": "0a02b9027d4932ba8bc543000c4ef91bfb5d6a0500a420c8bfc3f87d58aa4d10"
               },
               "title": "Supervising active swarms, maintaining cold-start handover continuity, and translating worker state for humans"
             },

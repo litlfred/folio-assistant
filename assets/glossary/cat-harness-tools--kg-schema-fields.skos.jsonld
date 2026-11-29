@@ -26940,6 +26940,237 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.libraryrealisationschema.id",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "LibraryRealisationSchema.id",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The library entry's id.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema.id",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.description",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationSchema.description",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The form's own reading in words, a layer below it: a Lean doc comment is L2 beside its L3 declaration.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema.description",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.form",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationSchema.form",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The language of the form: `lean`, `dmn`, `cql`, `fhir`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema.form",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.href",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationSchema.href",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Site-root route of the form's own page (the Lean render, the DMN viewer).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema.href",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.name",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationSchema.name",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Its name in that language: a Lean declaration, a decision table's id.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema.name",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.status",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationSchema.status",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How far it has got, in the producer's own words (`proved`, `stated`, `defect`; `draft`, `validated`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema.status",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationuserschema.href",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationUserSchema.href",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Site-root route of the block on its document's page.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationUserSchema.href",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationuserschema.path",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisationUserSchema.path",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Repository-relative path of the block's file.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationUserSchema.path",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisedstatementschema.block",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisedStatementSchema.block",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The entry's block for the statement (`<block id>` under `library/<entry>/blocks/`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema.block",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisedstatementschema.claim",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisedStatementSchema.claim",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The claim id, `<entry id>#<kind>:<number>`, with the source's own number.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema.claim",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisedstatementschema.snapshot",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisedStatementSchema.snapshot",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The statement as the source prints it: a PNG cropped from its page, since a formula seldom survives text extraction. One statement on one page, with a few lines of the page around it for its setting; the statement never more than half the page (`truncated` when cut). Only a statement with an excerpt has one, so an entry whose text is withheld has none.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema.snapshot",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/log-entry.logentryschema.actor",
       "@type": "skos:Concept",
       "skos:inScheme": {
