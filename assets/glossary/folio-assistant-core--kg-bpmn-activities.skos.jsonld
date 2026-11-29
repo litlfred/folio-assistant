@@ -1888,6 +1888,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_documentauthoring.call_visualdevelopment",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Develop the visual",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualDevelopment: need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the profile check, validation and review like any other block.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualDevelopment",
+      "dcterms:source": "folio-assistant-core/collab/processes/content/authoring-a-document.bpmn#Call_VisualDevelopment",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_documentauthoring.task_authorblocks",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -5647,6 +5669,534 @@
       ],
       "skos:notation": "Task_StallCheck",
       "dcterms:source": "folio-assistant-core/processes/content/review-log-watch.bpmn#Task_StallCheck",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualbusinessdiagram.task_layout",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Lay out two or more candidates",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Coordinates in the model's own diagram interchange (`bpmndi`, Archi bounds). A redraw takes them from the original. Candidates differ in reading direction, lane order or grouping, never in what the model says.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Layout",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-business-diagram.bpmn#Task_Layout",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualbusinessdiagram.task_layoutcheck",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Check layout and labels",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "No crossing a reordering would remove, no label over a line, loops drawn back against the reading direction, every `mustShow` element present; a redraw is compared side by side with its original.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_LayoutCheck",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-business-diagram.bpmn#Task_LayoutCheck",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualbusinessdiagram.task_model",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the model",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Pick the notation by what the visual draws (figure-rebuild, step 2): a workflow is BPMN, a rule is DMN, actors and systems are ArchiMate, classes are an FSH logical model. Every label is a glossary term; every BPMN task names the skill it runs.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Model",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-business-diagram.bpmn#Task_Model",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualbusinessdiagram.task_renderdiagram",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Render from the model",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The SVG is generated from the model (`bun run cat render:bpmn`, the ArchiMate pages), never hand-edited.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_RenderDiagram",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-business-diagram.bpmn#Task_RenderDiagram",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualbusinessdiagram.task_validatemodel",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Validate the model",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Schema validation and the notation's own linter: for BPMN the process checks (`bun run cat check:process-bindings`, `check:process-documentation`), for DMN `dmn:report`, for ArchiMate `archimate:validate`, for FSH SUSHI with no errors.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_ValidateModel",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-business-diagram.bpmn#Task_ValidateModel",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualcomputed.task_derive",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Derive or bind the inputs",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "For a mathematical object, derive every coordinate the spec's `mustShow` needs as an exact expression in the parameter and check it symbolically. For data, bind the dataset by its library entry and record its version. Choose illustrative values that are simple and exact, inside the valid range, and say they are illustrative.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Derive",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-computed.bpmn#Task_Derive",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualcomputed.task_generate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Generate candidates and witness",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Two or more candidates (small multiples against a compound figure, two projections of a 3D object, two chart forms) from one generator, with SVG and PDF out and a JSON witness of every quoted value and residual. Where the folio has a site, the same computation drives a live page and the figure is a deterministic snapshot of it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Generate",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-computed.bpmn#Task_Generate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualcomputed.task_inspect",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Render and inspect",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Render each candidate at print width and check the design rules: one point, data-ink within reason, the classical limit or baseline as a grey reference, a shared scale across small multiples, direct labels, one accent, greyscale survival, 3D only for a 3D object.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Inspect",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-computed.bpmn#Task_Inspect",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.call_adjudicate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Adjudicate the disagreement",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "adjudication.bpmn. Permitted answers: `stands` (the finding is right and is routed) and `withdrawn` (the finding is wrong and closes). Recorded on the QA entry, not branched.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Adjudicate",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Call_Adjudicate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.call_visualbusiness",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Business diagram",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualBusinessDiagram: model first (BPMN, DMN, ArchiMate, FSH logical model), validate the model, then render layouts from it. Ends with two or more candidates.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualBusiness",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Call_VisualBusiness",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.call_visualcomputed",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Math or data visual",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualComputed: every mark computed from a definition or a dataset. Derive the closed forms or bind the data, generate with a witness, assert the identities and `spec.invariants`, render and inspect. In a paper folio the method is mathematical-illustration (exact arithmetic, illustrative values labelled, Tufte-based design rules). Ends with two or more candidates.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualComputed",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Call_VisualComputed",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.call_visualsketch",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Sketch",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualSketch: a non-mathematical illustration drawn from a data file whose labels are glossary IRIs. Ends with two or more candidates.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualSketch",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Call_VisualSketch",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_acceptneed",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Accept the need",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The author reads `need` and accepts it, asks for a revision, or decides no visual is needed.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_AcceptNeed",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_AcceptNeed",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_caption",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write title and caption",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Written last, from `spec`, for the reader: the point first, then what is drawn, the coordinates or model, the parameter values and that they are illustrative, what the grey references are. Every claim in it has a `spec.claims` entry. The caption is checked against `need.point`, never copied from it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Caption",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_Caption",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_choose",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Choose and approve",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The author sees the candidates side by side, with captions and the QA summary, and picks one, or sends it back. Also where a stalled panel lands: the author settles it with lettered options.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Choose",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_Choose",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_coldread",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Cold read",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A reviewer that has seen nothing else gets the picture and the caption, and states the point in one sentence.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_ColdRead",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_ColdRead",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_draftneed",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Draft the need",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write `need`: the audience, what they must understand or decide, the one point the visual makes, the block it sits beside, the media (print, web, slide) and the kind. A visual whose point cannot be stated in one sentence is not drafted.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_DraftNeed",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_DraftNeed",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_genericchecks",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Run generic checks",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Checks every kind shares, on each candidate rendered at print width: valid SVG (and PDF where the folio prints), text no smaller than a footnote, contrast, every distinction survives greyscale, no label overlaps a mark, alt text present, one accent colour.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_GenericChecks",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_GenericChecks",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_panel",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Blind panel review",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Each reviewer sees `need`, `spec` and the renders, not the other entries. One QA entry per criterion of its perspective: pass, fail with a located finding and its target (draft, spec or need), or not applicable with a reason. The perspectives are the kind's (visual-development, section Panels). From the second round, each candidate carries a before/after picture.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Panel",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_Panel",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_record",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record the figure node",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write the figure block with `need`, `spec`, `computation` (generator and witness), `title` and `caption` as separate fields, the QA sidecar, and the generated files. Insert it beside the block in `need.placement`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Record",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_Record",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualdevelopment.task_spec",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the spec",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write `spec`: sources (corpus blocks, Lean declarations, model files), parameters, `mustShow` (checkable assertions about the picture), `invariants` (computed facts with the script that computes them) and `claims` (each claim the caption will make, with status proved, cited or conditional). No empirical value enters a mathematical figure as if derived.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Spec",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-development.bpmn#Task_Spec",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualsketch.task_sketchcheck",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Check against the spec",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every `mustShow` element is present and labelled; no element the spec does not name; every pictogram has a recorded source; no label is typed text where a glossary IRI exists.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_SketchCheck",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-sketch.bpmn#Task_SketchCheck",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualsketch.task_sketchdata",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the drawing data",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every element the spec's `mustShow` names becomes a datum: its position, its label as a glossary IRI, its pictogram. Pictograms and logos are traced from a cited original (crop, upscale, smooth, threshold, potrace), never drawn freehand.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_SketchData",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-sketch.bpmn#Task_SketchData",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_visualsketch.task_sketchgenerate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Generate two or more candidates",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "At least two candidates that differ in a way the need makes relevant (layout, level of detail, metaphor), each an SVG generated from the data with a `--check` mode. House style: one accent colour, greys for the rest, the folio's type.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_SketchGenerate",
+      "dcterms:source": "folio-assistant-core/processes/content/visual-sketch.bpmn#Task_SketchGenerate",
       "skos:note": "candidate"
     }
   ]

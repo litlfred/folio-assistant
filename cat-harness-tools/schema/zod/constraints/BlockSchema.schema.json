@@ -2602,6 +2602,156 @@
                   }
                 }
               ]
+            },
+            "need": {
+              "type": "object",
+              "properties": {
+                "audience": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "placement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "medium": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "print",
+                      "web",
+                      "slide"
+                    ]
+                  }
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "math",
+                    "sketch",
+                    "business-diagram"
+                  ]
+                }
+              },
+              "required": [
+                "audience",
+                "purpose",
+                "point",
+                "placement",
+                "medium",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "spec": {
+              "type": "object",
+              "properties": {
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "ref"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "parameters": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "mustShow": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "invariants": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "expected": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "computedBy": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "expected",
+                      "computedBy"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "claims": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "proved",
+                          "cited",
+                          "conditional"
+                        ]
+                      },
+                      "ref": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "status",
+                      "ref"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "sources",
+                "mustShow"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [

@@ -825,6 +825,14 @@
       "isTest": true
     },
     {
+      "module": "cat-harness-tools/schemas/figure-need-spec.test.ts",
+      "instance": "cat-harness-tools",
+      "name": "figure-need-spec.test",
+      "graphNode": "undeclared",
+      "summary": "The figure node's `need` and `spec` (folio-assistant-core's",
+      "isTest": true
+    },
+    {
       "module": "cat-harness-tools/schemas/folio-dir.test.ts",
       "instance": "cat-harness-tools",
       "name": "folio-dir.test",
@@ -16447,11 +16455,94 @@
       "exported": true
     },
     {
+      "id": "cat-harness-tools/schemas/constraints.ts#FigureNeedSchema",
+      "name": "FigureNeedSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "doc": "Why a visual exists, written before it is drawn (folio-assistant-core's",
+      "fields": [
+        {
+          "name": "audience",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "purpose",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "point",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "placement",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "medium",
+          "type": "z.array(z.enum([\"print\", \"web\", \"slide\"])).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "enum[]",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "z.enum([\"math\", \"sketch\", \"business-diagram\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "cat-harness-tools/schemas/constraints.ts#FigureSchema",
       "name": "FigureSchema",
       "module": "cat-harness-tools/schemas/constraints.ts",
       "kind": "zod-object",
-      "doc": "A figure EXTRACTED from a source document — bean `d5f1`.",
       "fields": [
         {
           "name": "kind",
@@ -16509,6 +16600,22 @@
           "array": false,
           "card": "0..1",
           "utype": "NarrativeSlotSchema"
+        },
+        {
+          "name": "need",
+          "type": "FigureNeedSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "FigureNeedSchema"
+        },
+        {
+          "name": "spec",
+          "type": "FigureSpecSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "FigureSpecSchema"
         }
       ],
       "extendsNames": [
@@ -16517,11 +16624,86 @@
       "values": [],
       "refs": [
         "cat-harness-tools/schemas/constraints.ts#BlockBaseSchema",
+        "cat-harness-tools/schemas/constraints.ts#FigureNeedSchema",
+        "cat-harness-tools/schemas/constraints.ts#FigureSpecSchema",
         "cat-harness-tools/schemas/content/narrative.ts#NarrativeSlotSchema"
       ],
       "unresolved": [],
       "external": [
         "labelForKind",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#FigureSpecSchema",
+      "name": "FigureSpecSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "doc": "What a visual must show, for the generator's author and the reviewers,",
+      "fields": [
+        {
+          "name": "sources",
+          "type": "z.array(z.object({ ref: z.string().min(1), quote: z.string().optional() }).strict())",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "object[]",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          }
+        },
+        {
+          "name": "parameters",
+          "type": "z.record(z.string(), z.unknown()).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        },
+        {
+          "name": "mustShow",
+          "type": "z.array(z.string().min(1)).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "invariants",
+          "type": "z.array(z.object({ name: z.string().min(1), expected: z.string().min(1), computedBy: z.string().min(1), }).strict()).op…",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "array(object({ name: string().min(1), expected: string().min(1), computedBy: string().min(1), }).strict()).op…",
+          "links": {
+            "array": "https://zod.dev/api#arrays"
+          }
+        },
+        {
+          "name": "claims",
+          "type": "z.array(z.object({ text: z.string().min(1), status: z.enum([\"proved\", \"cited\", \"conditional\"]), ref: z.string().min(1),…",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "array(object({ text: string().min(1), status: enum([\"proved\", \"cited\", \"conditional\"]), ref: string().min(1),…",
+          "links": {
+            "array": "https://zod.dev/api#arrays"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -95852,6 +96034,22 @@
           "array": false,
           "card": "0..1",
           "doc": "The authored description per language, or the empty slot. See `schemas/content/narrative.ts`."
+        },
+        {
+          "name": "need",
+          "type": "FigureNeed",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Why the visual exists: the business need, kept apart from the caption."
+        },
+        {
+          "name": "spec",
+          "type": "FigureSpec",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "What the visual must show, for the generator and the reviewers."
         }
       ],
       "extendsNames": [
@@ -95860,8 +96058,143 @@
       "values": [],
       "refs": [
         "cat-harness-tools/schemas/content/narrative.ts#NarrativeSlot",
+        "cat-harness-tools/schemas/types.ts#FigureNeed",
+        "cat-harness-tools/schemas/types.ts#FigureSpec",
         "cat-harness-tools/schemas/types.ts#OptionalLabelBlockBase"
       ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#FigureNeed",
+      "name": "FigureNeed",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "Stage 1 of folio-assistant-core's Process_VisualDevelopment.",
+      "fields": [
+        {
+          "name": "audience",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Who reads it: a referee, a student, a ministry planner."
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "What they must understand or decide."
+        },
+        {
+          "name": "point",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The one sentence the visual makes. Never pasted into the caption."
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The block it sits beside, at first use."
+        },
+        {
+          "name": "medium",
+          "type": "(\"print\" | \"web\" | \"slide\")[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*"
+        },
+        {
+          "name": "kind",
+          "type": "\"math\" | \"sketch\" | \"business-diagram\"",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Routes to the subprocess: computed (math or data), sketch, or business diagram."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#FigureSpec",
+      "name": "FigureSpec",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "Stage 3 of Process_VisualDevelopment: what the picture must show.",
+      "fields": [
+        {
+          "name": "sources",
+          "type": "{ ref: string; quote?: string }[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "doc": "Corpus blocks, Lean declarations or model files the content comes from."
+        },
+        {
+          "name": "parameters",
+          "type": "Record<string, unknown>",
+          "optional": true,
+          "array": false,
+          "card": "0..1"
+        },
+        {
+          "name": "mustShow",
+          "type": "string[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Checkable assertions about the picture; at least one."
+        },
+        {
+          "name": "invariants",
+          "type": "{ name: string; expected: string; computedBy: string }[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "Computed facts the drawing must agree with, and the script that computes each."
+        },
+        {
+          "name": "claims",
+          "type": "{ text: string; status: \"proved\" | \"cited\" | \"conditional\"; ref: string }[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "Every claim the caption makes, with its status."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
       "unresolved": [],
       "external": [],
       "source": "typescript",
@@ -159516,6 +159849,22 @@
     },
     {
       "from": "cat-harness-tools/schemas/constraints.ts#FigureSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#FigureNeedSchema",
+      "via": "need",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#FigureSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#FigureSpecSchema",
+      "via": "spec",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#FigureSchema",
       "to": "cat-harness-tools/schemas/content/narrative.ts#NarrativeSlotSchema",
       "via": "narrative",
       "kind": "field",
@@ -170702,6 +171051,22 @@
       "from": "cat-harness-tools/schemas/types.ts#FigureBlock",
       "to": "cat-harness-tools/schemas/content/narrative.ts#NarrativeSlot",
       "via": "narrative",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#FigureBlock",
+      "to": "cat-harness-tools/schemas/types.ts#FigureNeed",
+      "via": "need",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#FigureBlock",
+      "to": "cat-harness-tools/schemas/types.ts#FigureSpec",
+      "via": "spec",
       "kind": "field",
       "optional": true,
       "array": false

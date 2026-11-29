@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link rel="stylesheet" href="../../assets/css/just-the-docs-default.css"><link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"><script src="../../assets/js/just-the-docs.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Visual development | folio-assistant</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Visual development" /><meta property="og:locale" content="en_US" /><meta name="description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><link rel="canonical" href="https://litlfred.github.io/folio-assistant/reference/skill-instructions/visual-development.html" /><meta property="og:url" content="https://litlfred.github.io/folio-assistant/reference/skill-instructions/visual-development.html" /><meta property="og:site_name" content="folio-assistant" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Visual development" /><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model.","headline":"Visual development","url":"https://litlfred.github.io/folio-assistant/reference/skill-instructions/visual-development.html"}</script><script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin --><script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script><style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style><!-- fa-first-paint:end --><meta name="fa-render-regions" content="1"><script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "reference-skill-instructions-visual-development",
+    "src": "../../assets/qa/reference-skill-instructions-visual-development/page.translation.json",
+    "index": "../../assets/qa/reference-skill-instructions-visual-development/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": null,
+    "run": true,
+    "sweptAt": "2026-10-04T09:01:48.552Z",
+    "totalPages": 689,
+    "pagesWithTranslations": 49,
+    "complete": true
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"../../folio-assistant-core/","jsonld":"../../folio-assistant-core/folio-assistant-core.jsonld","source":"https://github.com/litlfred/folio-assistant"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json"><meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data"><meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;core-processes&quot;,&quot;core-tools&quot;,&quot;core-skills&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><meta name="fa-fsh-guts-src" content="../../fsh-guts.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=a9ecd96f5895"><link rel="stylesheet" href="../../assets/css/docs-ui.css?v=4c7265cca407"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=37c8ab192a5f"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=51703e4b5e83"><script type="application/json" id="fa-declared-kinds">["beans","block-kinds","cat-harness","code","code-list","content-adapters","docs","folio","fsh-guts","glossary","health","issue-marks","memory","merge-reviews","methodology","pipeline-plugins","processes","qa","qa-checkers","scenarios","schemas","skills","software-library","todos","tools","translation-sources","typologies","uploads","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=fb3cd5c0d28c" defer></script><script src="../../assets/js/docs-ui.js?v=cae1ad7ba8e7" defer></script><script src="../../assets/js/edit-links.js?v=56a2d25f0900" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><style id="fa-page-ground" data-instance="cat-harness">
+  /* Grumpy cyborg agents, the theme of cat-harness. */
+  :root { --fa-page-scrim: rgba(39, 38, 43, 0.85); --fa-text-scrim: rgba(39, 38, 43, 0.96); }
+  :root[data-fa-scheme="light"] { --fa-page-scrim: rgba(255, 255, 255, 0.85); --fa-text-scrim: rgba(255, 255, 255, 0.96); }
+  /* The root carries the art, so it covers the whole viewport however short
+     the page; the body is made see-through so the art is not painted over. */
+  html:root body { background-color: transparent; }
+  html body .main-content { background-color: var(--fa-text-scrim); border-radius: 6px; }
+  html:root {
+    background-image:
+      linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+      url("../../assets/img/harness/landing-grumpy-cyborg-agents-laptop.webp");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  @media (max-width: 48rem) {
+    html:root {
+      background-image:
+        linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+        url("../../assets/img/harness/landing-grumpy-cyborg-agents-card.webp");
+    }
+  }
+  @media (max-width: 30rem) {
+    html:root {
+      background-image:
+        linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+        url("../../assets/img/harness/landing-grumpy-cyborg-agents-mobile.webp");
+    }
+  }
+  /* Print and forced colours get the plain page: art is decoration. */
+  @media print, (forced-colors: active) {
+    html:root { background-image: none; }
+  }
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-giobbw31pa.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript></head><body><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-giobbw31pa","here":"/reference/skill-instructions/visual-development.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#1-state-the-need","label":"State the need","icon":"1"},{"href":"#2-write-the-spec","label":"Write the spec","icon":"2"},{"href":"#computed-visuals","label":"Computed visuals"},{"href":"#3-generic-checks","label":"Generic checks","icon":"3"},{"href":"#4-the-panel","label":"The panel","icon":"4","children":[{"href":"#perspectives-and-their-criteria","label":"Perspectives and their criteria","depth":1}],"fold":"1 sub-section"},{"href":"#5-route-the-findings","label":"Route the findings","icon":"5"},{"href":"#6-caption-choice-record","label":"Caption, choice, record","icon":"6"},{"href":"#fields-on-the-figure-node","label":"Fields on the figure node"},{"href":"#processes-that-run-this-skill","label":"Processes that run this skill"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Folio Assistant Core</a></nav><a class="skip-to-main" href="#main-content">Skip to main content</a> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="svg-link" viewBox="0 0 24 24"><title>Link</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></symbol><symbol id="svg-menu" viewBox="0 0 24 24"><title>Menu</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></symbol><symbol id="svg-arrow-right" viewBox="0 0 24 24"><title>Expand</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></symbol><!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE --><symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><title id="svg-external-link-title">(external link)</title><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></symbol><symbol id="svg-doc" viewBox="0 0 24 24"><title>Document</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></symbol><symbol id="svg-search" viewBox="0 0 24 24"><title>Search</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></symbol><!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md --><symbol id="svg-copy" viewBox="0 0 16 16"><title>Copy</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></symbol><symbol id="svg-copied" viewBox="0 0 16 16"><title>Copied</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16"><path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/></svg></symbol></svg><div class="main" id="top"><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Folio Assistant Core</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant" autocomplete="off"> <label for="search-input" class="search-label"> <span class="sr-only">Search folio-assistant</span> <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg> </label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="main-content-wrap"><nav aria-label="Breadcrumb" class="breadcrumb-nav"><ol class="breadcrumb-nav-list"><li class="breadcrumb-nav-list-item"><a href="../../reference/">Reference</a></li><li class="breadcrumb-nav-list-item"><a href="../../reference/skill-instructions/">Skill instructions</a></li><li class="breadcrumb-nav-list-item"><span>Visual development</span></li></ol></nav><div id="main-content" class="main-content"><main><blockquote class="note"><p>Generated from <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/skills/content/content-lifecycle-ext/visual-development.md"><code class="language-plaintext highlighter-rouge">folio-assistant-core/skills/content/content-lifecycle-ext/visual-development.md</code></a> — do not edit here.</p><p><a href="https://github.com/litlfred/folio-assistant/edit/main/folio-assistant-core/skills/content/content-lifecycle-ext/visual-development.md" class="fa-edit-source" data-fa-link="edit" data-src="folio-assistant-core/skills/content/content-lifecycle-ext/visual-development.md" data-repo="litlfred/folio-assistant">✎ Edit this page’s source</a></p></blockquote><h1 id="visual-development"><a href="#visual-development" class="anchor-heading" aria-labelledby="visual-development"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Visual development
+  
+  
+</h1><p>A visual is content. It has a reason to exist, a specification it must meet,
+a way it is made, and words for the reader, and those four are kept apart so
+each can be checked on its own. The process is
+<a href="../../en/cat-harness/processes/visual-development.html"><code class="language-plaintext highlighter-rouge">processes/content/visual-development.bpmn</code></a>;
+this skill is how each step is done.</p><p>The kind-specific work is in three subprocesses that fill the same slot (draw
+two or more candidates and check them):</p><div class="table-wrapper"><table><thead><tr><th>Kind</th><th>Subprocess</th><th>Lives in</th><th>Method skill</th></tr></thead><tbody><tr><td><code class="language-plaintext highlighter-rouge">math</code> (math or data)</td><td><a href="../../en/cat-harness/processes/visual-computed.html"><code class="language-plaintext highlighter-rouge">visual-computed.bpmn</code></a></td><td>this layer</td><td>section “Computed visuals” below; in a math paper, folio-assistant-sci’s <code class="language-plaintext highlighter-rouge">mathematical-illustration</code>, and <a href="scientific-visualization.html"><code class="language-plaintext highlighter-rouge">scientific-visualization</code></a> for plots</td></tr><tr><td><code class="language-plaintext highlighter-rouge">sketch</code></td><td><a href="../../en/cat-harness/processes/visual-sketch.html"><code class="language-plaintext highlighter-rouge">visual-sketch.bpmn</code></a></td><td>this layer</td><td><a href="figure-rebuild.html"><code class="language-plaintext highlighter-rouge">figure-rebuild</code></a>, the as-drawn route</td></tr><tr><td><code class="language-plaintext highlighter-rouge">business-diagram</code></td><td><a href="../../en/cat-harness/processes/visual-business-diagram.html"><code class="language-plaintext highlighter-rouge">visual-business-diagram.bpmn</code></a></td><td>this layer</td><td><a href="figure-rebuild.html"><code class="language-plaintext highlighter-rouge">figure-rebuild</code></a>, the model routes</td></tr></tbody></table></div><p>Everything else (need, spec, generic checks, panel, routing, caption, choice,
+record) is drawn once, in the meta-process, and never redrawn per kind. All
+three subprocesses live in this layer so that the meta-process can call
+them; a content type refines a slot through its own skills, never by
+redrawing the diagram.</p><h2 id="1-state-the-need"><a href="#1-state-the-need" class="anchor-heading" aria-labelledby="1-state-the-need"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. State the need
+  
+  
+</h2><p>Write <code class="language-plaintext highlighter-rouge">need</code> on the figure node before anything else:</p><div class="table-wrapper"><table><thead><tr><th>Field</th><th>Says</th><th>Example</th></tr></thead><tbody><tr><td><code class="language-plaintext highlighter-rouge">audience</code></td><td>who reads it</td><td>a referee; a ministry planner</td></tr><tr><td><code class="language-plaintext highlighter-rouge">purpose</code></td><td>what they must understand or decide</td><td>that the orbit closes only at q = 1</td></tr><tr><td><code class="language-plaintext highlighter-rouge">point</code></td><td>the one sentence the visual makes</td><td>“The powers of V turn by θ and lie on an ellipse that becomes a triangle at q = 1.”</td></tr><tr><td><a href="placement.html"><code class="language-plaintext highlighter-rouge">placement</code></a></td><td>the block it sits beside, at first use</td><td><code class="language-plaintext highlighter-rouge">ch3/hecke-orbit</code></td></tr><tr><td><code class="language-plaintext highlighter-rouge">medium</code></td><td>print, web, slide (one or more)</td><td><code class="language-plaintext highlighter-rouge">["print", "web"]</code></td></tr><tr><td><code class="language-plaintext highlighter-rouge">kind</code></td><td><code class="language-plaintext highlighter-rouge">math</code>, <code class="language-plaintext highlighter-rouge">sketch</code> or <code class="language-plaintext highlighter-rouge">business-diagram</code></td><td><code class="language-plaintext highlighter-rouge">math</code></td></tr></tbody></table></div><p>The author accepts it. If the point cannot be said in one sentence, there is
+no visual yet. <code class="language-plaintext highlighter-rouge">point</code> is the author’s intent and is never pasted into the
+caption.</p><p><strong>Route by kind</strong> by what the visual draws, not by the folio it sits in.
+Every mark computed from a definition: <code class="language-plaintext highlighter-rouge">math</code>. A picture of a model (a
+process, a decision, an architecture, a data model): <code class="language-plaintext highlighter-rouge">business-diagram</code>.
+Anything else, with no model behind it: <code class="language-plaintext highlighter-rouge">sketch</code>. A plot of a computed
+quantity in a policy document is still <code class="language-plaintext highlighter-rouge">math</code>; a BPMN process in a paper is
+still <code class="language-plaintext highlighter-rouge">business-diagram</code>.</p><h2 id="2-write-the-spec"><a href="#2-write-the-spec" class="anchor-heading" aria-labelledby="2-write-the-spec"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. Write the spec
+  
+  
+</h2><p><code class="language-plaintext highlighter-rouge">spec</code> is for the generator’s author and the reviewers, not the reader:</p><ul><li><code class="language-plaintext highlighter-rouge">sources</code>: the corpus blocks, Lean declarations or model files the content
+comes from, each resolvable.</li><li><code class="language-plaintext highlighter-rouge">parameters</code>: words, matrices, conventions, illustrative values.</li><li><code class="language-plaintext highlighter-rouge">mustShow</code>: checkable assertions about the picture, at least one, each
+tracing to <code class="language-plaintext highlighter-rouge">need.point</code> or <code class="language-plaintext highlighter-rouge">need.audience</code>.</li><li><code class="language-plaintext highlighter-rouge">invariants</code>: computed facts the drawing must agree with, and the script
+that computes each.</li><li><code class="language-plaintext highlighter-rouge">claims</code>: every claim the caption will make, with status <code class="language-plaintext highlighter-rouge">proved</code>, <code class="language-plaintext highlighter-rouge">cited</code>
+or <code class="language-plaintext highlighter-rouge">conditional</code> and its reference.</li></ul><p>In a mathematical figure no empirical value enters as if derived, and an
+interpretive reading is drawn beside the exact object and labelled as a
+construction (<code class="language-plaintext highlighter-rouge">mathematical-illustration</code>, section 2).</p><h2 id="computed-visuals"><a href="#computed-visuals" class="anchor-heading" aria-labelledby="computed-visuals"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Computed visuals
+  
+  
+</h2><p>A math or data visual is made by a generator, never by hand:</p><ul><li>Compute every algebraic value exactly; use arbitrary precision only for
+transcendental steps; write a decimal only into the SVG.</li><li>The generator asserts the identities the drawing depends on and every
+<code class="language-plaintext highlighter-rouge">spec.invariants</code> entry, and writes a JSON witness of each quoted value and
+residual.</li><li>A dataset is bound by its library entry and version, never pasted.</li><li>Illustrative values are simple and exact, inside the valid range, and the
+caption says they are illustrative. A calibrated or measured value is
+never used as an illustrative one in a mathematical figure.</li><li>Same parameters, same bytes: a figure is reproducible from the witness.</li></ul><p>A math paper refines these with <code class="language-plaintext highlighter-rouge">mathematical-illustration</code> (exact-arithmetic
+tooling, placement criteria, Tufte-based design rules).</p><h2 id="3-generic-checks"><a href="#3-generic-checks" class="anchor-heading" aria-labelledby="3-generic-checks"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3. Generic checks
+  
+  
+</h2><p>Run on every candidate, rendered at print width, whatever its kind:</p><ol><li>Valid SVG, and PDF where the folio prints.</li><li>No text smaller than a footnote at print width.</li><li>Text and marks meet contrast against the page in both themes.</li><li>Every distinction survives greyscale (convert and look).</li><li>No label overlaps a mark or another label.</li><li>Alt text present, saying the point, not the shapes.</li><li>One accent colour; everything else greys.</li></ol><p>A failure goes back to the kind’s subprocess, which redraws.</p><h2 id="4-the-panel"><a href="#4-the-panel" class="anchor-heading" aria-labelledby="4-the-panel"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. The panel
+  
+  
+</h2><p>Three reviewer agents by default, five for a figure on a paper’s main line or
+in a published guideline. Each:</p><ul><li>sees <code class="language-plaintext highlighter-rouge">need</code>, <code class="language-plaintext highlighter-rouge">spec</code> and the renders, and nothing else: not the other
+entries, not the designer’s reasoning;</li><li>takes one perspective and writes one QA entry per criterion of it: <code class="language-plaintext highlighter-rouge">pass</code>,
+<code class="language-plaintext highlighter-rouge">fail</code> with a located finding and its target (<code class="language-plaintext highlighter-rouge">draft</code>, <code class="language-plaintext highlighter-rouge">spec</code> or <code class="language-plaintext highlighter-rouge">need</code>),
+or <code class="language-plaintext highlighter-rouge">n/a</code> with a reason;</li><li>never reviews a candidate it drew.</li></ul><p>The designer is never on its own panel. Disagreement on a criterion goes to
+<code class="language-plaintext highlighter-rouge">Process_Adjudication</code> (answers <code class="language-plaintext highlighter-rouge">stands</code> or <code class="language-plaintext highlighter-rouge">withdrawn</code>).</p><h3 id="perspectives-and-their-criteria"><a href="#perspectives-and-their-criteria" class="anchor-heading" aria-labelledby="perspectives-and-their-criteria"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Perspectives and their criteria
+  
+  
+</h3><p><strong>Graphic design</strong> (every kind). Hierarchy: the point is what the eye finds
+first. Alignment and spacing on a grid. One accent. Type is the folio’s,
+sizes consistent across a sequence of figures. Nothing decorative.</p><p><strong>Data and math visualization</strong> (<code class="language-plaintext highlighter-rouge">math</code>). Data-ink within reason: no frame,
+grid or shading that carries nothing, but the context a reader needs (the
+classical limit as a grey ghost, the flat reference) stays. Small multiples
+share one scale. Ink in proportion to quantity. Direct labels, no legend.
+3D only for a 3D object. (<code class="language-plaintext highlighter-rouge">mathematical-illustration</code>, section 3.)</p><p><strong>Mathematical correctness</strong> (<code class="language-plaintext highlighter-rouge">math</code>). Recompute independently: every
+coordinate, crossing sign, orientation, invariant and label agrees with the
+spec’s sources. A residual in the witness above its tolerance fails.</p><p><strong>Process analyst</strong> (<code class="language-plaintext highlighter-rouge">business-diagram</code>). Notation is used as its standard
+means it: gateways split and merge correctly, loops return against the
+reading direction, every task has a performer and a skill, nothing drawn
+that the model does not hold.</p><p><strong>Business owner</strong> (<code class="language-plaintext highlighter-rouge">business-diagram</code>, <code class="language-plaintext highlighter-rouge">sketch</code>). The visual serves
+<code class="language-plaintext highlighter-rouge">need.purpose</code> for <code class="language-plaintext highlighter-rouge">need.audience</code>; the level of detail is theirs.</p><p><strong>Domain expert</strong> (<code class="language-plaintext highlighter-rouge">sketch</code>). Nothing in the picture misstates the domain;
+no relation is drawn that the source does not support.</p><p><strong>Accessibility</strong> (every kind, may share a reviewer with graphic design).
+Colour-vision simulation, greyscale, alt text, minimum size.</p><p><strong>Cold reader</strong> (every kind, always). Gets only the picture and, after the
+caption is written, the caption. States the point in one sentence. A
+mismatch with <code class="language-plaintext highlighter-rouge">need.point</code> fails the caption or the picture.</p><h2 id="5-route-the-findings"><a href="#5-route-the-findings" class="anchor-heading" aria-labelledby="5-route-the-findings"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 5. Route the findings
+  
+  
+</h2><p><code class="language-plaintext highlighter-rouge">decisions/visual-finding-route.dmn</code> reads the standing findings. The
+furthest-back target wins: a need fault redoes everything after the need, a
+spec fault is fixed in the spec before redrawing, only a pure drawing fault
+goes straight back to the subprocess. A third round with a standing finding,
+or the same finding standing twice, is <code class="language-plaintext highlighter-rouge">stalled</code>: stop and ask the author,
+with lettered options. From the second round on, show before and after
+(<a href="visual-diff.html"><code class="language-plaintext highlighter-rouge">visual-diff</code></a>).</p><h2 id="6-caption-choice-record"><a href="#6-caption-choice-record" class="anchor-heading" aria-labelledby="6-caption-choice-record"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 6. Caption, choice, record
+  
+  
+</h2><p>Write <code class="language-plaintext highlighter-rouge">title</code> and <code class="language-plaintext highlighter-rouge">caption</code> last, from the spec: the point first, then what
+is drawn, the model or coordinates, the parameter values and that they are
+illustrative, and what the grey references are. A caption claim with no
+<code class="language-plaintext highlighter-rouge">spec.claims</code> entry fails. The cold reader then checks it.</p><p>The author sees the candidates side by side with captions and the QA summary
+and chooses. Only then is the figure block written, with <code class="language-plaintext highlighter-rouge">need</code>, <code class="language-plaintext highlighter-rouge">spec</code>,
+<code class="language-plaintext highlighter-rouge">computation</code>, <code class="language-plaintext highlighter-rouge">title</code> and <code class="language-plaintext highlighter-rouge">caption</code> as separate fields, its <code class="language-plaintext highlighter-rouge">.qa.json</code>
+sidecar, and the generated files, beside <code class="language-plaintext highlighter-rouge">need.placement</code>.</p><h2 id="fields-on-the-figure-node"><a href="#fields-on-the-figure-node" class="anchor-heading" aria-labelledby="fields-on-the-figure-node"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Fields on the figure node
+  
+  
+</h2><div class="table-wrapper"><table><thead><tr><th>Concern</th><th>Field</th><th>Stage</th></tr></thead><tbody><tr><td>Why the visual exists</td><td><code class="language-plaintext highlighter-rouge">need</code></td><td>1</td></tr><tr><td>What it must show</td><td><code class="language-plaintext highlighter-rouge">spec</code></td><td>2</td></tr><tr><td>How it is made</td><td><code class="language-plaintext highlighter-rouge">computation</code> (generator, witness)</td><td>subprocess</td></tr><tr><td>What the reader is told</td><td><code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">caption</code>, <code class="language-plaintext highlighter-rouge">narrative</code></td><td>6</td></tr><tr><td>The review record</td><td><code class="language-plaintext highlighter-rouge">&lt;id&gt;.qa.json</code></td><td>3 to 5</td></tr></tbody></table></div><p><code class="language-plaintext highlighter-rouge">need</code> and <code class="language-plaintext highlighter-rouge">spec</code> are optional fields on <code class="language-plaintext highlighter-rouge">FigureSchema</code> (cat-harness-tools);
+until they land, keep them in a <code class="language-plaintext highlighter-rouge">&lt;id&gt;.visual.json</code> beside the block.</p><h2 id="processes-that-run-this-skill"><a href="#processes-that-run-this-skill" class="anchor-heading" aria-labelledby="processes-that-run-this-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes that run this skill
+  
+  
+</h2><p>This skill has its own process: <strong><a href="../../en/cat-harness/processes/visual-development.html">Visual development</a></strong>.</p><p><img src="../../assets/img/workflows/visual-development.svg" alt="BPMN diagram: Visual development" style="max-width:100%" /></p><p class="bpmn-actors"><span class="bpmn-actors-label">Actors:</span> <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/author" title="author">Author (person)</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent" title="authoring-agent">Visual designer (agent)</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/reviewer" title="reviewer">Review panel (agents)</a></p><div class="table-wrapper"><table><thead><tr><th>process</th><th>step(s) that name it</th></tr></thead><tbody><tr><td><a href="../../en/cat-harness/processes/authoring-a-document.html">Authoring a document</a></td><td>Develop the visual (calls a sub-process)</td></tr><tr><td><a href="../../en/cat-harness/processes/visual-business-diagram.html">Draw a business diagram</a></td><td>Write the model; Validate the model; Lay out two or more candidates; Render from the model; Check layout and labels</td></tr><tr><td><a href="../../en/cat-harness/processes/visual-computed.html">Draw a math or data visual</a></td><td>Derive or bind the inputs; Generate candidates and witness; Render and inspect</td></tr><tr><td><a href="../../en/cat-harness/processes/visual-development.html">Visual development</a></td><td>Draft the need; Accept the need; Write the spec; Math or data visual (calls a sub-process); Run generic checks; Blind panel review; Write title and caption; Cold read; Choose and approve; Record the figure node</td></tr><tr><td><a href="../../en/cat-harness/processes/visual-sketch.html">Sketch a visual</a></td><td>Write the drawing data; Generate two or more candidates; Check against the spec</td></tr></tbody></table></div></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

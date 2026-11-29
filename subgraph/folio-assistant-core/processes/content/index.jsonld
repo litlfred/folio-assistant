@@ -417,7 +417,581 @@
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ReviewLogWatch/node/Task_StallCheck",
       "@type": "bootstrap:ProcessNode",
       "name": "Hand new feedback to the row's agent; take over stalled rows"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "@type": "bootstrap:Process",
+      "name": "Draw a business diagram"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B01",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B02",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B03",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B04",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B05",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B06",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B07",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B08",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B09",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B10",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/lane/Lane_Build",
+      "@type": "cat-harness:Lane",
+      "name": "Build pipeline"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/lane/Lane_Designer",
+      "@type": "cat-harness:Lane",
+      "name": "Visual designer (agent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/End_BusinessReady",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Candidates ready"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_LayoutOk",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Layout checks pass?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_ModelValid",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Model valid?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Start_BusinessSpec",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Spec written, kind business diagram"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Layout",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Lay out two or more candidates"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_LayoutCheck",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Check layout and labels"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Model",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write the model"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_RenderDiagram",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Render from the model"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_ValidateModel",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Validate the model"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed",
+      "@type": "bootstrap:Process",
+      "name": "Draw a math or data visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C01",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C02",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C03",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C04",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C05",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C06",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C07",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed#flow/C08",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/lane/Lane_Build",
+      "@type": "cat-harness:Lane",
+      "name": "Build pipeline"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/lane/Lane_Designer",
+      "@type": "cat-harness:Lane",
+      "name": "Visual designer (agent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/End_ComputedReady",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Candidates ready"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/GW_Design",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Checklist passes?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/GW_Identities",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Identities hold?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/Start_ComputedSpec",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Spec written, kind math"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/Task_Derive",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Derive or bind the inputs"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/Task_Generate",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Generate candidates and witness"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualComputed/node/Task_Inspect",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Render and inspect"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment",
+      "@type": "bootstrap:Process",
+      "name": "Visual development"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V01",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V02",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V03",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V04",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V05",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "revise"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V06",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "accepted"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V07",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V08",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V09",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V10",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "math"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V11",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "sketch"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V12",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "business diagram"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V13",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V14",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V15",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V16",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V17",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V18",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "fail"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V19",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "pass"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V20",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V21",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V22",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V23",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V24",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "need fault"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V25",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "spec fault"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V26",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "drawing fault"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V27",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "stalled"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V28",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "pass"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V29",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V30",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V31",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V32",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V33",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V34",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "revise need"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V35",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "revise drawing"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V36",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "approved"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment#flow/V37",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Author (person)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/lane/Lane_Designer",
+      "@type": "cat-harness:Lane",
+      "name": "Visual designer (agent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/lane/Lane_Panel",
+      "@type": "cat-harness:Lane",
+      "name": "Review panel (agents)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Call_Adjudicate",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Adjudicate the disagreement"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Call_VisualBusiness",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Business diagram"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Call_VisualComputed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Math or data visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Call_VisualSketch",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Sketch"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/End_NoVisual",
+      "@type": "bootstrap:ProcessNode",
+      "name": "No visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/End_Recorded",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Visual recorded"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Agree",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Entries agree?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Approved",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Approved?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_CaptionOk",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Point read back?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Checks",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Checks pass?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Drawn",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Candidates drawn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Kind",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Which kind?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_NeedOk",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Need accepted?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_Route",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Where is the fault?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/GW_SpecOk",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Spec serves the need?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Start_VisualNeeded",
+      "@type": "bootstrap:ProcessNode",
+      "name": "A block needs a visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_AcceptNeed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Accept the need"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_Caption",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write title and caption"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_Choose",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Choose and approve"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_ColdRead",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Cold read"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_DraftNeed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Draft the need"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_GenericChecks",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Run generic checks"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_Panel",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Blind panel review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_Record",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Record the figure node"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualDevelopment/node/Task_Spec",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write the spec"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch",
+      "@type": "bootstrap:Process",
+      "name": "Sketch a visual"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S01",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S02",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S03",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S04",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S05",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch#flow/S06",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/lane/Lane_Designer",
+      "@type": "cat-harness:Lane",
+      "name": "Visual designer (agent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/End_SketchReady",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Candidates ready"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/GW_SketchOk",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Sketch checks pass?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/Start_SketchSpec",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Spec written, kind sketch"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/Task_SketchCheck",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Check against the spec"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/Task_SketchData",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Write the drawing data"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualSketch/node/Task_SketchGenerate",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Generate two or more candidates"
     }
+  ],
+  "hasSubgraph": [
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/processes/content/decisions/"
   ],
   "holdsGraph": [
     "bootstrap:graphTypology/processes"

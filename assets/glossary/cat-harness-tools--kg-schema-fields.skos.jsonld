@@ -47709,6 +47709,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureblock.need",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureBlock.need",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Why the visual exists: the business need, kept apart from the caption.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureBlock.need",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureblock.page",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -47727,6 +47748,216 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureBlock.page",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureblock.spec",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureBlock.spec",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What the visual must show, for the generator and the reviewers.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureBlock.spec",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureneed.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureNeed.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Who reads it: a referee, a student, a ministry planner.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureNeed.audience",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureneed.kind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureNeed.kind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Routes to the subprocess: computed (math or data), sketch, or business diagram.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureNeed.kind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureneed.placement",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureNeed.placement",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The block it sits beside, at first use.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureNeed.placement",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureneed.point",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureNeed.point",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The one sentence the visual makes. Never pasted into the caption.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureNeed.point",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figureneed.purpose",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureNeed.purpose",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What they must understand or decide.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureNeed.purpose",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figurespec.claims",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureSpec.claims",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every claim the caption makes, with its status.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureSpec.claims",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figurespec.invariants",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureSpec.invariants",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Computed facts the drawing must agree with, and the script that computes each.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureSpec.invariants",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figurespec.mustshow",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureSpec.mustShow",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Checkable assertions about the picture; at least one.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureSpec.mustShow",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.figurespec.sources",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "FigureSpec.sources",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Corpus blocks, Lean declarations or model files the content comes from.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#FigureSpec.sources",
       "skos:note": "candidate"
     },
     {
