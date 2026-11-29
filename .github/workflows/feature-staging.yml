@@ -432,7 +432,7 @@ jobs:
       # own:
       # the state branches move with every write, so no image holds them.
       - name: Set up from the prepared CI image (bean ay33)
-        uses: litlfred/cat-harness-tools/.github/actions/ci-setup@9fb4ce05310b81597c40ee52c78c942b6474d715 # index.lock.json
+        uses: litlfred/cat-harness-tools/.github/actions/ci-setup@62ebd333946897992483c2691812199b0290564d # index.lock.json
         with:
           chromium: browser
 
