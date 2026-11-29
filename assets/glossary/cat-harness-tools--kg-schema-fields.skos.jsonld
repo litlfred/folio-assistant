@@ -24084,6 +24084,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/harness-config.translationconfig.publishuntranslated",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "TranslationConfig.publishUntranslated",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "When true, a document site publishes its page and language-switcher entry in every supported locale before any block is translated, each block in the source language and marked (folio-assistant-core document-locales.ts). Default: false, a locale page only once something in it is translated.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/kg/harness-config.ts#TranslationConfig.publishUntranslated",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/harness-config.translationconfig.supportedlocales",
       "@type": "skos:Concept",
       "skos:inScheme": {

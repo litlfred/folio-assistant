@@ -42452,6 +42452,17 @@
             "boolean": "https://zod.dev/api#booleans"
           },
           "doc": "When true, only signed-off translations are rendered. Default: false."
+        },
+        {
+          "name": "publishUntranslated",
+          "type": "boolean",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          },
+          "doc": "When true, a document site publishes its page and language-switcher entry"
         }
       ],
       "extendsNames": [],
@@ -42501,6 +42512,17 @@
         {
           "name": "officialOnly",
           "type": "z.boolean().default(false)",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "boolean",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "publishUntranslated",
+          "type": "z.boolean().optional()",
           "optional": true,
           "array": false,
           "card": "0..1",
