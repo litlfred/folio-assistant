@@ -1,0 +1,35 @@
+{
+  "$ref": "#/definitions/RealisedBy",
+  "definitions": {
+    "RealisedBy": {
+      "type": "object",
+      "properties": {
+        "process": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tasks": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "process"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/schema/zod/user-scenario/RealisedBySchema.schema.json",
+  "title": "RealisedBySchema",
+  "description": "Generated from `RealisedBySchema` in schemas/process/user-scenario.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  }
+}

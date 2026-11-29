@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/tool-types/ReadmeSection.schema.json",
+  "title": "ReadmeSection",
+  "type": "string",
+  "enum": [
+    "folio:toc",
+    "folio:lean-coverage",
+    "folio:lean-modules",
+    "folio:simulators",
+    "folio:workflows",
+    "skills:index"
+  ],
+  "description": "A generated README section, named by its marker.",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  }
+}

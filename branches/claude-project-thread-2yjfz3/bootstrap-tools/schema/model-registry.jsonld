@@ -1,0 +1,28 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/bootstrap-tools.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/schema/model-registry.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/bootstrap-tools.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/schema/model-registry",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "model-registry",
+      "title": "model-registry",
+      "summary": "Which languages a MODEL is good at, and whether anybody checked.",
+      "module": "schemas/model-registry.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/directory/bootstrap-tools-schemas",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/model-registry",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/schema/zod/model-registry/ModelEntrySchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/schema/zod/model-registry/ModelIdSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/bootstrap-tools/schema/zod/model-registry/ModelRegistrySchema.schema.json"
+      ]
+    }
+  ]
+}

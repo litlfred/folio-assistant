@@ -1,0 +1,43 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/actor/technical-officer.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/actor/technical-officer",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Actor",
+      "localId": "technical-officer",
+      "actorKind": "person",
+      "title": "Technical Officer",
+      "description": "Programme area coordinator and first-pass reviewer who bridges the development team and subject matter experts.",
+      "meta": {
+        "smartBaseAnalog": "SGAuthoring.Persona.TechnicalOfficer",
+        "lifecycle": [
+          "review",
+          "feedback"
+        ]
+      },
+      "hasCapability": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/capability/git-push"
+      ],
+      "mayTakeRole": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/reviewer",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/programme-manager",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/translation-coordinator",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/code-reviewer",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/review-coordinator"
+      ],
+      "permissionName": [
+        "first-pass-review",
+        "sme-coordination"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/actor/technical-officer"
+    }
+  ]
+}

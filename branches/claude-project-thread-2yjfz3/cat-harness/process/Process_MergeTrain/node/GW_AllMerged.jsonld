@@ -1,0 +1,35 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain/node/GW_AllMerged.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain/node/GW_AllMerged",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Every member merged?",
+      "nodeKind": "exclusive",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain",
+      "performedBy": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/role/build-pipeline",
+      "inLane": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain/lane/Lane_Pipeline",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain#flow/t13"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain#flow/t14",
+        "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/process/Process_MergeTrain#flow/t15"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-project-thread-2yjfz3/cat-harness/directory/sdlc",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_MergeTrain/node/GW_AllMerged"
+    }
+  ]
+}

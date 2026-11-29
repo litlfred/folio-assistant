@@ -1,0 +1,28 @@
+{
+  "$ref": "#/definitions/QaAxis",
+  "definitions": {
+    "QaAxis": {
+      "type": "string",
+      "enum": [
+        "rendering",
+        "lean",
+        "compute",
+        "kg",
+        "translations",
+        "block-qa",
+        "bibliography",
+        "site-build",
+        "domain"
+      ]
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/schema/zod/qa-axis/QaAxisSchema.schema.json",
+  "title": "QaAxisSchema",
+  "description": "Generated from `QaAxisSchema` in schemas/sdlc/qa-axis.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  }
+}

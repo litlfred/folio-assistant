@@ -1,0 +1,31 @@
+{
+  "$ref": "#/definitions/IgConformsTo",
+  "definitions": {
+    "IgConformsTo": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/fhir-harness/schema/zod/ig-artifact-jsonld/IgConformsToSchema.schema.json",
+  "title": "IgConformsToSchema",
+  "description": "Generated from `IgConformsToSchema` in schemas/ig-artifact-jsonld.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "claude/project-thread-2yjfz3",
+    "sha": "11ac0256e398166c519d70b427fc62dc6de89c8a",
+    "pr": "3204/merge",
+    "run": "46208903052"
+  }
+}
