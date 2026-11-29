@@ -16,8 +16,8 @@
       "startNode": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Start"
       ],
-      "nodeCount": 8,
-      "flowCount": 8,
+      "nodeCount": 9,
+      "flowCount": 9,
       "conformsTo": [
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
@@ -29,6 +29,14 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Start",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_9",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Outcome",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc"
     },

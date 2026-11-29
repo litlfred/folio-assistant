@@ -490,10 +490,10 @@
           "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/bean-close.svg",
           "description": "The closing half of every bean's life: end it in a state that says why. Done work is completed and archived; unwanted work is scrapped with its reasons — never deleted — and archived; blocked work records what it waits on and goes back to `todo` for whoever can act. Called, never run on its own, straight before an end event of a process that called Process_BeanOpen.\n\nA bean is never deleted. A scrapped bean stops the next agent re-entering a dead end; a deleted one leaves a sibling unable to tell abandonment from accident.",
           "enforcement": "strict",
-          "flowCount": 8,
+          "flowCount": 9,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "name": "Close the bean",
-          "nodeCount": 8,
+          "nodeCount": 9,
           "sourcePath": "sdlc/processes/bean-close.bpmn",
           "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/sdlc/processes/bean-close.bpmn",
           "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Start",
@@ -505,7 +505,7 @@
           "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Start",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
-          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Outcome"
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_2",
@@ -565,6 +565,14 @@
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
           "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_HandedBack"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_9",
+          "@type": "bootstrap:SequenceFlow",
+          "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Outcome"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/lane/Lane_Agent",
@@ -645,7 +653,7 @@
           "bpmnType": "bpmn:ExclusiveGateway",
           "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/lane/Lane_Agent",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_1",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_9",
           "name": "Outcome?",
           "nodeKind": "exclusive",
           "outgoing": [
@@ -657,6 +665,23 @@
           "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
           "relaxable": true,
           "touchesWorkPlan": false
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR",
+          "@type": "bootstrap:ProcessNode",
+          "bpmnType": "bpmn:Task",
+          "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/lane/Lane_Agent",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_1",
+          "name": "Open the PR that states the outcomes",
+          "nodeKind": "activity",
+          "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_9",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose",
+          "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+          "relaxable": true,
+          "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/session-intent",
+          "touchesWorkPlan": true,
+          "workPlanOp": "note"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_RecordBlocker",
@@ -1282,10 +1307,10 @@
           "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/bean-open.svg",
           "description": "The opening half of every bean's life: check before you create, find out whose it is, and claim it before any work starts — or leave it alone when it is someone else's. Called, never run on its own: the caller is the process about to do the work, and it calls this where the bean becomes its own.\n\nThe caller's own gateway reads which end this reached. `Claimed` means the bean is in progress and the caller works it; `not yours` means a sibling holds it, nothing was written, and the caller stops. Process_BeanClose is the other half, called before each end the caller reaches after a claim.",
           "enforcement": "strict",
-          "flowCount": 9,
+          "flowCount": 10,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "name": "Open the bean",
-          "nodeCount": 9,
+          "nodeCount": 10,
           "sourcePath": "sdlc/processes/bean-open.bpmn",
           "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/sdlc/processes/bean-open.bpmn",
           "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Start",
@@ -1298,6 +1323,14 @@
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
           "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_CheckExists"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_10",
+          "@type": "bootstrap:SequenceFlow",
+          "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Claimed"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_2",
@@ -1365,7 +1398,7 @@
           "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Claim",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
-          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Claimed"
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/lane/Lane_Agent",
@@ -1425,7 +1458,7 @@
           "bpmnType": "bpmn:EndEvent",
           "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/lane/Lane_Agent",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_9",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_10",
           "name": "Claimed — caller works it",
           "nodeKind": "end",
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
@@ -1514,6 +1547,23 @@
           "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
           "relaxable": true,
           "touchesWorkPlan": false
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch",
+          "@type": "bootstrap:ProcessNode",
+          "bpmnType": "bpmn:Task",
+          "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/lane/Lane_Agent",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_9",
+          "name": "Push the branch and note where it is",
+          "nodeKind": "activity",
+          "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_10",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
+          "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+          "relaxable": true,
+          "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/bean-coordination",
+          "touchesWorkPlan": true,
+          "workPlanOp": "note"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Start",
@@ -15934,13 +15984,13 @@
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-              "instructionLines": 254,
+              "instructionLines": 268,
               "instructionsPath": "sdlc/skills/sdlc-core/session-intent.md",
               "name": "session-intent",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/937a6cc6f133c2572b4476df93736059435b29a79a07eecf88583df9bec77502",
-                "bytes": 10959,
-                "sha256": "937a6cc6f133c2572b4476df93736059435b29a79a07eecf88583df9bec77502"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cc31a09aa3dd89812b0eb425dea8da2476c8918908bd3d9f12a897e53468080d",
+                "bytes": 11817,
+                "sha256": "cc31a09aa3dd89812b0eb425dea8da2476c8918908bd3d9f12a897e53468080d"
               },
               "title": "/session-intent — durable session intent + results"
             },

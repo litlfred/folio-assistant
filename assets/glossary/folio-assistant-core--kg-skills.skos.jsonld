@@ -210,6 +210,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/content-block-conventions",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "content-block-conventions",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Field-level conventions every content block follows and agents keep getting wrong: formalization status is derived, never stored; uses[] lists immediate neighbours only, in three reference scopes; author-tracking notes go in authorNotes, never in the prose; and content to-dos live outside the content, where only a human closes them.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "content-block-conventions",
+      "dcterms:source": "folio-assistant-core/skills/content/content-lifecycle-ext/content-block-conventions.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/content-plan",
       "@type": "skos:Concept",
       "skos:inScheme": {

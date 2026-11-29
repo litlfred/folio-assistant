@@ -5861,7 +5861,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "adjudication.bpmn. Permitted answers: `stands` (the finding is right and is routed) and `withdrawn` (the finding is wrong and closes). Recorded on the QA entry, not branched.",
+          "@value": "The general criterion adjudication (criterion-adjudication.bpmn), the same one voice review uses, by agents or a person. Permitted answers: `stands` (the finding is right and is routed), `scope` (the criterion should not apply to this figure, fixed on the criterion), and `dispensation` (it applies and this figure is a stated exception, on a human entry). Recorded on the QA entry with its reason, not branched here.",
           "@language": "en"
         }
       ],
@@ -5993,7 +5993,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "The author sees the candidates side by side, with captions and the QA summary, and picks one, or sends it back. Also where a stalled panel lands: the author settles it with lettered options.",
+          "@value": "The author sees the candidates side by side, with captions and the QA summary (any `figure-spec-conformance` warning shown beside its candidate, as a warning that does not block), and picks one, or sends it back. Also where a stalled panel lands: the author settles it with lettered options.",
           "@language": "en"
         }
       ],
@@ -6081,7 +6081,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Each reviewer sees `need`, `spec` and the renders, not the other entries. One QA entry per criterion of its perspective: pass, fail with a located finding and its target (draft, spec or need), or not applicable with a reason. The perspectives are the kind's (visual-development, section Panels). From the second round, each candidate carries a before/after picture.",
+          "@value": "Each reviewer sees `need`, `spec` and the renders, not the other entries. One QA entry per criterion of its perspective: pass, fail with a located finding and its target (draft, spec or need), or not applicable with a reason. Every panel also writes `figure-spec-conformance` for each candidate that has a `spec`: one or more agents read the render against `spec.mustShow`, parameters, invariants and claims, and its verdict is pass or warn, never fail. A person may write that entry too, and a human entry leads. The perspectives are the kind's (visual-development, section Panels). From the second round, each candidate carries a before/after picture.",
           "@language": "en"
         }
       ],

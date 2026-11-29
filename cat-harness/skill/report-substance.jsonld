@@ -1,0 +1,23 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/report-substance.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/report-substance",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "report-substance",
+      "title": "A short report cuts ceremony, never content",
+      "description": "What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. When terseness is a defect: correcting your own claim, and absence-of-evidence results. Raising a decision anywhere is asking a question. And how to link the files you changed so the links survive.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core"
+      ],
+      "instructionsPath": "skills/conduct/conduct-core/report-substance.md",
+      "instructionLines": 91,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills"
+    }
+  ]
+}

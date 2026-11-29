@@ -220,6 +220,10 @@
       "@type": "bootstrap:SequenceFlow"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose#flow/BC_9",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/lane/Lane_Agent",
       "@type": "cat-harness:Lane",
       "name": "Agent (this session)"
@@ -248,6 +252,11 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_Outcome",
       "@type": "bootstrap:ProcessNode",
       "name": "Outcome?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_OutcomePR",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Open the PR that states the outcomes"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanClose/node/Close_RecordBlocker",
@@ -491,6 +500,10 @@
       "@type": "bootstrap:SequenceFlow"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_10",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_2",
       "@type": "bootstrap:SequenceFlow"
     },
@@ -575,6 +588,11 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Owner",
       "@type": "bootstrap:ProcessNode",
       "name": "Whose bean?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Push the branch and note where it is"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Start",

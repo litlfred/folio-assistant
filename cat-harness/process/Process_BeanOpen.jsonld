@@ -16,8 +16,8 @@
       "startNode": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Start"
       ],
-      "nodeCount": 9,
-      "flowCount": 9,
+      "nodeCount": 10,
+      "flowCount": 10,
       "conformsTo": [
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
@@ -97,6 +97,14 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Claim",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen#flow/BO_10",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_PushBranch",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeanOpen/node/Open_Claimed",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc"
     }

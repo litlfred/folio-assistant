@@ -42,6 +42,24 @@
       "title": "Content Authoring"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/content-block-conventions",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Field-level conventions every content block follows and agents keep getting wrong: formalization status is derived, never stored; uses[] lists immediate neighbours only, in three reference scopes; author-tracking notes go in authorNotes, never in the prose; and content to-dos live outside the content, where only a human closes them.",
+      "hasIOContract": false,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "instructionLines": 83,
+      "instructionsPath": "skills/content/content-lifecycle-ext/content-block-conventions.md",
+      "name": "content-block-conventions",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7",
+        "bytes": 3096,
+        "sha256": "de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7"
+      },
+      "title": "Content-block conventions"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/content-plan",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
@@ -195,13 +213,13 @@
       "hasIOContract": false,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 193,
+      "instructionLines": 213,
       "instructionsPath": "skills/content/content-lifecycle-ext/visual-development.md",
       "name": "visual-development",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/526986f95d65a46a0611fb327e964dff003a2d59c99f4e0f21655a9ddc870e3b",
-        "bytes": 9168,
-        "sha256": "526986f95d65a46a0611fb327e964dff003a2d59c99f4e0f21655a9ddc870e3b"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a",
+        "bytes": 10270,
+        "sha256": "84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a"
       },
       "title": "Visual development"
     }

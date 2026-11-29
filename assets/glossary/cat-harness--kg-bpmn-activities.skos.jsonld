@@ -854,6 +854,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beanclose.close_outcomepr",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Open the PR that states the outcomes",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Once the work has results, open the PR for its branch (or update the one already open), and say in its body what came out: what was confirmed, what was refuted or did not work, and what is left. A negative result is an outcome and goes in the PR the same as a positive one; a branch whose results live only in a session's context is lost when the session ends. Whether to open it without asking is the AUTHOR's preference, read from `prOpening` in the `interaction` node (`memory/interaction.json`): `automatic` opens it as a draft; `confirm`, or no entry, states the outcomes to the person and asks first (`interaction-modality`). A repository rule that says ask first wins over `automatic`, and a `pr-open` waiver (`confirmation-waiver`) lifts either until it expires. Work with no branch records its outcome on the bean instead.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Close_OutcomePR",
+      "dcterms:source": "cat-harness/sdlc/processes/bean-close.bpmn#Close_OutcomePR",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beanclose.close_recordblocker",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1203,6 +1225,28 @@
       ],
       "skos:notation": "Open_LeaveAlone",
       "dcterms:source": "cat-harness/sdlc/processes/bean-open.bpmn#Open_LeaveAlone",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beanopen.open_pushbranch",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Push the branch and note where it is",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Straight after the claim, before any work: push the feature branch (`git push -u origin <branch>`), even with nothing on it but the claim, and note on the bean where the work lives: the branch, and the PR once there is one. A claim that names a branch only this machine has is a claim nobody can pick up: when this session stalls, a sibling finds the bean in progress and nothing to continue from. The note goes through `bun run cat beans:note <id>`. A bean worked with no branch (a read-only answer, a measurement) notes that instead.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Open_PushBranch",
+      "dcterms:source": "cat-harness/sdlc/processes/bean-open.bpmn#Open_PushBranch",
       "skos:note": "candidate"
     },
     {

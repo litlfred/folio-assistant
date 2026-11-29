@@ -571,6 +571,7 @@
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/interaction-modality",
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/opening-brief",
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/repo-conversion",
+                "https://litlfred.github.io/folio-assistant/cat-harness/skill/report-substance",
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/retry-backoff",
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/symbiotic-interaction",
                 "https://litlfred.github.io/folio-assistant/cat-harness/skill/untrusted-input",
@@ -672,13 +673,13 @@
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-              "instructionLines": 121,
+              "instructionLines": 122,
               "instructionsPath": "skills/conduct/conduct-core/confirmation-waiver.md",
               "name": "confirmation-waiver",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fe3007083e88a0c4d54773c919bcdf1e375cc88568311edf6f375c2f194003e1",
-                "bytes": 7152,
-                "sha256": "fe3007083e88a0c4d54773c919bcdf1e375cc88568311edf6f375c2f194003e1"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/abeaa7d3f084944a14b58e63600c884a242a45c2c80a73b05f0fcdd73e7eb7c1",
+                "bytes": 7365,
+                "sha256": "abeaa7d3f084944a14b58e63600c884a242a45c2c80a73b05f0fcdd73e7eb7c1"
               },
               "title": "A confirmation can be waived — by the person who is owed it"
             },
@@ -854,6 +855,25 @@
                 "sha256": "b4129c8f635d40abb79c670480a6a8e9d6ad5e710f3b96c54af58af17e6280ed"
               },
               "title": "/repo-conversion — folio-assistant over a repo that already has a life"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/report-substance",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. When terseness is a defect: correcting your own claim, and absence-of-evidence results. Raising a decision anywhere is asking a question. And how to link the files you changed so the links survive.",
+              "hasIOContract": false,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+              "instructionLines": 91,
+              "instructionsPath": "skills/conduct/conduct-core/report-substance.md",
+              "name": "report-substance",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/04b5aeffa6738d39fda5172b1a166db6aff6957b972683d9516cf0da4364147c",
+                "bytes": 4519,
+                "sha256": "04b5aeffa6738d39fda5172b1a166db6aff6957b972683d9516cf0da4364147c"
+              },
+              "title": "A short report cuts ceremony, never content"
             },
             {
               "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/retry-backoff",
