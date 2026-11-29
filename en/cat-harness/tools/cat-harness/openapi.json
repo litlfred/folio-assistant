@@ -125,6 +125,9 @@
       "name": "kg-viewer"
     },
     {
+      "name": "language-expectations"
+    },
+    {
       "name": "library-ingestion"
     },
     {
@@ -7003,6 +7006,84 @@
         "x-satisfies": [
           "graph-rendering"
         ]
+      }
+    },
+    "/tools/lint-report": {
+      "post": {
+        "operationId": "lint-report",
+        "summary": "How many lint findings does each layer have, per language?",
+        "description": "Per layer of a checkout, the counts of ruff's must-pass set (the shared `ruff.toml`: E9, F63, F7, F82, F401, F403) and its classic set (E4, E7, E9, F), of shellcheck at error and at default severity, and of actionlint (1.7.12 or later, its shellcheck at `-S error`), each finding counted against the layer that holds it. Prints a count table with each count's change against the committed baseline. A tool that is not installed reads `not measured`, never 0. The report step of the rollout in `language-expectations`.",
+        "tags": [
+          "language-expectations"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "lint-report/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instance": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "`--instance <dir>`: count one layer only. Absent, every layer of the checkout and the root."
+                  },
+                  "baseline": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "`--baseline <file>`: the baseline the counts are compared with. Absent, `.github/lint-baseline.json` of the tools layer."
+                  },
+                  "write-baseline": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "`--write-baseline <file>`: write this run's totals into that baseline, keeping the layers it did not count. Lower a count in the PR that lowers it; never raise one to admit a finding."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "A Markdown count table on stdout, `--out <file>` for the `cat-lint-report/v1` JSON, `--json` to print it. Always exit 0: it reports, and never gates."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/cat-harness/tools/lint-report.jsonld",
+        "x-invoke": {
+          "shell": "bun run cat lint:report"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "language-expectations"
+        ],
+        "x-selection": {
+          "when": "Before promoting a lint rule to must-pass, to see each layer's count; in every layer PR's root gates, to record the counts beside the gates; after a PR that drains findings, to lower the baseline.",
+          "limits": "Python, shell and workflows only. clippy and rustfmt need a cargo build and Lean's linters a Lake build, so Rust and Lean are counted by a folio's own lint gates, not here. It counts what the tools on PATH report, at their installed versions.",
+          "cost": "Seconds: two ruff runs over the checkout, one shellcheck run per 200 shell files, one actionlint run per workflow directory."
+        }
       }
     },
     "/tools/log-message": {

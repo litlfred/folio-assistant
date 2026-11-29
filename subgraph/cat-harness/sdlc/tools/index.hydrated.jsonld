@@ -856,6 +856,75 @@
       "path": "sdlc/tools/judge-tree/"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/tools/lint-report/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/tools/lint-report.jsonld",
+          "@type": "cat-harness:Tool",
+          "description": "Per layer of a checkout, the counts of ruff's must-pass set (the shared `ruff.toml`: E9, F63, F7, F82, F401, F403) and its classic set (E4, E7, E9, F), of shellcheck at error and at default severity, and of actionlint (1.7.12 or later, its shellcheck at `-S error`), each finding counted against the layer that holds it. Prints a count table with each count's change against the committed baseline. A tool that is not installed reads `not measured`, never 0. The report step of the rollout in `language-expectations`.",
+          "install": {
+            "none": true
+          },
+          "invoke": {
+            "shell": "bun run cat lint:report"
+          },
+          "io": {
+            "inputs": [
+              {
+                "arg": {
+                  "flag": "--instance"
+                },
+                "description": "`--instance <dir>`: count one layer only. Absent, every layer of the checkout and the root.",
+                "name": "instance",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--baseline"
+                },
+                "description": "`--baseline <file>`: the baseline the counts are compared with. Absent, `.github/lint-baseline.json` of the tools layer.",
+                "name": "baseline",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--write-baseline"
+                },
+                "description": "`--write-baseline <file>`: write this run's totals into that baseline, keeping the layers it did not count. Lower a count in the PR that lowers it; never raise one to admit a finding.",
+                "name": "write-baseline",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              }
+            ],
+            "outputs": [
+              {
+                "description": "A Markdown count table on stdout, `--out <file>` for the `cat-lint-report/v1` JSON, `--json` to print it. Always exit 0: it reports, and never gates.",
+                "name": "report",
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              }
+            ]
+          },
+          "name": "lint-report",
+          "requirements": {
+            "network": false,
+            "runtime": [
+              "bun"
+            ]
+          },
+          "satisfies": "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations",
+          "title": "How many lint findings does each layer have, per language?"
+        }
+      ],
+      "holdsGraph": [
+        "cat-harness:graphTypology/tools"
+      ],
+      "name": "sdlc/tools/lint-report",
+      "path": "sdlc/tools/lint-report/"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/tools/merge-leftover/",
       "@type": "bootstrap:Subgraph",
       "hasMember": [

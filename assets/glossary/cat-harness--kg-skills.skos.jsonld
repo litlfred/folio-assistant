@@ -2674,6 +2674,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/language-expectations",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "language-expectations",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What code in each language this harness uses must pass before it merges, which linter and formatter judge it, and which of their rules block today and which are reported and ratcheted. Covers TypeScript, Python, Rust, Lean, shell and GitHub workflows, with the data and build formats left to their existing gates. Read it before writing or reviewing code in a language you have not touched here, and when adding a lint rule or gate.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "language-expectations",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/language-expectations.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/lean-cache-manager",
       "@type": "skos:Concept",
       "skos:inScheme": {

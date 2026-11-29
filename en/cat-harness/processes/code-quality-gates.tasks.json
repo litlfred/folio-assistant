@@ -6,108 +6,120 @@
    "id": "Task_VerdictReuse",
    "name": "Verdict reuse: tree already green? (NOT A GATE)",
    "left": 19.02,
-   "top": 28.26,
+   "top": 22.94,
    "box": {
     "left": 13.86,
-    "top": 42.03,
+    "top": 34.12,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_QaWorkingCopy",
    "name": "QA working copy, built once (NOT A GATE)",
    "left": 35.41,
-   "top": 28.26,
+   "top": 22.94,
    "box": {
     "left": 30.25,
-    "top": 42.03,
+    "top": 34.12,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_Hygiene",
    "name": "Import hygiene (HARD) and advisories (WARN-ONLY)",
    "left": 35.41,
-   "top": 6.52,
+   "top": 5.29,
    "box": {
     "left": 30.25,
-    "top": 20.29,
+    "top": 16.47,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
+   }
+  },
+  {
+   "id": "Task_LintReport",
+   "name": "Per-language lint counts (REPORT, NOT A GATE)",
+   "left": 35.41,
+   "top": 80.59,
+   "box": {
+    "left": 30.25,
+    "top": 91.76,
+    "width": 1.71,
+    "height": 2.82
    }
   },
   {
    "id": "Task_TypeScript",
    "name": "TypeScript: lint, types and tests (HARD)",
    "left": 56.79,
-   "top": 6.52,
+   "top": 5.29,
    "box": {
     "left": 51.62,
-    "top": 20.29,
+    "top": 16.47,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_E2E",
    "name": "End-to-end + accessibility (HARD)",
    "left": 35.41,
-   "top": 50,
+   "top": 40.59,
    "box": {
     "left": 30.25,
-    "top": 63.77,
+    "top": 51.76,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_RepositoryGates",
    "name": "Repository gates (HARD)",
    "left": 56.79,
-   "top": 28.26,
+   "top": 22.94,
    "box": {
     "left": 51.62,
-    "top": 42.03,
+    "top": 34.12,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_UnrunGates",
    "name": "Registered gates that never run (HARD)",
    "left": 56.79,
-   "top": 71.74,
+   "top": 58.24,
    "box": {
     "left": 51.62,
-    "top": 85.51,
+    "top": 69.41,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_SkillChain",
    "name": "Skill-registration chain (UNMASKED)",
    "left": 56.79,
-   "top": 50,
+   "top": 40.59,
    "box": {
     "left": 51.62,
-    "top": 63.77,
+    "top": 51.76,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   },
   {
    "id": "Task_QaPublish",
    "name": "Publish QA results (not a gate)",
    "left": 73.18,
-   "top": 28.26,
+   "top": 22.94,
    "box": {
     "left": 68.01,
-    "top": 42.03,
+    "top": 34.12,
     "width": 1.71,
-    "height": 3.48
+    "height": 2.82
    }
   }
  ],
@@ -329,6 +341,108 @@
     {
      "name": "platform-gates",
      "href": "../../../reference/skill-instructions/platform-gates.html"
+    }
+   ],
+   "role": {
+    "name": "build-pipeline",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
+    "title": "Build pipeline",
+    "skills": [
+     {
+      "name": "ci-health",
+      "href": "../../../reference/skill-instructions/ci-health.html"
+     },
+     {
+      "name": "compiled-artefact-cache",
+      "href": "../../../reference/skill-instructions/compiled-artefact-cache.html"
+     },
+     {
+      "name": "content-test",
+      "href": "../../../reference/skill-instructions/content-test.html"
+     },
+     {
+      "name": "content-validate",
+      "href": "../../../reference/skill-instructions/content-validate.html"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../reference/skill-instructions/feature-staging.html"
+     },
+     {
+      "name": "harness-projections",
+      "href": "../../../reference/skill-instructions/harness-projections.html"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../reference/skill-instructions/kg-separation.html"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../reference/skill-instructions/platform-gates.html"
+     },
+     {
+      "name": "prepare-merge",
+      "href": "../../../reference/skill-instructions/prepare-merge.html"
+     },
+     {
+      "name": "publish-verification",
+      "href": "../../../reference/skill-instructions/publish-verification.html"
+     },
+     {
+      "name": "qa-reports",
+      "href": "../../../reference/skill-instructions/qa-reports.html"
+     },
+     {
+      "name": "remote-mount",
+      "href": "../../../reference/skill-instructions/remote-mount.html"
+     },
+     {
+      "name": "render-kg-to-cdn",
+      "href": "../../../reference/skill-instructions/render-kg-to-cdn.html"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../reference/skill-instructions/sub-kg-lifecycle.html"
+     },
+     {
+      "name": "todo-manager",
+      "href": "../../../reference/skill-instructions/todo-manager.html"
+     },
+     {
+      "name": "translation-adjudication",
+      "href": "../../../reference/skill-instructions/translation-adjudication.html"
+     },
+     {
+      "name": "translation-candidate-source",
+      "href": "../../../reference/skill-instructions/translation-candidate-source.html"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../reference/skill-instructions/translation-manager.html"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../reference/skill-instructions/upstream-version-adoption.html"
+     },
+     {
+      "name": "watch",
+      "href": "../../../reference/skill-instructions/watch.html"
+     }
+    ]
+   }
+  },
+  "Task_LintReport": {
+   "id": "Task_LintReport",
+   "name": "Per-language lint counts (REPORT, NOT A GATE)",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_LintReport",
+   "stepHref": "code-quality-gates.html#step-Task_LintReport",
+   "lane": "CI/CD Pipeline",
+   "laneHref": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/lane/Lane_Ci",
+   "skills": [
+    {
+     "name": "language-expectations",
+     "href": "../../../reference/skill-instructions/language-expectations.html"
     }
    ],
    "role": {

@@ -2617,7 +2617,10 @@
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeChangeReview",
           "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
           "relaxable": true,
-          "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+          "requires": [
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations"
+          ],
           "touchesWorkPlan": false
         },
         {
@@ -2628,12 +2631,12 @@
             "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
           ],
           "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/code-quality-gates.svg",
-          "description": "The gates a change must pass before it can merge: the jobs of the code-quality workflow, each marked hard, warn-only or not a gate, joined by one question — did every hard one pass. EVERY GATE IS INDEPENDENT, AND NOTHING IN THE YAML SAYS SO IN ONE PLACE. Bean `7yvd`. The file reads as a long sequence; it is not one. NO gate declares `needs:` on another GATE, so they all start together and the wall-clock cost of the gates is the SLOWEST job, not the sum. The `needs:` in the file are on jobs that are not gates: `qa-publish` (arc `3fva`) waits for the corpus parts of `gates` whatever they concluded and stores the run's QA results on the `qa-reports` branch, and nothing waits for it; and every job that READS the QA working copy waits for `qa-working-copy` (bean `jtfk`), which builds it once for the run instead of once per reader. That is the single most useful thing to know before adding a gate, and it is recoverable today only by checking for `needs:` keys that are not there. COUNT THE `# bpmn-node:` DECLARATIONS rather than trusting a number here: this paragraph said SIX until 2026-09-26, by which point there were eight — `typescript` had been split into `typescript` + `gates` and `skill-registration-chain` added — and the count was wrong in the one place a reader checks the shape.\n\nTHE ASYMMETRY IS THE OTHER HALF, AND IT IS THE PART THAT DOES NOT GO STALE. Exactly TWO gates report without blocking — the Rust wildcard report and the dependency advisories, both STEPS of the `hygiene` job since bean `7fu5` — and every other gate is HARD. (`qa-publish` blocks nothing either, but it is not a gate at all, so it is drawn off the join rather than counted here.) Stated that way round on purpose: the warn-only set is named and closed, so it stays true as jobs are added, whereas \"four are hard\" needed editing the moment a ninth gate existed. Drawing them as equal boxes would be a lie a reader would act on, so the warn-only gates are labelled as such and the gateway after the join asks specifically about the HARD ones.\n\nTHE TWO WARN-ONLY GATES ARE WARN-ONLY BY DIFFERENT MECHANISMS, AND THE DIFFERENCE IS THE POINT. The Rust step carries `continue-on-error: true` — the RUNNER discards its result. The advisories step carries no such flag: its script exits 0 in every state and keeps the three states apart in its OUTPUT instead. That is deliberate, because a warn-only step whose exit code says nothing has only its output left to distinguish `found nothing` from `could not find out`, and `continue-on-error` would have thrown away the one signal that still worked.\n\n`continue-on-error` IS NOT A DEFAULT HERE, it is a decision that has been REVERSED once already: the Python import check carried it, and the flag swallowed a failure on a missing path, so the job reported success over a check that never ran. It was removed and a new unused import now fails. The flag STILL survives on exactly one step — adding a second warn-only gate did not add a second `continue-on-error`, which is the history being honoured rather than an oversight. Anyone reaching for the flag should read that paragraph first.\n\n`TypeScript` IS ONE BOX STANDING FOR ROUGHLY THIRTY REPOSITORY GATES — workflow policy, AGENTS.md cross-references and claims, declared assets, workflow skill refs and BPMN coverage, the knowledge-graph audit, generated-docs currency, agent memory, and the ratchet that fails a check script no workflow runs. They are sequential only because one job runs them; each is independent, and `bun run cat gates` is the local runner derived from this job so a contributor can run the same set before pushing.\n\nMechanical throughout. Nothing here waits on a person, which is what makes `build-pipeline` the right lane rather than a convenient one.",
+          "description": "The gates a change must pass before it can merge: the jobs of the code-quality workflow, each marked hard, warn-only or not a gate, joined by one question — did every hard one pass. EVERY GATE IS INDEPENDENT, AND NOTHING IN THE YAML SAYS SO IN ONE PLACE. Bean `7yvd`. The file reads as a long sequence; it is not one. NO gate declares `needs:` on another GATE, so they all start together and the wall-clock cost of the gates is the SLOWEST job, not the sum. The `needs:` in the file are on jobs that are not gates: `qa-publish` (arc `3fva`) waits for the corpus parts of `gates` whatever they concluded and stores the run's QA results on the `qa-reports` branch, and nothing waits for it; and every job that READS the QA working copy waits for `qa-working-copy` (bean `jtfk`), which builds it once for the run instead of once per reader. That is the single most useful thing to know before adding a gate, and it is recoverable today only by checking for `needs:` keys that are not there. COUNT THE `# bpmn-node:` DECLARATIONS rather than trusting a number here: this paragraph said SIX until 2026-09-26, by which point there were eight — `typescript` had been split into `typescript` + `gates` and `skill-registration-chain` added — and the count was wrong in the one place a reader checks the shape.\n\nTHE ASYMMETRY IS THE OTHER HALF, AND IT IS THE PART THAT DOES NOT GO STALE. Exactly TWO gates report without blocking — the Rust wildcard report and the dependency advisories, both STEPS of the `hygiene` job since bean `7fu5` — and every other gate is HARD. (`qa-publish` blocks nothing either, but it is not a gate at all, so it is drawn off the join rather than counted here; so is Task_LintReport, the per-language lint counts, which reports and never reaches the join.) Stated that way round on purpose: the warn-only set is named and closed, so it stays true as jobs are added, whereas \"four are hard\" needed editing the moment a ninth gate existed. Drawing them as equal boxes would be a lie a reader would act on, so the warn-only gates are labelled as such and the gateway after the join asks specifically about the HARD ones.\n\nTHE TWO WARN-ONLY GATES ARE WARN-ONLY BY DIFFERENT MECHANISMS, AND THE DIFFERENCE IS THE POINT. The Rust step carries `continue-on-error: true` — the RUNNER discards its result. The advisories step carries no such flag: its script exits 0 in every state and keeps the three states apart in its OUTPUT instead. That is deliberate, because a warn-only step whose exit code says nothing has only its output left to distinguish `found nothing` from `could not find out`, and `continue-on-error` would have thrown away the one signal that still worked.\n\n`continue-on-error` IS NOT A DEFAULT HERE, it is a decision that has been REVERSED once already: the Python import check carried it, and the flag swallowed a failure on a missing path, so the job reported success over a check that never ran. It was removed and a new unused import now fails. The flag STILL survives on exactly one step — adding a second warn-only gate did not add a second `continue-on-error`, which is the history being honoured rather than an oversight. Anyone reaching for the flag should read that paragraph first.\n\n`TypeScript` IS ONE BOX STANDING FOR ROUGHLY THIRTY REPOSITORY GATES — workflow policy, AGENTS.md cross-references and claims, declared assets, workflow skill refs and BPMN coverage, the knowledge-graph audit, generated-docs currency, agent memory, and the ratchet that fails a check script no workflow runs. They are sequential only because one job runs them; each is independent, and `bun run cat gates` is the local runner derived from this job so a contributor can run the same set before pushing.\n\nMechanical throughout. Nothing here waits on a person, which is what makes `build-pipeline` the right lane rather than a convenient one.",
           "enforcement": "strict",
-          "flowCount": 22,
+          "flowCount": 24,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
           "name": "The gates a change must pass before it can merge",
-          "nodeCount": 18,
+          "nodeCount": 20,
           "sourcePath": "sdlc/processes/code-quality-gates.bpmn",
           "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/sdlc/processes/code-quality-gates.bpmn",
           "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Start_Change",
@@ -2770,6 +2773,22 @@
           "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/GW_Readers"
         },
         {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_27",
+          "@type": "bootstrap:SequenceFlow",
+          "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/GW_Fork",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates",
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_LintReport"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_28",
+          "@type": "bootstrap:SequenceFlow",
+          "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_LintReport",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates",
+          "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_LintReported"
+        },
+        {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_3",
           "@type": "bootstrap:SequenceFlow",
           "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/GW_Readers",
@@ -2840,6 +2859,20 @@
           "touchesWorkPlan": false
         },
         {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_LintReported",
+          "@type": "bootstrap:ProcessNode",
+          "bpmnType": "bpmn:EndEvent",
+          "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/lane/Lane_Ci",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_28",
+          "name": "Lint counts recorded (never a gate)",
+          "nodeKind": "end",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates",
+          "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
+          "relaxable": true,
+          "touchesWorkPlan": false
+        },
+        {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_Pass",
           "@type": "bootstrap:ProcessNode",
           "bpmnType": "bpmn:EndEvent",
@@ -2897,7 +2930,8 @@
           "outgoing": [
             "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_1",
             "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_4",
-            "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_25"
+            "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_25",
+            "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_27"
           ],
           "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates",
           "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
@@ -3008,6 +3042,22 @@
           "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
           "relaxable": true,
           "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+          "touchesWorkPlan": false
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_LintReport",
+          "@type": "bootstrap:ProcessNode",
+          "bpmnType": "bpmn:Task",
+          "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/lane/Lane_Ci",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+          "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_27",
+          "name": "Per-language lint counts (REPORT, NOT A GATE)",
+          "nodeKind": "activity",
+          "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_28",
+          "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates",
+          "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
+          "relaxable": true,
+          "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations",
           "touchesWorkPlan": false
         },
         {
@@ -15345,6 +15395,25 @@
               "title": "Working an issue — announce, then re-check"
             },
             {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "What code in each language this harness uses must pass before it merges, which linter and formatter judge it, and which of their rules block today and which are reported and ratcheted. Covers TypeScript, Python, Rust, Lean, shell and GitHub workflows, with the data and build formats left to their existing gates. Read it before writing or reviewing code in a language you have not touched here, and when adding a lint rule or gate.",
+              "hasIOContract": false,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+              "instructionLines": 63,
+              "instructionsPath": "sdlc/skills/sdlc-core/language-expectations.md",
+              "name": "language-expectations",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f5f141b5072d7907ebc9b25d69b4c45ea640a362dc11e0466238040b4e9e592a",
+                "bytes": 4298,
+                "sha256": "f5f141b5072d7907ebc9b25d69b4c45ea640a362dc11e0466238040b4e9e592a"
+              },
+              "title": "Language expectations"
+            },
+            {
               "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/lean-cache-manager",
               "@type": "bootstrap:Skill",
               "ambiguous": false,
@@ -15448,13 +15517,13 @@
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-              "instructionLines": 45,
+              "instructionLines": 55,
               "instructionsPath": "sdlc/skills/sdlc-core/minimal-change.md",
               "name": "minimal-change",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9995b9c885999005976c86cea9aa2fc836641581b1cac8a0f593ac222bb3d196",
-                "bytes": 1847,
-                "sha256": "9995b9c885999005976c86cea9aa2fc836641581b1cac8a0f593ac222bb3d196"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f7c1636aa8f63f4abcd06ecc329ad738f2f60ed2ad156e85bb09cf857fe4e73",
+                "bytes": 2509,
+                "sha256": "0f7c1636aa8f63f4abcd06ecc329ad738f2f60ed2ad156e85bb09cf857fe4e73"
               },
               "title": "Minimal change"
             },
@@ -15581,13 +15650,13 @@
               "hasInstructions": true,
               "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
               "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
-              "instructionLines": 637,
+              "instructionLines": 646,
               "instructionsPath": "sdlc/skills/sdlc-core/prepare-merge.md",
               "name": "prepare-merge",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/105bd3a7e10c2c25eb3be5724ef8377688dc3d506a4fa3145c692001a8bbff7c",
-                "bytes": 36352,
-                "sha256": "105bd3a7e10c2c25eb3be5724ef8377688dc3d506a4fa3145c692001a8bbff7c"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/49837ad7d459dba4e5dc421410149d5900e621c2dcf8b60a2b6d2e0cbf31aece",
+                "bytes": 37040,
+                "sha256": "49837ad7d459dba4e5dc421410149d5900e621c2dcf8b60a2b6d2e0cbf31aece"
               },
               "title": "Prepare-merge — get a feature branch ready to land"
             },
@@ -17093,6 +17162,75 @@
           ],
           "name": "sdlc/tools/judge-tree",
           "path": "sdlc/tools/judge-tree/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/tools/lint-report/",
+          "@type": "bootstrap:Subgraph",
+          "hasMember": [
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/tools/lint-report.jsonld",
+              "@type": "cat-harness:Tool",
+              "description": "Per layer of a checkout, the counts of ruff's must-pass set (the shared `ruff.toml`: E9, F63, F7, F82, F401, F403) and its classic set (E4, E7, E9, F), of shellcheck at error and at default severity, and of actionlint (1.7.12 or later, its shellcheck at `-S error`), each finding counted against the layer that holds it. Prints a count table with each count's change against the committed baseline. A tool that is not installed reads `not measured`, never 0. The report step of the rollout in `language-expectations`.",
+              "install": {
+                "none": true
+              },
+              "invoke": {
+                "shell": "bun run cat lint:report"
+              },
+              "io": {
+                "inputs": [
+                  {
+                    "arg": {
+                      "flag": "--instance"
+                    },
+                    "description": "`--instance <dir>`: count one layer only. Absent, every layer of the checkout and the root.",
+                    "name": "instance",
+                    "required": false,
+                    "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+                  },
+                  {
+                    "arg": {
+                      "flag": "--baseline"
+                    },
+                    "description": "`--baseline <file>`: the baseline the counts are compared with. Absent, `.github/lint-baseline.json` of the tools layer.",
+                    "name": "baseline",
+                    "required": false,
+                    "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+                  },
+                  {
+                    "arg": {
+                      "flag": "--write-baseline"
+                    },
+                    "description": "`--write-baseline <file>`: write this run's totals into that baseline, keeping the layers it did not count. Lower a count in the PR that lowers it; never raise one to admit a finding.",
+                    "name": "write-baseline",
+                    "required": false,
+                    "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "description": "A Markdown count table on stdout, `--out <file>` for the `cat-lint-report/v1` JSON, `--json` to print it. Always exit 0: it reports, and never gates.",
+                    "name": "report",
+                    "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+                  }
+                ]
+              },
+              "name": "lint-report",
+              "requirements": {
+                "network": false,
+                "runtime": [
+                  "bun"
+                ]
+              },
+              "satisfies": "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations",
+              "title": "How many lint findings does each layer have, per language?"
+            }
+          ],
+          "holdsGraph": [
+            "cat-harness:graphTypology/tools"
+          ],
+          "name": "sdlc/tools/lint-report",
+          "path": "sdlc/tools/lint-report/"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/tools/merge-leftover/",

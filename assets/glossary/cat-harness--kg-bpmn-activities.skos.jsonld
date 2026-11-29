@@ -1703,7 +1703,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Before pushing, not after CI says so. `bun test` passing is NOT the gates passing: measured 2026-09-19, a green unit suite sat beside a `tsc` failure and a missing `@graphNode` tag, and the second broke a QA sidecar comparison as well — one cause, two symptoms, and an agent running only the tests would have pushed all three.",
+          "@value": "Before pushing, not after CI says so. `bun test` passing is NOT the gates passing: measured 2026-09-19, a green unit suite sat beside a `tsc` failure and a missing `@graphNode` tag, and the second broke a QA sidecar comparison as well — one cause, two symptoms, and an agent running only the tests would have pushed all three. Lint the files you touched here, locally, and only those (lint baseline, 2026-11-28): eslint and `tsc` for TypeScript, ruff with the shared `ruff.toml` for Python, `shellcheck -S error` for shell, actionlint for workflows, and `cargo fmt --check` and clippy for a crate you changed. `bun run cat precheck` runs the first four on the push's changed files, advisory while the rollout reports. Never reformat a file you did not touch. Which rules must pass and which are only counted is `language-expectations`.",
           "@language": "en"
         }
       ],
@@ -1747,12 +1747,34 @@
       ],
       "skos:definition": [
         {
-          "@value": "FOUR QUESTIONS, ONE RUNNER — bean `7fu5`. They were four jobs (`lean-bare-import`, `python-imports`, `rust-wildcard`, `dependency-advisories`), each about a second of work behind a ~13 s checkout and a runner request; measured on `main` run 37133247484 (2026-10-03), the run took 21.7 min while its longest job executed for 174 s, the rest waiting for runners. Now they are steps of the `hygiene` job, and every step after the first gate runs `if: !cancelled()`, so a red one masks none of the others — the `om30` rule kept inside one job rather than by splitting it. (1) Lean, HARD: fail on any bare `import Mathlib` in content/**/*.lean; in this platform repo there is no content/, so the step prints SKIP and states that nothing was scanned. (2) Python, HARD: ruff F401 (unused) and F403 (wildcard) over the Python trees that exist, then the Python tests; an absent tree is dropped rather than passed to ruff, and an empty set says SKIP. (3) Dependency advisories, WARN-ONLY by the owner's ruling on bean `j41m`: is anything in the resolved tree KNOWN-VULNERABLE? The script exits 0 in every state and keeps them apart in its output; `.github/dependabot.yml` is the other half of that ruling and is not drawn here. (4) Rust wildcard imports, WARN-ONLY: report non-test `use …::*;` in tools/**/*.rs; `continue-on-error`, and therefore the job's LAST step, where it masks nothing.",
+          "@value": "FOUR QUESTIONS, ONE RUNNER — bean `7fu5`. They were four jobs (`lean-bare-import`, `python-imports`, `rust-wildcard`, `dependency-advisories`), each about a second of work behind a ~13 s checkout and a runner request; measured on `main` run 37133247484 (2026-10-03), the run took 21.7 min while its longest job executed for 174 s, the rest waiting for runners. Now they are steps of the `hygiene` job, and every step after the first gate runs `if: !cancelled()`, so a red one masks none of the others — the `om30` rule kept inside one job rather than by splitting it. (1) Lean, HARD: fail on any bare `import Mathlib` in content/**/*.lean and folio/*/lean/**/*.lean (where a folio keeps its Lean today); in this platform repo there is neither, so the step prints SKIP and states that nothing was scanned. (2) Python, HARD: ruff F401 (unused) and F403 (wildcard) over the Python trees that exist, then the Python tests; an absent tree is dropped rather than passed to ruff, and an empty set says SKIP. (3) Dependency advisories, WARN-ONLY by the owner's ruling on bean `j41m`: is anything in the resolved tree KNOWN-VULNERABLE? The script exits 0 in every state and keeps them apart in its output; `.github/dependabot.yml` is the other half of that ruling and is not drawn here. (4) Rust wildcard imports, WARN-ONLY: report non-test `use …::*;` in tools/**/*.rs and crates/**/*.rs; `continue-on-error`, and therefore the job's LAST step, where it masks nothing.",
           "@language": "en"
         }
       ],
       "skos:notation": "Task_Hygiene",
       "dcterms:source": "cat-harness/sdlc/processes/code-quality-gates.bpmn#Task_Hygiene",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_codequalitygates.task_lintreport",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Per-language lint counts (REPORT, NOT A GATE)",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Counts each layer's lint findings per language, and decides nothing. From the lint baseline of 2026-11-28, after the owner asked to \"integrate into processes for tool development\" and to cover every language in use. `bun run cat lint:report` counts, per layer, ruff's must-pass set (the shared `ruff.toml`) and its classic set, shellcheck at error and at default severity, and actionlint, and prints each count's change against `.github/lint-baseline.json` in the tools layer. It runs as `root:lint:report` among the root gates of every layer's PR checks (`root-gates.json`), over the composed tree with the PR swapped in. It ALWAYS exits 0, and a tool that is not installed reads `not measured`, never 0. Drawn beside Task_Hygiene because it asks the same kind of question, about other rules, but it does NOT reach GW_Join: it can never decide mergeability, so GW_Hard is blind to it, by design. A rule leaves this task when its count is 0 everywhere and moves into a gate (ruff's `select`, `shellcheck -S error`), following the ratchet in `language-expectations`. Rust (clippy, rustfmt) and Lean (runLinter, lint-style) need a build and are the folio's own lint gates, not this report.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_LintReport",
+      "dcterms:source": "cat-harness/sdlc/processes/code-quality-gates.bpmn#Task_LintReport",
       "skos:note": "candidate"
     },
     {

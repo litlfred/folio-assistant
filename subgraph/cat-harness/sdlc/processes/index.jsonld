@@ -1069,6 +1069,14 @@
       "@type": "bootstrap:SequenceFlow"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_27",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_28",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates#flow/Flow_3",
       "@type": "bootstrap:SequenceFlow"
     },
@@ -1101,6 +1109,11 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_Fail",
       "@type": "bootstrap:ProcessNode",
       "name": "Blocked"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_LintReported",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Lint counts recorded (never a gate)"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/End_Pass",
@@ -1151,6 +1164,11 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_Hygiene",
       "@type": "bootstrap:ProcessNode",
       "name": "Import hygiene (HARD) and advisories (WARN-ONLY)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_LintReport",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Per-language lint counts (REPORT, NOT A GATE)"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CodeQualityGates/node/Task_QaPublish",
