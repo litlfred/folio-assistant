@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,15 +12,15 @@
   },
   "@graph": [
     {
-      "@id": "references/arxiv-0909.4061v2",
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/arxiv-0909.4061v2",
       "@type": [
         "fabio:Work",
         "bibo:Document"
       ],
       "dcterms:title": "Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions",
       "dcterms:issued": "D:20241126",
-      "dcterms:source": "cat-harness/library/corpus/kg/arxiv-0909.4061v2/manifest.jsonld",
-      "dcterms:hasVersion": "cat-harness/library/corpus/kg/arxiv-0909.4061v2"
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/kg/arxiv-0909.4061v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/kg/arxiv-0909.4061v2"
     }
   ]
 }

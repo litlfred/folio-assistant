@@ -43,6 +43,13 @@
         "abstract": {
           "type": "string"
         },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "chapters": {
           "type": "array",
           "items": {
@@ -58,6 +65,13 @@
               "partTitle": {
                 "type": "string",
                 "minLength": 1
+              },
+              "audience": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             },
             "required": [

@@ -363,23 +363,23 @@
   "conformsTo": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.schema.json",
   "@type": "http://www.w3.org/ns/prov#Entity",
   "repository": "cat-harness",
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/c1fbd18a1e62c1c507f1df1d1abc8c7d43d5df8a",
-  "sourceCommitSha": "c1fbd18a1e62c1c507f1df1d1abc8c7d43d5df8a",
-  "sourceTree": "a6db2363bdc2efaea292c9f65b59a302e91f16fa",
-  "sourceCommitAt": "2026-11-29T02:41:49+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/fab5a79e3555778a4305fb3dab42a99dfc730969",
+  "sourceCommitSha": "fab5a79e3555778a4305fb3dab42a99dfc730969",
+  "sourceTree": "b6111f80249db0bd6995430e3fb69d1158a6142f",
+  "sourceCommitAt": "2026-11-29T09:15:38+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 266,
+    "Skill": 267,
     "Actor": 32,
     "Capability": 18,
     "SkillPackage": 22,
     "Decision": 11,
     "Task": 12,
     "Process": 97,
-    "SequenceFlow": 1296,
+    "SequenceFlow": 1297,
     "Lane": 216,
-    "ProcessNode": 1245,
+    "ProcessNode": 1246,
     "Tool": 207,
     "Schema": 198,
     "TranslationSource": 656,
@@ -538,6 +538,22 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "negative-voice-and-audience-review",
+      "title": "Negative-Voice, Subject-Matter Audience & Empirical Reference Review",
+      "description": "Review narrative content blocks for negative-voice hygiene (zero agent-to-author, agent-to-editor, or agent-to-coder discussions), warn against agent audit updates in prose, verify author's voice calibrated to the reader audience set by the subject matter (e.g. physicist, mathematician, digital-health-technician), and check consistent KG-kind-bound empirical and trusted-data-observatory references.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/package/authoring-core"
+      ],
+      "instructionsPath": "skills/authoring/authoring-core/negative-voice-and-audience-review.md",
+      "instructionLines": 67,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/editor",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "editor",
@@ -577,7 +593,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/package/authoring-core"
       ],
       "instructionsPath": "skills/authoring/authoring-core/voice-editorial-review.md",
-      "instructionLines": 108,
+      "instructionLines": 111,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -4358,7 +4374,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits"
       ],
       "instructionsPath": "editorial/skills/editorial-audits/one-voice-audit.md",
-      "instructionLines": 311,
+      "instructionLines": 330,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -5558,6 +5574,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-gathering-and-provenance",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/md-authoring",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-style-guide",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/online-sequence-and-knot-databases",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/review-heatmap",
@@ -7221,8 +7238,8 @@
       "startNode": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Start_ProseChanged"
       ],
-      "nodeCount": 9,
-      "flowCount": 9,
+      "nodeCount": 10,
+      "flowCount": 10,
       "conformsTo": [
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
@@ -7238,10 +7255,18 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_ReadFindings",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AdjudicateVoice",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
     },
@@ -7345,6 +7370,29 @@
       "relaxable": true,
       "incoming": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Check negative voice, audience & empirical refs",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:Task",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/narrative-reviewer",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/lane/Lane_NarrativeReviewer",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-editorial-review"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b"
       ],
       "outgoing": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2"
@@ -67927,6 +67975,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-appraisal",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-gathering-and-provenance",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/kg-affordances",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/online-sequence-and-knot-databases",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/staging-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/todo-manager",
@@ -68011,6 +68060,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-manager",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/uses-editorial-review",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-editorial-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-overlay-review"
       ]

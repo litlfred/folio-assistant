@@ -162,6 +162,17 @@
             ],
             "additionalProperties": false
           }
+        },
+        "nodeKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlaidNodeKinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [

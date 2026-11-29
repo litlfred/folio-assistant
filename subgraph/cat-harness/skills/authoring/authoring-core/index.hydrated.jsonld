@@ -15,6 +15,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-gathering-and-provenance",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/md-authoring",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-style-guide",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/online-sequence-and-knot-databases",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/review-heatmap",
@@ -164,6 +165,25 @@
       "title": "Markdown Authoring Conventions"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Review narrative content blocks for negative-voice hygiene (zero agent-to-author, agent-to-editor, or agent-to-coder discussions), warn against agent audit updates in prose, verify author's voice calibrated to the reader audience set by the subject matter (e.g. physicist, mathematician, digital-health-technician), and check consistent KG-kind-bound empirical and trusted-data-observatory references.",
+      "hasIOContract": false,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/authoring-core",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+      "instructionLines": 67,
+      "instructionsPath": "skills/authoring/authoring-core/negative-voice-and-audience-review.md",
+      "name": "negative-voice-and-audience-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/08e34a3645b44d352eaf7d92069053f64298b3f124576c758429a2f25d03e01c",
+        "bytes": 6204,
+        "sha256": "08e34a3645b44d352eaf7d92069053f64298b3f124576c758429a2f25d03e01c"
+      },
+      "title": "Negative-Voice, Subject-Matter Audience & Empirical Reference Review"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-style-guide",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
@@ -304,13 +324,13 @@
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/authoring-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 108,
+      "instructionLines": 111,
       "instructionsPath": "skills/authoring/authoring-core/voice-editorial-review.md",
       "name": "voice-editorial-review",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b45930fe2c223e16ccb61d1708810729d331d81698ad06e4faa32fe55de3599e",
-        "bytes": 4763,
-        "sha256": "b45930fe2c223e16ccb61d1708810729d331d81698ad06e4faa32fe55de3599e"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b60de1bdba0829b955ffedfd0b454336f2728c4ca7787e4a8252436fdc458c4d",
+        "bytes": 5252,
+        "sha256": "b60de1bdba0829b955ffedfd0b454336f2728c4ca7787e4a8252436fdc458c4d"
       },
       "title": "Voice editorial review"
     },

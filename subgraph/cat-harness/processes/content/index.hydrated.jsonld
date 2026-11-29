@@ -300,10 +300,10 @@
       "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/review-narrative.svg",
       "description": "Judging changed PROSE: read what the mechanical checkers flagged, decide which findings are real, then look at the two things no checker can judge — whether the editorial dependencies still hold and whether a translation still says what the source does.\n\nYou are in this process when prose changed. `review-code` is its sibling for code nodes and `review-task` is what dispatches to either, so arriving here means somebody has already decided the change is narrative.\n\nEverything this lane produces is ADVICE. The reviewer records findings; accepting or refusing the change belongs to the editor's lane in `review-task`, so a review can be thorough without being a veto.",
       "enforcement": "advisory",
-      "flowCount": 9,
+      "flowCount": 10,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
       "name": "Narrative review",
-      "nodeCount": 9,
+      "nodeCount": 10,
       "sourcePath": "processes/content/review-narrative.bpmn",
       "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/content/review-narrative.bpmn",
       "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Start_ProseChanged",
@@ -318,9 +318,17 @@
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_ReadFindings"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b",
       "@type": "bootstrap:SequenceFlow",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_ReadFindings",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AdjudicateVoice"
@@ -493,6 +501,25 @@
       "touchesWorkPlan": false
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/lane/Lane_NarrativeReviewer",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b",
+      "name": "Check negative voice, audience & empirical refs",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/narrative-reviewer",
+      "relaxable": true,
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-editorial-review"
+      ],
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_ReadFindings",
       "@type": "bootstrap:ProcessNode",
       "bpmnType": "bpmn:Task",
@@ -501,7 +528,7 @@
       "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1",
       "name": "Read the sidecar findings",
       "nodeKind": "activity",
-      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/narrative-reviewer",
       "relaxable": true,

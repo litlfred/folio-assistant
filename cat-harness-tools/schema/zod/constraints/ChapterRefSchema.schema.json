@@ -14,6 +14,13 @@
         "partTitle": {
           "type": "string",
           "minLength": 1
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [

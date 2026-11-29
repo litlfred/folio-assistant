@@ -870,6 +870,21 @@
       "layer": "harness"
     },
     {
+      "@id": "cat-harness:graphTypology/empirical-results",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "empirical-results",
+      "comment": "Structured empirical measurements, clinical endpoints, and benchmark values extracted from published papers (`folio-empirical-results/v1`), overlaid onto `library/<bib-slug>/` beside Dublin Core and `references/<bib-slug>` and addressed via `{{ <instance>.library.<bib-slug>.empirical.<slug> }}`.",
+      "prefLabel": "empirical-results",
+      "definition": "Structured empirical measurements, clinical endpoints, and benchmark values extracted from published papers (`folio-empirical-results/v1`), overlaid onto `library/<bib-slug>/` beside Dublin Core and `references/<bib-slug>` and addressed via `{{ <instance>.library.<bib-slug>.empirical.<slug> }}`.",
+      "notation": "cat-harness:graphTypology/empirical-results",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
       "@id": "cat-harness:graphTypology/external-schema",
       "@type": [
         "bootstrap:GraphTypology",
@@ -1185,6 +1200,21 @@
       "layer": "harness"
     },
     {
+      "@id": "cat-harness:graphTypology/observatory-datasets",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "observatory-datasets",
+      "comment": "General reference and indicator datasets ingested under the Trusted Data Observatory protocol (`folio-observatory-dataset/v1`), preserving Qualified Dublin Core and CSL-JSON provenance and addressable as exact string values via `{{ <instance>.library.<entry>.<slug> }}`.",
+      "prefLabel": "observatory-datasets",
+      "definition": "General reference and indicator datasets ingested under the Trusted Data Observatory protocol (`folio-observatory-dataset/v1`), preserving Qualified Dublin Core and CSL-JSON provenance and addressable as exact string values via `{{ <instance>.library.<entry>.<slug> }}`.",
+      "notation": "cat-harness:graphTypology/observatory-datasets",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
       "@id": "cat-harness:graphTypology/openapi",
       "@type": [
         "bootstrap:GraphTypology",
@@ -1375,6 +1405,21 @@
       "prefLabel": "software-library",
       "definition": "Outside libraries a layer imports or vendors -- one generated `software-library` node per library per layer, with the version and sha512 its `bun.lock` pins, its SPDX licence, its range, whether it is a dev dependency, the files that import it and the shim that types it. Shares its core with `tool-release`.",
       "notation": "cat-harness:graphTypology/software-library",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
+      "@id": "cat-harness:graphTypology/source-overlays",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "source-overlays",
+      "comment": "Multi-kind Knowledge Graph overlay manifests (`folio-source-overlays/v1`) binding additional extracted KG node kinds (`empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`) onto a single `library/<slug>/` content source node.",
+      "prefLabel": "source-overlays",
+      "definition": "Multi-kind Knowledge Graph overlay manifests (`folio-source-overlays/v1`) binding additional extracted KG node kinds (`empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`) onto a single `library/<slug>/` content source node.",
+      "notation": "cat-harness:graphTypology/source-overlays",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness"

@@ -1,0 +1,87 @@
+{
+  "$ref": "#/definitions/SourceNodeOverlayManifest",
+  "definitions": {
+    "SourceNodeOverlayManifest": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "const": "folio-source-overlays/v1"
+        },
+        "sourceNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseNodeKind": {
+          "default": "library",
+          "type": "string",
+          "enum": [
+            "library",
+            "catalogue"
+          ]
+        },
+        "dublinCoreRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+-]*$"
+        },
+        "overlays": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeKind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifactPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "recordCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "extractedBy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "extractedAt": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "nodeKind",
+              "family",
+              "artifactPath"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "$schema",
+        "sourceNodeId",
+        "overlays"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/SourceNodeOverlayManifestSchema.schema.json",
+  "title": "SourceNodeOverlayManifestSchema",
+  "description": "Generated from `SourceNodeOverlayManifestSchema` in schemas/source-node-overlays.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable."
+}

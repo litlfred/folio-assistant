@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,15 +12,15 @@
   },
   "@graph": [
     {
-      "@id": "references/rfc8174-uppercase-vs-lowercase-2119-key-words",
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/rfc8174-uppercase-vs-lowercase-2119-key-words",
       "@type": [
         "fabio:Work",
         "bibo:Document"
       ],
       "dcterms:title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words",
       "dcterms:issued": "D:20260921",
-      "dcterms:source": "cat-harness/library/corpus/content/rfc8174-uppercase-vs-lowercase-2119-key-words/manifest.jsonld",
-      "dcterms:hasVersion": "cat-harness/library/corpus/content/rfc8174-uppercase-vs-lowercase-2119-key-words"
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/content/rfc8174-uppercase-vs-lowercase-2119-key-words/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/content/rfc8174-uppercase-vs-lowercase-2119-key-words"
     }
   ]
 }

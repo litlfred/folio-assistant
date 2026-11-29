@@ -20,6 +20,13 @@
         "label": {
           "type": "string"
         },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "sections": {
           "type": "array",
           "items": {
@@ -43,6 +50,13 @@
                   },
                   "lead": {
                     "type": "boolean"
+                  },
+                  "audience": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
                   }
                 },
                 "required": [

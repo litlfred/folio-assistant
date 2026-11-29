@@ -367,18 +367,18 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/c1fbd18a1e62c1c507f1df1d1abc8c7d43d5df8a",
-  "sourceCommitSha": "c1fbd18a1e62c1c507f1df1d1abc8c7d43d5df8a",
-  "sourceTree": "a6db2363bdc2efaea292c9f65b59a302e91f16fa",
-  "sourceCommitAt": "2026-11-29T02:41:49+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/fab5a79e3555778a4305fb3dab42a99dfc730969",
+  "sourceCommitSha": "fab5a79e3555778a4305fb3dab42a99dfc730969",
+  "sourceTree": "b6111f80249db0bd6995430e3fb69d1158a6142f",
+  "sourceCommitAt": "2026-11-29T09:15:38+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
-    "Skill": 54,
+    "Skill": 56,
     "Process": 30,
-    "SequenceFlow": 456,
+    "SequenceFlow": 457,
     "Lane": 81,
-    "ProcessNode": 425,
+    "ProcessNode": 426,
     "Decision": 4,
     "Task": 1,
     "TranslationSource": 220,
@@ -388,7 +388,7 @@
     "Subgraph": 32,
     "Asset": 4,
     "Tool": 31,
-    "Schema": 17,
+    "Schema": 20,
     "SoftwareLibrary": 22
   },
   "@graph": [
@@ -946,6 +946,19 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/trusted-data-observatory",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "trusted-data-observatory",
+      "title": "Trusted Data Observatory Protocol for General Datasets",
+      "description": "Ingest general datasets from trusted data observatories (WHO GHO, World Bank, Eurostat, UN Data, CDC/ECDC, NIST/CODATA, IAEA/AME, PDG, clinical registries) into `library/<slug>/` under `folio-observatory-dataset/v1`, preserving Qualified Dublin Core and CSL-JSON bibliographic records, associating every reference to its KG node kind, and overlaying extracted KG onto the same content source node.",
+      "instructionsPath": "skills/library/ingestion/trusted-data-observatory.md",
+      "instructionLines": 43,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/document-intake",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "document-intake",
@@ -972,6 +985,19 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/empirical-paper-results",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "empirical-paper-results",
+      "title": "Empirical Results from Papers — Extraction & Consistent Referencing",
+      "description": "Extract and consistently reference empirical measurements, clinical endpoints, and benchmark table entries from ingested papers (`folio-empirical-results/v1`), overlaid as KG node kind `empirical-results` onto `library/<bib-slug>/` beside Qualified Dublin Core and `references/<bib-slug>`.",
+      "instructionsPath": "skills/library/ingestion/empirical-paper-results.md",
+      "instructionLines": 38,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/publish-extracted-statements",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "publish-extracted-statements",
@@ -991,7 +1017,7 @@
       "title": "Review: a pointer to the review skills",
       "description": "Where to start when a person or an agent reviews a document folio larger than one chapter, such as a DAK or an L1 digital transformation handbook. A pointer, not a method: it names the review skills that already exist, says which question each one answers, and gives the order to read them in. Use when someone asks \"how do I review this\", when a review session starts on a large folio, or before writing a new review skill, so it is not written twice.",
       "instructionsPath": "skills/review/review.md",
-      "instructionLines": 53,
+      "instructionLines": 54,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": false,
@@ -1872,7 +1898,10 @@
       "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_FolioReviewPublish/lane/Lane_Reviewer",
       "requires": [
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-review",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/staging-review"
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/staging-review",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/empirical-paper-results",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/trusted-data-observatory"
       ],
       "touchesWorkPlan": false,
       "relaxable": true,
@@ -4236,8 +4265,8 @@
       "startNode": [
         "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/StartEvent_Derived2"
       ],
-      "nodeCount": 9,
-      "flowCount": 8,
+      "nodeCount": 10,
+      "flowCount": 9,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
     },
     {
@@ -4293,6 +4322,14 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg",
       "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_References",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_OverlayExtractedKg",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k5d",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_OverlayExtractedKg",
       "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_Link",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
     },
@@ -4463,6 +4500,30 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_OverlayExtractedKg",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Overlay extracted KG node kinds",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/lane/Lane_0",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/trusted-data-observatory",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/empirical-paper-results",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/l1-document-ingestion"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k5c"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k5d"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-processes"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg/node/Task_Link",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
       "name": "Link L1 nodes into the corpus graph",
@@ -4477,7 +4538,7 @@
       "touchesWorkPlan": false,
       "relaxable": true,
       "incoming": [
-        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k5c"
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k5d"
       ],
       "outgoing": [
         "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_BuildL1Kg#flow/Flow_k6"
@@ -20552,6 +20613,21 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/empirical-result",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "empirical-result",
+      "title": "empirical-result",
+      "summary": "Consistent KG representation and addressing for empirical results extracted",
+      "module": "schemas/empirical-result.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-schemas",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalLocatorSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalPaperMeasurementSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalResultsNodeSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalUncertaintySchema.schema.json"
+      ]
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/extracted-statement",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
       "name": "extracted-statement",
@@ -20735,6 +20811,38 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-schemas",
       "jsonSchema": [
         "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/review-verdict/ReviewVerdictSchema.schema.json"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/source-node-overlays",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "source-node-overlays",
+      "title": "source-node-overlays",
+      "summary": "Multi-kind KG overlays on a single content source node, and KG-kind-bound",
+      "module": "schemas/source-node-overlays.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-schemas",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/KindBoundReferenceSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/SourceNodeOverlayEntrySchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/SourceNodeOverlayManifestSchema.schema.json"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/trusted-data-observatory",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "trusted-data-observatory",
+      "title": "trusted-data-observatory",
+      "summary": "Trusted Data Observatory protocol for general datasets across domains.",
+      "module": "schemas/trusted-data-observatory.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-schemas",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryAuthoritySchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryDatasetSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryProtocolKindSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryProvenanceSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryRecordSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatorySlugSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryTrustTierSchema.schema.json"
       ]
     },
     {

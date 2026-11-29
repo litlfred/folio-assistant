@@ -3859,7 +3859,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Ingest retrieved CSL-JSON reference nodes (references/), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), reference datasets, and verification attestations into the instance's declared Knowledge Graph subgraphs.",
+          "@value": "Ingest retrieved CSL-JSON reference nodes (references/, each associated to its KG node kind), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), trusted-data-observatory datasets, empirical results extracted from papers, and verification attestations into the instance's declared Knowledge Graph subgraphs — overlaying additional extracted KG node kinds onto the same content source node (`library/<slug>/`) while keeping Dublin Core and bibliographic records intact.",
           "@language": "en"
         }
       ],
@@ -8783,6 +8783,28 @@
       ],
       "skos:notation": "Task_AdjudicateVoice",
       "dcterms:source": "cat-harness/processes/content/review-narrative.bpmn#Task_AdjudicateVoice",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_narrativereview.task_auditnegativevoiceandaudience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Check negative voice, audience & empirical refs",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Resolve the block's subject-matter `audience` (`Paper/Document -> Chapter -> Section -> Block`, e.g. `physicist`, `mathematician`, `digital-health-technician`), verify that the narrative speaks strictly in the author's voice with zero agent-to-author, agent-to-editor, or agent-to-coder internal meta-discussions (`voice-no-internal-discussion`), review any `voice-agent-audit-update` warnings against audit-update narration in prose, and confirm empirical paper measurements and trusted-data-observatory values reference typed KG overlays on their content source nodes.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_AuditNegativeVoiceAndAudience",
+      "dcterms:source": "cat-harness/processes/content/review-narrative.bpmn#Task_AuditNegativeVoiceAndAudience",
       "skos:note": "candidate"
     },
     {

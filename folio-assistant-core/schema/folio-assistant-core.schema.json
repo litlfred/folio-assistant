@@ -132,6 +132,18 @@
     "zod/dublin-core/DublinCoreRecordSchema": {
       "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/dublin-core/DublinCoreRecordSchema.schema.json"
     },
+    "zod/empirical-result/EmpiricalLocatorSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalLocatorSchema.schema.json"
+    },
+    "zod/empirical-result/EmpiricalPaperMeasurementSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalPaperMeasurementSchema.schema.json"
+    },
+    "zod/empirical-result/EmpiricalResultsNodeSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalResultsNodeSchema.schema.json"
+    },
+    "zod/empirical-result/EmpiricalUncertaintySchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/empirical-result/EmpiricalUncertaintySchema.schema.json"
+    },
     "zod/extracted-statement/ExtractedStatementSchema": {
       "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/extracted-statement/ExtractedStatementSchema.schema.json"
     },
@@ -305,6 +317,36 @@
     },
     "zod/review-verdict/ReviewVerdictSchema": {
       "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/review-verdict/ReviewVerdictSchema.schema.json"
+    },
+    "zod/source-node-overlays/KindBoundReferenceSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/KindBoundReferenceSchema.schema.json"
+    },
+    "zod/source-node-overlays/SourceNodeOverlayEntrySchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/SourceNodeOverlayEntrySchema.schema.json"
+    },
+    "zod/source-node-overlays/SourceNodeOverlayManifestSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/source-node-overlays/SourceNodeOverlayManifestSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryAuthoritySchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryAuthoritySchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryDatasetSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryDatasetSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryProtocolKindSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryProtocolKindSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryProvenanceSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryProvenanceSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryRecordSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryRecordSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatorySlugSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatorySlugSchema.schema.json"
+    },
+    "zod/trusted-data-observatory/ObservatoryTrustTierSchema": {
+      "$ref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryTrustTierSchema.schema.json"
     }
   },
   "$comment": "Instance graph: https://litlfred.github.io/folio-assistant/folio-assistant-core/folio-assistant-core.jsonld"

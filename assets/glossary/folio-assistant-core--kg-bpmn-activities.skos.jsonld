@@ -471,7 +471,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Anything in library/ is L1 source content. A knowledge-graph reference from any artefact -- paper, L2, L3 -- resolves to it through library/.",
+          "@value": "Anything in library/ is L1 source content. A knowledge-graph reference from any artefact -- paper, L2, L3 -- resolves to it through library/ and its declared KG node-kind overlays.",
           "@language": "en"
         }
       ],
@@ -502,6 +502,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_buildl1kg.task_overlayextractedkg",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Overlay extracted KG node kinds",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Overlay additional extracted KG node kinds (observatory-datasets under folio-observatory-dataset/v1, empirical-results from papers under folio-empirical-results/v1, extracted-statements, glossary) onto the same library/<bib-slug>/ content source node via overlays.json (folio-source-overlays/v1), keeping dublin-core.jsonld and references/<bib-slug> intact and associating every reference to its KG node kind.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_OverlayExtractedKg",
+      "dcterms:source": "folio-assistant-core/processes/library/ingest-build-l1-kg.bpmn#Task_OverlayExtractedKg",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-bpmn-activities/process_buildl1kg.task_references",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -515,7 +537,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Each reference list of the source (a References, Bibliography or Further reading section, in any of the six UN languages) becomes folio-reference/v1 nodes with the Tool references-extract: one node per cited work, provenance extracted, derivedFrom the section it was read from, and printed the entry exactly as the source prints it. Only fields read without guessing are set (address, DOI, ISBN, year, access date); a cited IRIS item the library holds gets heldAt. The nodes are the document's own bibliography on the bibliography page. A source with no reference list skips this step with nothing written.",
+          "@value": "Each reference list of the source (a References, Bibliography or Further reading section, in any of the six UN languages) becomes folio-reference/v1 nodes with the Tool references-extract: one node per cited work, associated to KG nodeKind references, provenance extracted, derivedFrom the section it was read from, and printed the entry exactly as the source prints it. Only fields read without guessing are set (address, DOI, ISBN, year, access date); a cited IRIS item the library holds gets heldAt. The nodes are the document's own bibliography on the bibliography page. A source with no reference list skips this step with nothing written.",
           "@language": "en"
         }
       ],
@@ -3375,7 +3397,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "The reviewer this folio binds. authoring-document relaxes the base SME step precisely because no single lane fits every document. Review the rendered folio, not a description of it, and record the feedback. The outcome is iterate — back to authoring — or approved for the publication path.",
+          "@value": "The reviewer this folio binds. authoring-document relaxes the base SME step precisely because no single lane fits every document. Review the rendered folio — including negative-voice hygiene (zero agent-to-author/editor/coder discussions), agent-audit-update warnings, author's voice calibrated to the subject-matter audience, and KG-kind-bound empirical paper and trusted-data-observatory references — and record the feedback. The outcome is iterate — back to authoring — or approved for the publication path.",
           "@language": "en"
         }
       ],

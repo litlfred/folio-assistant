@@ -121,6 +121,10 @@
       "@type": "bootstrap:SequenceFlow"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N1b",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview#flow/F_N2",
       "@type": "bootstrap:SequenceFlow"
     },
@@ -188,6 +192,11 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AdjudicateVoice",
       "@type": "bootstrap:ProcessNode",
       "name": "Adjudicate the voice findings"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_AuditNegativeVoiceAndAudience",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Check negative voice, audience & empirical refs"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_NarrativeReview/node/Task_ReadFindings",

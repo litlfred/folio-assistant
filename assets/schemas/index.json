@@ -2,7 +2,7 @@
   "$schema": "folio-schema-graph/v1",
   "tile": {
     "core-schemas": {
-      "count": 45,
+      "count": 49,
       "unit": "modules"
     }
   },
@@ -3646,6 +3646,14 @@
       "isTest": false
     },
     {
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "instance": "folio-assistant-core",
+      "name": "empirical-result",
+      "graphNode": "schema",
+      "summary": "Consistent KG representation and addressing for empirical results extracted",
+      "isTest": false
+    },
+    {
       "module": "folio-assistant-core/schemas/extracted-statement.ts",
       "instance": "folio-assistant-core",
       "name": "extracted-statement",
@@ -3894,11 +3902,34 @@
       "isTest": false
     },
     {
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "instance": "folio-assistant-core",
+      "name": "source-node-overlays",
+      "graphNode": "schema",
+      "summary": "Multi-kind KG overlays on a single content source node, and KG-kind-bound",
+      "isTest": false
+    },
+    {
       "module": "folio-assistant-core/schemas/staging-links.test.ts",
       "instance": "folio-assistant-core",
       "name": "staging-links.test",
       "graphNode": "undeclared",
       "summary": "This layer's skill contracts carry `stagingLinks`, copied inline from the",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "instance": "folio-assistant-core",
+      "name": "trusted-data-observatory",
+      "graphNode": "schema",
+      "summary": "Trusted Data Observatory protocol for general datasets across domains.",
+      "isTest": false
+    },
+    {
+      "module": "folio-assistant-core/schemas/trusted-observatory-and-empirical-overlays.test.ts",
+      "instance": "folio-assistant-core",
+      "name": "trusted-observatory-and-empirical-overlays.test",
+      "graphNode": "undeclared",
       "isTest": true
     },
     {
@@ -15682,6 +15713,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
         }
       ],
       "extendsNames": [],
@@ -15740,6 +15782,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -16196,6 +16249,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -16704,6 +16768,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
         }
       ],
       "extendsNames": [],
@@ -16795,6 +16870,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -17198,6 +17284,17 @@
           "utype": "boolean",
           "links": {
             "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
           }
         }
       ],
@@ -94876,6 +94973,17 @@
           }
         },
         {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids for this chapter, inherited by sections"
+        },
+        {
           "name": "sections",
           "type": "(Section | SectionRef)[]",
           "optional": false,
@@ -94941,6 +95049,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Optional Part banner emitted before this chapter in the rendered"
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids for this chapter reference, inherited by"
         }
       ],
       "extendsNames": [],
@@ -95478,6 +95597,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids inherited by chapters and blocks."
         },
         {
           "name": "chapters",
@@ -96027,6 +96157,17 @@
           "doc": "Paper abstract (plain text or markdown)."
         },
         {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids for this paper, inherited by"
+        },
+        {
           "name": "chapters",
           "type": "ChapterRef[]",
           "optional": false,
@@ -96149,6 +96290,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Tags for filtering on the landing page."
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids for this paper entry."
         },
         {
           "name": "url",
@@ -96529,6 +96681,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Ordered list of block root names (resolved to .ts files in section/chapter dir)."
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids inherited by blocks in this section when a"
         },
         {
           "name": "subsections",
@@ -115643,6 +115806,395 @@
       "exported": true
     },
     {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema",
+      "name": "EmpiricalLocatorSchema",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "sectionId",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Ingested `library/<bib-slug>/sections/<sectionId>.md` when available."
+        },
+        {
+          "name": "page",
+          "type": "z.number().int().positive().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Page number in the published work's numbering."
+        },
+        {
+          "name": "locator",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Exact table, equation, or figure locator (e.g. `Table 2, row 5`, `Eq. (14)`)."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurement",
+      "name": "EmpiricalPaperMeasurement",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+      "name": "EmpiricalPaperMeasurementSchema",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "slug",
+          "type": "ObservatorySlugSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Stable slug within the paper's empirical overlay."
+        },
+        {
+          "name": "observable",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Measured quantity, endpoint, or observable name."
+        },
+        {
+          "name": "value",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Exact reported central/point value as a string (never float64)."
+        },
+        {
+          "name": "unit",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Physical, clinical, or statistical unit (`MeV`, `mmHg`, `hazard-ratio`, `dimensionless`, etc.)."
+        },
+        {
+          "name": "uncertainty",
+          "type": "z.union([z.string().min(1), EmpiricalUncertaintySchema]).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "union",
+          "links": {
+            "union": "https://zod.dev/api#unions"
+          },
+          "doc": "Reported uncertainty (structured stat/syst/combined or single string, or `null` if upper/lower bound)."
+        },
+        {
+          "name": "conditions",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Experimental conditions, cohort, energy scale, or kinematic regime."
+        },
+        {
+          "name": "sourceLocator",
+          "type": "EmpiricalLocatorSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Exact locator inside the source paper."
+        },
+        {
+          "name": "verbatimQuote",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional verbatim excerpt from the paper table/text for auditability."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema",
+        "folio-assistant-core/schemas/empirical-result.ts#EmpiricalUncertaintySchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNode",
+      "name": "EmpiricalResultsNode",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema",
+      "name": "EmpiricalResultsNodeSchema",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(EMPIRICAL_RESULTS_SCHEMA_TAG)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "EMPIRICAL_RESULTS_SCHEMA_TAG"
+        },
+        {
+          "name": "referenceKey",
+          "type": "ReferenceKeySchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Bibliographic key in `references/<referenceKey>`, matching `library/<libraryId>/` when held."
+        },
+        {
+          "name": "nodeKind",
+          "type": "z.literal(\"empirical-results\").default(\"empirical-results\")",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "\"empirical-results\"",
+          "doc": "Associated KG node kind (`empirical-results`)."
+        },
+        {
+          "name": "libraryId",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Content source node holding the ingested paper (`library/<libraryId>`)."
+        },
+        {
+          "name": "instance",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional instance name when held in an upstream layer's library."
+        },
+        {
+          "name": "dublinCoreRef",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional Qualified Dublin Core record path (`dublin-core.jsonld`)."
+        },
+        {
+          "name": "results",
+          "type": "z.array(EmpiricalPaperMeasurementSchema).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "EmpiricalPaperMeasurementSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+        "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "EMPIRICAL_RESULTS_SCHEMA_TAG",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalUncertaintySchema",
+      "name": "EmpiricalUncertaintySchema",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "combined",
+          "type": "z.string().min(1).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "statistical",
+          "type": "z.string().min(1).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "systematic",
+          "type": "z.string().min(1).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/empirical-result.ts#ParsedEmpiricalAddress",
+      "name": "ParsedEmpiricalAddress",
+      "module": "folio-assistant-core/schemas/empirical-result.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "instance",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "libraryId",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "field",
+          "type": "\"value\" | \"unit\" | \"uncertainty\"",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "nodeKind",
+          "type": "\"empirical-results\"",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-core/schemas/extracted-statement.ts#ExtractedStatement",
       "name": "ExtractedStatement",
       "module": "folio-assistant-core/schemas/extracted-statement.ts",
@@ -121499,6 +122051,30 @@
           "card": "0..*",
           "utype": "ReferenceSourceSchema[]",
           "doc": "Every place the work can be read, beyond `URL`: alternates, mirrors, repository records. Not CSL."
+        },
+        {
+          "name": "nodeKind",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Explicit KG node kind this reference is associated with. Defaults to"
+        },
+        {
+          "name": "overlaidNodeKinds",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Additional KG node kinds overlaid onto the same held content source node"
         }
       ],
       "extendsNames": [],
@@ -123247,6 +123823,312 @@
       "exported": true
     },
     {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReference",
+      "name": "KindBoundReference",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema",
+      "name": "KindBoundReferenceSchema",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "zod-object",
+      "doc": "A reference explicitly associated to its target KG node kind.",
+      "fields": [
+        {
+          "name": "target",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Target identifier: citation key, source slug, or repo-relative IRI."
+        },
+        {
+          "name": "nodeKind",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Declared KG node kind (`references`, `library`, `observatory-datasets`, `empirical-results`, `extracted-statements`, `glossary`, `catalogue`, `computation-witness`, …)."
+        },
+        {
+          "name": "instance",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional declared layer/instance owning the target graph; absent means local instance."
+        },
+        {
+          "name": "family",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional schema family tag of the target node (e.g. `folio-empirical-results/v1`)."
+        },
+        {
+          "name": "locator",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional sub-node slug or locator within the target KG node (e.g. `electron-mass`, `table-3-row-2`)."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntry",
+      "name": "SourceNodeOverlayEntry",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema",
+      "name": "SourceNodeOverlayEntrySchema",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "zod-object",
+      "doc": "One extracted KG layer overlaid onto a content source node (`library/<slug>/`).",
+      "fields": [
+        {
+          "name": "nodeKind",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "KG typology / node kind contributed by this overlay (e.g. `empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`)."
+        },
+        {
+          "name": "family",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Schema tag of the extracted KG file (e.g. `folio-empirical-results/v1`)."
+        },
+        {
+          "name": "artifactPath",
+          "type": "z.string().min(1).refine((p) => !p.startsWith(\"/\") && !p.includes(\"..\"), { message: \"artifactPath must be relative to t…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string().min(1).refine((p) => !p.startsWith(\"/\") && !p.includes(\"..\"), { message: \"artifactPath must be relative to t…",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path of the extracted KG artifact relative to the source node directory (`library/<slug>/`)."
+        },
+        {
+          "name": "sha256",
+          "type": "z.string().regex(/^[0-9a-f]{64}$/).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "SHA-256 hex digest of the extracted KG artifact when materialized."
+        },
+        {
+          "name": "recordCount",
+          "type": "z.number().int().nonnegative().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Number of extracted records/items in this overlay."
+        },
+        {
+          "name": "extractedBy",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Tool or skill that produced this extracted KG overlay."
+        },
+        {
+          "name": "extractedAt",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO-8601 date or timestamp of extraction."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifest",
+      "name": "SourceNodeOverlayManifest",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema",
+      "name": "SourceNodeOverlayManifestSchema",
+      "module": "folio-assistant-core/schemas/source-node-overlays.ts",
+      "kind": "zod-object",
+      "doc": "Overlay manifest sitting on a content source node (`library/<slug>/overlays.json`),",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(SOURCE_NODE_OVERLAYS_SCHEMA_TAG)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "SOURCE_NODE_OVERLAYS_SCHEMA_TAG"
+        },
+        {
+          "name": "sourceNodeId",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Canonical source node identifier, e.g. `library/<slug>`."
+        },
+        {
+          "name": "baseNodeKind",
+          "type": "z.enum([\"library\", \"catalogue\"]).default(\"library\")",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          },
+          "doc": "Primary KG node kind of the base content source node (`library` or `catalogue`)."
+        },
+        {
+          "name": "dublinCoreRef",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Relative path to the Qualified Dublin Core record of truth, when present."
+        },
+        {
+          "name": "referenceKey",
+          "type": "ReferenceKeySchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "ReferenceKeySchema",
+          "doc": "Bibliographic citation key in `references/<key>`, when bound."
+        },
+        {
+          "name": "overlays",
+          "type": "z.array(SourceNodeOverlayEntrySchema).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "SourceNodeOverlayEntrySchema[]",
+          "doc": "Overlaid KG node kinds attached to this same content source node."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema",
+        "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "SOURCE_NODE_OVERLAYS_SCHEMA_TAG",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-core/schemas/staging-links.test.ts#Contract",
       "name": "Contract",
       "module": "folio-assistant-core/schemas/staging-links.test.ts",
@@ -123275,6 +124157,526 @@
       "external": [],
       "source": "typescript",
       "exported": false
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthority",
+      "name": "ObservatoryAuthority",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+      "name": "ObservatoryAuthoritySchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ObservatorySlugSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Stable slug for the observatory (e.g. `who-gho`, `nist-codata`, `world-bank-wdi`, `pdg`)."
+        },
+        {
+          "name": "title",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Human-readable observatory title."
+        },
+        {
+          "name": "publisher",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Publishing body (e.g. `World Health Organization`, `NIST`)."
+        },
+        {
+          "name": "canonicalUrl",
+          "type": "z.string().url()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Canonical home URL of the observatory."
+        },
+        {
+          "name": "protocol",
+          "type": "ObservatoryProtocolKindSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Transport / serialization protocol used by the observatory."
+        },
+        {
+          "name": "trustTier",
+          "type": "ObservatoryTrustTierSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Governance / trust classification of the observatory."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProtocolKindSchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryTrustTierSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDataset",
+      "name": "ObservatoryDataset",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema",
+      "name": "ObservatoryDatasetSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(OBSERVATORY_DATASET_SCHEMA_TAG)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "OBSERVATORY_DATASET_SCHEMA_TAG"
+        },
+        {
+          "name": "id",
+          "type": "ObservatorySlugSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Entry id matching `library/<id>/`."
+        },
+        {
+          "name": "nodeKind",
+          "type": "z.literal(\"observatory-datasets\").default(\"observatory-datasets\")",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "\"observatory-datasets\"",
+          "doc": "Associated KG node kind (`observatory-datasets`)."
+        },
+        {
+          "name": "sourceNodeId",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Content source node this dataset sits on (`library/<id>`)."
+        },
+        {
+          "name": "observatory",
+          "type": "ObservatoryAuthoritySchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "provenance",
+          "type": "ObservatoryProvenanceSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "records",
+          "type": "z.array(ObservatoryRecordSchema).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "ObservatoryRecordSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema",
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "OBSERVATORY_DATASET_SCHEMA_TAG",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProtocolKindSchema",
+      "name": "ObservatoryProtocolKindSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "sdmx",
+        "odata",
+        "rest-json",
+        "csvw",
+        "fixed-width",
+        "sparql",
+        "archive-release"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenance",
+      "name": "ObservatoryProvenance",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema",
+      "name": "ObservatoryProvenanceSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "edition",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Release or edition identifier (e.g. `2024-Q4`, `CODATA 2022`, `AME2020`)."
+        },
+        {
+          "name": "primaryUrl",
+          "type": "z.string().url()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Publisher's canonical URL for this dataset/edition."
+        },
+        {
+          "name": "obtainedFrom",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Exact source the bytes were actually read from (never claim `primaryUrl` when read from a mirror/package)."
+        },
+        {
+          "name": "retrievedAt",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO-8601 retrieval date (`YYYY-MM-DD` or full timestamp)."
+        },
+        {
+          "name": "sha256",
+          "type": "z.string().regex(/^[0-9a-f]{64}$/)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "SHA-256 hex digest of the raw source payload."
+        },
+        {
+          "name": "dublinCoreRef",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional Qualified Dublin Core sibling record (`dublin-core.jsonld`)."
+        },
+        {
+          "name": "referenceKey",
+          "type": "ReferenceKeySchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "ReferenceKeySchema",
+          "doc": "Optional bibliographic reference key (`references/<key>`)."
+        },
+        {
+          "name": "licenceStatus",
+          "type": "z.enum([\"open\", \"stated\", \"restricted\", \"unknown\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          },
+          "doc": "Reuse licence status."
+        },
+        {
+          "name": "licenceNote",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Licence identifier (e.g. `CC-BY-4.0`, `CC0-1.0`) or note explaining what was checked."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecord",
+      "name": "ObservatoryRecord",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema",
+      "name": "ObservatoryRecordSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "slug",
+          "type": "ObservatorySlugSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Mechanical slug addressable as `{{ <instance>.library.<entry>.<slug> }}`."
+        },
+        {
+          "name": "indicatorName",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Exact upstream indicator code or quantity name."
+        },
+        {
+          "name": "value",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Exact published value as a string (never float64)."
+        },
+        {
+          "name": "unit",
+          "type": "z.string().min(1).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Unit string (`MeV`, `per 100,000`, `%`, `dimensionless`, or `null` when unitless)."
+        },
+        {
+          "name": "uncertainty",
+          "type": "z.string().min(1).nullable().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Standard uncertainty as published, or `null` when `exact: true` or unreported."
+        },
+        {
+          "name": "interval",
+          "type": "z .object({ lower: z.string().min(1), upper: z.string().min(1), level: z.string().min(1).optional(), }) .strict() .opti…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ lower: string().min(1), upper: string().min(1), level: string().min(1).optional(), }) .strict() .opti…",
+          "doc": "Optional confidence/credible interval `[lower, upper]` as exact strings (common in health/survey observatories)."
+        },
+        {
+          "name": "exact",
+          "type": "z.boolean().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "boolean",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          },
+          "doc": "True only when defined exact by convention/standard (requires `uncertainty: null`)."
+        },
+        {
+          "name": "dimensions",
+          "type": "z.record(z.string(), z.string()).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Optional observation dimensions (country ISO3, sex, ageGroup, stratum, isotope, etc.)."
+        },
+        {
+          "name": "period",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Observation period (`2023`, `2020-2024`, etc.)."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+      "name": "ObservatorySlugSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-scalar",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryTrustTierSchema",
+      "name": "ObservatoryTrustTierSchema",
+      "module": "folio-assistant-core/schemas/trusted-data-observatory.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "intergovernmental",
+        "national-metrology",
+        "public-health-agency",
+        "standards-body",
+        "peer-reviewed-consortium",
+        "institutional-registry"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
     },
     {
       "id": "folio-assistant-sci/schemas/conjecture-register.ts#ConjectureAttempt",
@@ -171513,6 +172915,46 @@
       "array": true
     },
     {
+      "from": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+      "to": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema",
+      "via": "sourceLocator",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+      "to": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalUncertaintySchema",
+      "via": "uncertainty",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+      "via": "slug",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema",
+      "to": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema",
+      "via": "results",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema",
+      "to": "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema",
+      "via": "referenceKey",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
       "from": "folio-assistant-core/schemas/extracted-statement.ts#ExtractedStatementSchema",
       "to": "folio-assistant-core/schemas/extracted-statement.ts#StatementSourceSchema",
       "via": "source",
@@ -172564,6 +174006,94 @@
       "from": "folio-assistant-core/schemas/review-verdict.ts#VerdictTag",
       "to": "folio-assistant-core/schemas/review-verdict.ts#ReviewVerdictValue",
       "via": "verdict",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema",
+      "to": "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema",
+      "via": "referenceKey",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema",
+      "to": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema",
+      "via": "overlays",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProtocolKindSchema",
+      "via": "protocol",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+      "via": "id",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryTrustTierSchema",
+      "via": "trustTier",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema",
+      "via": "observatory",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema",
+      "via": "provenance",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema",
+      "via": "records",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+      "via": "id",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema",
+      "to": "folio-assistant-core/schemas/reference.ts#ReferenceKeySchema",
+      "via": "referenceKey",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema",
+      "to": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatorySlugSchema",
+      "via": "slug",
       "kind": "field",
       "optional": false,
       "array": false
@@ -182270,6 +183800,18 @@
       "note": "folio-assistant-sci/schemas/editor-checker.ts#EditorCheckerKind — an export this reader does not model as a declaration"
     },
     {
+      "id": "folio-empirical-results",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "empirical-results"
+      ],
+      "page": "en/folio-assistant-core/folio-empirical-results/",
+      "note": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsKind — an export this reader does not model as a declaration"
+    },
+    {
       "id": "folio-external-schema/v1",
       "source": "family",
       "instance": "cat-harness",
@@ -182510,6 +184052,18 @@
       ]
     },
     {
+      "id": "folio-observatory-dataset",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "observatory-datasets"
+      ],
+      "page": "en/folio-assistant-core/folio-observatory-dataset/",
+      "note": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetKind — an export this reader does not model as a declaration"
+    },
+    {
       "id": "folio-openapi-source/v1",
       "source": "family",
       "decl": "cat-harness-tools/openapi/schemas/openapi.ts#OpenApiProvenanceSchema",
@@ -182686,6 +184240,18 @@
       "typologies": [
         "schemas"
       ]
+    },
+    {
+      "id": "folio-source-overlays",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "source-overlays"
+      ],
+      "page": "en/folio-assistant-core/folio-source-overlays/",
+      "note": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlaysKind — an export this reader does not model as a declaration"
     },
     {
       "id": "folio-sweep-mark/v1",

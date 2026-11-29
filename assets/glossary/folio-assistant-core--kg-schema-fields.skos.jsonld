@@ -1215,6 +1215,342 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricallocatorschema.locator",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalLocatorSchema.locator",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact table, equation, or figure locator (e.g. `Table 2, row 5`, `Eq. (14)`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema.locator",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricallocatorschema.page",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalLocatorSchema.page",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Page number in the published work's numbering.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema.page",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricallocatorschema.sectionid",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalLocatorSchema.sectionId",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Ingested `library/<bib-slug>/sections/<sectionId>.md` when available.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalLocatorSchema.sectionId",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.conditions",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.conditions",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Experimental conditions, cohort, energy scale, or kinematic regime.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.conditions",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.observable",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.observable",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Measured quantity, endpoint, or observable name.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.observable",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.slug",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.slug",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Stable slug within the paper's empirical overlay.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.slug",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.sourcelocator",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.sourceLocator",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact locator inside the source paper.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.sourceLocator",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.uncertainty",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.uncertainty",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reported uncertainty (structured stat/syst/combined or single string, or `null` if upper/lower bound).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.uncertainty",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.unit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.unit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Physical, clinical, or statistical unit (`MeV`, `mmHg`, `hazard-ratio`, `dimensionless`, etc.).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.unit",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.value",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.value",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact reported central/point value as a string (never float64).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.value",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalpapermeasurementschema.verbatimquote",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalPaperMeasurementSchema.verbatimQuote",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional verbatim excerpt from the paper table/text for auditability.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalPaperMeasurementSchema.verbatimQuote",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalresultsnodeschema.dublincoreref",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalResultsNodeSchema.dublinCoreRef",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional Qualified Dublin Core record path (`dublin-core.jsonld`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema.dublinCoreRef",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalresultsnodeschema.instance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalResultsNodeSchema.instance",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional instance name when held in an upstream layer's library.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema.instance",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalresultsnodeschema.libraryid",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalResultsNodeSchema.libraryId",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Content source node holding the ingested paper (`library/<libraryId>`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema.libraryId",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalresultsnodeschema.nodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalResultsNodeSchema.nodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Associated KG node kind (`empirical-results`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema.nodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/empirical-result.empiricalresultsnodeschema.referencekey",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "EmpiricalResultsNodeSchema.referenceKey",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Bibliographic key in `references/<referenceKey>`, matching `library/<libraryId>/` when held.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/empirical-result.ts#EmpiricalResultsNodeSchema.referenceKey",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/extracted-statement.extractedstatementschema.derivedfrom",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -3483,6 +3819,48 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencenodeschema.nodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ReferenceNodeSchema.nodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Explicit KG node kind this reference is associated with. Defaults to `\"references\"` (`folio-reference/v1`), and may name a specialized or overlaid KG kind (`\"library\"`, `\"catalogue\"`, `\"observatory-datasets\"`, `\"empirical-results\"`, `\"extracted-statements\"`, `\"glossary\"`, etc.).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceNodeSchema.nodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencenodeschema.overlaidnodekinds",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ReferenceNodeSchema.overlaidNodeKinds",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Additional KG node kinds overlaid onto the same held content source node (`heldAt`, e.g. `library/<slug>/`), each carrying extracted KG without duplicating the underlying bibliographic / Dublin Core record.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/reference.ts#ReferenceNodeSchema.overlaidNodeKinds",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/reference.referencenodeschema.printed",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -4635,6 +5013,930 @@
         }
       ],
       "dcterms:source": "folio-assistant-core/schemas/review-verdict.ts#VerdictIngestResult.malformed",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.kindboundreferenceschema.family",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KindBoundReferenceSchema.family",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional schema family tag of the target node (e.g. `folio-empirical-results/v1`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema.family",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.kindboundreferenceschema.instance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KindBoundReferenceSchema.instance",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional declared layer/instance owning the target graph; absent means local instance.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema.instance",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.kindboundreferenceschema.locator",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KindBoundReferenceSchema.locator",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional sub-node slug or locator within the target KG node (e.g. `electron-mass`, `table-3-row-2`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema.locator",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.kindboundreferenceschema.nodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KindBoundReferenceSchema.nodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Declared KG node kind (`references`, `library`, `observatory-datasets`, `empirical-results`, `extracted-statements`, `glossary`, `catalogue`, `computation-witness`, …).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema.nodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.kindboundreferenceschema.target",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KindBoundReferenceSchema.target",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Target identifier: citation key, source slug, or repo-relative IRI.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#KindBoundReferenceSchema.target",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.artifactpath",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.artifactPath",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Path of the extracted KG artifact relative to the source node directory (`library/<slug>/`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.artifactPath",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.extractedat",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.extractedAt",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "ISO-8601 date or timestamp of extraction.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.extractedAt",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.extractedby",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.extractedBy",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Tool or skill that produced this extracted KG overlay.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.extractedBy",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.family",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.family",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Schema tag of the extracted KG file (e.g. `folio-empirical-results/v1`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.family",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.nodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.nodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "KG typology / node kind contributed by this overlay (e.g. `empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.nodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.recordcount",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.recordCount",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Number of extracted records/items in this overlay.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.recordCount",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlayentryschema.sha256",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayEntrySchema.sha256",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "SHA-256 hex digest of the extracted KG artifact when materialized.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayEntrySchema.sha256",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlaymanifestschema.basenodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayManifestSchema.baseNodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Primary KG node kind of the base content source node (`library` or `catalogue`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema.baseNodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlaymanifestschema.dublincoreref",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayManifestSchema.dublinCoreRef",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Relative path to the Qualified Dublin Core record of truth, when present.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema.dublinCoreRef",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlaymanifestschema.overlays",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayManifestSchema.overlays",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Overlaid KG node kinds attached to this same content source node.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema.overlays",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlaymanifestschema.referencekey",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayManifestSchema.referenceKey",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Bibliographic citation key in `references/<key>`, when bound.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema.referenceKey",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/source-node-overlays.sourcenodeoverlaymanifestschema.sourcenodeid",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "SourceNodeOverlayManifestSchema.sourceNodeId",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Canonical source node identifier, e.g. `library/<slug>`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/source-node-overlays.ts#SourceNodeOverlayManifestSchema.sourceNodeId",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.canonicalurl",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.canonicalUrl",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Canonical home URL of the observatory.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.canonicalUrl",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.id",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.id",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Stable slug for the observatory (e.g. `who-gho`, `nist-codata`, `world-bank-wdi`, `pdg`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.id",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.protocol",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.protocol",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Transport / serialization protocol used by the observatory.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.protocol",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.publisher",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.publisher",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Publishing body (e.g. `World Health Organization`, `NIST`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.publisher",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.title",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.title",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Human-readable observatory title.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.title",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryauthorityschema.trusttier",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryAuthoritySchema.trustTier",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Governance / trust classification of the observatory.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryAuthoritySchema.trustTier",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatorydatasetschema.id",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryDatasetSchema.id",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Entry id matching `library/<id>/`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema.id",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatorydatasetschema.nodekind",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryDatasetSchema.nodeKind",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Associated KG node kind (`observatory-datasets`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema.nodeKind",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatorydatasetschema.sourcenodeid",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryDatasetSchema.sourceNodeId",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Content source node this dataset sits on (`library/<id>`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryDatasetSchema.sourceNodeId",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.dublincoreref",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.dublinCoreRef",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional Qualified Dublin Core sibling record (`dublin-core.jsonld`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.dublinCoreRef",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.edition",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.edition",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Release or edition identifier (e.g. `2024-Q4`, `CODATA 2022`, `AME2020`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.edition",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.licencenote",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.licenceNote",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Licence identifier (e.g. `CC-BY-4.0`, `CC0-1.0`) or note explaining what was checked.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.licenceNote",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.licencestatus",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.licenceStatus",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reuse licence status.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.licenceStatus",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.obtainedfrom",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.obtainedFrom",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact source the bytes were actually read from (never claim `primaryUrl` when read from a mirror/package).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.obtainedFrom",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.primaryurl",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.primaryUrl",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Publisher's canonical URL for this dataset/edition.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.primaryUrl",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.referencekey",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.referenceKey",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional bibliographic reference key (`references/<key>`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.referenceKey",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.retrievedat",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.retrievedAt",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "ISO-8601 retrieval date (`YYYY-MM-DD` or full timestamp).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.retrievedAt",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryprovenanceschema.sha256",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryProvenanceSchema.sha256",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "SHA-256 hex digest of the raw source payload.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryProvenanceSchema.sha256",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.dimensions",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.dimensions",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional observation dimensions (country ISO3, sex, ageGroup, stratum, isotope, etc.).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.dimensions",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.exact",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.exact",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "True only when defined exact by convention/standard (requires `uncertainty: null`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.exact",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.indicatorname",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.indicatorName",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact upstream indicator code or quantity name.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.indicatorName",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.interval",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.interval",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Optional confidence/credible interval `[lower, upper]` as exact strings (common in health/survey observatories).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.interval",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.period",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.period",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Observation period (`2023`, `2020-2024`, etc.).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.period",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.slug",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.slug",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Mechanical slug addressable as `{{ <instance>.library.<entry>.<slug> }}`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.slug",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.uncertainty",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.uncertainty",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Standard uncertainty as published, or `null` when `exact: true` or unreported.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.uncertainty",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.unit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.unit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Unit string (`MeV`, `per 100,000`, `%`, `dimensionless`, or `null` when unitless).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.unit",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields/trusted-data-observatory.observatoryrecordschema.value",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ObservatoryRecordSchema.value",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Exact published value as a string (never float64).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-core/schemas/trusted-data-observatory.ts#ObservatoryRecordSchema.value",
       "skos:note": "candidate"
     }
   ]

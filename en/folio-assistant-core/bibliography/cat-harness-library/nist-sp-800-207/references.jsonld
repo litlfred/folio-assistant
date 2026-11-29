@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/nist-sp-800-207",
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/nist-sp-800-207",
       "@type": [
         "fabio:Work",
         "bibo:AcademicArticle"
@@ -25,8 +24,8 @@
       "dcterms:issued": "D:20200810",
       "bibo:doi": "10.6028/NIST.SP.800-207",
       "dcterms:identifier": "https://doi.org/10.6028/NIST.SP.800-207",
-      "dcterms:source": "cat-harness/library/corpus/conduct/nist-sp-800-207/manifest.jsonld",
-      "dcterms:hasVersion": "cat-harness/library/corpus/conduct/nist-sp-800-207"
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/conduct/nist-sp-800-207/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/conduct/nist-sp-800-207"
     }
   ]
 }

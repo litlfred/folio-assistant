@@ -46701,6 +46701,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.chapter.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Chapter.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Subject-matter audience role ids for this chapter, inherited by sections and blocks unless overridden.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#Chapter.audience",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.chapter.number",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -46761,6 +46782,27 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/types.ts#Chapter.tabLabel",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.chapterref.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ChapterRef.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Subject-matter audience role ids for this chapter reference, inherited by the chapter and its blocks unless overridden (e.g. `[\"mathematician\"]`, `[\"physicist\"]`, `[\"digital-health-technician\"]`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#ChapterRef.audience",
       "skos:note": "candidate"
     },
     {
@@ -47436,6 +47478,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.document.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Document.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Default subject-matter audience role ids inherited by chapters and blocks.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#Document.audience",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.equationblock.label",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -47856,6 +47919,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.paper.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Paper.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Default subject-matter audience role ids for this paper, inherited by chapters, sections, and blocks unless overridden (e.g. `[\"mathematician\"]`, `[\"physicist\"]`, `[\"digital-health-technician\"]`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#Paper.audience",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.paper.chapters",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -47979,6 +48063,27 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/types.ts#PaperMacro.unicode",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.paperref.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "PaperRef.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Default subject-matter audience role ids for this paper entry.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#PaperRef.audience",
       "skos:note": "candidate"
     },
     {
@@ -48420,6 +48525,27 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/types.ts#RenderOptions.referencedTerms",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/types.section.audience",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Section.audience",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Subject-matter audience role ids inherited by blocks in this section when a block does not override `audience` (e.g. `[\"mathematician\"]`, `[\"physicist\"]`, `[\"digital-health-technician\"]`).",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/types.ts#Section.audience",
       "skos:note": "candidate"
     },
     {

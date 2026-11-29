@@ -19,6 +19,13 @@
         "date": {
           "type": "string"
         },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "chapters": {
           "type": "array",
           "items": {
@@ -39,6 +46,13 @@
               },
               "label": {
                 "type": "string"
+              },
+              "audience": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "sections": {
                 "type": "array",
@@ -63,6 +77,13 @@
                         },
                         "lead": {
                           "type": "boolean"
+                        },
+                        "audience": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
                         }
                       },
                       "required": [

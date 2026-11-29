@@ -504,6 +504,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/empirical-paper-results",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "empirical-paper-results",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Extract and consistently reference empirical measurements, clinical endpoints, and benchmark table entries from ingested papers (`folio-empirical-results/v1`), overlaid as KG node kind `empirical-results` onto `library/<bib-slug>/` beside Qualified Dublin Core and `references/<bib-slug>`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "empirical-paper-results",
+      "dcterms:source": "folio-assistant-core/skills/library/ingestion/empirical-paper-results.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/figure-rebuild",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1137,6 +1159,28 @@
       ],
       "skos:notation": "tabular-metadata",
       "dcterms:source": "folio-assistant-core/skills/library/ingestion/tabular-metadata.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/trusted-data-observatory",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "trusted-data-observatory",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Ingest general datasets from trusted data observatories (WHO GHO, World Bank, Eurostat, UN Data, CDC/ECDC, NIST/CODATA, IAEA/AME, PDG, clinical registries) into `library/<slug>/` under `folio-observatory-dataset/v1`, preserving Qualified Dublin Core and CSL-JSON bibliographic records, associating every reference to its KG node kind, and overlaying extracted KG onto the same content source node.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "trusted-data-observatory",
+      "dcterms:source": "folio-assistant-core/skills/library/ingestion/trusted-data-observatory.md",
       "skos:note": "candidate"
     }
   ]

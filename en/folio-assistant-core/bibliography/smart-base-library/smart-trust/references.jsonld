@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,14 +12,14 @@
   },
   "@graph": [
     {
-      "@id": "references/smart-trust",
+      "@id": "https://litlfred.github.io/smart-base/v0/references/smart-trust",
       "@type": [
         "fabio:Work",
         "bibo:Document"
       ],
       "dcterms:title": "WHO SMART Trust",
-      "dcterms:source": "smart-base/library/smart-trust/manifest.jsonld",
-      "dcterms:hasVersion": "smart-base/library/smart-trust"
+      "dcterms:source": "https://litlfred.github.io/smart-base/v0/smart-base/library/smart-trust/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/smart-base/v0/smart-base/library/smart-trust"
     }
   ]
 }
