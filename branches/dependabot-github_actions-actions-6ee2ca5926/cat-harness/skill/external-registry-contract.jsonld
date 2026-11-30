@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/skill/external-registry-contract.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/skill/external-registry-contract",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "external-registry-contract",
+      "title": "External registry — the role's contract",
+      "description": "The contract the `external-registry` role is held to: what a trusted registry outside this layer must provide for a portal to verify what it received, and what the verifier does when it cannot. The narrowest contract the diagrams require. A mechanical role's skill is a contract to test against, not instructions to read.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/package/kg-core"
+      ],
+      "instructionsPath": "skills/kg/kg-core/external-registry-contract.md",
+      "instructionLines": 53,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/external-registry-contract"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/actor/librarian.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/actor/librarian",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Actor",
+      "localId": "librarian",
+      "actorKind": "person",
+      "title": "Librarian",
+      "description": "Acquires a source and files it. `person` rather than `agent`, and the distinction is load-bearing: the decisions this actor owns are the ones an unattended engine must NOT make on its own — whether a capture may be redistributed, whether a logged-in view counts as the public document, and when an approximate vocabulary term is worse than a local one. An agent performs the capture; a person settles what it means.",
+      "meta": {
+        "workflow": "skills/workflows/content-acquisition.bpmn#Lane_Contributor"
+      },
+      "hasCapability": [],
+      "mayTakeRole": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/role/librarian"
+      ],
+      "permissionName": [
+        "content-authoring"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/actor/librarian"
+    }
+  ]
+}

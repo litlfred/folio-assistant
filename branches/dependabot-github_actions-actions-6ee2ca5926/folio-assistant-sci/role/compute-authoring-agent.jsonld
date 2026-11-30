@@ -1,0 +1,36 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/role/compute-authoring-agent.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/role/compute-authoring-agent",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Role",
+      "prefLabel": "Compute authoring agent",
+      "title": "Compute authoring agent",
+      "notation": "compute-authoring-agent",
+      "description": "Writes and audits the computation scripts and simulators that produce witnessed values, and keeps the paper's numbers and its computations from drifting apart.",
+      "sourceKind": "role-registry",
+      "actorKinds": [
+        "agent"
+      ],
+      "hasSkill": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/compute-audit",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/compute-author",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/ffi-roundtrip-audit",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/lean-witness-audit",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/witnessed-values",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/verify-local-substrate",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/simulator",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-sci/skill/simulator-math-audit"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/role/compute-authoring-agent"
+    }
+  ]
+}

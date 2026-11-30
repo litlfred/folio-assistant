@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/skill/negative-voice-and-audience-review.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/skill/negative-voice-and-audience-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "negative-voice-and-audience-review",
+      "title": "Negative-Voice, Subject-Matter Audience & Empirical Reference Review",
+      "description": "Review narrative content blocks for negative-voice hygiene (zero agent-to-author, agent-to-editor, or agent-to-coder discussions), warn against agent audit updates in prose, verify author's voice calibrated to the reader audience set by the subject matter (e.g. physicist, mathematician, digital-health-technician), and check consistent KG-kind-bound empirical and trusted-data-observatory references.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/package/authoring-core"
+      ],
+      "instructionsPath": "skills/authoring/authoring-core/negative-voice-and-audience-review.md",
+      "instructionLines": 67,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/cat-harness/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/skill/trusted-data-observatory.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/skill/trusted-data-observatory",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "trusted-data-observatory",
+      "title": "Trusted Data Observatory Protocol for General Datasets",
+      "description": "Ingest general datasets from trusted data observatories (WHO GHO, World Bank, Eurostat, UN Data, CDC/ECDC, NIST/CODATA, IAEA/AME, PDG, clinical registries) into `library/<slug>/` under `folio-observatory-dataset/v1`, preserving Qualified Dublin Core and CSL-JSON bibliographic records, associating every reference to its KG node kind, and overlaying extracted KG onto the same content source node.",
+      "instructionsPath": "skills/library/ingestion/trusted-data-observatory.md",
+      "instructionLines": 43,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/directory/core-skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/trusted-data-observatory"
+    }
+  ]
+}

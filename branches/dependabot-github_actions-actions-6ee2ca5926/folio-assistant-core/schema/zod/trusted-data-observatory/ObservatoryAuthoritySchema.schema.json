@@ -1,0 +1,67 @@
+{
+  "$ref": "#/definitions/ObservatoryAuthority",
+  "definitions": {
+    "ObservatoryAuthority": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "sdmx",
+            "odata",
+            "rest-json",
+            "csvw",
+            "fixed-width",
+            "sparql",
+            "archive-release"
+          ]
+        },
+        "trustTier": {
+          "type": "string",
+          "enum": [
+            "intergovernmental",
+            "national-metrology",
+            "public-health-agency",
+            "standards-body",
+            "peer-reviewed-consortium",
+            "institutional-registry"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "canonicalUrl",
+        "protocol",
+        "trustTier"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryAuthoritySchema.schema.json",
+  "title": "ObservatoryAuthoritySchema",
+  "description": "Generated from `ObservatoryAuthoritySchema` in schemas/trusted-data-observatory.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  }
+}

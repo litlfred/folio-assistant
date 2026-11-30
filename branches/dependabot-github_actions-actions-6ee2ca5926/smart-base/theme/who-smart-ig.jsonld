@@ -1,0 +1,23 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/smart-base/theme/who-smart-ig.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6ee2ca5926/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/theme/who-smart-ig.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6ee2ca5926",
+    "sha": "a4b04da053b0977fe79d6eab6d07a7cda8d104b8",
+    "pr": "3222/merge",
+    "run": "46430877218"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/theme/who-smart-ig",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Theme",
+      "title": "WHO SMART IG",
+      "description": "The WHO SMART implementation-guide template's web theme, read off who.template.root's own stylesheet. Colour and geometry only — the top navbar is deliberately not reproduced.",
+      "sourceKind": "themes",
+      "sourcePath": "themes/themes.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-themes"
+    }
+  ]
+}

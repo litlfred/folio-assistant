@@ -1,0 +1,105 @@
+  writer skip: ON (records of 32220d8438a5, 17 writer(s))
+  ig-index:build runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran ig-index:build (reuse off) [19.5s]
+  uml:overview runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md) [decided in 0.0s]
+  smart-base:document-kinds runs: not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json) [decided in 0.6s]
+  ran smart-base:document-kinds (reuse off) [1.1s]
+qa:refresh: kg:audit:all runs: cat-harness-tools/schemas changed (+5 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts/lib, folio-assistant-core/typologies, folio-assistant-core/validators, index.lock.json)
+qa:refresh: kg:detangle runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/detangle/bootstrap-tools/skills.detangle.json)
+qa:refresh: translation:block-qa runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-harness/the-dependency-walk.qa.json)
+qa:refresh: qa-sweep:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-harness/the-dependency-walk.qa.json)
+  voice gate: 42 criterion(s) skipped — this folio activates agent-skill-authoring (voice-overlay-address-adjudicator, voice-overlay-address-administrator, voice-overlay-address-author, voice-overlay-address-authoring-agent, voice-overlay-address-business-analyst, voice-overlay-address-clinical-sme, voice-overlay-address-code-reviewer, voice-overlay-address-compute-authoring-agent, voice-overlay-address-deep-researcher, voice-overlay-address-docs-authoring-agent, voice-overlay-address-editor, voice-overlay-address-editorial-authoring-agent, voice-overlay-address-evidence-agent, voice-overlay-address-feedback-provider, voice-overlay-address-ingestion-agent, voice-overlay-address-integration-watcher, voice-overlay-address-lean-authoring-agent, voice-overlay-address-librarian, voice-overlay-address-narrative-reviewer, voice-overlay-address-onboarding-agent, voice-overlay-address-platform-authoring-agent, voice-overlay-address-programme-manager, voice-overlay-address-proof-review-agent, voice-overlay-address-publication-manager, voice-overlay-address-qc-reviewer, voice-overlay-address-review-coordinator, voice-overlay-address-reviewer, voice-overlay-address-session-coordinator, voice-overlay-address-sibling-session, voice-overlay-address-stakeholder, voice-overlay-address-terminologist, voice-overlay-address-translation-adjudicator, voice-overlay-address-translation-coordinator, voice-overlay-address-translator, voice-overlay-address-user, voice-overlay-milnor, voice-overlay-technical-writer, voice-overlay-who-digital-health, voice-overlay-who-digital-transformation-handbook, voice-overlay-who-editorial, voice-overlay-who-guideline-development, voice-overlay-who-publication-design)
+  subgraph:jsonld runs: not recorded: the trace is 859400653 bytes, more than 536870912 [decided in 2.9s]
+qa:refresh: check:l1-complete runs: cat-harness-tools/pipeline changed (+19 more: cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/schemas, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness-tools/scripts/lib/harness-rail.ts, and 12 others)
+qa:refresh: p2:refusals runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)
+qa:refresh: lsi:index:cat-harness:skills runs: cat-harness-tools/pipeline changed (+16 more: cat-harness-tools/schemas, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness/docs, cat-harness/skills/authoring/authoring-core, cat-harness/skills/authoring/authoring-core/voice-editorial-review.md, and 9 others)
+qa:refresh: lsi:index:library runs: cat-harness-tools/pipeline changed (+11 more: cat-harness-tools/schemas, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness/docs, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, and 4 others)
+qa:refresh: lsi:audit runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/lsi/cat-harness/docs.lsi.json)
+qa:refresh: docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: viewer:nav:audit runs: cat-harness-tools/schemas changed (+18 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness-tools/scripts/lib/harness-rail.ts, cat-harness-tools/scripts/lib/navbar.ts, cat-harness-tools/scripts/lib/search-markers.ts, cat-harness-tools/scripts/pdf-viewer.ts, and 11 others)
+qa:refresh: eval:crdm-detect runs: not recorded: the run reached a traced input site (test-run: clock)
+qa:refresh: root-scan-census runs: cat-harness-tools/schemas changed (+34 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts/build-instance-site.ts, cat-harness-tools/scripts/gen-harness-pages.ts, cat-harness-tools/scripts/gen-instance-contexts.ts, cat-harness-tools/scripts/gen-landing-sections.ts, cat-harness-tools/scripts/gen-library-viz.ts, cat-harness-tools/scripts/gen-translation-status.ts, and 27 others)
+qa:refresh: skill:register runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: term:mapping runs: not recorded: the run reached a traced input site (check-term-mapping: clock)
+qa:refresh: check:harness-state runs: .claude/commands changed (+144 more: cat-harness-tools/pipeline, cat-harness-tools/pipeline/features, cat-harness-tools/pipeline/generate-block-tex.ts, cat-harness-tools/pipeline/generate-main-tex.ts, cat-harness-tools/pipeline/instance-document-context.test.ts, cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/pipeline/qa-checkers-voice.ts, and 137 others)
+qa:refresh: check:wireframes runs: cat-harness-tools/schemas changed (+7 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts/lib, folio-assistant-core/block-kinds/example.json, folio-assistant-core/block-kinds/remark.json, folio-assistant-core/typologies, folio-assistant-core/validators, index.lock.json)
+qa:refresh: check:source-licence runs: .claude/commands changed (+43 more: .github/workflows/cancel-on-close.yml, .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/docs-site.yml, .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/main-qa.yml, and 36 others)
+qa:refresh: check:layout-norms runs: cat-harness-tools/schemas changed (+7 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts/lib, cat-harness/docs, folio-assistant-core/typologies, folio-assistant-core/validators, index.config.json, index.lock.json)
+qa:refresh: check:rendered-labels runs: .claude/commands changed (+46 more: cat-harness-tools/pipeline, cat-harness-tools/pipeline/features, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness-tools/scripts/tests, and 39 others)
+qa:refresh: check:lane-documentation runs: .claude/commands changed (+53 more: .github/workflows/cancel-on-close.yml, .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/docs-site.yml, .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/main-qa.yml, and 46 others)
+qa:refresh: check:methodology-evidence runs: cat-harness-tools/schemas changed (+40 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness/docs, cat-harness/editorial/skills/editorial-audits/one-voice-audit.md, cat-harness/library/skills/library-core/translation-manager.md, cat-harness/processes/content/evidence-gathering-and-provenance.checklist.md, and 33 others)
+qa:refresh: check:avatar-coverage runs: cat-harness-tools/schemas changed (+5 more: cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts/lib, folio-assistant-core/typologies, folio-assistant-core/validators, index.lock.json)
+qa:refresh: check:unlinked-beans runs: cat-harness-tools/pipeline changed (+27 more: cat-harness-tools/schemas, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness/docs, cat-harness/library/processes/translation-workflow.bpmn, cat-harness/processes/content/evidence-gathering-and-provenance.bpmn, and 20 others)
+qa:refresh: kg:export runs: not recorded: git status is not a read-only command the cone replays
+qa:refresh: check:library-qa runs: cat-harness-tools/pipeline changed (+19 more: cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/schemas, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts/lib, cat-harness-tools/scripts/lib/harness-rail.ts, and 12 others)
+qa:refresh: check:reference-direction runs: .github/workflows/cancel-on-close.yml changed (+8573 more: .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/docs-site.yml, .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, and 8566 others)
+qa:refresh: audit:coverage runs: .github/workflows/cancel-on-close.yml changed (+126 more: .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/docs-site.yml, .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, and 119 others)
+qa:refresh: readme:subgraphs runs: not recorded: the run reached a traced input site (pages-bootstrap: origin's URL)
+  ran subgraph:jsonld (reuse off) [40.6s]
+  library:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.1s]
+  library:keywords runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran library:keywords (reuse off) [314.4s]
+  voices:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.1s]
+  ran voices:viz (reuse off) [1.0s]
+  theme:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran theme:viz (reuse off) [0.7s]
+  skipped uploads:viz: reads unchanged since 32220d8438a5 (66031 paths, 8 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 32220d8438a5 (evidence, not proof) [1.7s]
+  skipped document-kinds:viz: reads unchanged since 32220d8438a5 (1549 paths, 10 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 32220d8438a5 (evidence, not proof) [0.0s]
+  skills:docs runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.2s]
+  ran skills:docs (reuse off) [23.2s]
+  skipped node-kinds: reads unchanged since 32220d8438a5 (1750 paths, 1 outputs); put back its outputs from 32220d8438a5 [0.0s]
+  node-kind:pages runs: main's copy from 32220d8438a5 builds nothing at cat-harness/docs/en/cat-harness/node-kind-index/, cat-harness/docs/en/cat-harness/bean/, cat-harness/docs/en/cat-harness/software-library/, cat-harness/docs/en/cat-harness/sme-case-verdict/, cat-harness/docs/en/cat-harness/test-data-fixed/, cat-harness/docs/en/cat-harness/test-data-generated/, cat-harness/docs/en/cat-harness/cat-harness-declaration/, cat-harness/docs/en/cat-harness/document-kind/, cat-harness/docs/en/cat-harness/document-kind-coverage/, cat-harness/docs/en/cat-harness/work-plan/, cat-harness/docs/en/cat-harness/qa-script/, cat-harness/docs/en/cat-harness-tools/qa-attestations/, cat-harness/docs/en/folio-assistant-core/changeset/, cat-harness/docs/en/folio-assistant-core/public-comment/, declared since [decided in 0.0s]
+  ran node-kind:pages (reuse off) [16.4s]
+  skipped bibliography:page: reads unchanged since 32220d8438a5 (10560 paths, 1671 outputs); put back its outputs from 32220d8438a5 [0.4s]
+  ig-ast:pages runs: not recorded: git ls-remote is not a read-only command the cone replays [decided in 0.0s]
+  ran ig-ast:pages (reuse off) [1.3s]
+  smart:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart:pages (reuse off) [0.8s]
+  jsonld:contexts runs: bootstrap changed (+9 more: cat-harness/ns, fhir-harness, folio-assistant-core, folio-assistant-sci, smart-base, smart-immunizations, smart-trust, and 2 others) [decided in 0.5s]
+  ran jsonld:contexts (reuse off) [3.1s]
+  smart-base:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust-phw:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart-trust-phw:pages (reuse off) [0.6s]
+  ran smart-trust:pages (reuse off) [0.7s]
+  ran smart-base:pages (reuse off) [0.8s]
+  skipped smart-base:l1-extraction:pages: reads unchanged since 32220d8438a5 (3471 paths, 7 outputs); evidence only, the audit did not clear it: unannotated input site at smart-base/scripts/gen-l1-extraction-pages.ts:373 (spawn); put back its outputs from 32220d8438a5 (evidence, not proof) [0.1s]
+  tools:viz runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.0s]
+  ran tools:viz (reuse off) [50.3s]
+  auto:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran auto:docs (reuse off) [8.6s]
+  skipped web-apps:build: reads unchanged since 32220d8438a5 (672 paths, 2 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/gen-web-apps.ts:251 (env, spawn); put back its outputs from 32220d8438a5 (evidence, not proof) [0.0s]
+  skipped openapi:viz: reads unchanged since 32220d8438a5 (457 paths, 102 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/openapi/scripts/ingest-openapi.ts:207 (spawn); put back its outputs from 32220d8438a5 (evidence, not proof) [0.0s]
+  schema:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran schema:viz (reuse off) [2.9s]
+  methodologies:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.0s]
+  ran methodologies:viz (reuse off) [2.0s]
+  external-schemas:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran external-schemas:viz (reuse off) [7.9s]
+  skipped subscriptions:viz: reads unchanged since 32220d8438a5 (417 paths, 2 outputs); put back its outputs from 32220d8438a5 [0.0s]
+  docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.3s]
+  ran docs:pages (reuse off) [2.6s]
+  docs:harness runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran docs:harness (reuse off) [3.6s]
+  navbar:include runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran navbar:include (reuse off) [0.2s]
+  skipped kind:table: reads unchanged since 32220d8438a5 (552 paths, 1 outputs); put back its outputs from 32220d8438a5 [0.0s]
+  skipped avatars:css: reads unchanged since 32220d8438a5 (362 paths, 1 outputs); put back its outputs from 32220d8438a5 [0.0s]
+  themes:css runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css) [decided in 0.0s]
+  ran themes:css (reuse off) [0.6s]
+  skipped folio:viz: reads unchanged since 32220d8438a5 (3530 paths, 12 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 32220d8438a5 (evidence, not proof) [0.0s]
+  skipped kg:viewer: reads unchanged since 32220d8438a5 (1393 paths, 3 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/kg-viewer.ts:1251 (env); put back its outputs from 32220d8438a5 (evidence, not proof) [0.1s]
+  state:visualizer runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html) [decided in 0.1s]
+  ran state:visualizer (reuse off) [16.3s]
+  site:viz runs: not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git) [decided in 0.0s]
+  ran site:viz (reuse off) [2.1s]
+  slice:sqlite runs: main's copy from 32220d8438a5 builds nothing at cat-harness/docs/assets/slices/, declared since [decided in 0.0s]
+  ran slice:sqlite (reuse off) [15.7s]
+  render:bpmn runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg) [decided in 0.0s]
+  ran render:bpmn (reuse off) [12.2s]
+  processes:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran processes:viz (reuse off) [9.9s]
+  fsh-guts:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran fsh-guts:viz (reuse off) [1.9s]
+  kind:json-schemas runs: cat-harness/schemas changed [decided in 0.0s]
+  ran kind:json-schemas (reuse off) [1.0s]
