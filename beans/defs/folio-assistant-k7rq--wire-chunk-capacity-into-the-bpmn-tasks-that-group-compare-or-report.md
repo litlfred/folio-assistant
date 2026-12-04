@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T09:30:00Z
-updated_at: 2026-12-04T09:30:00Z
+updated_at: 2026-12-04T08:15:00Z
 parent: folio-assistant-mpi3
 tags:
     - chunk-capacity
@@ -23,3 +23,5 @@ Survey of all 178 BPMN processes (2026-12-04). These tasks ask a person to read,
 Already wired: `wireframe-design-review` (skill text, cat-harness#1462). Not applicable: PHW.A–M runtime trust flows, cache/merge mechanics, KG separation, translation.
 
 _2026-12-04T09:30:00Z_ — Filed by thread "Miller's law for classification and UI" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9). Owner, 2026-12-04: "where can we reuse--- look at all processes?"
+
+_2026-12-04T08:15:00Z_ — Group 4 (reports and QA pages) is owned by the QA-page redesign thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi), mapped onto the shared report page in folio-assistant-sci PR 264. It will edit those BPMNs after the user approves the design; do not touch them here.
