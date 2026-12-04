@@ -16,6 +16,6 @@ on:
 permissions: { contents: read, pull-requests: read, issues: read, actions: read, checks: read, statuses: write }
 jobs:
   guard:
-    uses: litlfred/cat-harness-tools/.github/workflows/layer-merge-guard.yml@9df095d4de3cb77844915c4e517c58f119b1c418 # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/layer-merge-guard.yml@e073c7c159fa91ac96ffae37d4973660374a1a10 # index.lock.json
     # No `No new failures` judge runs on an ordinary PR here (only on re-pin trains), so the full tier could never go green.
     with: { pr: "${{ inputs.pr || '' }}", full-tier: false }
