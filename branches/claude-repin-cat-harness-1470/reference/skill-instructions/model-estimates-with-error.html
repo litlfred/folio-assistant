@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link rel="stylesheet" href="../../assets/css/just-the-docs-default.css"><link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"><script src="../../assets/js/just-the-docs.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model estimates with error | folio-assistant</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Model estimates with error" /><meta property="og:locale" content="en_US" /><meta name="description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:site_name" content="folio-assistant" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Model estimates with error" /><script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin --><script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script><style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style><!-- fa-first-paint:end --><meta name="fa-render-regions" content="1"><script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "reference-skill-instructions-model-estimates-with-error",
+    "src": "../../assets/qa/reference-skill-instructions-model-estimates-with-error/page.translation.json",
+    "index": "../../assets/qa/reference-skill-instructions-model-estimates-with-error/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": null,
+    "run": true,
+    "sweptAt": "2026-10-04T09:01:48.552Z",
+    "totalPages": 689,
+    "pagesWithTranslations": 49,
+    "complete": true
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"../../folio-assistant-core/","jsonld":"../../folio-assistant-core/folio-assistant-core.jsonld","source":"https://github.com/litlfred/folio-assistant"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json"><meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data"><meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;core-processes&quot;,&quot;core-tools&quot;,&quot;core-skills&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content="preview"><meta name="fa-search-index" content="published"><meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><meta name="fa-fsh-guts-src" content="../../fsh-guts.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92"><link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=37c8ab192a5f"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=51703e4b5e83"><script type="application/json" id="fa-declared-kinds">["beans","block-kinds","cat-harness","code","code-list","content-adapters","docs","folio","fsh-guts","glossary","health","issue-marks","memory","merge-reviews","methodology","pipeline-plugins","processes","qa","qa-checkers","scenarios","schemas","skills","software-library","todos","tools","translation-sources","typologies","uploads","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script><script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=a9e3ab8ea720" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-giobbw31pa.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript></head><body><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-giobbw31pa","here":"/reference/skill-instructions/model-estimates-with-error.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#what-this-is-for","label":"What this is for"},{"href":"#the-vocabulary","label":"The vocabulary"},{"href":"#procedure","label":"Procedure","children":[{"href":"#1-record-the-observation","label":"Record the observation","icon":"1","depth":1},{"href":"#2-declare-the-inputs","label":"Declare the inputs","icon":"2","depth":1},{"href":"#3-compute-the-estimate-and-propagate","label":"Compute the estimate and propagate","icon":"3","depth":1},{"href":"#4-compare","label":"Compare","icon":"4","depth":1},{"href":"#5-give-the-status","label":"Give the status","icon":"5","depth":1},{"href":"#6-show-it","label":"Show it","icon":"6","depth":1},{"href":"#7-adjudicate-a-disputed-status","label":"Adjudicate a disputed status","icon":"7","depth":1}],"fold":"7 sub-sections"},{"href":"#the-formal-boundary","label":"The formal boundary"},{"href":"#rules","label":"Rules"},{"href":"#processes-that-run-this-skill","label":"Processes that run this skill"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Folio Assistant Core</a></nav><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><a class="skip-to-main" href="#main-content">Skip to main content</a> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="svg-link" viewBox="0 0 24 24"><title>Link</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></symbol><symbol id="svg-menu" viewBox="0 0 24 24"><title>Menu</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></symbol><symbol id="svg-arrow-right" viewBox="0 0 24 24"><title>Expand</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></symbol><!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE --><symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><title id="svg-external-link-title">(external link)</title><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></symbol><symbol id="svg-doc" viewBox="0 0 24 24"><title>Document</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></symbol><symbol id="svg-search" viewBox="0 0 24 24"><title>Search</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></symbol><!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md --><symbol id="svg-copy" viewBox="0 0 16 16"><title>Copy</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></symbol><symbol id="svg-copied" viewBox="0 0 16 16"><title>Copied</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16"><path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/></svg></symbol></svg><div class="main" id="top"><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Folio Assistant Core</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant" autocomplete="off"> <label for="search-input" class="search-label"> <span class="sr-only">Search folio-assistant</span> <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg> </label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="main-content-wrap"><nav aria-label="Breadcrumb" class="breadcrumb-nav"><ol class="breadcrumb-nav-list"><li class="breadcrumb-nav-list-item"><a href="../../reference/">Reference</a></li><li class="breadcrumb-nav-list-item"><a href="../../reference/skill-instructions/">Skill instructions</a></li><li class="breadcrumb-nav-list-item"><span>Model estimates with error</span></li></ol></nav><div id="main-content" class="main-content"><main><blockquote class="note"><p>Generated from <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/data/model-estimates-with-error.md"><code class="language-plaintext highlighter-rouge">folio-assistant-sci/skills/data/model-estimates-with-error.md</code></a> — do not edit here.</p><p><a href="https://github.com/litlfred/folio-assistant/edit/main/folio-assistant-sci/skills/data/model-estimates-with-error.md" class="fa-edit-source" data-fa-link="edit" data-src="folio-assistant-sci/skills/data/model-estimates-with-error.md" data-repo="litlfred/folio-assistant">✎ Edit this page’s source</a></p></blockquote><h1 id="model-estimates-with-error"><a href="#model-estimates-with-error" class="anchor-heading" aria-labelledby="model-estimates-with-error"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Model estimates with error
+  
+  
+</h1><h2 id="what-this-is-for"><a href="#what-this-is-for" class="anchor-heading" aria-labelledby="what-this-is-for"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What this is for
+  
+  
+</h2><p>A science folio earns trust by showing where its model agrees with
+measurement and where it does not, and by being honest about <strong>why</strong> a value
+agrees. Two things are easy to blur and must stay apart:</p><ul><li><strong>how the value was made</strong>: from the declared inputs alone, under a stated
+conjecture, or with something chosen because it lands near the measurement;</li><li><strong>how well it agrees</strong>: its pull against the measurement.</li></ul><p>A close agreement says nothing about the first axis. A selected value at
+0.002σ is still a fit, and a derived value at 10σ is still a genuine
+prediction (owner, 2026-11-29, folio-assistant-sci#253).</p><p>The shape is always the same:</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>observation  (value ± u, unit, provenance)
+     │
+inputs ──► model f ──► estimate  (f(x) ± u_f, u_f² = J Σ Jᵀ)
+                          │
+                 comparison (residual, pull) ──► derivation status × agreement
+</code></pre></div></div><h2 id="the-vocabulary"><a href="#the-vocabulary" class="anchor-heading" aria-labelledby="the-vocabulary"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The vocabulary
+  
+  
+</h2><p>Every word below is a concept of the <code class="language-plaintext highlighter-rouge">estimate-status</code> SKOS scheme
+(<a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/glossary/estimate-status.glossary.json"><code class="language-plaintext highlighter-rouge">glossary/estimate-status.glossary.json</code></a>).
+Use the words exactly, and link the scheme from any page that shows a status.</p><div class="table-wrapper"><table><thead><tr><th>Axis</th><th>Value</th><th>Means</th></tr></thead><tbody><tr><td>derivation status</td><td><strong>calibration</strong></td><td>one of the folio’s declared inputs; not a prediction</td></tr><tr><td></td><td><strong>derived</strong></td><td>computed from the inputs, every step proved or exact computation, nothing chosen by closeness</td></tr><tr><td></td><td><strong>conditional</strong></td><td>computed from the inputs, resting on a named, unproved hypothesis</td></tr><tr><td></td><td><strong>selected</strong> (a fit)</td><td>something was chosen from alternatives because it lands near the measurement</td></tr><tr><td></td><td><strong>unclassified</strong></td><td>nothing in the folio decides it yet; shown as a gap</td></tr><tr><td>agreement</td><td><strong>by construction</strong></td><td>the measurement was an input</td></tr><tr><td></td><td><strong>within 1σ</strong> / <strong>within 3σ</strong></td><td>absolute pull at most 1 / at most 3</td></tr><tr><td></td><td><strong>discrepant</strong></td><td>absolute pull above 3</td></tr><tr><td></td><td><strong>not compared</strong></td><td>no measurement with a stated uncertainty</td></tr></tbody></table></div><p><strong>Open</strong> (“the model does not yet reproduce the quantity”) is read off the
+axes as agreement = discrepant. It is never stored as a third status.</p><p>Precedence on the first axis is fixed: calibration, then selected, then
+unclassified, then conditional, then derived. One selected ingredient makes
+the whole estimate selected.</p><h2 id="procedure"><a href="#procedure" class="anchor-heading" aria-labelledby="procedure"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Procedure
+  
+  
+</h2><p>The process is <a href="../../en/cat-harness/processes/estimate-with-error.html"><code class="language-plaintext highlighter-rouge">processes/content/estimate-with-error.bpmn</code></a>,
+with its checklist beside it.</p><h3 id="1-record-the-observation"><a href="#1-record-the-observation" class="anchor-heading" aria-labelledby="1-record-the-observation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. Record the observation
+  
+  
+</h3><p>Never type a measured value into a script or a block. Ingest it once and
+address it:</p><div class="table-wrapper"><table><thead><tr><th>The value comes from</th><th>Ingest with</th><th>Address</th></tr></thead><tbody><tr><td>a recommended-values table (CODATA, PDG, AME, NIST)</td><td><a href="../../reference/skill-instructions/reference-dataset-ingestion.html"><code class="language-plaintext highlighter-rouge">reference-dataset-ingestion</code></a></td><td><code class="language-plaintext highlighter-rouge">{{ &lt;instance&gt;.library.&lt;entry&gt;.&lt;slug&gt; }}</code></td></tr><tr><td>an observatory dataset (WHO GHO, World Bank, Eurostat, registries)</td><td>core’s <a href="trusted-data-observatory.html"><code class="language-plaintext highlighter-rouge">trusted-data-observatory</code></a></td><td><code class="language-plaintext highlighter-rouge">{{ &lt;instance&gt;.library.&lt;entry&gt;.&lt;slug&gt; }}</code></td></tr><tr><td>a measurement reported in one paper</td><td>core’s <a href="empirical-paper-results.html"><code class="language-plaintext highlighter-rouge">empirical-paper-results</code></a></td><td><code class="language-plaintext highlighter-rouge">{{ &lt;instance&gt;.library.&lt;bib-slug&gt;.empirical.&lt;slug&gt; }}</code></td></tr></tbody></table></div><p>Whichever route, the observation must carry:</p><ul><li>the value as an <strong>exact decimal string</strong>, and its unit;</li><li>its <strong>standard uncertainty</strong> (JCGM 100:2008). An interval or an expanded
+uncertainty is converted with its stated coverage factor, and the factor is
+recorded. A value exact by definition has <code class="language-plaintext highlighter-rouge">uncertainty: null</code>, never <code class="language-plaintext highlighter-rouge">0</code>;</li><li>its <strong>provenance</strong>: edition or locator, where the copy was obtained, sha256;</li><li>its <strong>correlations</strong>, when the source publishes them (CODATA publishes a
+correlation matrix). Record <code class="language-plaintext highlighter-rouge">none-published</code> rather than leaving it out.</li></ul><p>The “ideal” bound is the publisher’s: quote the source’s own standard
+uncertainty and never widen or narrow it.</p><h3 id="2-declare-the-inputs"><a href="#2-declare-the-inputs" class="anchor-heading" aria-labelledby="2-declare-the-inputs"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. Declare the inputs
+  
+  
+</h3><p>List every measured value the model takes as an input, with its role. A folio
+declares its calibration inputs once, and any other value fixed from data is a
+fit: see <a href="../../reference/skill-instructions/fitting-discipline.html"><code class="language-plaintext highlighter-rouge">fitting-discipline</code></a>
+(requirement <code class="language-plaintext highlighter-rouge">req:math-sci-discipline#no-fitting-beyond-declared-calibration</code>).
+A quantity computed from the inputs is never a calibration, even if it once was
+one.</p><h3 id="3-compute-the-estimate-and-propagate"><a href="#3-compute-the-estimate-and-propagate" class="anchor-heading" aria-labelledby="3-compute-the-estimate-and-propagate"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3. Compute the estimate and propagate
+  
+  
+</h3><p>Compute <code class="language-plaintext highlighter-rouge">f(x)</code> in a witnessed computation, at the precision the folio
+requires, and propagate the inputs’ uncertainty:</p><ul><li><strong>linear</strong> (default): <code class="language-plaintext highlighter-rouge">u_f² = J Σ Jᵀ</code>, with <code class="language-plaintext highlighter-rouge">J</code> the sensitivities of <code class="language-plaintext highlighter-rouge">f</code> to
+the inputs at the evaluation point and <code class="language-plaintext highlighter-rouge">Σ</code> the inputs’ covariance;</li><li><strong>monte-carlo</strong> when <code class="language-plaintext highlighter-rouge">f</code> is strongly non-linear over the inputs’ spread;</li><li><strong>interval</strong> when a guaranteed enclosure is wanted;</li><li><strong>exact-inputs</strong> when every input is exact, so <code class="language-plaintext highlighter-rouge">u_f</code> is null.</li></ul><p>The <strong>input floor</strong> (relative <code class="language-plaintext highlighter-rouge">u_f</code> from the calibration inputs alone) is the
+finest any comparison can test the model. State it beside any claim of
+agreement finer than it.</p><p>A <strong>model uncertainty</strong> (truncation, approximation) is recorded apart from
+<code class="language-plaintext highlighter-rouge">u_f</code>, with the bound that gives it. A bound sized to its own miss is a fit
+(<code class="language-plaintext highlighter-rouge">req:math-sci-discipline#residual-not-decomposition</code>).</p><h3 id="4-compare"><a href="#4-compare" class="anchor-heading" aria-labelledby="4-compare"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. Compare
+  
+  
+</h3><p><code class="language-plaintext highlighter-rouge">residual = f(x) − y</code>, <code class="language-plaintext highlighter-rouge">relative = residual / y</code>, and the combined uncertainty
+is the root sum of squares of the observation’s uncertainty, <code class="language-plaintext highlighter-rouge">u_f</code> and any
+model uncertainty, with any correlation between them. <code class="language-plaintext highlighter-rouge">pull = residual /
+combined</code>. Store all four as decimal strings.</p><h3 id="5-give-the-status"><a href="#5-give-the-status" class="anchor-heading" aria-labelledby="5-give-the-status"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 5. Give the status
+  
+  
+</h3><p>Write a <code class="language-plaintext highlighter-rouge">folio-model-estimate/v1</code> record (<a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/schemas/model-estimate.ts"><code class="language-plaintext highlighter-rouge">schemas/model-estimate.ts</code></a>).
+The schema computes both axes from the record’s facts through
+<a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/schemas/estimate-status.dmn"><code class="language-plaintext highlighter-rouge">schemas/estimate-status.dmn</code></a> and refuses
+a record whose stored status the facts do not give.</p><p>For the first axis the facts are:</p><ul><li>a <strong>basis</strong>: a repository file with a verbatim excerpt that must still occur
+in it, which decides the status. No basis means unclassified;</li><li>the <strong>hypotheses</strong> the value rests on, each named and linked. Proving a
+theorem under a hypothesis does not establish it
+(<a href="../../reference/skill-instructions/claim-status-discipline.html"><code class="language-plaintext highlighter-rouge">claim-status-discipline</code></a>,
+<code class="language-plaintext highlighter-rouge">req:math-sci-discipline#conditional-not-premise</code>);</li><li>the <strong>selection</strong>, if anything was chosen by closeness: what, from how many
+alternatives, and where that is recorded.</li></ul><h3 id="6-show-it"><a href="#6-show-it" class="anchor-heading" aria-labelledby="6-show-it"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 6. Show it
+  
+  
+</h3><p>A table of estimates is a computed visual: draw it with core’s
+<code class="language-plaintext highlighter-rouge">visual-computed</code> process from the records, never by hand. Every row shows
+both axes. The page links the <code class="language-plaintext highlighter-rouge">estimate-status</code> scheme, so each status word
+leads to its definition.</p><h3 id="7-adjudicate-a-disputed-status"><a href="#7-adjudicate-a-disputed-status" class="anchor-heading" aria-labelledby="7-adjudicate-a-disputed-status"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 7. Adjudicate a disputed status
+  
+  
+</h3><p>When a reviewer disputes a status, for example “this looks fitted”, the
+dispute goes through cat-harness’s <a href="adjudication.html"><code class="language-plaintext highlighter-rouge">adjudication</code></a> process. The adjudicator sees
+the basis, the selection record and the computation, and the record changes
+only through its facts.</p><h2 id="the-formal-boundary"><a href="#the-formal-boundary" class="anchor-heading" aria-labelledby="the-formal-boundary"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The formal boundary
+  
+  
+</h2><p>A measured value never enters a formal proof. Lean states and proves the
+mathematics (identities, bounds, the map from inputs to <code class="language-plaintext highlighter-rouge">f</code>). The estimate
+record is the only place an observation meets a model value, and it lives
+beside the proof, not inside it.</p><h2 id="rules"><a href="#rules" class="anchor-heading" aria-labelledby="rules"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Rules
+  
+  
+</h2><ul><li><strong>Two axes, always both.</strong> Never collapse them into one label.</li><li><strong>Status is computed, never chosen.</strong> Change the facts, not the label.</li><li><strong>Exact strings.</strong> No float holds an observation, an estimate or a pull.</li><li><strong>One edition per comparison.</strong> Never mix editions of a reference table in
+one estimate; the mix is a silent error term.</li><li><strong>Report the failures beside the successes.</strong> A discrepant derived row is
+information; hiding it to improve a table is a fit.</li></ul><h2 id="processes-that-run-this-skill"><a href="#processes-that-run-this-skill" class="anchor-heading" aria-labelledby="processes-that-run-this-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes that run this skill
+  
+  
+</h2><div class="table-wrapper"><table><thead><tr><th>process</th><th>step(s) that name it</th></tr></thead><tbody><tr><td><a href="../../en/cat-harness/processes/estimate-with-error.html">Model estimate with error</a></td><td>Record the observation; Declare the inputs; Compute and propagate; Compare with the observation; Compute the two-axis status</td></tr></tbody></table></div></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

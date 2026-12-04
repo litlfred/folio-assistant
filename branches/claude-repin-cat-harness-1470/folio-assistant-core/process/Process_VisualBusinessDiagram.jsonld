@@ -1,0 +1,125 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Draw a business diagram",
+      "summary": "The business-diagram subprocess of Process_VisualDevelopment: a BPMN process, a DMN table, an ArchiMate view, a value chain or a data model.",
+      "description": "The business-diagram subprocess of Process_VisualDevelopment: a BPMN process, a DMN table, an ArchiMate view, a value chain or a data model. The model is the source and the picture is a rendering of it, so the model is written and validated before anything is drawn. A redrawn figure keeps the original's coordinates; an auto-layout tool is a rendering, never the source (figure-rebuild). It fills the meta-process's generate-and-check slot only. Operating skills: visual-development (section Business diagrams) and figure-rebuild.",
+      "enforcement": "advisory",
+      "sourcePath": "processes/content/visual-business-diagram.bpmn",
+      "sourceUrl": "https://github.com/litlfred/folio-assistant-core/blob/main/processes/content/visual-business-diagram.bpmn",
+      "depiction": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/assets/img/workflows/visual-business-diagram.svg",
+      "startNode": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Start_BusinessSpec"
+      ],
+      "nodeCount": 9,
+      "flowCount": 10,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B01",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Start_BusinessSpec",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Model",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B01"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B02",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Model",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_ValidateModel",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B02"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B03",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_ValidateModel",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_ModelValid",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B03"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B04",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_ModelValid",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Model",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B04"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B05",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_ModelValid",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Layout",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B05"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B06",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Layout",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_RenderDiagram",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B06"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B07",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_RenderDiagram",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_LayoutCheck",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B07"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B08",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_LayoutCheck",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_LayoutOk",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B08"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B09",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_LayoutOk",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/Task_Layout",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B09"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B10",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/GW_LayoutOk",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/process/Process_VisualBusinessDiagram/node/End_BusinessReady",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_VisualBusinessDiagram#flow/B10"
+    }
+  ]
+}

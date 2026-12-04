@@ -1,0 +1,44 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-critical-thinking/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/scientific-critical-thinking",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders, applying evidence grading frameworks (GRADE, Cochrane Risk of Bias), or teaching critical analysis. Best for understanding evidence quality, identifying flaws. For formal peer review writing use peer-review.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 200,
+      "instructionsPath": "skills/content/scientific-critical-thinking/scientific-critical-thinking.md",
+      "name": "scientific-critical-thinking",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2cf5d480c09ff4c765105c68021ae03ad6c0777d461d065536b3d5d2745ba01",
+        "bytes": 10318,
+        "sha256": "a2cf5d480c09ff4c765105c68021ae03ad6c0777d461d065536b3d5d2745ba01"
+      },
+      "title": "Scientific Critical Thinking"
+    }
+  ],
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-critical-thinking/references/",
+      "@type": "bootstrap:Subgraph",
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/scientific-critical-thinking/references",
+      "path": "skills/content/scientific-critical-thinking/references/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/content/scientific-critical-thinking",
+  "path": "skills/content/scientific-critical-thinking/"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/skill/report-substance.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/skill/report-substance",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "report-substance",
+      "title": "A short report cuts ceremony, never content",
+      "description": "What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. When terseness is a defect: correcting your own claim, and absence-of-evidence results. Raising a decision anywhere is asking a question. And how to link the files you changed so the links survive.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/package/conduct-core"
+      ],
+      "instructionsPath": "skills/conduct/conduct-core/report-substance.md",
+      "instructionLines": 93,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/report-substance"
+    }
+  ]
+}

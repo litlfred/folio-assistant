@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/tufte-lists-notebook",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Lists: design and construction (Edward Tufte notebook)",
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/tufte-lists-notebook/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/tufte-lists-notebook"
+    }
+  ]
+}

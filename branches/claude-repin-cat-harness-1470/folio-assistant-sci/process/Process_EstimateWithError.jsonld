@@ -1,0 +1,133 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Model estimate with error",
+      "summary": "Set a model value beside a measured value, with error: observation (value, standard uncertainty, provenance) in; estimate with propagated uncertainty, comparison and a two-axis status (derivation status x agreement, estimate-status.dmn) out.",
+      "description": "Set a model value beside a measured value, with error: observation (value, standard uncertainty, provenance) in; estimate with propagated uncertainty, comparison and a two-axis status (derivation status x agreement, estimate-status.dmn) out. Reuses Process_VisualComputed for the table and Process_Adjudication for a disputed status. No measured value enters a formal proof. Skill: model-estimates-with-error (folio-assistant-sci#253).",
+      "enforcement": "strict",
+      "sourcePath": "processes/content/estimate-with-error.bpmn",
+      "sourceUrl": "https://github.com/litlfred/folio-assistant-sci/blob/main/processes/content/estimate-with-error.bpmn",
+      "depiction": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/assets/img/workflows/estimate-with-error.svg",
+      "startNode": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Start_Value"
+      ],
+      "nodeCount": 11,
+      "flowCount": 11,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F1",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Start_Value",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Observation",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F1"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Observation",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Inputs",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F2"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Inputs",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compute",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F3"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F4",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compute",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compare",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F4"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F5",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compare",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Status",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F5"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F6",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Status",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Visual",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F6"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Visual",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Review",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F7"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F8",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Review",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/GW_Disputed",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F8"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F9",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/GW_Disputed",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/End_Published",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F9"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F10",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/GW_Disputed",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Adjudication",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F10"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError#flow/F11",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "facts changed",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Adjudication",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Status",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F11"
+    }
+  ]
+}

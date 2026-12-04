@@ -1,0 +1,194 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/tools/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/tools/folio-core/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "@type": "cat-harness:SkillPackage",
+          "declaresSkill": [
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/covered-is-not-reachable",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/deployment-auth",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-assembly",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-contract",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-projection",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/skills-and-tools",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/tool-authoring"
+          ],
+          "description": "The tool surface: MCP assembly, contract and projection, skills-and-tools, tool authoring and tool coverage. It sits in the `tools` topic and keeps the package name folio-core, which is what skill_fetch takes and what `package_name` defaults to (bean pzwb). Synced into a content repo as a folio-core bundle. The knowledge-graph, library, UI, conduct, process, authoring and SDLC skills moved into their topics (bean 9umr).",
+          "hasManifest": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "name": "folio-core",
+          "path": "skills/tools/folio-core",
+          "providesCapability": [
+            "https://litlfred.github.io/folio-assistant/cat-harness/capability/git-push",
+            "https://litlfred.github.io/folio-assistant/cat-harness/capability/python3",
+            "https://litlfred.github.io/folio-assistant/cat-harness/capability/node-runtime"
+          ],
+          "version": "0.1.0"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/covered-is-not-reachable",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "A skill can be satisfied by the neighbours of its mechanism while the mechanism is reachable from no Tool node. Read before concluding from check:tools that a command is reachable, and before adding a Tool node or a `maintains` claim.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 197,
+          "instructionsPath": "skills/tools/folio-core/covered-is-not-reachable.md",
+          "name": "covered-is-not-reachable",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7a96f7d0649ee775f59e3562293322659e34c49dd2ddc2a2cb01710a41242ac4",
+            "bytes": 10362,
+            "sha256": "7a96f7d0649ee775f59e3562293322659e34c49dd2ddc2a2cb01710a41242ac4"
+          },
+          "title": "Covered is not reachable — and `check:tools` cannot tell you which"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/deployment-auth",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 195,
+          "instructionsPath": "skills/tools/folio-core/deployment-auth.md",
+          "name": "deployment-auth",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8738f907ae4c3158e97a4719a18ab701250a0dfd8e6d1114dc67a5dc3a33a915",
+            "bytes": 7920,
+            "sha256": "8738f907ae4c3158e97a4719a18ab701250a0dfd8e6d1114dc67a5dc3a33a915"
+          },
+          "title": "Deployment & Auth Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-assembly",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Compose several Tool nodes into one MCP service — naming, collisions, grouping and versioning. Read when a service will expose more than one tool, or when two layers' tools land in the same namespace.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 94,
+          "instructionsPath": "skills/tools/folio-core/mcp-assembly.md",
+          "name": "mcp-assembly",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/adc651bea70f27ea127a1a451765db777c9bc818f306138f306a7d27b9c47219",
+            "bytes": 4382,
+            "sha256": "adc651bea70f27ea127a1a451765db777c9bc818f306138f306a7d27b9c47219"
+          },
+          "title": "MCP assembly — many Tools, one service, one namespace"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-contract",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Verify an MCP service's tools against the Tool nodes and skill declarations they came from — I/O equivalence in both directions. Read before shipping a projected server, and when a tool call fails with an argument the schema said was fine.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 91,
+          "instructionsPath": "skills/tools/folio-core/mcp-contract.md",
+          "name": "mcp-contract",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/acc580c482af3b6c2221e423c75e518512250e84b3e498dfb9669363f839ad3b",
+            "bytes": 4771,
+            "sha256": "acc580c482af3b6c2221e423c75e518512250e84b3e498dfb9669363f839ad3b"
+          },
+          "title": "MCP contract — the projected service must match what it was projected from"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/mcp-projection",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Generate an MCP server from Tool nodes — the mapping from this harness's skill/Tool vocabulary onto the current MCP standard. Read before exposing a CLI tool over MCP, or when asked how an agent stands a service up.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 151,
+          "instructionsPath": "skills/tools/folio-core/mcp-projection.md",
+          "name": "mcp-projection",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c178125b0daef0d073d0ea8069e19b4d72ebbc924503028528f8d203d1ce33e2",
+            "bytes": 8186,
+            "sha256": "c178125b0daef0d073d0ea8069e19b4d72ebbc924503028528f8d203d1ce33e2"
+          },
+          "title": "MCP projection — turning a Tool node into an MCP service"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/skills-and-tools",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "A skill states a capability generically; a Tool node carries the concrete mechanism. Read before writing or editing any skill, and whenever a skill is about to name a vendor, a CLI, a binary or an API endpoint.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 396,
+          "instructionsPath": "skills/tools/folio-core/skills-and-tools.md",
+          "name": "skills-and-tools",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7a7b4568e427350733a71d21b416bd09b9f24f755c3828bcdf82d599800f8763",
+            "bytes": 21153,
+            "sha256": "7a7b4568e427350733a71d21b416bd09b9f24f755c3828bcdf82d599800f8763"
+          },
+          "title": "Skills and Tools — the skill says what, the Tool says how"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/tool-authoring",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "How concrete Tools are authored, structured, packaged, and registered across the separated multi-repository platform: defining Knowledge Graph Tool nodes, implementing TypeScript handlers in the tools repository, registering MCP tools, isolating toolchain dependencies, and validating tool-to-skill alignment.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/folio-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 281,
+          "instructionsPath": "skills/tools/folio-core/tool-authoring.md",
+          "name": "tool-authoring",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0d728043e215de10e537842858f6ab43985a81a001b7dcb6f0219ede58181214",
+            "bytes": 14313,
+            "sha256": "0d728043e215de10e537842858f6ab43985a81a001b7dcb6f0219ede58181214"
+          },
+          "title": "Tool Authoring — from capability to concrete mechanism"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/tools/folio-core",
+      "path": "skills/tools/folio-core/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/tools",
+  "path": "skills/tools/"
+}

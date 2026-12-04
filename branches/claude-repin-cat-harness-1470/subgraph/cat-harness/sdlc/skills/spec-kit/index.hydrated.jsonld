@@ -1,0 +1,84 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/skills/spec-kit/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/spec-kit",
+      "@type": "cat-harness:SkillPackage",
+      "hasManifest": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+      "name": "spec-kit",
+      "path": "sdlc/skills/spec-kit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/change-size",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "The change-size rule: keeps review increments adjudicable by establishing a line-count threshold (~400 effective lines), recording its empirical basis, weighting prose/KG lower than code, and distinguishing size from complexity.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/spec-kit",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 94,
+      "instructionsPath": "sdlc/skills/spec-kit/change-size.md",
+      "name": "change-size",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/773decb56c1b293f3b85387a20fba27782f81d30d79d48562dde1794e2b54a9c",
+        "bytes": 5080,
+        "sha256": "773decb56c1b293f3b85387a20fba27782f81d30d79d48562dde1794e2b54a9c"
+      },
+      "title": "Change Size Rule — Threshold, Basis, and Complexity Weighting"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/spec-kit",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Spec-driven development, adopted whole: define what and why before deciding how, and do not develop before a spec exists. Carries what this platform adopts and — separately, with reasons — what it refuses.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/spec-kit",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 292,
+      "instructionsPath": "sdlc/skills/spec-kit/spec-kit.md",
+      "name": "spec-kit",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d30ca85ac285cd8659cee0e1b17fad55e28a7c56688d6e734e28fef9b25a3ac8",
+        "bytes": 14927,
+        "sha256": "d30ca85ac285cd8659cee0e1b17fad55e28a7c56688d6e734e28fef9b25a3ac8"
+      },
+      "title": "Spec Kit — spec-driven development"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/spec-template",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "The single declared template artefact for platform feature specifications, adopted from github/spec-kit. Mandatory sections and required fields are machine-readable here for automated validation.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/spec-kit",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/sdlc",
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 114,
+      "instructionsPath": "sdlc/skills/spec-kit/spec-template.md",
+      "name": "spec-template",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a0d85d5144b0dc16ab816070fca7641962f138bd60aee8265159995f11188912",
+        "bytes": 3891,
+        "sha256": "a0d85d5144b0dc16ab816070fca7641962f138bd60aee8265159995f11188912"
+      },
+      "title": "Feature Specification: [Feature Name]"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "sdlc/skills/spec-kit",
+  "path": "sdlc/skills/spec-kit/"
+}

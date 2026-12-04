@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/library/catalogue/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dublin-core-renderings",
+      "@type": "bootstrap:Skill",
+      "name": "dublin-core-renderings",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/788adaa6a6432d6b50df94ac4e179183e6b278af219b609eb4b7e3aeffd98c61",
+        "bytes": 7187,
+        "sha256": "788adaa6a6432d6b50df94ac4e179183e6b278af219b609eb4b7e3aeffd98c61"
+      },
+      "title": "Dublin Core renderings"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/library/catalogue",
+  "path": "skills/library/catalogue/"
+}

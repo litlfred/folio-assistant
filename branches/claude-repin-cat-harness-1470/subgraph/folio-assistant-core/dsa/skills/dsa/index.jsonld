@@ -1,0 +1,46 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/dsa/skills/dsa/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-catalogue-status",
+      "@type": "bootstrap:Skill",
+      "name": "dsa-catalogue-status",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e7dd2f08503c233dbf558767089d81cc86024f26ce10b9a979411ff7480dc406",
+        "bytes": 2476,
+        "sha256": "e7dd2f08503c233dbf558767089d81cc86024f26ce10b9a979411ff7480dc406"
+      },
+      "title": "`dsa-catalogue-status` — Set the catalogue status when an agreement changes or ends (P14.5)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-dcat-record",
+      "@type": "bootstrap:Skill",
+      "name": "dsa-dcat-record",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fd1b37947d62b95995ee8e4d9199d766f487e487c3475dc623489847a30d2ac5",
+        "bytes": 3600,
+        "sha256": "fd1b37947d62b95995ee8e4d9199d766f487e487c3475dc623489847a30d2ac5"
+      },
+      "title": "`dsa-dcat-record` — Write the DCAT 3 record and link versions (P2.4–5)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-odrl-source",
+      "@type": "bootstrap:Skill",
+      "name": "dsa-odrl-source",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/50fb50684da443c4a6a47b914a32c8e587355291f63994c215b4903b781274db",
+        "bytes": 3558,
+        "sha256": "50fb50684da443c4a6a47b914a32c8e587355291f63994c215b4903b781274db"
+      },
+      "title": "`dsa-odrl-source` — Make the ODRL Agreement cite the legal text distribution (P2.3)"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "dsa/skills/dsa",
+  "path": "dsa/skills/dsa/"
+}

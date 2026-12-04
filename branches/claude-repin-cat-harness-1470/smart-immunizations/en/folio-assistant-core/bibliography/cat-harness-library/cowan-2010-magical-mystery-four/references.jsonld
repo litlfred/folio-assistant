@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/cowan-2010-magical-mystery-four",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Magical Mystery Four: How is Working Memory Capacity Limited, and Why?",
+      "dcterms:issued": "2010",
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/cowan-2010-magical-mystery-four/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/cowan-2010-magical-mystery-four"
+    }
+  ]
+}

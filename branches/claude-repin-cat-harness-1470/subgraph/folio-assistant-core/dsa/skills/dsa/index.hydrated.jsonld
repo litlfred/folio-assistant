@@ -1,0 +1,73 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/dsa/skills/dsa/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-catalogue-status",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Set the life-cycle status (`adms:status`, W3C DCAT 3 §6.4.30) on a Data Sharing Agreement's DCAT 3 catalogue record when the agreement is amended, renewed, terminated, or expires, while keeping all published versions readable at their immutable URLs (DSA building block B3, process step P14.5 `Task_SetStatus`).",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/dsa",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 56,
+      "instructionsPath": "dsa/skills/dsa/dsa-catalogue-status.md",
+      "name": "dsa-catalogue-status",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e7dd2f08503c233dbf558767089d81cc86024f26ce10b9a979411ff7480dc406",
+        "bytes": 2476,
+        "sha256": "e7dd2f08503c233dbf558767089d81cc86024f26ce10b9a979411ff7480dc406"
+      },
+      "title": "`dsa-catalogue-status` — Set the catalogue status when an agreement changes or ends (P14.5)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-dcat-record",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Write the W3C DCAT 3 `dcat:Resource` and `dcat:Distribution` catalogue record for a Data Sharing Agreement (`dcat:downloadURL`, `spdx:checksum`, `odrl:hasPolicy`) and link versions with `dcat:version` and `dcat:previousVersion` (DSA building block B3, process step P2.4–5 `Task_Catalogue`).",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/dsa",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 67,
+      "instructionsPath": "dsa/skills/dsa/dsa-dcat-record.md",
+      "name": "dsa-dcat-record",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fd1b37947d62b95995ee8e4d9199d766f487e487c3475dc623489847a30d2ac5",
+        "bytes": 3600,
+        "sha256": "fd1b37947d62b95995ee8e4d9199d766f487e487c3475dc623489847a30d2ac5"
+      },
+      "title": "`dsa-dcat-record` — Write the DCAT 3 record and link versions (P2.4–5)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/dsa-odrl-source",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Bind a computable Data Sharing Agreement's W3C ODRL 2.2 `Agreement` to its signed legal text distribution using DCMI Metadata Terms `dcterms:source`, naming the exact `dcat:Distribution` whose `spdx:checksum` is checked (DSA building block B3, process step P2.3 `Task_OdrlCitesText`).",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/dsa",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 93,
+      "instructionsPath": "dsa/skills/dsa/dsa-odrl-source.md",
+      "name": "dsa-odrl-source",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/50fb50684da443c4a6a47b914a32c8e587355291f63994c215b4903b781274db",
+        "bytes": 3558,
+        "sha256": "50fb50684da443c4a6a47b914a32c8e587355291f63994c215b4903b781274db"
+      },
+      "title": "`dsa-odrl-source` — Make the ODRL Agreement cite the legal text distribution (P2.3)"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "dsa/skills/dsa",
+  "path": "dsa/skills/dsa/"
+}

@@ -1,0 +1,269 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/editorial/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+      "@type": "bootstrap:Subgraph",
+      "contentSource": {
+        "declaredIn": "default",
+        "kind": "directory"
+      },
+      "description": "The editorial sub-graph — a NAMED SUB-GRAPH of the harness, OPT-IN like `sdlc`: off in every layer unless that layer lists `cat-harness.editorial` in its own `enableSubgraphs` (owner, 2026-11-10, card Q-SG-1 C, wave 2). It holds the `editorial-audits` skill package: the one-voice, devil's-advocate and integration watchers, voice reviews, readability, block density, chapter complexity, the exposition swarm drain and the production-vs-exploratory discipline. The editor, content graph, content profiles, Markdown authoring and the review skills that always-on skills cite stay in `authoring-core`. Declared FROM WITHIN in `editorial/graph.json`.",
+      "fileCount": 0,
+      "holdsGraph": [
+        "cat-harness:graphTypology/cat-harness"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+      "name": "editorial",
+      "path": "editorial/"
+    }
+  ],
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/editorial/skills/",
+      "@type": "bootstrap:Subgraph",
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/editorial/skills/editorial-audits/",
+          "@type": "bootstrap:Subgraph",
+          "hasMember": [
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "@type": "cat-harness:SkillPackage",
+              "hasManifest": true,
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "name": "editorial-audits",
+              "path": "editorial/skills/editorial-audits"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/block-density",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Audits individual content blocks for single-topic coherence, length, and embedded tables.  Blocks that cover multiple topics or exceed ~2/3 of a page should be split; large tables (>5 rows) must be their own `table` block.  Child blocks from a split may belong in different chapters than the parent.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 124,
+              "instructionsPath": "editorial/skills/editorial-audits/block-density.md",
+              "name": "block-density",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ac14a4f944f7e3657d6b8747fd654b29d8400afab7ecd3edf6e113137409e58f",
+                "bytes": 5017,
+                "sha256": "ac14a4f944f7e3657d6b8747fd654b29d8400afab7ecd3edf6e113137409e58f"
+              },
+              "title": "Block Density — Topic Coherence and Table Extraction Skill"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/chapter-complexity-review",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Analyse a chapter's internal dependency graph to find backward edges (blocks that reference something defined later), compute graph energy, and suggest section/block reorderings that minimise complexity. Uses Graphviz for visualisation and brute-force permutation search for optimal section ordering.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 225,
+              "instructionsPath": "editorial/skills/editorial-audits/chapter-complexity-review.md",
+              "name": "chapter-complexity-review",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/edda7ef5759bb53a2da1b12fef8ecc8293f2bd3bda6fe6a81fea6b34da2f9c90",
+                "bytes": 8880,
+                "sha256": "edda7ef5759bb53a2da1b12fef8ecc8293f2bd3bda6fe6a81fea6b34da2f9c90"
+              },
+              "title": "Chapter Complexity Review"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/devils-advocate-watcher",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Logical devil's-advocate integration watcher — for every content block (.ts/.md) and formal sibling, constructs the strongest adversarial case that it is WRONG: the objection a hostile-but- competent referee would raise (false claim, vacuity, circularity, overclaim, hidden degree-of-freedom, logical non-sequitur, formal↔narrative divergence, citation misuse, definitional ambiguity, empirical fragility, domain implausibility, irreproducible compute). Fans out multiple adversarial-lens agents per block, then an adjudicator scores whether each objection survives rebuttal. Persists per-block <block>.qa.json entries under the `da-*` criteria family (reviewer.kind = \"agent\"). Operationalizes the standing Critical-distance red-team license (AGENTS.md). Inherits all shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from `integration-watcher`.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 470,
+              "instructionsPath": "editorial/skills/editorial-audits/devils-advocate-watcher.md",
+              "name": "devils-advocate-watcher",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/377054e0b09bf2e4c13ca90dcd3474ec7f0c66532af1bff549e30ff8a9570da0",
+                "bytes": 28191,
+                "sha256": "377054e0b09bf2e4c13ca90dcd3474ec7f0c66532af1bff549e30ff8a9570da0"
+              },
+              "title": "/devils-advocate-watcher"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/exposition-swarm-drain",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Drain the paper's narrative blocks through an exposition-quality swarm: a small fleet of grouped-batch agents each audit their batch against the Milnor exposition gate (expo-milnor-clarity, H1–H8) plus the deterministic narrative defect checks (proof-sketch-vs-kind, proof-no-lean-mention-in-prose, proof-cross-block-duplication), then RESOLVE the flagged blocks with conservative, math-preserving edits. Each swarm agent owns its own branch (commits, pushes, opens a PR); the foreground session runs auto prepare-merge on each swarm branch and repeats batch-by-batch until the paper is completely drained. Sister to `/integration-backlog` (that drains watcher findings; this drains exposition quality).",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 217,
+              "instructionsPath": "editorial/skills/editorial-audits/exposition-swarm-drain.md",
+              "name": "exposition-swarm-drain",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/24a88d5cb9deb6492f5661f6d0ad21bfd67c6fd3b12b1648bd95193ddad1a690",
+                "bytes": 10809,
+                "sha256": "24a88d5cb9deb6492f5661f6d0ad21bfd67c6fd3b12b1648bd95193ddad1a690"
+              },
+              "title": "/exposition-swarm-drain — Milnor-exposition audit→resolve drain"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/integration-audit",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Sidecar-invalidation utility for the integration-watcher pipeline. Adds mechanical QA fields (script-reviewer entries) to per-block `.qa.json` sidecars and marks the existing entries stale so the next `qa-sweep` re-evaluates them. Use when a checker bug is fixed in a QA checker module (downstream \"fresh\" entries are now incorrect) or when a registry update adds a criterion the block hasn't been audited under.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 151,
+              "instructionsPath": "editorial/skills/editorial-audits/integration-audit.md",
+              "name": "integration-audit",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/58bfe661fc710fa75305e61e6fae22abdb7a989f7c79c01f63548d3012cbaae9",
+                "bytes": 6419,
+                "sha256": "58bfe661fc710fa75305e61e6fae22abdb7a989f7c79c01f63548d3012cbaae9"
+              },
+              "title": "/integration-audit — invalidate + re-audit the sidecar pipeline"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-audit",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 356,
+              "instructionsPath": "editorial/skills/editorial-audits/one-voice-audit.md",
+              "name": "one-voice-audit",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4629ae69996421454cdedb0f73dc82fcf03593ecf570b4b5be82eb7f732389d8",
+                "bytes": 20268,
+                "sha256": "4629ae69996421454cdedb0f73dc82fcf03593ecf570b4b5be82eb7f732389d8"
+              },
+              "title": "One-Voice Audit"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-integration-watcher",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "One-voice integration watcher — watches origin/main + open active PRs + newly-opened PRs for content-block changes (`.md`, `.ts`, proof files), runs the per-block QA suite covering scholarly voice, AI-slop detection, section/chapter fit, canonical-vs-deprecated notation usage, and domain-boundary placement. Persists every finding to a sibling `<block>.qa.json` audit report (multi-reviewer, per-field SHA staleness). The watcher NEVER stops — when no events arrive it falls back to idle-sweep of the staleness backlog, rebuilding the audit knowledge base that feeds future content reviews. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, sibling-PR comment protocol) from `integration-watcher`.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 286,
+              "instructionsPath": "editorial/skills/editorial-audits/one-voice-integration-watcher.md",
+              "name": "one-voice-integration-watcher",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7f2ead0b8a8673c3443294b8cad13eae47bd8bd8a6cd5f01eeaa1ca855eaf589",
+                "bytes": 16076,
+                "sha256": "7f2ead0b8a8673c3443294b8cad13eae47bd8bd8a6cd5f01eeaa1ca855eaf589"
+              },
+              "title": "/one-voice-integration-watcher"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/production-vs-exploratory-discipline",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Distinguish PRODUCTION (derived-only, no fits) from EXPLORATORY (empirical-fit probes OK as shape-hints) from NUMEROLOGY (post-hoc fits to known constants). The bright-line guide for which output goes where, the derivation-menu check, and the escalation path for off-menu coefficients, so empirical fits are not promoted into production scripts, \"closed\" status, dashboards or named constants.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 264,
+              "instructionsPath": "editorial/skills/editorial-audits/production-vs-exploratory-discipline.md",
+              "name": "production-vs-exploratory-discipline",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c646476975f08d24aa85ca900f5aeb478f83f7b3dc0473a1bcc619fb079c5457",
+                "bytes": 12326,
+                "sha256": "c646476975f08d24aa85ca900f5aeb478f83f7b3dc0473a1bcc619fb079c5457"
+              },
+              "title": "Production vs exploratory vs numerology — the bright-line guide"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/readability-editing",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 120,
+              "instructionsPath": "editorial/skills/editorial-audits/readability-editing.md",
+              "name": "readability-editing",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e0dd27a165ebab8f21378d555c72f72ab1851761a3e4d9e11dd576cd5d66fa8b",
+                "bytes": 5060,
+                "sha256": "e0dd27a165ebab8f21378d555c72f72ab1851761a3e4d9e11dd576cd5d66fa8b"
+              },
+              "title": "Readability Editing Skill"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-authoring-guidance",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "Load the active voices' rules BEFORE writing, so a block is drafted in the register it will be reviewed against. The authoring half of the voice overlay; `voice-overlay-review` is the half that runs after.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/editorial-audits",
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/editorial",
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 78,
+              "instructionsPath": "editorial/skills/editorial-audits/voice-authoring-guidance.md",
+              "name": "voice-authoring-guidance",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a1c42ef4cbf93125299944ee59d9492d5b0dc13d26794d2ea5598eeee94b6c37",
+                "bytes": 3308,
+                "sha256": "a1c42ef4cbf93125299944ee59d9492d5b0dc13d26794d2ea5598eeee94b6c37"
+              },
+              "title": "Voice authoring guidance"
+            }
+          ],
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "editorial/skills/editorial-audits",
+          "path": "editorial/skills/editorial-audits/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "editorial/skills",
+      "path": "editorial/skills/"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/cat-harness"
+  ],
+  "name": "editorial",
+  "path": "editorial/"
+}

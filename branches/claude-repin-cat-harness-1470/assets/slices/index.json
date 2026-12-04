@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-slice-index/v1",
+  "slices": [
+    {
+      "slice": "beans",
+      "manifest": "beans.sqlite3.json",
+      "title": "Beans — the work plan",
+      "bytes": 696320,
+      "rows": {
+        "beans": 171,
+        "bean_block": 1,
+        "blocking": 1,
+        "blocked_by": 1,
+        "bean_tags": 224
+      }
+    },
+    {
+      "slice": "kg",
+      "manifest": "kg.sqlite3.json",
+      "title": "The whole knowledge graph",
+      "bytes": 6852608,
+      "rows": {
+        "nodes": 7072,
+        "edges": 23698,
+        "dangling": 5
+      }
+    },
+    {
+      "slice": "library",
+      "manifest": "library.sqlite3.json",
+      "title": "Library — every ingested source, block by block",
+      "bytes": 13758464,
+      "rows": {
+        "entries": 416,
+        "blocks": 15795,
+        "entry_ref": 219
+      }
+    },
+    {
+      "slice": "todos",
+      "manifest": "todos.sqlite3.json",
+      "title": "Todos — items for a person",
+      "bytes": 65536,
+      "rows": {
+        "todos": 3,
+        "todo_relation": 12
+      }
+    }
+  ]
+}

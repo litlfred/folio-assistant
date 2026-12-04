@@ -1,0 +1,1732 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/authoring-math/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/claim-status-discipline",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. Covers the corpus-search checklist that must come back empty before \"open\", the (a)/(b) scope split a \"refuted\" needs, why a defined residual is not a derived decomposition, why a conditional lemma never establishes its premise, and checking a claim's arity, not only its topic.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 187,
+          "instructionsPath": "skills/content/authoring-math/claim-status-discipline.md",
+          "name": "claim-status-discipline",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/eb34b3dc3b0af5122d14cde8a6a860d85907e10069d2d7c8fb1c21a61c90697d",
+            "bytes": 9841,
+            "sha256": "eb34b3dc3b0af5122d14cde8a6a860d85907e10069d2d7c8fb1c21a61c90697d"
+          },
+          "title": "Claim-status discipline: open, refuted, decomposed, established"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/conjecture-propagation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds; primary versus dependent conjectures derived from instance binders; carriers must assert content; and every remark needs formal backing.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 138,
+          "instructionsPath": "skills/content/authoring-math/conjecture-propagation.md",
+          "name": "conjecture-propagation",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/034bd3369286fdde11635ba68eb70ec09244a55f95489a1b6b3755cc87706f28",
+            "bytes": 6170,
+            "sha256": "034bd3369286fdde11635ba68eb70ec09244a55f95489a1b6b3755cc87706f28"
+          },
+          "title": "Conjecture propagation and formal backing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/critical-distance",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in chat without first running the corpus checklist. Also: independent parallel attacks on an open problem are a feature, not waste.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 57,
+          "instructionsPath": "skills/content/authoring-math/critical-distance.md",
+          "name": "critical-distance",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9459b50e81672109e1a05849e8bc04e3e71bcf6eaf7744e2bbf3d1832cf3f9ab",
+            "bytes": 2736,
+            "sha256": "9459b50e81672109e1a05849e8bc04e3e71bcf6eaf7744e2bbf3d1832cf3f9ab"
+          },
+          "title": "Critical distance and independent attack"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/exact-arithmetic",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Compute that feeds a mathematical claim carries exact or arbitrary-precision values end to end: never float64 arithmetic or float aggregation, a float64 input poisons the result, a float agreement is never \"exact\", probes are not exempt, and a red precision gate is fixed at the producer and never by widening a baseline.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 58,
+          "instructionsPath": "skills/content/authoring-math/exact-arithmetic.md",
+          "name": "exact-arithmetic",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/091b187b7b390d04689427fbaf6ba5b82b63070a3fa5017b116d60b9b7de6771",
+            "bytes": 2832,
+            "sha256": "091b187b7b390d04689427fbaf6ba5b82b63070a3fa5017b116d60b9b7de6771"
+          },
+          "title": "Exact and arbitrary-precision arithmetic in compute"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/fitting-discipline",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration, the kinds of fitting agents miss, why a less accurate derived route outranks a more accurate fitted one, what to do instead, and writing ≈ for derived values.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 114,
+          "instructionsPath": "skills/content/authoring-math/fitting-discipline.md",
+          "name": "fitting-discipline",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d96d0592b4baa8a1d0c480a24f74cf9f9b2837414ce116f760df38b205313010",
+            "bytes": 5220,
+            "sha256": "d96d0592b4baa8a1d0c480a24f74cf9f9b2837414ce116f760df38b205313010"
+          },
+          "title": "Fitting discipline for a model compared with measurement"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formal-accuracy",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The accuracy checks a content type with a formal-proof layer adds to the harness's scientific-accuracy review: the consequence-versus-axiom audit, formal cross-references, and validation across the .ts / .md / formal triple.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 62,
+          "instructionsPath": "skills/content/authoring-math/formal-accuracy.md",
+          "name": "formal-accuracy",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4037452a6872eed9b8ec4a4cbcc3e8772810cbb2c294188b050dd635762a41b7",
+            "bytes": 2761,
+            "sha256": "4037452a6872eed9b8ec4a4cbcc3e8772810cbb2c294188b050dd635762a41b7"
+          },
+          "title": "Formal accuracy"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formal-layer-editing",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The formal-layer half of the harness's editor: the heavy-proof discipline, the routing rows for formal requests, the proof-block workflow and the pre-merge formal audits, for a paper folio with a Lean layer.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 85,
+          "instructionsPath": "skills/content/authoring-math/formal-layer-editing.md",
+          "name": "formal-layer-editing",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/46e31244568a4162d84ff4647e52274fc9c917444a643e5e1d55996e2bbe0541",
+            "bytes": 3888,
+            "sha256": "46e31244568a4162d84ff4647e52274fc9c917444a643e5e1d55996e2bbe0541"
+          },
+          "title": "Formal-layer editing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formalize-first",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. Covers the four-step probe discipline, the caveat for cheap decisive probes, and why scaffolding alone unlocks nothing downstream.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 71,
+          "instructionsPath": "skills/content/authoring-math/formalize-first.md",
+          "name": "formalize-first",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1de32d42b32a28ded317e24c6e210ac1e8882178fc85e8991f9a3fd0f8de0527",
+            "bytes": 3210,
+            "sha256": "1de32d42b32a28ded317e24c6e210ac1e8882178fc85e8991f9a3fd0f8de0527"
+          },
+          "title": "Formalize first, then narrow the search"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-authoring",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/latex-authoring/input.schema.json",
+          "instructionLines": 66,
+          "instructionsPath": "skills/content/authoring-math/latex-authoring.md",
+          "name": "latex-authoring",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/latex-authoring/output.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/10b5c9f0fd5306133b62f282caafeb84081dd5a437b1716e225da3c742047018",
+            "bytes": 2873,
+            "sha256": "10b5c9f0fd5306133b62f282caafeb84081dd5a437b1716e225da3c742047018"
+          },
+          "title": "latex-authoring"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-discipline",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological statements, no audit-dodging, derive-then-check, and filing the gap as a work item when you cannot close it. Also covers the generic-R versus ℝ base-ring rule, universe pinning, the tactic order and preferring Lean MCP tools over shell builds.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 179,
+          "instructionsPath": "skills/content/authoring-math/lean-discipline.md",
+          "name": "lean-discipline",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0e3934c4d2fe3f4671d6b5acf18ea8752cde55855d0b6e5fc9573a37dfb9ea99",
+            "bytes": 8526,
+            "sha256": "0e3934c4d2fe3f4671d6b5acf18ea8752cde55855d0b6e5fc9573a37dfb9ea99"
+          },
+          "title": "Lean discipline"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-formalization",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/lean-formalization/input.schema.json",
+          "instructionLines": 93,
+          "instructionsPath": "skills/content/authoring-math/lean-formalization.md",
+          "name": "lean-formalization",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/lean-formalization/output.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/aee661d01f779c29adf6ef19ff54a36bc562f6b8b51903b58d05b2bda59565c0",
+            "bytes": 4804,
+            "sha256": "aee661d01f779c29adf6ef19ff54a36bc562f6b8b51903b58d05b2bda59565c0"
+          },
+          "title": "lean-formalization"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-toolchain-contract",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The contract the `lean-toolchain` role is held to: what a Lean toolchain must answer when a paper folio's formal half is built, and what it must not be asked. A mechanical role's skill is a contract to test against, not instructions to read.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 50,
+          "instructionsPath": "skills/content/authoring-math/lean-toolchain-contract.md",
+          "name": "lean-toolchain-contract",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56bdf549936f0b62b42f041e50f08a96b5d1341982569cfb097b766e9d51a30a",
+            "bytes": 2467,
+            "sha256": "56bdf549936f0b62b42f041e50f08a96b5d1341982569cfb097b766e9d51a30a"
+          },
+          "title": "Lean toolchain — the role's contract"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lp-sdp-duals",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Every LP or SDP a folio's compute solves records the dual as well as the primal in its witness: shadow prices, the active set, both objectives and the duality gap. Solving only the primal throws away which constraints bind, which is often the structural answer.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 49,
+          "instructionsPath": "skills/content/authoring-math/lp-sdp-duals.md",
+          "name": "lp-sdp-duals",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f5fc722a1cb17d72f71b2f0280a40e1c595cae42a8b017cd686eb63d96ff138e",
+            "bytes": 2034,
+            "sha256": "f5fc722a1cb17d72f71b2f0280a40e1c595cae42a8b017cd686eb63d96ff138e"
+          },
+          "title": "LP and SDP duals are first-class output"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/math-md-authoring",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The math half of the harness's md-authoring: display and inline math, KaTeX limits, math in titles and table cells, and what the LaTeX pipeline does with tables, for a paper folio's .md blocks.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 131,
+          "instructionsPath": "skills/content/authoring-math/math-md-authoring.md",
+          "name": "math-md-authoring",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a087e4f74b10003869f2405d17af02a68c6f5537b63fc65b51585a5eb23d7554",
+            "bytes": 3780,
+            "sha256": "a087e4f74b10003869f2405d17af02a68c6f5537b63fc65b51585a5eb23d7554"
+          },
+          "title": "Math markdown authoring"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/math-readability-editing",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The math half of the harness's readability-editing: math-specific style checks, the blueprint and formal-proof index cross-checks, and the mandatory TeX snippet validation after editing a paper folio's blocks.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 135,
+          "instructionsPath": "skills/content/authoring-math/math-readability-editing.md",
+          "name": "math-readability-editing",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ecbfd0526e81f715c79f0cbb4923e776556ab1bf132d05825f0832c1479b3f6d",
+            "bytes": 7552,
+            "sha256": "ecbfd0526e81f715c79f0cbb4923e776556ab1bf132d05825f0832c1479b3f6d"
+          },
+          "title": "Math readability editing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/mathematical-illustration",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative parameter values that are labelled as such, and design rules after Tufte, taken from open-access sources.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 353,
+          "instructionsPath": "skills/content/authoring-math/mathematical-illustration.md",
+          "name": "mathematical-illustration",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1fbddb19e255d15da50c4153549818f415862715b6fa2f445cbaf8ebe9faea75",
+            "bytes": 22777,
+            "sha256": "1fbddb19e255d15da50c4153549818f415862715b6fa2f445cbaf8ebe9faea75"
+          },
+          "title": "Mathematical illustration"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/milnor-exposition-standard",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's \"Link Groups\" (1954). The author-facing half of the `expo-milnor-clarity` strict gate; three of its findings contradict the general house voice and say so.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 117,
+          "instructionsPath": "skills/content/authoring-math/milnor-exposition-standard.md",
+          "name": "milnor-exposition-standard",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c24e72c8db9dc9a948e76447e2122a3eb0e62a495dadb3ca298393ec6b05947e",
+            "bytes": 7714,
+            "sha256": "c24e72c8db9dc9a948e76447e2122a3eb0e62a495dadb3ca298393ec6b05947e"
+          },
+          "title": "The Milnor exposition standard"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-chapter-complexity",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The paper-folio half of the harness's chapter-complexity-review and block-density skills: the mathematical block-kind classifier for logical vs. storytelling backward edges, cross-paper uses[] filtering, and table-extraction and density rules for formal statement blocks.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 76,
+          "instructionsPath": "skills/content/authoring-math/paper-chapter-complexity.md",
+          "name": "paper-chapter-complexity",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1befa1b65d16f349d40b1b5d673fcb34b98593f700299bbe4f41ebae1ee643b5",
+            "bytes": 3840,
+            "sha256": "1befa1b65d16f349d40b1b5d673fcb34b98593f700299bbe4f41ebae1ee643b5"
+          },
+          "title": "Paper chapter complexity and block density"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-voice-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The paper-folio half of the harness's one-voice-audit, one-voice-integration-watcher, and one-voice-style-guide: scholarly voice across proof bodies, pdflatex Unicode crash remediation, mathematical hedging patterns, conditional-theorem banners, and paper watcher triggers.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 91,
+          "instructionsPath": "skills/content/authoring-math/paper-voice-audit.md",
+          "name": "paper-voice-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/da1065bb07b8db7d4be7139263282a8944d9515d7e29fae7608a5f99e9de0293",
+            "bytes": 5808,
+            "sha256": "da1065bb07b8db7d4be7139263282a8944d9515d7e29fae7608a5f99e9de0293"
+          },
+          "title": "Paper voice audit and watcher rules"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-verification",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/proof-verification/input.schema.json",
+          "instructionLines": 65,
+          "instructionsPath": "skills/content/authoring-math/proof-verification.md",
+          "name": "proof-verification",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/schema/skills/proof-verification/output.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3423d0c5fbc58310ac4a3d603cfb152e507eac3066ed425279af3a2e8e970c64",
+            "bytes": 3014,
+            "sha256": "3423d0c5fbc58310ac4a3d603cfb152e507eac3066ed425279af3a2e8e970c64"
+          },
+          "title": "proof-verification"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/authoring-math/assets/",
+          "@type": "bootstrap:Subgraph",
+          "hasSubgraph": [
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/authoring-math/assets/tufte-css/",
+              "@type": "bootstrap:Subgraph",
+              "holdsGraph": [
+                "bootstrap:graphTypology/skills"
+              ],
+              "name": "skills/content/authoring-math/assets/tufte-css",
+              "path": "skills/content/authoring-math/assets/tufte-css/"
+            }
+          ],
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/authoring-math/assets",
+          "path": "skills/content/authoring-math/assets/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/authoring-math",
+      "path": "skills/content/authoring-math/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/build-docs",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Builds the Lean HTML documentation (doc-gen4) locally in the workspace, for any paper folio's Lean package.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 74,
+          "instructionsPath": "skills/content/folio-paper-adapter/build-docs.md",
+          "name": "build-docs",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7b7403027b162653e94cbde2d144f50b55d38486d9859efef128de6411249ccd",
+            "bytes": 2254,
+            "sha256": "7b7403027b162653e94cbde2d144f50b55d38486d9859efef128de6411249ccd"
+          },
+          "title": "/build-docs"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/build-pdf",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Builds a paper folio's PDF locally in the workspace — the monolithic PDF plus split per-chapter PDFs.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 77,
+          "instructionsPath": "skills/content/folio-paper-adapter/build-pdf.md",
+          "name": "build-pdf",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/549cb93bc8d1c9e45049813b377d2158d18bd4cdd9f9e6a565a1260cdd7fd30e",
+            "bytes": 2439,
+            "sha256": "549cb93bc8d1c9e45049813b377d2158d18bd4cdd9f9e6a565a1260cdd7fd30e"
+          },
+          "title": "/build-pdf"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/category-theory",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Category Theory formalization skill — handles diagram chasing, universal properties, functorial translation, and whiskering in Lean 4.  Integrates with Mathlib's typeclass-centric category theory and provides tactic strategies for commutativity proofs.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 413,
+          "instructionsPath": "skills/content/folio-paper-adapter/category-theory.md",
+          "name": "category-theory",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6d7b6ec24252e30bb505a5f72819b69fed183a4871d39cbce57fcd530a01c648",
+            "bytes": 16103,
+            "sha256": "6d7b6ec24252e30bb505a5f72819b69fed183a4871d39cbce57fcd530a01c648"
+          },
+          "title": "Category Theory Formalization"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/chapter-analysis",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Thorough analysis and Lean 4 formalization of a single manuscript chapter. Extracts all narrative definitions/propositions (excluding remarks), identifies missing glossary terms, writes comprehensive Lean stubs using mathlib, and proves limiting-case and structural theorems where possible.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 192,
+          "instructionsPath": "skills/content/folio-paper-adapter/chapter-analysis.md",
+          "name": "chapter-analysis",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0be923d8558757211239818488c9688c012f4cde6929787a6f9a97c1110535c9",
+            "bytes": 8325,
+            "sha256": "0be923d8558757211239818488c9688c012f4cde6929787a6f9a97c1110535c9"
+          },
+          "title": "Chapter Analysis & Formalization"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/cited-result-escalation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "When a paper folio cites a specific result from a library source, take that result further than ingestion did: resolve it to its claim node, state it in Lean as a named hypothesis linked to the node, then prove it, following the external results it builds on to their own nodes. Covers the ladder of rungs, the Lean link convention, how an ingested paper's external dependency points at the external node, and what an ingest agent does when its request names a cited result. Tool `cited-result-audit` reports the rung of every citation.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 244,
+          "instructionsPath": "skills/content/folio-paper-adapter/cited-result-escalation.md",
+          "name": "cited-result-escalation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/135fa07cbdf9a4914a75e87080a127eb240669adc135fb6eefdd15dea852993e",
+            "bytes": 12648,
+            "sha256": "135fa07cbdf9a4914a75e87080a127eb240669adc135fb6eefdd15dea852993e"
+          },
+          "title": "Escalate a cited result: claim node, Lean statement, proof"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit compute scripts for a catalogue of correctness and performance antipatterns. Distinguishes CORRECTNESS antipatterns from PERFORMANCE antipatterns. Produces a ranked workplan citing concrete files+lines.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 204,
+          "instructionsPath": "skills/content/folio-paper-adapter/compute-audit.md",
+          "name": "compute-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9b9424dfe006dede032788103f2acec00264ff72e7a1bd48112dab5e89873477",
+            "bytes": 10387,
+            "sha256": "9b9424dfe006dede032788103f2acec00264ff72e7a1bd48112dab5e89873477"
+          },
+          "title": "Compute Audit Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-author",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Pre-work briefing + durable patterns for anyone writing or modifying compute scripts (or the native crates they call). Read this BEFORE you write or change compute code — it covers precision discipline, the native↔script boundary cost, exact-arithmetic choices (big-integer vs big-rational vs arbitrary-precision float), algebraic-preflight requirements before optimization shortcuts, and witness-emission discipline. Sibling to `compute-audit` (post-hoc); this skill is pre-work.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 326,
+          "instructionsPath": "skills/content/folio-paper-adapter/compute-author.md",
+          "name": "compute-author",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b37d4d9ed8daafe828667547590d3216f4be2788fc3fa4f8ba9f3316c7846ef5",
+            "bytes": 17653,
+            "sha256": "b37d4d9ed8daafe828667547590d3216f4be2788fc3fa4f8ba9f3316c7846ef5"
+          },
+          "title": "Compute-author skill — read before writing compute code"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-integration-watcher",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Cross-layer wiring auditor — watches for newly-landed formal/analytic improvements (proofs, propositions, lemmas, axiom→theorem upgrades, witness data) on the default branch AND on open PRs, and checks whether each one has been wired into the production compute chain. Complements `compute-audit` (which scans for performance/correctness antipatterns inside scripts). Runs in two modes: REACTIVE (watch new commits / PR events) and IDLE-SWEEP (walk all existing content blocks and audit wiring).",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 254,
+          "instructionsPath": "skills/content/folio-paper-adapter/compute-integration-watcher.md",
+          "name": "compute-integration-watcher",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ddbcc8bd2ecca7518af1cd135feace50f4535b6f7547e9c4e77fcdb49960fb5d",
+            "bytes": 13202,
+            "sha256": "ddbcc8bd2ecca7518af1cd135feace50f4535b6f7547e9c4e77fcdb49960fb5d"
+          },
+          "title": "Compute Integration Watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/content-block-review",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Reviews existing content blocks for adherence to all requirements — structural integrity, Lean proof rules, cross-reference consistency, status accuracy, and naming conventions. Flags violations with actionable diagnostics.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 174,
+          "instructionsPath": "skills/content/folio-paper-adapter/content-block-review.md",
+          "name": "content-block-review",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f0e25d6b8d2bee59cee6d006cc81e888ab3ab6324b2fcf609afecfa1a395acb0",
+            "bytes": 8636,
+            "sha256": "f0e25d6b8d2bee59cee6d006cc81e888ab3ab6324b2fcf609afecfa1a395acb0"
+          },
+          "title": "Content Block Review"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/content-validation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 296,
+          "instructionsPath": "skills/content/folio-paper-adapter/content-validation.md",
+          "name": "content-validation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f1de853f4555094ded0c09ac594305b966b544ffff6c9460d6571a225882cee6",
+            "bytes": 13138,
+            "sha256": "f1de853f4555094ded0c09ac594305b966b544ffff6c9460d6571a225882cee6"
+          },
+          "title": "Content Validation Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/critical-path-analysis",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Analyse the critical path of the paper's argument chain, audit statement and proof contexts (e.g. general vs specialised assumptions), identify blocks that need rewriting, and propose cleanups.  Also covers \"statement and proof context review\" — classifying each result by whether its statement, proof, or both require specialisation assumptions.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 162,
+          "instructionsPath": "skills/content/folio-paper-adapter/critical-path-analysis.md",
+          "name": "critical-path-analysis",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7939176201f95833bed03f19ebcf3224152c91927d234ac453fddf7da4c9ca5b",
+            "bytes": 6753,
+            "sha256": "7939176201f95833bed03f19ebcf3224152c91927d234ac453fddf7da4c9ca5b"
+          },
+          "title": "Critical Path Analysis & Context Review"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/definition-clarity-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Definition / statement clarity + concision audit. A content block can validate (schema-clean, refs resolve, formal-proof sibling present) and still read badly: the defined term is never emphasised, the definition is buried under paragraphs of motivation, or one `definition` block silently bundles three or four distinct definienda. Use when asked to \"bold defined terms\", \"tighten definitions\", \"no rambling definitions\", \"one definition per block\", \"tight theorem/proposition/lemma statements\", or to set up / run a clarity audit. Also runs the inverse audit — a non-`definition` block that secretly carries a definition (`clarity-defn-misplaced`) — plus a statement-purity check (`clarity-stmt-pure`: a theorem/prop/lemma/conjecture carries only its claim; embedded remark / interpretation moves to a follow-on `remark`) and a register check (`clarity-grad-style`: graduate-level formal-math prose — no contractions, second-person, hype, colloquialism, or emoji). Emits per-block QA sidecar params under the `clarity-*` criteria via `content/pipeline/definition-clarity-audit.ts`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 217,
+          "instructionsPath": "skills/content/folio-paper-adapter/definition-clarity-audit.md",
+          "name": "definition-clarity-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e43c0863efaa44dc416cd92885e9b8aa03aa850942b89103229247ad9ff1e31d",
+            "bytes": 17407,
+            "sha256": "e43c0863efaa44dc416cd92885e9b8aa03aa850942b89103229247ad9ff1e31d"
+          },
+          "title": "definition-clarity-audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/detangler-integration-watcher",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Structural-QA integration watcher — watches the default branch + open active PRs + newly-opened PRs for organisational changes (paper / chapter manifest edits, new blocks, edited `uses[]` / `kind` / `label` / `interprets` / `defines` / `tags`, block renames) and runs the editor's detanglement skill suite (`content-graph`, `chapter-complexity-review`, `block-density`, `critical-path-analysis`) on every detected change. Queues findings, auto-discharges mechanical fixes (table extraction), routes block reorderings through narrative review before applying them, and escalates section splits / merges / cross-chapter moves / new sections to the author. Inherits shared mechanics from `integration-watcher`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 340,
+          "instructionsPath": "skills/content/folio-paper-adapter/detangler-integration-watcher.md",
+          "name": "detangler-integration-watcher",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ff6a401521138e701b25e2eece655a6c117adac12719f51f0ba77276b5238679",
+            "bytes": 19767,
+            "sha256": "ff6a401521138e701b25e2eece655a6c117adac12719f51f0ba77276b5238679"
+          },
+          "title": "/detangler-integration-watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/devils-advocate-paper",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "What the harness's devils-advocate-watcher means for a paper folio: its claim-bearing kinds and formal tree, the Lean vacuity shapes the Formalist lens looks for, and the paper watchers the adversary sits beside.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 62,
+          "instructionsPath": "skills/content/folio-paper-adapter/devils-advocate-paper.md",
+          "name": "devils-advocate-paper",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7578ff5889a2e5ea892762d78aca6807ffd8eed27d42b5fa85e596a49ba94332",
+            "bytes": 2856,
+            "sha256": "7578ff5889a2e5ea892762d78aca6807ffd8eed27d42b5fa85e596a49ba94332"
+          },
+          "title": "Devil's advocate on a paper folio"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/ffi-roundtrip-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit compute scripts for script ↔ native ping-pong patterns — loops that cross the FFI / subprocess boundary per iteration, instead of one boundary crossing for the whole pipeline. Each occurrence forfeits a meaningful fraction of wall time to marshalling + script-side combine overhead. Performance-only — no correctness change.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 178,
+          "instructionsPath": "skills/content/folio-paper-adapter/ffi-roundtrip-audit.md",
+          "name": "ffi-roundtrip-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1c9aea834ba7e99d6e859fb03c0425e6c376f60bd117d265a90809f6cd07f462",
+            "bytes": 7287,
+            "sha256": "1c9aea834ba7e99d6e859fb03c0425e6c376f60bd117d265a90809f6cd07f462"
+          },
+          "title": "FFI roundtrip audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formalizer",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Lean 4 Formalizer — translates the logical skeleton of narrative mathematical proofs into Lean 4 tactic blocks.  Uses the Ontologist's glossary to resolve types, maps narrative proof phrases to Lean tactics, and generates sorry-bridged partial proofs that compile.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 226,
+          "instructionsPath": "skills/content/folio-paper-adapter/formalizer.md",
+          "name": "formalizer",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ad355a5e29017970dc5eb5254e47b0375a97cc61f1a67f8f7ec737d4d240f1c0",
+            "bytes": 10594,
+            "sha256": "ad355a5e29017970dc5eb5254e47b0375a97cc61f1a67f8f7ec737d4d240f1c0"
+          },
+          "title": "Lean 4 Formalizer (Narrative to Proof)"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/groebner-basis",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Compute Gröbner bases and normal forms for (possibly non-commutative) algebraic structures using a CAS (e.g. Singular letterplace) or an instrumented project routine. Reduce words to normal form with step-by-step logging, extract invariants, and emit witness JSON.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 81,
+          "instructionsPath": "skills/content/folio-paper-adapter/groebner-basis.md",
+          "name": "groebner-basis",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/da38b498adebc3a9310e0228a2b070e31107b69eb6eda928f2bc0fc8b06c8501",
+            "bytes": 3382,
+            "sha256": "da38b498adebc3a9310e0228a2b070e31107b69eb6eda928f2bc0fc8b06c8501"
+          },
+          "title": "Gröbner Basis Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-build-cache",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "LaTeX build performance. What works is the iterative loop: a static preflight with no TeX, Tool `tex-install` for an engine, Tool `paper-feature-build` for quick changed-chapter builds with latexdiff, then the full build. Both standard preamble/diagram caching mechanisms failed on this toolchain, so there is no cache; read the negative results before attempting one.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 159,
+          "instructionsPath": "skills/content/folio-paper-adapter/latex-build-cache.md",
+          "name": "latex-build-cache",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3d6020243e459fbfa876cbab5e3a3915fa23aaab438ecb2b8b122e4aa7336e13",
+            "bytes": 9187,
+            "sha256": "3d6020243e459fbfa876cbab5e3a3915fa23aaab438ecb2b8b122e4aa7336e13"
+          },
+          "title": "LaTeX build performance — findings + what's safe"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-compilation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Compile LaTeX source documents into PDF using latexmk and pdflatex, with safe shell-escape isolation across trusted and untrusted environments.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 60,
+          "instructionsPath": "skills/content/folio-paper-adapter/latex-compilation.md",
+          "name": "latex-compilation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f5e13f2c64522152ab68de5dd43645b84fe5b71b9f8dc6c556056bccafb329b7",
+            "bytes": 2201,
+            "sha256": "f5e13f2c64522152ab68de5dd43645b84fe5b71b9f8dc6c556056bccafb329b7"
+          },
+          "title": "LaTeX Compilation Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-validation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 163,
+          "instructionsPath": "skills/content/folio-paper-adapter/latex-validation.md",
+          "name": "latex-validation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bfbaff7d113c42eb7f735b2e1a0a01218fa711cce42b5ce921e69e62d47d508c",
+            "bytes": 8166,
+            "sha256": "bfbaff7d113c42eb7f735b2e1a0a01218fa711cce42b5ce921e69e62d47d508c"
+          },
+          "title": "LaTeX Validation Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-build-fix",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Iteratively fix Lean build errors and linter warnings until the build passes cleanly. Uses MCP diagnostics when available, falls back to parsing lake build output.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 353,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-build-fix.md",
+          "name": "lean-build-fix",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d965b8f7b7c8aae94664c0c2b4093d4421805f9e73379d44764bb48baaaef5ce",
+            "bytes": 13128,
+            "sha256": "d965b8f7b7c8aae94664c0c2b4093d4421805f9e73379d44764bb48baaaef5ce"
+          },
+          "title": "Lean Build Fix Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-cache-restore",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The Lean build loop — restore a warm cache before working, and contribute your build back when done. One command each. A restore is ~2 minutes; a cold Mathlib build is 30-60.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 170,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-cache-restore.md",
+          "name": "lean-cache-restore",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3b9db4d1020e9cad1dd3da2605eb016187a1567e8fa865fb6e7bb9a6510268ac",
+            "bytes": 7516,
+            "sha256": "3b9db4d1020e9cad1dd3da2605eb016187a1567e8fa865fb6e7bb9a6510268ac"
+          },
+          "title": "Lean cache: the authoring loop"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-completeness-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit Lean formalization completeness across all papers: verify Lake project setup, check import coverage, identify missing .lean files for content blocks that require them, report formalization gaps, and detect stale witnesses.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 338,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-completeness-audit.md",
+          "name": "lean-completeness-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/659b63a0e3dd9b66e2077efd817a11c1c0cfffeea60a4908fcd0646e418e88fa",
+            "bytes": 11412,
+            "sha256": "659b63a0e3dd9b66e2077efd817a11c1c0cfffeea60a4908fcd0646e418e88fa"
+          },
+          "title": "Lean Completeness Audit Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-content-test",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The paper-folio half of the harness's content-test: run Lean proof verification and LaTeX compilation, dispatch the repo's Lean CI, and check how much of the corpus a Lake build reaches before reading its numbers.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 53,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-content-test.md",
+          "name": "lean-content-test",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/42af487b99d5ade2f506aebdeb8a135b3bc5ebc41d669d2d3acb7292bf57ff48",
+            "bytes": 2147,
+            "sha256": "42af487b99d5ade2f506aebdeb8a135b3bc5ebc41d669d2d3acb7292bf57ff48"
+          },
+          "title": "Lean content test"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-environment-setup",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Sets up and troubleshoots the Lean 4 environment for Claude Code sessions. Ensures elan, lake, lean are installed so the paper-assistant MCP's Lean tools are operational. Handles sandboxed/cloud environments where downloads may be restricted.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 180,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-environment-setup.md",
+          "name": "lean-environment-setup",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5d3e17c7e418f5ef4efb67b54bf7f52660d205a7cc79325c5679259d9abd5d7c",
+            "bytes": 8176,
+            "sha256": "5d3e17c7e418f5ef4efb67b54bf7f52660d205a7cc79325c5679259d9abd5d7c"
+          },
+          "title": "Lean Environment Setup"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-formal-graph",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Build and query the FORMAL dependency graph — what a proof actually invokes, derived from `lean.ref`. Distinct from `uses[]`, which is editorial. Use for impact analysis, exposition gaps, and declaration ownership.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 121,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-formal-graph.md",
+          "name": "lean-formal-graph",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9706e83101b01eaf356405ca500aa242fd35f01136bfe9b886abab957a209b5d",
+            "bytes": 5424,
+            "sha256": "9706e83101b01eaf356405ca500aa242fd35f01136bfe9b886abab957a209b5d"
+          },
+          "title": "Lean formal dependency graph"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-generation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Extract theorem-like objects from LaTeX source and generate corresponding Lean 4 stub files with `sorry` placeholders.  Maintains the proof-objects.json manifest linking LaTeX labels to Lean declarations by doc-gen4 URL.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 377,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-generation.md",
+          "name": "lean-generation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8a91699d06b1a81a7f9417c52b4362290d3ab8fc118d6c3bc1c5faf192440838",
+            "bytes": 14629,
+            "sha256": "8a91699d06b1a81a7f9417c52b4362290d3ab8fc118d6c3bc1c5faf192440838"
+          },
+          "title": "Lean File Generation"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-mathlibext-curator",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Curate `<Paper>/MathlibExt.lean` — the staging area for upstream- candidate lemmas (List/sort plumbing, Foldl/foldr at Monoid level, Real-function bridges).  Decide what lives in `MathlibExt` vs inline, and tag candidates with `-- TODO upstream: …`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 145,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-mathlibext-curator.md",
+          "name": "lean-mathlibext-curator",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d67bca3cbc3e32e0636502447b850c969f7575d768c3ced5c8040432a9a7a7d5",
+            "bytes": 5161,
+            "sha256": "d67bca3cbc3e32e0636502447b850c969f7575d768c3ced5c8040432a9a7a7d5"
+          },
+          "title": "`MathlibExt` Curator Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-proof-review",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Review Lean 4 proofs for correctness, style, and completeness. Tracks review scores from multiple reviewers (human and agentic) in proof-objects.json.  Integrates with the agent-review pipeline.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 227,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-proof-review.md",
+          "name": "lean-proof-review",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b2425d375bbf232e56cc7bc09c3fec09f6f8143b68eab9a14f4e29c94c006da7",
+            "bytes": 9700,
+            "sha256": "b2425d375bbf232e56cc7bc09c3fec09f6f8143b68eab9a14f4e29c94c006da7"
+          },
+          "title": "Lean Proof Review"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-proof-vacuity-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Detect and fix Lean \"vacuous proof\" anti-patterns — declarations that type-check, are sorry-free and axiom-clean, and whose statement matches the .md, yet carry NO mathematical content (they assume what they claim, conclude something trivially true, or rest on a false premise). These slip past `proof-statement-integrity` (which only checks signature-stability + an axiom sweep), so detection is semantic and agent-checked. Use when auditing Lean for circular / vacuous / trivially-true proofs, after a batch proof-statement-integrity normalization (the batch \"wrap the conclusion in a structure field and project it\" fix produces these), or when a \"theorem\" looks too easy. Emits per-block QA sidecar params under the `proof-no-*` criteria.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 385,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-proof-vacuity-audit.md",
+          "name": "lean-proof-vacuity-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b49f54ee51b60c81cf8a012961298ab038fa9b9171d06d3a5a5fbe63b725e37a",
+            "bytes": 20642,
+            "sha256": "b49f54ee51b60c81cf8a012961298ab038fa9b9171d06d3a5a5fbe63b725e37a"
+          },
+          "title": "lean-proof-vacuity-audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-substantive-pass",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Convert abstract `holds : Prop` / `claim : Prop` placeholder Lean stubs into typed sub-claim contexts with manuscript-semantic field names. Three escalation levels: hand-craft per-block (highest fidelity), bulk-script split on numbered sub-claims, and docstring enrichment (extract first-sentence summaries from .md). Use this skill after `lean-generation` has created the placeholder stubs and the backlog is structurally closed.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 194,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-substantive-pass.md",
+          "name": "lean-substantive-pass",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/888fc2a6220addc5c528a04796f3ed9a52051d69efb2d9c9886ae76d8ed75772",
+            "bytes": 8190,
+            "sha256": "888fc2a6220addc5c528a04796f3ed9a52051d69efb2d9c9886ae76d8ed75772"
+          },
+          "title": "/lean-substantive-pass"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-witness-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit computation scripts (typically Python) that produce witness statements for Lean formalization. Verify witnesses are complete, self-documenting, use paper notation, link to a content block, and emit Lean-compatible declarations. Detects staleness via script content hash and git commit SHA.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 161,
+          "instructionsPath": "skills/content/folio-paper-adapter/lean-witness-audit.md",
+          "name": "lean-witness-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/103c357dcd9d02166c8cf8e4ebd1528c3743569dc74150956ea71a41818afedd",
+            "bytes": 6118,
+            "sha256": "103c357dcd9d02166c8cf8e4ebd1528c3743569dc74150956ea71a41818afedd"
+          },
+          "title": "Lean Witness Audit Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/math-render-check",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The math half of the harness's markdown-render-check: grep checks for display math, KaTeX and LaTeX patterns that GitHub's renderer breaks, and the fix recipe for multi-line display equations.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 99,
+          "instructionsPath": "skills/content/folio-paper-adapter/math-render-check.md",
+          "name": "math-render-check",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2349c33e341ca99d8365847080601df15711edea9097455154a2af64200dc1f8",
+            "bytes": 3838,
+            "sha256": "2349c33e341ca99d8365847080601df15711edea9097455154a2af64200dc1f8"
+          },
+          "title": "Math render check"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-glossary-build",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The paper half of core's glossary-build: the typeset glossary chapter, the defined-term markers in `.tex`, and the formal synonyms module a paper with a Lean pipeline regenerates from `glossary.json`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 60,
+          "instructionsPath": "skills/content/folio-paper-adapter/paper-glossary-build.md",
+          "name": "paper-glossary-build",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b958353cf8ca1890cb0adcb7dc4e0a3f87c4fb072492727220276f53df97f833",
+            "bytes": 2303,
+            "sha256": "b958353cf8ca1890cb0adcb7dc4e0a3f87c4fb072492727220276f53df97f833"
+          },
+          "title": "Paper glossary build"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-importer",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Import external papers from PDF, LaTeX, or arXiv into the content object system. Scans for theorems, definitions, propositions, lemmas, and other formal environments. Generates .ts manifests and .md content files, and records where each result's proof lives. A result a folio cites is escalated to a Lean named hypothesis and then a proof (cited-result-escalation). Integrates with proof-writer skills so imported theorems can inform and accelerate formalization of the main paper.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 345,
+          "instructionsPath": "skills/content/folio-paper-adapter/paper-importer.md",
+          "name": "paper-importer",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/649ea6e8a20c6fb0123c6e8b020d122f98ea8a018b922c5d5fedc93f6cffc3e7",
+            "bytes": 13429,
+            "sha256": "649ea6e8a20c6fb0123c6e8b020d122f98ea8a018b922c5d5fedc93f6cffc3e7"
+          },
+          "title": "Paper Importer"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-conciseness",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Tighten narrative (human-readable) proofs without changing mathematical content. Targets verbose prose patterns in `.md` proof files — padding phrases, re-explained elementary steps, redundant restatement, long case analyses that collapse into tables. Complements proof-simplifier (Lean tactics) and readability-editing (chapter prose); this skill operates on the proof block's `.md` specifically and preserves every logical step.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 282,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-conciseness.md",
+          "name": "proof-conciseness",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0610b20877e08a49f0f29599c05f52a43628ca44611faef6b7794364ef904eaf",
+            "bytes": 9965,
+            "sha256": "0610b20877e08a49f0f29599c05f52a43628ca44611faef6b7794364ef904eaf"
+          },
+          "title": "Proof Conciseness"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-editor",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Coordinator skill for proof review and repair. Runs the full proof skill suite (gap audit, lean review, completeness, simplifier, triage), deduplicates findings across reviewers, ranks by severity and dependency order, and delivers a single author-ready action plan with concrete suggested edits (never applying them without author approval).",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 253,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-editor.md",
+          "name": "proof-editor",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79ddcefc18c6f7da41d1f00e3c98acff04986044ebb785aa41db4a183853e53a",
+            "bytes": 10574,
+            "sha256": "79ddcefc18c6f7da41d1f00e3c98acff04986044ebb785aa41db4a183853e53a"
+          },
+          "title": "Proof Editor (Coordinator)"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-exposition-review",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Paper-wide retrospective review of a single proof block. Given the current state of the paper — including all blocks added since the proof was written — suggest simplifications to the statement, proof, or surrounding exposition. Complements proof-simplifier (which operates on 2-4 block local clusters) by considering the full dependency graph and all recently-added content.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 199,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-exposition-review.md",
+          "name": "proof-exposition-review",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8b6383058b2fd299d339d5f19acc5ef9b30e20c1e72675cd8df1ae3d36e9f609",
+            "bytes": 7999,
+            "sha256": "8b6383058b2fd299d339d5f19acc5ef9b30e20c1e72675cd8df1ae3d36e9f609"
+          },
+          "title": "Proof Exposition Review"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-gap-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit individual proofs and the network of proofs for gaps. Detects intra-proof gaps (unproved assertions, existence without proof, uniqueness asserted but not shown, hand-waving, missing citations) and inter-proof gaps (missing bridging lemmas, broken chains of implication, unstated propositions needed to tie results together).",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 388,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-gap-audit.md",
+          "name": "proof-gap-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/98ebb3acdb59593d8128c709148e8e4a44a1df955bb060e2e15982f403a42ec5",
+            "bytes": 18238,
+            "sha256": "98ebb3acdb59593d8128c709148e8e4a44a1df955bb060e2e15982f403a42ec5"
+          },
+          "title": "Proof Gap Audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-integration-watcher",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Proof-QA integration watcher — watches origin/main + open active PRs + newly-opened PRs for narrative-proof (`.md`) or Lean-proof (`.lean`) changes, runs the proof QA skill suite on every detected change, queues gaps, attempts auto-discharge for easy sorries / naked conjectures with provable scaffolding, and escalates the rest to the author. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, post-completion one-voice, sibling-PR comment protocol) from `integration-watcher`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 482,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-integration-watcher.md",
+          "name": "proof-integration-watcher",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9e687478681051f3bdef1af7553080082dcb1c430087614e156248b7be313cad",
+            "bytes": 27126,
+            "sha256": "9e687478681051f3bdef1af7553080082dcb1c430087614e156248b7be313cad"
+          },
+          "title": "/proof-integration-watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-narrative-lean-equivalence",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "For each content block with both a narrative proof (.md) and a Lean sibling (.lean), verify the two prove the same thing. Detect stub-weakening (Lean claims less than the paper), overreach (Lean claims more than the paper), hypothesis mismatches, and notation drift. Produces a structured equivalence report; no edits.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 302,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-narrative-lean-equivalence.md",
+          "name": "proof-narrative-lean-equivalence",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d9d2bd63773394cefb6cac21564d0e09db3f0328b83a4ff7d431f72f5e66882b",
+            "bytes": 11109,
+            "sha256": "d9d2bd63773394cefb6cac21564d0e09db3f0328b83a4ff7d431f72f5e66882b"
+          },
+          "title": "Proof Narrative ↔ Lean Equivalence Audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-simplifier",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Analyse small clusters (2–4) of connected proofs to find simplifications: shared lemmas, redundant constructions, factored abstractions, or shorter proof paths through the dependency graph.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 240,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-simplifier.md",
+          "name": "proof-simplifier",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4f0118f7d68d6a68f215acf85245f980a632b96844e6fa397a81dcf585d70575",
+            "bytes": 12697,
+            "sha256": "4f0118f7d68d6a68f215acf85245f980a632b96844e6fa397a81dcf585d70575"
+          },
+          "title": "Proof Simplifier"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-status-tracking",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Maintain the proof-objects.json manifest tracking formalization status, review records, and LaTeX-to-Lean linkages.  Generate status dashboards and enforce review policies.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 221,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-status-tracking.md",
+          "name": "proof-status-tracking",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a630f5f0584ba0d819f9aadc7d009b1fb335b8b68d951ebab70239d5354a0ffc",
+            "bytes": 8913,
+            "sha256": "a630f5f0584ba0d819f9aadc7d009b1fb335b8b68d951ebab70239d5354a0ffc"
+          },
+          "title": "Proof Status Tracking"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-triage",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Systematically triages and resolves `sorry` stubs across the Lean codebase. Inventories all sorry sites, orders them by dependency, attempts proofs using mathlib/library search, and escalates to a proof writer with similar-lemma suggestions when stuck.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 378,
+          "instructionsPath": "skills/content/folio-paper-adapter/proof-triage.md",
+          "name": "proof-triage",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/299de3cb31cfd78762da7aaf45a717563720d66d9dfcbc253843d2df4a9ace01",
+            "bytes": 17308,
+            "sha256": "299de3cb31cfd78762da7aaf45a717563720d66d9dfcbc253843d2df4a9ace01"
+          },
+          "title": "Proof Triage & Resolution"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proposition-consolidation-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit \"specialisation of\"/\"case of\"/\"corollary of\" wording in `.md`, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 318,
+          "instructionsPath": "skills/content/folio-paper-adapter/proposition-consolidation-audit.md",
+          "name": "proposition-consolidation-audit",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b6f70a7917f4e695644efd82a5b30cadadb527ede347fcdc2dcc101b543d04cd",
+            "bytes": 12360,
+            "sha256": "b6f70a7917f4e695644efd82a5b30cadadb527ede347fcdc2dcc101b543d04cd"
+          },
+          "title": "/proposition-consolidation-audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/q-usage-watcher",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "q-usage integration watcher — detects how each content block treats the substrate parameter $q$ (symbolic / generic-R / real-positive / q > 1 / |q| > 1 / unit-circle / root-of-unity / fixed q_0 / n/a) and cross-checks the detected regime vector against the chapter's narrative-expected profile. Emits per-block `<block>.qa.json` sidecars under the `q-usage-*` criteria and a global witness JSON. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from `integration-watcher`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 333,
+          "instructionsPath": "skills/content/folio-paper-adapter/q-usage-watcher.md",
+          "name": "q-usage-watcher",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/feb8eb91361fdb44d8737570f363f19dfb0b6a57d5d00488b318fe0407f0130f",
+            "bytes": 17067,
+            "sha256": "feb8eb91361fdb44d8737570f363f19dfb0b6a57d5d00488b318fe0407f0130f"
+          },
+          "title": "/q-usage-watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/remark-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit remarks for provable content. Every remark must interpret a mathematical statement that can be formalized in Lean. Detects dangling remarks (no `interprets` link), ambiguous domain terms, and missing formalization.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 183,
+          "instructionsPath": "skills/content/folio-paper-adapter/remark-audit.md",
+          "name": "remark-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9ca64b85c3b3f8beffc4ae185cec1eed72a858375772d8aa08e3d92c4777dc0e",
+            "bytes": 6837,
+            "sha256": "9ca64b85c3b3f8beffc4ae185cec1eed72a858375772d8aa08e3d92c4777dc0e"
+          },
+          "title": "Remark Audit Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/rendering-auditor",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Multi-pass rendering auditor for content blocks. Validates markdown+TeX syntax, notation consistency, compilation, layout, and visual output across both HTML and PDF pipelines. Used by author agents after edits and as part of QC reports.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 412,
+          "instructionsPath": "skills/content/folio-paper-adapter/rendering-auditor.md",
+          "name": "rendering-auditor",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bda815af364edb169e5cd2f0b5b28b887716426a2ca61185bd5c635f54bfe630",
+            "bytes": 19224,
+            "sha256": "bda815af364edb169e5cd2f0b5b28b887716426a2ca61185bd5c635f54bfe630"
+          },
+          "title": "Rendering Auditor"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/rendering-fixes",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Quick-fix reference for common rendering errors found by the rendering-auditor. Agents should consult this when editing content blocks to avoid introducing issues and to fix flagged problems efficiently.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 444,
+          "instructionsPath": "skills/content/folio-paper-adapter/rendering-fixes.md",
+          "name": "rendering-fixes",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/33c4d1b016dfa675a529f2ab7738dbd4dba41aafec8d58ed852096e75b29b86b",
+            "bytes": 13375,
+            "sha256": "33c4d1b016dfa675a529f2ab7738dbd4dba41aafec8d58ed852096e75b29b86b"
+          },
+          "title": "Rendering Fixes"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/semantic-review-scoping",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Decide what to review FIRST. Computes which blocks' semantic correctness can actually affect a target theorem, so agent-adjudicated criteria are spent where they matter instead of swept in file order.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 89,
+          "instructionsPath": "skills/content/folio-paper-adapter/semantic-review-scoping.md",
+          "name": "semantic-review-scoping",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/076ce019c004a5671ee7bf75e8af3625074dff0a3a71fd715ce400ffe2ec19c1",
+            "bytes": 3816,
+            "sha256": "076ce019c004a5671ee7bf75e8af3625074dff0a3a71fd715ce400ffe2ec19c1"
+          },
+          "title": "Semantic review scoping"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/simulator",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 161,
+          "instructionsPath": "skills/content/folio-paper-adapter/simulator.md",
+          "name": "simulator",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/21e7fa06b2bc83ec409ceff02245823c1f82068427e61b2802b305a6f5c45177",
+            "bytes": 4838,
+            "sha256": "21e7fa06b2bc83ec409ceff02245823c1f82068427e61b2802b305a6f5c45177"
+          },
+          "title": "Simulator Skill"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/simulator-math-audit",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Audit simulator content objects against the formal mathematics they visualise — formulas and physical constants must be derived from the paper's canonical sources, never hardcoded in the visualisation.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 67,
+          "instructionsPath": "skills/content/folio-paper-adapter/simulator-math-audit.md",
+          "name": "simulator-math-audit",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16674bd16cace91ce243f983c27dca9c010971eae5941c0f4c19919acd69c670",
+            "bytes": 2874,
+            "sha256": "16674bd16cace91ce243f983c27dca9c010971eae5941c0f4c19919acd69c670"
+          },
+          "title": "Simulator Math Audit"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/uses-formal-comparison",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "How a paper folio's formal dependency graph (from Lean) relates to the editorial `uses[]` relation the harness's uses-editorial-review audits: why they diverge, why `uses[]` is never populated from Lean, and how to read the advisory `uses-formal-coverage` finding.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 68,
+          "instructionsPath": "skills/content/folio-paper-adapter/uses-formal-comparison.md",
+          "name": "uses-formal-comparison",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d3f9dc94daf315a93c016cdd03833e2d52ea799b8ad2af79fce78013a239b2c",
+            "bytes": 3550,
+            "sha256": "7d3f9dc94daf315a93c016cdd03833e2d52ea799b8ad2af79fce78013a239b2c"
+          },
+          "title": "`uses[]` against the formal graph"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/verify-local-substrate",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Verify that every result block of a designated class traces back to a designated anchor definition through the uses[] dependency graph. Identifies gaps where claims lack a formal connection to the anchor, and suggests fixes.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 109,
+          "instructionsPath": "skills/content/folio-paper-adapter/verify-local-substrate.md",
+          "name": "verify-local-substrate",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d862f2caeea1eb146566b47b85424f99af48a7446dda2f0a171cf7a066917deb",
+            "bytes": 4104,
+            "sha256": "d862f2caeea1eb146566b47b85424f99af48a7446dda2f0a171cf7a066917deb"
+          },
+          "title": "Verify Anchor Connectivity"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/witnessed-values",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 290,
+          "instructionsPath": "skills/content/folio-paper-adapter/witnessed-values.md",
+          "name": "witnessed-values",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8963709a334895cfb17319a58941a1380afe0ba5a3a549550fce50cc51f585f7",
+            "bytes": 13468,
+            "sha256": "8963709a334895cfb17319a58941a1380afe0ba5a3a549550fce50cc51f585f7"
+          },
+          "title": "Witnessed Values Skill"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/formalizer/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/folio-paper-adapter/formalizer",
+          "path": "skills/content/folio-paper-adapter/formalizer/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/lean-environment-setup/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/folio-paper-adapter/lean-environment-setup",
+          "path": "skills/content/folio-paper-adapter/lean-environment-setup/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/folio-paper-adapter",
+      "path": "skills/content/folio-paper-adapter/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/hypothesis-generation",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Formulate evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Use when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 284,
+          "instructionsPath": "skills/content/hypothesis-generation/hypothesis-generation.md",
+          "name": "hypothesis-generation",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1b8485adeb9417f51595602370a563cb3e2970b4c2b7060b75487cf8c326f8e6",
+            "bytes": 15904,
+            "sha256": "1b8485adeb9417f51595602370a563cb3e2970b4c2b7060b75487cf8c326f8e6"
+          },
+          "title": "Scientific Hypothesis Generation"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/assets/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/hypothesis-generation/assets",
+          "path": "skills/content/hypothesis-generation/assets/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/references/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/hypothesis-generation/references",
+          "path": "skills/content/hypothesis-generation/references/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/scripts/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/hypothesis-generation/scripts",
+          "path": "skills/content/hypothesis-generation/scripts/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/hypothesis-generation",
+      "path": "skills/content/hypothesis-generation/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-critical-thinking/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/scientific-critical-thinking",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders, applying evidence grading frameworks (GRADE, Cochrane Risk of Bias), or teaching critical analysis. Best for understanding evidence quality, identifying flaws. For formal peer review writing use peer-review.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 200,
+          "instructionsPath": "skills/content/scientific-critical-thinking/scientific-critical-thinking.md",
+          "name": "scientific-critical-thinking",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2cf5d480c09ff4c765105c68021ae03ad6c0777d461d065536b3d5d2745ba01",
+            "bytes": 10318,
+            "sha256": "a2cf5d480c09ff4c765105c68021ae03ad6c0777d461d065536b3d5d2745ba01"
+          },
+          "title": "Scientific Critical Thinking"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-critical-thinking/references/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/scientific-critical-thinking/references",
+          "path": "skills/content/scientific-critical-thinking/references/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/scientific-critical-thinking",
+      "path": "skills/content/scientific-critical-thinking/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-visualization/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/scientific-visualization",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Create and audit truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use for figure design, multi-panel layouts, uncertainty and missing-data displays, color/contrast review, image metadata validation, and journal export planning.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 305,
+          "instructionsPath": "skills/content/scientific-visualization/scientific-visualization.md",
+          "name": "scientific-visualization",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5dcddd600255bfb5778bf1b26edd89feb59f916b7fa5c4f03dbb72368f7b40a2",
+            "bytes": 13772,
+            "sha256": "5dcddd600255bfb5778bf1b26edd89feb59f916b7fa5c4f03dbb72368f7b40a2"
+          },
+          "title": "Scientific Visualization"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-visualization/assets/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/scientific-visualization/assets",
+          "path": "skills/content/scientific-visualization/assets/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-visualization/references/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/scientific-visualization/references",
+          "path": "skills/content/scientific-visualization/references/"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/scientific-visualization/scripts/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "skills/content/scientific-visualization/scripts",
+          "path": "skills/content/scientific-visualization/scripts/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/content/scientific-visualization",
+      "path": "skills/content/scientific-visualization/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/content",
+  "path": "skills/content/"
+}

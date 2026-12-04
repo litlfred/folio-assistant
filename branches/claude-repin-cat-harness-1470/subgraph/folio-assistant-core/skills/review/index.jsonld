@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/review/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/review",
+      "@type": "bootstrap:Skill",
+      "name": "review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e",
+        "bytes": 3823,
+        "sha256": "efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e"
+      },
+      "title": "Review: a pointer to the review skills"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/review",
+  "path": "skills/review/"
+}

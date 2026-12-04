@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/schema/task-annotations.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/schema/task-annotations.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/schema/task-annotations",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "task-annotations",
+      "title": "task-annotations",
+      "summary": "`dak-task-annotations/v1` — the reviewable record of a DAK's BPMN task",
+      "module": "L2-bpmn/schemas/task-annotations.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-L2-bpmn",
+      "jsonSchema": [
+        "http://smart.who.int/base/schema/zod/task-annotations/AnnotationSourceSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/task-annotations/DakTaskAnnotationsSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/task-annotations/TaskAnnotationSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/task-annotations/UnmatchedItemSchema.schema.json"
+      ]
+    }
+  ]
+}

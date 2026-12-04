@@ -1,0 +1,64 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/board/skills/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/board/skills/board/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/folio-board-diagram-interchange",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The content-folio half of the harness's board-diagram-interchange skill: binds processes/ui/board-place-note.bpmn and board-relocate.bpmn, folio board filters over pages and block kinds, and note-to-board arrow direction.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/board",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 37,
+          "instructionsPath": "board/skills/board/folio-board-diagram-interchange.md",
+          "name": "folio-board-diagram-interchange",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56ec558f783ecd4675bb72b1aa1e16d5b1d87a46c1177c5c1416b357465194ab",
+            "bytes": 1716,
+            "sha256": "56ec558f783ecd4675bb72b1aa1e16d5b1d87a46c1177c5c1416b357465194ab"
+          },
+          "title": "Folio board diagram interchange"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/folio-board-windows",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The content-folio half of the harness's board-windows skill: binds processes/ui/board-open-close.bpmn, folio-glass pinning (todo/<id> and landing/<slot>), and content-type card chrome ([x], [linksrc], [edit]).",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/board",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 42,
+          "instructionsPath": "board/skills/board/folio-board-windows.md",
+          "name": "folio-board-windows",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/92012ac01afd8e06d10a09f31e790d82e5c1178d3798e10c4dc66945759f2614",
+            "bytes": 1970,
+            "sha256": "92012ac01afd8e06d10a09f31e790d82e5c1178d3798e10c4dc66945759f2614"
+          },
+          "title": "Folio board windows and glass pinning"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "board/skills/board",
+      "path": "board/skills/board/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "board/skills",
+  "path": "board/skills/"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/processes/process/decisions/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/cull-outcome/Decision_CullOutcome",
+      "@type": "cat-harness:Decision",
+      "name": "Is the proposal accepted, repaired, adjudicated or handed to the person?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/requirement-signoff-recorded/Decision_RequirementSignoffRecorded",
+      "@type": "cat-harness:Decision",
+      "name": "Is the sign-off recorded, and does it let the work proceed?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/round-trip-method/Decision_RoundTripMethod",
+      "@type": "cat-harness:Decision",
+      "name": "Which blind round trip applies to this content?"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/processes"
+  ],
+  "name": "processes/process/decisions",
+  "path": "processes/process/decisions/"
+}

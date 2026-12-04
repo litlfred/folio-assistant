@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/skill/empirical-paper-results.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/skill/empirical-paper-results",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "empirical-paper-results",
+      "title": "Empirical Results from Papers — Extraction & Consistent Referencing",
+      "description": "Extract and consistently reference empirical measurements, clinical endpoints, and benchmark table entries from ingested papers (`folio-empirical-results/v1`), overlaid as KG node kind `empirical-results` onto `library/<bib-slug>/` beside Qualified Dublin Core and `references/<bib-slug>`.",
+      "instructionsPath": "skills/library/ingestion/empirical-paper-results.md",
+      "instructionLines": 40,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/empirical-paper-results"
+    }
+  ]
+}

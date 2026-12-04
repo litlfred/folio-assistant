@@ -1,0 +1,84 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/library-extras/skills/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/library-extras/skills/library-extras/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/audio-transcription",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Turn recorded speech (a meeting recording, a video with audio, an interview) into a transcript the library can cite, and choose WHICH open-source recogniser to run for the job: whisper.cpp by default, faster-whisper, WhisperX with pyannote, Vosk, NVIDIA Parakeet/Canary, or Distil-Whisper. Covers audio extraction, why two exports of one recogniser are one opinion, how to compare transcripts (WER, CER, DER), translation, and what blocks a run. Use when an upload contains audio or video, when someone asks which transcription tool to use, or before declaring a new transcription Tool.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 147,
+          "instructionsPath": "library-extras/skills/library-extras/audio-transcription.md",
+          "name": "audio-transcription",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941",
+            "bytes": 8406,
+            "sha256": "f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941"
+          },
+          "title": "Audio transcription: which recogniser, when, and how to check it"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/bib-photo-ingestion-watcher",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Integration-watcher for bib physical-review issues. When a page photo is uploaded to a `bib-physical-review` issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result (if the project has a formal-proof pipeline), confirm the project's usage matches the source, run machine + agent bib validation, then set the reference status to `validated` and refresh references.review.json. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 55,
+          "instructionsPath": "library-extras/skills/library-extras/bib-photo-ingestion-watcher.md",
+          "name": "bib-photo-ingestion-watcher",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4",
+            "bytes": 2898,
+            "sha256": "a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4"
+          },
+          "title": "bib-photo-ingestion-watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/oxigraph-catalogue-search",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "How to compile, partition, distribute via CDN, and query digital library catalogue and Qualified Dublin Core metadata using Oxigraph in-memory WebAssembly on the static edge. Establishes the 2-tier on-demand loading hierarchy, upstream skolemization for zero blank nodes, append-only streaming partition writes, and SPARQL 1.1 cross-graph query recipes.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 218,
+          "instructionsPath": "library-extras/skills/library-extras/oxigraph-catalogue-search.md",
+          "name": "oxigraph-catalogue-search",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094",
+            "bytes": 8851,
+            "sha256": "8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094"
+          },
+          "title": "Oxigraph Multi-Graph Static Search & Catalog Discovery"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "library-extras/skills/library-extras",
+      "path": "library-extras/skills/library-extras/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "library-extras/skills",
+  "path": "library-extras/skills/"
+}

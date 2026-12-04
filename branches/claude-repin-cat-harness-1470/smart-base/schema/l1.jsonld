@@ -1,0 +1,23 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/schema/l1.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/schema/l1.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/schema/l1",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "l1",
+      "title": "l1",
+      "summary": "The L1 layer of the SMART Guidelines knowledge graph, 3.0 — layout",
+      "module": "L1/schemas/l1.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-L1"
+    }
+  ]
+}

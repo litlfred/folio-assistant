@@ -1,0 +1,51 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/kg-ops/skills/kg-ops/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-ops",
+      "@type": "cat-harness:SkillPackage",
+      "name": "kg-ops"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/domain-fencing",
+      "@type": "bootstrap:Skill",
+      "name": "domain-fencing",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9403ed0de0657ede5f16dee05b356e1c61ab77a5ac5048657bf142608a601b1a",
+        "bytes": 5896,
+        "sha256": "9403ed0de0657ede5f16dee05b356e1c61ab77a5ac5048657bf142608a601b1a"
+      },
+      "title": "Domain fencing — keeping one folio's rules out of everybody's platform"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/edge-kinds-and-blast-radius",
+      "@type": "bootstrap:Skill",
+      "name": "edge-kinds-and-blast-radius",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fda2e3446f091fdb48f7a2d24b7922cd6b08cb95622c81811f5c970f20a8d08c",
+        "bytes": 7288,
+        "sha256": "fda2e3446f091fdb48f7a2d24b7922cd6b08cb95622c81811f5c970f20a8d08c"
+      },
+      "title": "consulted: reference material nobody performs — a PRINCIPLE about graph semantics. Zero imperative markers and every heading is a claim — \"Not every edge is a dependency\", \"Provenance is three-valued\", \"Taint propagates down the dependency graph\". It is read before deciding how to traverse a graph; nobody performs it as a task."
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/named-query-execution",
+      "@type": "bootstrap:Skill",
+      "name": "named-query-execution",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5905e0487b8c306dc8ede48f0588fc0bdd4f07feca2cbfbe99baf2c2a6464c45",
+        "bytes": 5850,
+        "sha256": "5905e0487b8c306dc8ede48f0588fc0bdd4f07feca2cbfbe99baf2c2a6464c45"
+      },
+      "title": "Named Query Execution across CLI, MCP, and Web"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "kg-ops/skills/kg-ops",
+  "path": "kg-ops/skills/kg-ops/"
+}

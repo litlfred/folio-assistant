@@ -1,0 +1,205 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/authoring/authoring-core/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/authoring-core",
+      "@type": "cat-harness:SkillPackage",
+      "name": "authoring-core"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/canonical-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "canonical-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b71df384e83fb573dd34e2580dac6daff21c2dbea3d7ff91f93281873e555388",
+        "bytes": 10110,
+        "sha256": "b71df384e83fb573dd34e2580dac6daff21c2dbea3d7ff91f93281873e555388"
+      },
+      "title": "/canonical-watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-graph",
+      "@type": "bootstrap:Skill",
+      "name": "content-graph",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a791f4d60d392f31165e8242b6e2be133bc316d77e5c2851d10e9c0fa2a2c686",
+        "bytes": 17954,
+        "sha256": "a791f4d60d392f31165e8242b6e2be133bc316d77e5c2851d10e9c0fa2a2c686"
+      },
+      "title": "Content Graph — Editorial Organisation Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-profiles",
+      "@type": "bootstrap:Skill",
+      "name": "content-profiles",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/38a4e608a67c39ed023e3a6e6c9232fe6159d08ccb5af4596f399d624dccdcd3",
+        "bytes": 5027,
+        "sha256": "38a4e608a67c39ed023e3a6e6c9232fe6159d08ccb5af4596f399d624dccdcd3"
+      },
+      "title": "Content types — `document` is the base, a paper extends it"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/editor",
+      "@type": "bootstrap:Skill",
+      "name": "editor",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/37718f57ae54ba04f14eba1c7012e442a7b6a73cb2a02b72ebcd08ca78b8321c",
+        "bytes": 13536,
+        "sha256": "37718f57ae54ba04f14eba1c7012e442a7b6a73cb2a02b72ebcd08ca78b8321c"
+      },
+      "title": "Editor Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-gathering-and-provenance",
+      "@type": "bootstrap:Skill",
+      "name": "evidence-gathering-and-provenance",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c8d506784ad8b7dc46e102de555010f19a07ee7c7c3adfcdec24e46e304c218e",
+        "bytes": 12429,
+        "sha256": "c8d506784ad8b7dc46e102de555010f19a07ee7c7c3adfcdec24e46e304c218e"
+      },
+      "title": "Evidence gathering, Knowledge Graph ingestion, and authoring provenance"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-review",
+      "@type": "bootstrap:Skill",
+      "name": "evidence-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/068a2a99e626fb73cce18c73da06dea4cdfc6bdc2db1f910d58e33b0e41dea84",
+        "bytes": 5037,
+        "sha256": "068a2a99e626fb73cce18c73da06dea4cdfc6bdc2db1f910d58e33b0e41dea84"
+      },
+      "title": "Evidence review — the same rule, a second instance"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/md-authoring",
+      "@type": "bootstrap:Skill",
+      "name": "md-authoring",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/18a641b97886eeb044ce2b86c1fc3550b32ae4f1a99d78236ffd0982f43c205b",
+        "bytes": 4461,
+        "sha256": "18a641b97886eeb044ce2b86c1fc3550b32ae4f1a99d78236ffd0982f43c205b"
+      },
+      "title": "Markdown Authoring Conventions"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/negative-voice-and-audience-review",
+      "@type": "bootstrap:Skill",
+      "name": "negative-voice-and-audience-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c042560f88cafc7da5106820cf54eb5630b16809909d1b9fac6ff20094777e10",
+        "bytes": 6303,
+        "sha256": "c042560f88cafc7da5106820cf54eb5630b16809909d1b9fac6ff20094777e10"
+      },
+      "title": "Negative-Voice, Subject-Matter Audience & Empirical Reference Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/one-voice-style-guide",
+      "@type": "bootstrap:Skill",
+      "name": "one-voice-style-guide",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bd97560a6fd196b7e550b24a6f0cd2e9fcb33d87f8d37986458aa14971fa32eb",
+        "bytes": 10502,
+        "sha256": "bd97560a6fd196b7e550b24a6f0cd2e9fcb33d87f8d37986458aa14971fa32eb"
+      },
+      "title": "One-Voice Style Guide — Author Voice Profile"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/online-sequence-and-knot-databases",
+      "@type": "bootstrap:Skill",
+      "name": "online-sequence-and-knot-databases",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/62008469d7c720e2af81ab1f90784ccbeb631d2426e2d128c6217a4061107cc8",
+        "bytes": 15538,
+        "sha256": "62008469d7c720e2af81ab1f90784ccbeb631d2426e2d128c6217a4061107cc8"
+      },
+      "title": "Online sequence, knot-census, and number-theory database lookup"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/review-heatmap",
+      "@type": "bootstrap:Skill",
+      "name": "review-heatmap",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/83713d04b69f595eb7bb773155e549c12971343c28b25aedbc14a26b6be5737e",
+        "bytes": 6670,
+        "sha256": "83713d04b69f595eb7bb773155e549c12971343c28b25aedbc14a26b6be5737e"
+      },
+      "title": "Review heat map — where to look first"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/scientific-accuracy",
+      "@type": "bootstrap:Skill",
+      "name": "scientific-accuracy",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/42fa861f5bedc34ac5806ee70c574c02c1e3e06ced6d05feb55ffa8b9d0ace2d",
+        "bytes": 6113,
+        "sha256": "42fa861f5bedc34ac5806ee70c574c02c1e3e06ced6d05feb55ffa8b9d0ace2d"
+      },
+      "title": "Scientific Accuracy Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/technical-documentation",
+      "@type": "bootstrap:Skill",
+      "name": "technical-documentation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f45dfc824207a8985d646eb86631b2452d3cff1450ceb2951b7935340b2aad46",
+        "bytes": 4901,
+        "sha256": "f45dfc824207a8985d646eb86631b2452d3cff1450ceb2951b7935340b2aad46"
+      },
+      "title": "Technical documentation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/todo-review",
+      "@type": "bootstrap:Skill",
+      "name": "todo-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9af2fd60d70807e354f1a53ef73341467db19856c9c23f8e338648acc930fffc",
+        "bytes": 7766,
+        "sha256": "9af2fd60d70807e354f1a53ef73341467db19856c9c23f8e338648acc930fffc"
+      },
+      "title": "Todo Review Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/uses-editorial-review",
+      "@type": "bootstrap:Skill",
+      "name": "uses-editorial-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/74a40dfbb1dfa1b95633451a58d5ad229aecd1bac46378c34c1e715768b944d7",
+        "bytes": 12577,
+        "sha256": "74a40dfbb1dfa1b95633451a58d5ad229aecd1bac46378c34c1e715768b944d7"
+      },
+      "title": "`uses[]` Editorial Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-editorial-review",
+      "@type": "bootstrap:Skill",
+      "name": "voice-editorial-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9f25b71ff7062d289fc950bca8ff9f08c0750b39e92588a2bb47d068e796d6b6",
+        "bytes": 5351,
+        "sha256": "9f25b71ff7062d289fc950bca8ff9f08c0750b39e92588a2bb47d068e796d6b6"
+      },
+      "title": "Voice editorial review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/voice-overlay-review",
+      "@type": "bootstrap:Skill",
+      "name": "voice-overlay-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a48086d398d19e56456cb2467cad4eddf9e6ccd7ade8112e3707010dfb326a47",
+        "bytes": 3595,
+        "sha256": "a48086d398d19e56456cb2467cad4eddf9e6ccd7ade8112e3707010dfb326a47"
+      },
+      "title": "Voice overlay review"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/authoring/authoring-core",
+  "path": "skills/authoring/authoring-core/"
+}

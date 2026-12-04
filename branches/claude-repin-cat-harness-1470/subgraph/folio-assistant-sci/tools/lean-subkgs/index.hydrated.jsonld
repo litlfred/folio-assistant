@@ -1,0 +1,107 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-subkgs/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-subkgs.jsonld",
+      "@type": "cat-harness:Tool",
+      "description": "Reads the folio's Lake packages from its root lakefile (each `[[require]]` with a local `path`) and joins them to the directories its instance declaration marks with graph typology `lean`, whose `coverage.visualiser` names the route (`en/lean/<package>/index.html`). `--check` fails, naming what to declare, when a package has no viewer; `--list` prints package, directory, route and title; otherwise it cuts each package's sub-KG out of the mounted Lean store with `lean-kg-publish --from-kg`, with `--sibling` for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with `--strict`). Replaces a hand-kept package list in a folio's site step, so a paper that gains Lean gains its viewer.",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+      },
+      "io": {
+        "inputs": [
+          {
+            "arg": {
+              "flag": "--instance"
+            },
+            "description": "The folio's instance declaration (`<instance>.json`).",
+            "name": "instance",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--lakefile"
+            },
+            "description": "The folio's root `lakefile.toml`.",
+            "name": "lakefile",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--check"
+            },
+            "description": "Only check that every package has a declared viewer.",
+            "name": "check",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          },
+          {
+            "arg": {
+              "flag": "--list"
+            },
+            "description": "Print `<package>\\t<dir>\\t<route>\\t<title>` per package.",
+            "name": "list",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          },
+          {
+            "arg": {
+              "flag": "--store"
+            },
+            "description": "The mounted Lean store (a viewer directory holding `data/index.json`).",
+            "name": "store",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--site"
+            },
+            "description": "Where the sub-KGs are written, each at its declared route.",
+            "name": "site",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--strict"
+            },
+            "description": "A package missing from the store is an error, not a placeholder.",
+            "name": "strict",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          }
+        ],
+        "outputs": [
+          {
+            "description": "`<site>/<route>/` per package: a `lean-kg-publish` viewer, or a placeholder page when the store is behind.",
+            "name": "subKgs",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          }
+        ]
+      },
+      "name": "lean-subkgs",
+      "requirements": {
+        "network": false,
+        "runtime": [
+          "bun"
+        ]
+      },
+      "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-html-docs",
+      "title": "One Lean sub-KG viewer per Lake package, derived from the folio's declarations"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/tools"
+  ],
+  "name": "tools/lean-subkgs",
+  "path": "tools/lean-subkgs/"
+}

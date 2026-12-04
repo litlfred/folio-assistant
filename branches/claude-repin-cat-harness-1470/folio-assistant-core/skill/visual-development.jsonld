@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/skill/visual-development.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/skill/visual-development",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "visual-development",
+      "title": "Visual development",
+      "description": "Make any visual in a folio (a mathematical figure, a sketch, a business diagram, a BPMN process) through one process: state the business need, write the spec, generate two or more candidates, run the generic and kind-specific checks, put them to a blind panel of reviewer agents, send each finding back to the stage that owns it, write the caption last and have a cold reader check it, then let the author choose. Read before drawing, redrawing or reviewing any figure.",
+      "instructionsPath": "skills/content/content-lifecycle-ext/visual-development.md",
+      "instructionLines": 224,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-core/directory/core-skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/visual-development"
+    }
+  ]
+}

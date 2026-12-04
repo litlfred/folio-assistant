@@ -1,0 +1,461 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/large-datasets/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "@type": "cat-harness:SkillPackage",
+          "hasManifest": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "name": "large-datasets",
+          "path": "library/skills/large-datasets"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/copy-out-materialized",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Materialized content is read-only. To work on it you take a copy into your own folio/, and the copy records what it is a copy of — the local-provenance edge, which is not the upstream one.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 113,
+          "instructionsPath": "library/skills/large-datasets/copy-out-materialized.md",
+          "name": "copy-out-materialized",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/836e18636f5a99c12f517cbc44ae33929110305fa5cd14b81293789fc775dca6",
+            "bytes": 4988,
+            "sha256": "836e18636f5a99c12f517cbc44ae33929110305fa5cd14b81293789fc775dca6"
+          },
+          "title": "Working on materialized content — copy it out"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/kg-subscription",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Subscribing a folio or harness to an external knowledge graph — a substrate — and walking its parts from referenced to materialised, one at a time and only through the shared materialisation gates. When to subscribe, what makes a repository a substrate, choosing subgraphs, assets and harnesses, the five gates, instantiating a harness so it reaches the navbar, moving the pin, and what never to do.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 234,
+          "instructionsPath": "library/skills/large-datasets/kg-subscription.md",
+          "name": "kg-subscription",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5ab22a3ca51ebe0326aecf8aa2923fa7b2710821457c92a8ab4ae791d64e6aa3",
+            "bytes": 12086,
+            "sha256": "5ab22a3ca51ebe0326aecf8aa2923fa7b2710821457c92a8ab4ae791d64e6aa3"
+          },
+          "title": "Subscribing to a knowledge graph"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/materialize-on-demand",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "After bootstrap, a person asks for part of a remote subgraph to be held locally. Check what is already here (cache:index), put a number on the ask before anything is fetched, then run materialize-remote. Eviction is a report, never an act.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 70,
+          "instructionsPath": "library/skills/large-datasets/materialize-on-demand.md",
+          "name": "materialize-on-demand",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9f25e947e26d81d70246f7847bd5ca571fc50ec1ee346518813c7b33ae5a0464",
+            "bytes": 3101,
+            "sha256": "9f25e947e26d81d70246f7847bd5ca571fc50ec1ee346518813c7b33ae5a0464"
+          },
+          "title": "Materialize on demand"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/materialize-remote",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Landing remote content locally — the five gates, the three states, and the two purposes. One process, shared by catalogue import and harness bootstrap, plus the refresh that is not a re-import.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 92,
+          "instructionsPath": "library/skills/large-datasets/materialize-remote.md",
+          "name": "materialize-remote",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d72dad7e194c410397c706d519432463fb5e2908c3b83c3dab9940f0177bd863",
+            "bytes": 4089,
+            "sha256": "d72dad7e194c410397c706d519432463fb5e2908c3b83c3dab9940f0177bd863"
+          },
+          "title": "Materializing remote content"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/sample-import",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Testing an import of a SAMPLE of a remote source into a knowledge graph or other structured store: scope it, let materialize-remote gate it, land it in the library (permanent) or the kept, unpublished trashcan (trial), import it, and test the import. The gates are called, never copied.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 84,
+          "instructionsPath": "library/skills/large-datasets/sample-import.md",
+          "name": "sample-import",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/992c698ebea91f318b8218dae207305bbb92daa5c674b633a3f31783b8d73997",
+            "bytes": 3910,
+            "sha256": "992c698ebea91f318b8218dae207305bbb92daa5c674b633a3f31783b8d73997"
+          },
+          "title": "Sample import"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "library/skills/large-datasets",
+      "path": "library/skills/large-datasets/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/library-core/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "@type": "cat-harness:SkillPackage",
+          "hasManifest": true,
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "name": "library-core",
+          "path": "library/skills/library-core"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/adopt-methodology-from-source",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The general process for turning a shared paper, book or standard into an adopted methodology: establish origin and licence, ingest the source, find and summarize related work items and issues and ask whether to coordinate, render the method with its adopted and refused parts, place it by ownership, integrate it by calling existing processes, give every tool it uses a Tool node, and put it to the owner. Process: library/processes/methodology-from-source.bpmn.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 44,
+          "instructionsPath": "library/skills/library-core/adopt-methodology-from-source.md",
+          "name": "adopt-methodology-from-source",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/518585874e411f74ef00c0d929b634f127b639f63bc549c693f4b828e07cf5f5",
+            "bytes": 3520,
+            "sha256": "518585874e411f74ef00c0d929b634f127b639f63bc549c693f4b828e07cf5f5"
+          },
+          "title": "Adopt a methodology from a source document"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/asset-extraction",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Reading a container — a zip, a PDF, a saved web page — into the knowledge graph. What goes in by default (metadata), what does not (contents), the three timestamps that sit near each other and mean different things, and why a producer string is evidence.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 173,
+          "instructionsPath": "library/skills/library-core/asset-extraction.md",
+          "name": "asset-extraction",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a97bc0b28c568c6a4829986bf90d1907cbc5fbef3d1f1b1da5acdda56e336fd1",
+            "bytes": 8370,
+            "sha256": "a97bc0b28c568c6a4829986bf90d1907cbc5fbef3d1f1b1da5acdda56e336fd1"
+          },
+          "title": "Asset extraction — the index goes in, the contents do not"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/code-lists",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Author, extend or consume a code list: a closed set of codes, each with a label, a definition and a source, kept as a node and published as SKOS. Use when a diagram, a schema or a script needs a fixed set of values (adjudication answers, namespace IRIs) instead of strings in code.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 59,
+          "instructionsPath": "library/skills/library-core/code-lists.md",
+          "name": "code-lists",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e48bc782e222e08fb7316b8372820ad520f935efad069056014c9e1120e4a15a",
+            "bytes": 2697,
+            "sha256": "e48bc782e222e08fb7316b8372820ad520f935efad069056014c9e1120e4a15a"
+          },
+          "title": "Code lists"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-acquisition",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Getting a resource INTO the graph in the first place — accepting one offered unprompted, or asking for one and then asking for it to be uploaded. The channels are plural and open: `uploads/` is one, the conversation is another. Runs before document ingestion, which begins only once a file has landed.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 89,
+          "instructionsPath": "library/skills/library-core/content-acquisition.md",
+          "name": "content-acquisition",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/537c8ed0e5e2cc729a20318db0ee55a4db8cc6904e9eac171c40b0c809215bdf",
+            "bytes": 4573,
+            "sha256": "537c8ed0e5e2cc729a20318db0ee55a4db8cc6904e9eac171c40b0c809215bdf"
+          },
+          "title": "Acquisition is the step before ingestion"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/library-ingestion",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The BASIC ingestion flow every asset takes: an upload is accepted, its metadata goes into the knowledge graph, and the asset lands in `library/<slug>/` if it is materialized. The two entry points (a drop in `uploads/`, or materializing an asset a remote graph lists), what happens to the upload afterwards, and why content-type methods refine this flow from above rather than living in it. Command: `bun run cat ingest`.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 168,
+          "instructionsPath": "library/skills/library-core/library-ingestion.md",
+          "name": "library-ingestion",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4078b887cb94062663c66283e4987a49d543cd937a1a339c94e7cb2fb3860fc0",
+            "bytes": 9471,
+            "sha256": "4078b887cb94062663c66283e4987a49d543cd937a1a339c94e7cb2fb3860fc0"
+          },
+          "title": "Library ingestion — the basic flow"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/literature-search",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Finding the source a node cites but does not hold — memory first, then this repository, then open-access services. Always produce a DIRECT download link. Read before recording that a citation cannot be found, and before appraising any source you have not opened. Its central rule: a blocked network is not a missing document, and the two must never share a report.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 158,
+          "instructionsPath": "library/skills/library-core/literature-search.md",
+          "name": "literature-search",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7edc3118577e6266270c469347cfa7120c0390bcfaf8f6cb2e9d185e23e8bb5f",
+            "bytes": 8050,
+            "sha256": "7edc3118577e6266270c469347cfa7120c0390bcfaf8f6cb2e9d185e23e8bb5f"
+          },
+          "title": "Literature search — finding the source a citation points at"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/term-disagreement",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "When a glossary term the extractor minted and an authorised terminology disagree — the corpus spells a concept differently from the authority, or uses a word the authority does not carry — decide among three outcomes: change the prose, author a local term with its reason, or record that the vocabulary is wrong for this domain. Says which disagreements need a decision at all, how to choose, what each outcome writes and where, and what is NOT this skill (two judges disagreeing about a mapping).",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 151,
+          "instructionsPath": "library/skills/library-core/term-disagreement.md",
+          "name": "term-disagreement",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6cc4adad584c09e0386f16eb4c66d052ab7a64111fd6276c9d12e30717af9366",
+            "bytes": 7423,
+            "sha256": "6cc4adad584c09e0386f16eb4c66d052ab7a64111fd6276c9d12e30717af9366"
+          },
+          "title": "Term disagreement — the extractor and the terminology disagree"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-adjudication",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "A person's word on a translation, carried from the translation review page or a block's 🌐 pane to the record: anyone proposes text, which joins the ranked candidates; an owner, member or collaborator adjudicates, by accepting a catalogue or choosing one string's translation with a reason; it is filed as a `translation-adjudication/v1` issue; a workflow checks the author and the catalogue's hash, writes the records, re-runs the auto-pick and opens a PR; a maintainer merges it. Use for \"review the translations\", \"this string is mistranslated\", \"why was my review not recorded\", and when wiring a layer for review. Locale sign-off is a separate act, not this one.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 203,
+          "instructionsPath": "library/skills/library-core/translation-adjudication.md",
+          "name": "translation-adjudication",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3480f18955b3b81ac316fe4de4d55257f00e8147588fb510be7cb0c5acbf1b4a",
+            "bytes": 11670,
+            "sha256": "3480f18955b3b81ac316fe4de4d55257f00e8147588fb510be7cb0c5acbf1b4a"
+          },
+          "title": "Translation adjudication — the review loop"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-candidate-source",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The one interface every candidate-translation engine meets: for a layer's catalogues, append candidate translations per string to the `translation-candidates/v1` sidecar, each carrying its source, and seed an empty `msgstr` with the first candidate marked fuzzy. An agent model and the open machine-translation engines (OPUS-MT, LibreTranslate / Argos) are interchangeable behind it. Use when adding an engine, choosing one, or producing candidates for review.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 96,
+          "instructionsPath": "library/skills/library-core/translation-candidate-source.md",
+          "name": "translation-candidate-source",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f7660a610855903a5ab25e018a93fa1327a18f45725f44ba60360732901bfff9",
+            "bytes": 5416,
+            "sha256": "f7660a610855903a5ab25e018a93fa1327a18f45725f44ba60360732901bfff9"
+          },
+          "title": "Translation candidate source — one interface, many engines"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-manager",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Translation lifecycle management for folio content. Covers gettext PO/POT extraction and injection, TranslationNode manifests as KG nodes, official vs unofficial translations, staleness tracking, sign-off workflow, automatic badge rendering, the poSources fallback resolution chain, and translating into several locales as a team: one extraction, a PR per locale to main, FHIR terms as CodeSystem supplements, the untainted round trip as run, and the per-locale QA report.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 1085,
+          "instructionsPath": "library/skills/library-core/translation-manager.md",
+          "name": "translation-manager",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e0c45f9cd78a125b2df908cfd918357225377f16e5a277df7ee7230b052cb872",
+            "bytes": 54235,
+            "sha256": "e0c45f9cd78a125b2df908cfd918357225377f16e5a277df7ee7230b052cb872"
+          },
+          "title": "Translation manager"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-refresh",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "The translation watcher: a scheduled fresh session that keeps every locale of every layer current after the source moves. Cold start, then, per layer, detect, refresh the templates, merge them into each locale, translate only the new and fuzzy strings with the fixed terms, run the gates, round-trip the changed strings, write the QA report, open one PR to main, merge it only where the layer declares merge-when-green, and report source mistakes as one issue. Use for \"refresh the translations\", \"a template check failed\", and when scheduling or running the watcher.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 257,
+          "instructionsPath": "library/skills/library-core/translation-refresh.md",
+          "name": "translation-refresh",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/27a7b6df60a03274c374bc2a72fc929977ac7b49fdfc52fa596687dfca5a5a91",
+            "bytes": 13176,
+            "sha256": "27a7b6df60a03274c374bc2a72fc929977ac7b49fdfc52fa596687dfca5a5a91"
+          },
+          "title": "Translation refresh — the watcher"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/upload-naming",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "What an ingested file may be CALLED. Read before adding anything to an `uploads` or `library` graph, before writing a generator that links to one, and before \"fixing\" a broken link in a generated README. Covers which characters break what, why the name is normalised as well as the link escaped, how a sidecar stays paired with its source, and the one case the fixer refuses.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 117,
+          "instructionsPath": "library/skills/library-core/upload-naming.md",
+          "name": "upload-naming",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/67179227c707a370bed8df4c5222e490bc981522a654ff689551dd1dabe2c99c",
+            "bytes": 5919,
+            "sha256": "67179227c707a370bed8df4c5222e490bc981522a654ff689551dd1dabe2c99c"
+          },
+          "title": "Upload naming — the name is normalised, not the link escaped"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/upload-routes",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the route does not do for them. The step before intake and after acquisition.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 146,
+          "instructionsPath": "library/skills/library-core/upload-routes.md",
+          "name": "upload-routes",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/64657a96e2193a73b5936bd14fd5ec40807ec792492052bba1c629d591d74d64",
+            "bytes": 7105,
+            "sha256": "64657a96e2193a73b5936bd14fd5ec40807ec792492052bba1c629d591d74d64"
+          },
+          "title": "Two mechanisms and a persona"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/uploads-watch",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Notice what has landed in the acquisition queue, and tell an arrival from a backlog. Reports; it never deletes, and never ingests on its own say-so.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library-graph",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 61,
+          "instructionsPath": "library/skills/library-core/uploads-watch.md",
+          "name": "uploads-watch",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56bf6fbf54c565690e433fd81ac05b548e750cb89e8ea4b27dbfbc2bf79dd1b6",
+            "bytes": 2674,
+            "sha256": "56bf6fbf54c565690e433fd81ac05b548e750cb89e8ea4b27dbfbc2bf79dd1b6"
+          },
+          "title": "Watching the queue"
+        }
+      ],
+      "hasSubgraph": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/library-core/library-ingestion/",
+          "@type": "bootstrap:Subgraph",
+          "holdsGraph": [
+            "bootstrap:graphTypology/skills"
+          ],
+          "name": "library/skills/library-core/library-ingestion",
+          "path": "library/skills/library-core/library-ingestion/"
+        }
+      ],
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "library/skills/library-core",
+      "path": "library/skills/library-core/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "library/skills",
+  "path": "library/skills/"
+}

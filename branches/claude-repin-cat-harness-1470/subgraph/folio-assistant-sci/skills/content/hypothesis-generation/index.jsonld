@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/hypothesis-generation",
+      "@type": "bootstrap:Skill",
+      "name": "hypothesis-generation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1b8485adeb9417f51595602370a563cb3e2970b4c2b7060b75487cf8c326f8e6",
+        "bytes": 15904,
+        "sha256": "1b8485adeb9417f51595602370a563cb3e2970b4c2b7060b75487cf8c326f8e6"
+      },
+      "title": "Scientific Hypothesis Generation"
+    }
+  ],
+  "hasSubgraph": [
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/assets/",
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/references/",
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/hypothesis-generation/scripts/"
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/content/hypothesis-generation",
+  "path": "skills/content/hypothesis-generation/"
+}

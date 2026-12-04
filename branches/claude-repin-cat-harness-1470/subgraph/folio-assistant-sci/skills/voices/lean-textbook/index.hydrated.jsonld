@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/voices/lean-textbook/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/voice/lean-textbook",
+      "@type": "cat-harness:Voice",
+      "description": "The voice in which a formal Lean 4 library (a mathlib top-level library such as `InformationTheory`) is narrated as a mathematics textbook: chapters and sections linearised from the import graph, each section naming the module it narrates, statements in mathematics rather than identifiers, implementation in formalisation asides, and proofs taken from the source's own outlines. It EXTENDS the Milnor exposition standard: every Milnor hallmark applies, and these rules add what narrating a formal library needs. Rules cite mathlib's own docstrings and curriculum maps (Apache-2.0), revision c3e54ab of litlfred/mathlib4.",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+      "sourceKind": "voices",
+      "sourcePath": "skills/voices/lean-textbook/voice.json",
+      "title": "Lean library as a mathematics textbook"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/voices/lean-textbook",
+  "path": "skills/voices/lean-textbook/"
+}

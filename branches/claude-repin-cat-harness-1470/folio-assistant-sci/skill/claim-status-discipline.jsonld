@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/claim-status-discipline.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "pr": "3229/merge",
+    "run": "47372780617"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/claim-status-discipline",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "claim-status-discipline",
+      "title": "Claim-status discipline: open, refuted, decomposed, established",
+      "description": "Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. Covers the corpus-search checklist that must come back empty before \"open\", the (a)/(b) scope split a \"refuted\" needs, why a defined residual is not a derived decomposition, why a conditional lemma never establishes its premise, and checking a claim's arity, not only its topic.",
+      "instructionsPath": "skills/content/authoring-math/claim-status-discipline.md",
+      "instructionLines": 187,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/claim-status-discipline"
+    }
+  ]
+}

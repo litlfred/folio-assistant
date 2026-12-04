@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link rel="stylesheet" href="../../assets/css/just-the-docs-default.css"><link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"><script src="../../assets/js/just-the-docs.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathematical illustration | folio-assistant</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Mathematical illustration" /><meta property="og:locale" content="en_US" /><meta name="description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:site_name" content="folio-assistant" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Mathematical illustration" /><script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin --><script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script><style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style><!-- fa-first-paint:end --><meta name="fa-render-regions" content="1"><script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "reference-skill-instructions-mathematical-illustration",
+    "src": "../../assets/qa/reference-skill-instructions-mathematical-illustration/page.translation.json",
+    "index": "../../assets/qa/reference-skill-instructions-mathematical-illustration/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": null,
+    "run": true,
+    "sweptAt": "2026-10-04T09:01:48.552Z",
+    "totalPages": 689,
+    "pagesWithTranslations": 49,
+    "complete": true
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"../../folio-assistant-core/","jsonld":"../../folio-assistant-core/folio-assistant-core.jsonld","source":"https://github.com/litlfred/folio-assistant"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json"><meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data"><meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;core-processes&quot;,&quot;core-tools&quot;,&quot;core-skills&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content="preview"><meta name="fa-search-index" content="published"><meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><meta name="fa-fsh-guts-src" content="../../fsh-guts.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92"><link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=37c8ab192a5f"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=51703e4b5e83"><script type="application/json" id="fa-declared-kinds">["beans","block-kinds","cat-harness","code","code-list","content-adapters","docs","folio","fsh-guts","glossary","health","issue-marks","memory","merge-reviews","methodology","pipeline-plugins","processes","qa","qa-checkers","scenarios","schemas","skills","software-library","todos","tools","translation-sources","typologies","uploads","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script><script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=a9e3ab8ea720" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-giobbw31pa.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript></head><body><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-giobbw31pa","here":"/reference/skill-instructions/mathematical-illustration.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#1-where-a-paper-needs-a-figure","label":"Where a paper needs a figure","icon":"1"},{"href":"#2-exactness","label":"Exactness","icon":"2"},{"href":"#3-design","label":"Design","icon":"3"},{"href":"#4-tools","label":"Tools","icon":"4","children":[{"href":"#exact-computation","label":"Exact computation","depth":1},{"href":"#drawing","label":"Drawing","depth":1},{"href":"#page-layout","label":"Page layout","depth":1},{"href":"#rendering-and-inspection","label":"Rendering and inspection","depth":1},{"href":"#curved-geometry-compute-in-one-model-draw-in-another","label":"Curved geometry: compute in one model, draw in another","depth":1}],"fold":"5 sub-sections"},{"href":"#5-procedure","label":"Procedure","icon":"5","children":[{"href":"#the-math-review-panel","label":"The math review panel","depth":1}],"fold":"1 sub-section"},{"href":"#6-review-checklist","label":"Review checklist","icon":"6"},{"href":"#worked-example","label":"Worked example"},{"href":"#sources","label":"Sources"},{"href":"#processes-that-run-this-skill","label":"Processes that run this skill"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Folio Assistant Core</a></nav><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><a class="skip-to-main" href="#main-content">Skip to main content</a> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="svg-link" viewBox="0 0 24 24"><title>Link</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></symbol><symbol id="svg-menu" viewBox="0 0 24 24"><title>Menu</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></symbol><symbol id="svg-arrow-right" viewBox="0 0 24 24"><title>Expand</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></symbol><!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE --><symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><title id="svg-external-link-title">(external link)</title><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></symbol><symbol id="svg-doc" viewBox="0 0 24 24"><title>Document</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></symbol><symbol id="svg-search" viewBox="0 0 24 24"><title>Search</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></symbol><!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md --><symbol id="svg-copy" viewBox="0 0 16 16"><title>Copy</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></symbol><symbol id="svg-copied" viewBox="0 0 16 16"><title>Copied</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16"><path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/></svg></symbol></svg><div class="main" id="top"><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Folio Assistant Core</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant" autocomplete="off"> <label for="search-input" class="search-label"> <span class="sr-only">Search folio-assistant</span> <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg> </label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="main-content-wrap"><nav aria-label="Breadcrumb" class="breadcrumb-nav"><ol class="breadcrumb-nav-list"><li class="breadcrumb-nav-list-item"><a href="../../reference/">Reference</a></li><li class="breadcrumb-nav-list-item"><a href="../../reference/skill-instructions/">Skill instructions</a></li><li class="breadcrumb-nav-list-item"><span>Mathematical illustration</span></li></ol></nav><div id="main-content" class="main-content"><main><blockquote class="note"><p>Generated from <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md"><code class="language-plaintext highlighter-rouge">folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md</code></a> — do not edit here.</p><p><a href="https://github.com/litlfred/folio-assistant/edit/main/folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md" class="fa-edit-source" data-fa-link="edit" data-src="folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md" data-repo="litlfred/folio-assistant">✎ Edit this page’s source</a></p></blockquote><h1 id="mathematical-illustration"><a href="#mathematical-illustration" class="anchor-heading" aria-labelledby="mathematical-illustration"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Mathematical illustration
+  
+  
+</h1><p>Use this skill when a paper folio needs a picture of a mathematical object: a
+curve, a polygon, an orbit, a polytope, a surface, a deformation family. Data
+plots of measurements are the job of
+<a href="../../reference/skill-instructions/scientific-visualization.html"><code class="language-plaintext highlighter-rouge">scientific-visualization</code></a>;
+this skill is for figures whose every mark is computed from a definition in
+the paper.</p><p>The skill answers two questions in order: <strong>does this block need a figure</strong>,
+and <strong>how is the figure made so that it is exact and honest</strong>. It never adds a
+figure to a paper on its own: the output is a proposal and a generated figure,
+and the author decides.</p><h2 id="1-where-a-paper-needs-a-figure"><a href="#1-where-a-paper-needs-a-figure" class="anchor-heading" aria-labelledby="1-where-a-paper-needs-a-figure"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. Where a paper needs a figure
+  
+  
+</h2><p>A figure costs the reader a page turn and the author a maintenance burden. It
+earns its place when one of the following holds. Count them; a block that meets
+two or more is a strong candidate, one is a candidate, none is not.</p><ol><li><strong>Geometry is the claim.</strong> The statement is about a shape, a position, an
+angle, an orbit, an incidence or a convex body, and the prose has to
+describe that shape in words. A rotation by an angle θ, a polygon that fails
+to close, a cone, a fibre over a base.</li><li><strong>A parameter deforms a classical object.</strong> A family indexed by q (or t, or
+ħ) has a familiar limit and moves away from it. Small multiples across the
+parameter, with the limit drawn faintly in every panel, show the deformation
+better than any formula for it.</li><li><strong>The same object appears in several chapters.</strong> A figure the reader can
+point back to anchors a recurring object, and a caption can cross-reference
+every block that uses it.</li><li><strong>A comparison has more than three numbers.</strong> A table of a quantity over a
+parameter is a curve; if the shape of the curve (monotone, a threshold, a
+resonance) is part of the argument, draw it.</li><li><strong>A dimension count or a degeneration is hard to hold in the head.</strong> A
+tetrahedron becoming ideal, a triangle shrinking to a point, an ellipse
+becoming a circle at one parameter value.</li><li><strong>A reader of the prose alone could form the wrong picture.</strong> Two objects
+with the same name in different senses (a cusp shape versus a shape
+parameter), or a coordinate choice that distorts (an ellipse that is a circle
+in the invariant metric).</li></ol><p>Rules of thumb that override the count:</p><ul><li><strong>Do not illustrate a formula.</strong> A picture of an equation, or a diagram that
+only restates the text in boxes and arrows, adds ink and no information.</li><li><strong>Do not illustrate what is not yet proved as though it were.</strong> An
+interpretive reading may be drawn only beside the exact object it reads, and
+labelled as a construction.</li><li><strong>One figure per idea, not per block.</strong> Several blocks that use one object
+share one figure, placed at the first use.</li><li><strong>Prefer the chapter where the object is defined</strong>, not where it is used
+most, so the figure appears before the reader needs it.</li></ul><p>Write the proposal as a list: block path, criteria met (by number), what the
+figure would show, and which existing or new generator would produce it. The
+author picks; nothing is inserted before that.</p><h2 id="2-exactness"><a href="#2-exactness" class="anchor-heading" aria-labelledby="2-exactness"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. Exactness
+  
+  
+</h2><p>A figure in a mathematics paper is a claim about the mathematics, so it is
+computed like one.</p><ul><li><strong>Compute in exact arithmetic.</strong> Rationals or algebraic numbers (<code class="language-plaintext highlighter-rouge">sympy</code>,
+<code class="language-plaintext highlighter-rouge">python-flint</code>) for everything algebraic: coordinates, recurrences, radii,
+cosines. Use an arbitrary-precision library (<code class="language-plaintext highlighter-rouge">mpmath</code>, MPFR) only for
+transcendental steps such as <code class="language-plaintext highlighter-rouge">acos</code> or a square root, at a precision far above
+what the drawing needs (50 digits is ample). Never compute in machine float.
+Converting to a decimal string happens once, when a coordinate is written into
+the SVG, and only there.</li><li><strong>Check the construction inside the generator.</strong> Assert the identities the
+figure depends on (a point lies on the curve, an orbit stays in its plane, two
+formulas for the same edge length agree) and record the residual. A
+generator that draws without checking is a sketch.</li><li><strong>Write a witness.</strong> Every exact value the caption or the labels quote goes
+into a JSON witness beside the figure, as an exact string where it is exact.</li><li><strong>Illustrative parameter values are labelled illustrative.</strong> Choose simple
+exact values (6/5, 4/3, 3/2) inside the range where the construction is
+valid. Never use an empirically calibrated value as the illustrative one, and
+never let the figure suggest a parameter value is measured. Say in the caption
+that the values are illustrative.</li><li><strong>Separate the exact object from any reading of it.</strong> If the figure adds an
+interpretation (for example, reading an algebraic angle as a turning angle and
+drawing the resulting curved triangle), draw the exact object first, in its own
+panel or figure, and label the reading as a construction chosen for the
+picture, not a theorem.</li></ul><h2 id="3-design"><a href="#3-design" class="anchor-heading" aria-labelledby="3-design"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3. Design
+  
+  
+</h2><p>The rules paraphrase Tufte’s principles as the open works in §Sources teach and
+qualify them, adapted to line figures of mathematical objects. Each names its
+source; none quotes it.</p><p><strong>Message first</strong> (Rougier et al., rules 1, 2 and 9; Wilke, “Telling a story”).</p><ul><li>Know who reads the figure (a referee, a student, a talk audience) and state the
+one point it makes before drawing anything. The first sentence of the caption
+is that point, and it doubles as the figure’s title (Wilke, “Titles, captions,
+and tables”).</li><li>Simplify until only the point remains. A figure made “for the generals” can be
+understood without the surrounding text.</li><li>Build towards a complex figure: the exact object first, then a reading of it,
+then the higher-dimensional version, each figure one step from the last.</li></ul><p><strong>Ink</strong> (Tufte’s data-ink ratio, as Wilke qualifies it in “Balance the data and
+the context”; Rougier et al., rule 8).</p><ul><li>Remove frames, grids, axes, shading and backgrounds that carry nothing.</li><li>But maximise data-ink <em>within reason</em>: keep the context a reader needs to
+decode the figure. For a deformation that context is the undeformed object,
+drawn as a light grey ghost in every panel, and for a curved object it is the
+flat object through the same vertices. Over-minimal figures are as hard to
+read as cluttered ones.</li><li>Ink in proportion to quantity: fills and line weights must not suggest
+magnitudes the mathematics does not have (Wilke, “The principle of proportional
+ink”; Rougier et al., rule 7).</li></ul><p><strong>Panels</strong> (Wilke, “Multi-panel figures”; Wickham et al., facetting).</p><ul><li>A deformation is a row of small multiples: the same drawing at increasing
+parameter values, on one shared scale, each panel labelled by its parameter
+value. The eye compares positions instead of reading numbers.</li><li>A compound figure (independent panels making one point) labels its panels
+(a), (b), (c) instead. Do not mix the two conventions in one figure.</li><li>Keep a consistent visual language across a sequence of figures (same accent,
+same ghost style, same fonts), but let different ideas look different (Wilke,
+“Be consistent but don’t be repetitive”).</li></ul><p><strong>Labels and colour</strong> (Wilke, “Redundant coding” and “Color pitfalls”; Rougier
+et al., rule 6).</p><ul><li>Label directly, next to the mark, in the paper’s notation. A legend makes the
+reader carry information across the figure; a caption sentence like “the red
+curve is …” is a legend in disguise.</li><li>One accent colour for the object of interest, greys for everything else.
+Encode every distinction a second way (solid against dashed, filled against
+open) so the figure survives greyscale and colour-vision differences.</li><li>Do not trust the plotting library’s defaults for fonts, sizes, colours or
+line widths (Rougier et al., rule 5). Text in the figure is the paper’s serif
+face, italic for variables, no smaller than a footnote at print width (Wilke,
+“Your axis labels are too small”).</li></ul><p><strong>3D</strong> (Wilke, “Don’t go 3D”).</p><ul><li>Never add depth to a 2D object.</li><li>Genuinely 3D objects (a polytope, a surface) are the stated exception. In
+print, use an orthographic projection from a generic view in which more than
+one face shows, draw hidden edges dashed, draw the flat reference in light grey
+and lay a sparse geodesic grid on curved faces so the bending reads. For the
+web, also give a slowly rotating or draggable view: Wilke notes that the eye
+reconstructs 3D from a sequence of views far better than from one.</li></ul><p><strong>Medium</strong> (Rougier et al., rule 3; Tufte CSS).</p><ul><li>Keep the figure beside the text that discusses it. In HTML, small multiples
+go full width (<code class="language-plaintext highlighter-rouge">&lt;figure class="fullwidth"&gt;</code>) and a single small figure goes in
+the margin beside its paragraph; the vendored <a href="https://github.com/litlfred/folio-assistant/tree/main/folio-assistant-sci/skills/content/authoring-math/assets/tufte-css"><code class="language-plaintext highlighter-rouge">assets/tufte-css/</code></a> gives both,
+and <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/content/authoring-math/assets/tufte-css/figure-page.html"><code class="language-plaintext highlighter-rouge">assets/tufte-css/figure-page.html</code></a> is a page template.</li><li>Deliver vector output (SVG for the web, PDF for LaTeX). A raster copy is only
+for previews and inspection (Wilke, “Image file formats”).</li></ul><p><strong>Captions are not optional</strong> (Rougier et al., rule 4). The caption states the
+point, what is drawn, the model or coordinates, the parameter values and that
+they are illustrative, what the grey references are, and which exact quantities
+the labels show. It is complete without the surrounding prose.</p><h2 id="4-tools"><a href="#4-tools" class="anchor-heading" aria-labelledby="4-tools"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. Tools
+  
+  
+</h2><p>None of the books below needs to be ingested to use this skill; they are cited
+for the principles. The tools are what an agent actually runs. Pick one row from
+each group.</p><h3 id="exact-computation"><a href="#exact-computation" class="anchor-heading" aria-labelledby="exact-computation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Exact computation
+  
+  
+</h3><div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Use it for</th><th>Notes</th></tr></thead><tbody><tr><td><code class="language-plaintext highlighter-rouge">sympy</code></td><td>Closed forms, symbolic checks (<code class="language-plaintext highlighter-rouge">simplify(a - b) == 0</code>), exact <code class="language-plaintext highlighter-rouge">Rational</code> arithmetic</td><td>Slow on large expressions; derive the closed form once, then evaluate it.</td></tr><tr><td><code class="language-plaintext highlighter-rouge">python-flint</code> (FLINT, Arb)</td><td>Fast exact rationals (<code class="language-plaintext highlighter-rouge">fmpq</code>), polynomials, and ball arithmetic with rigorous error bounds</td><td>Arb balls give a certified enclosure; use them when a figure decides a sign or an incidence.</td></tr><tr><td><code class="language-plaintext highlighter-rouge">mpmath</code></td><td>Transcendental steps (<code class="language-plaintext highlighter-rouge">acos</code>, <code class="language-plaintext highlighter-rouge">sqrt</code>, <code class="language-plaintext highlighter-rouge">exp</code>) at 50+ digits</td><td>Set <code class="language-plaintext highlighter-rouge">mp.dps</code> once at the top; never mix with <code class="language-plaintext highlighter-rouge">float</code>.</td></tr><tr><td><code class="language-plaintext highlighter-rouge">gmpy2</code> (GMP, MPFR)</td><td>MPFR with an explicit rounding mode, when a step must be correctly rounded</td><td>Same role as <code class="language-plaintext highlighter-rouge">mpmath</code>, faster.</td></tr><tr><td>SageMath</td><td>Number fields, exact algebraic numbers (<code class="language-plaintext highlighter-rouge">QQbar</code>), polytopes (<code class="language-plaintext highlighter-rouge">Polyhedron</code>)</td><td>Heavy install; use when the coordinates are algebraic of degree &gt; 2.</td></tr><tr><td>SnapPy, Regina</td><td>Hyperbolic structures, ideal triangulations, shape parameters</td><td>For knot complements and 3-manifolds; take the shapes, do not re-derive them.</td></tr></tbody></table></div><h3 id="drawing"><a href="#drawing" class="anchor-heading" aria-labelledby="drawing"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Drawing
+  
+  
+</h3><div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Best for</th><th>Notes</th></tr></thead><tbody><tr><td>Hand-written SVG from the generator</td><td>Full control of every mark, exact coordinates, tiny files</td><td>The default for line figures. Write coordinates with a fixed number of digits (<code class="language-plaintext highlighter-rouge">mp.nstr(x, 6)</code>); one <code class="language-plaintext highlighter-rouge">&lt;polyline&gt;</code> per curve.</td></tr><tr><td>TikZ / PGF (<code class="language-plaintext highlighter-rouge">tikz-3dplot</code>)</td><td>Figures that must use the paper’s own fonts and macros</td><td>Have the generator emit coordinates into a <code class="language-plaintext highlighter-rouge">.tex</code> file; never compute in TikZ’s fixed-point arithmetic.</td></tr><tr><td>Asymptote</td><td>True 3D with hidden-surface removal, PDF and interactive PRC</td><td>For curved surfaces where painter’s ordering fails.</td></tr><tr><td>Matplotlib</td><td>Plots of a quantity against a parameter</td><td>Range frames: <code class="language-plaintext highlighter-rouge">ax.spines['bottom'].set_bounds(xmin, xmax)</code>, remove top and right spines, label lines directly with <code class="language-plaintext highlighter-rouge">ax.text</code>. Avoid <code class="language-plaintext highlighter-rouge">mplot3d</code> for publication 3D; it has no true hidden-line removal.</td></tr><tr><td>ggplot2 with <code class="language-plaintext highlighter-rouge">ggthemes</code></td><td>The same in R</td><td><code class="language-plaintext highlighter-rouge">theme_tufte()</code>, <code class="language-plaintext highlighter-rouge">geom_rangeframe()</code>, facets for small multiples.</td></tr><tr><td>Plotly</td><td>An interactive web supplement only</td><td>Never the only copy: a static figure with the same content goes in the paper.</td></tr></tbody></table></div><h3 id="page-layout"><a href="#page-layout" class="anchor-heading" aria-labelledby="page-layout"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Page layout
+  
+  
+</h3><div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Gives</th><th>How</th></tr></thead><tbody><tr><td>Tufte-LaTeX (<code class="language-plaintext highlighter-rouge">tufte-book</code>, <code class="language-plaintext highlighter-rouge">tufte-handout</code>)</td><td>Margin figures and wide figures in PDF</td><td><code class="language-plaintext highlighter-rouge">\begin{marginfigure} … \end{marginfigure}</code>, <code class="language-plaintext highlighter-rouge">\begin{figure*}</code> for full width.</td></tr><tr><td>Tufte CSS with ET Book</td><td>The same on an HTML site</td><td><code class="language-plaintext highlighter-rouge">&lt;figure class="fullwidth"&gt;</code>, margin notes as <code class="language-plaintext highlighter-rouge">&lt;span class="marginnote"&gt;</code>.</td></tr><tr><td>Quarto</td><td>Both from one source</td><td><code class="language-plaintext highlighter-rouge">#| column: margin</code> on a figure cell, <code class="language-plaintext highlighter-rouge">fig-cap-location: margin</code>, <code class="language-plaintext highlighter-rouge">reference-location: margin</code>.</td></tr></tbody></table></div><p>A folio with its own LaTeX and site pipeline uses the pipeline’s figure block
+kind and does not switch document class; these layout tools are for
+supplements, handouts and slides, and for borrowing their conventions (a small
+figure in the margin beside the block it illustrates).</p><h3 id="rendering-and-inspection"><a href="#rendering-and-inspection" class="anchor-heading" aria-labelledby="rendering-and-inspection"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Rendering and inspection
+  
+  
+</h3><div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody><tr><td>Playwright with Chromium</td><td>Render the SVG to PNG at device scale 2 and look at it. <code class="language-plaintext highlighter-rouge">page.goto('file://…svg')</code>, then <code class="language-plaintext highlighter-rouge">element.screenshot</code>.</td></tr><tr><td><code class="language-plaintext highlighter-rouge">rsvg-convert</code> or <code class="language-plaintext highlighter-rouge">cairosvg</code></td><td>SVG to PDF for LaTeX (<code class="language-plaintext highlighter-rouge">rsvg-convert -f pdf -o fig.pdf fig.svg</code>).</td></tr><tr><td>Inkscape CLI</td><td>The same, when fonts must be converted to paths (<code class="language-plaintext highlighter-rouge">inkscape fig.svg --export-type=pdf --export-text-to-path</code>).</td></tr><tr><td>A greyscale and colour-vision check</td><td>Convert the PNG to greyscale (Pillow <code class="language-plaintext highlighter-rouge">convert('L')</code>) and confirm every distinction survives; a colour-vision simulator for the accent colour.</td></tr></tbody></table></div><h3 id="curved-geometry-compute-in-one-model-draw-in-another"><a href="#curved-geometry-compute-in-one-model-draw-in-another" class="anchor-heading" aria-labelledby="curved-geometry-compute-in-one-model-draw-in-another"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Curved geometry: compute in one model, draw in another
+  
+  
+</h3><p>For hyperbolic objects, compute in the Klein (projective) model, where
+geodesics are straight segments and a regular polytope centred at the origin is
+a Euclidean regular polytope, so its vertices and edges are exact. Draw in the
+Poincaré model, where geodesics are circular arcs and curvature is visible. Map
+each sampled point with p = k / (1 + √(1 − |k|²)). Sample faces with Klein
+straight lines parallel to the edges: they are geodesics, and in the Poincaré
+picture they form a grid that shows the bending. For spherical objects, use the
+gnomonic projection the same way. Always draw the flat object through the same
+vertices in light grey as the reference.</p><h2 id="5-procedure"><a href="#5-procedure" class="anchor-heading" aria-labelledby="5-procedure"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 5. Procedure
+  
+  
+</h2><ol><li><strong>Survey.</strong> List the blocks that meet the criteria in §1. Use the folio’s
+corpus search and grep the prose for shape words (angle, rotation, orbit,
+polygon, tetrahedron, cone, fibre, ellipse, deformation).</li><li><strong>Propose.</strong> Write the placement list of §1 and put it to the author with a
+recommendation. Do not edit the paper yet.</li><li><strong>Derive the closed forms.</strong> Before drawing, derive every coordinate as an
+exact expression in the parameter, and check them symbolically.</li><li><strong>Generate.</strong> Write one generator script that computes exactly, asserts the
+identities, writes the SVG (and a PDF for LaTeX) and the witness. Keep it in
+the folio’s compute directory with the folio’s precision gates applied.
+Where the folio publishes a site, the figure is a <strong>snapshot of a live
+simulation</strong>: the same exact computation drives an interactive page (a
+parameter slider, a rotating 3D view), and the paper carries a still taken
+from it at stated parameters, in headless Chromium, deterministically (same
+parameters, same bytes). The witness records the parameters of the snapshot,
+so a reader can open the live page at exactly the state the paper shows.</li><li><strong>Look at it.</strong> Render to PNG and inspect it at print width. Fix overlaps,
+clutter and labels; a figure you have not looked at is not finished.</li><li><strong>Draft the figure block and caption</strong> in the folio’s figure block kind,
+naming the generator and the witness, and the block it illustrates.</li><li><strong>Ask before inserting.</strong> Show the author the figure, the caption and the
+placement, and insert only on their yes.</li></ol><p>The process is drawn in two diagrams. The placement survey (steps 1 and 2)
+is <a href="../../en/cat-harness/processes/mathematical-illustration.html"><code class="language-plaintext highlighter-rouge">processes/content/mathematical-illustration.bpmn</code></a>:
+the author chooses which placements to illustrate. Each chosen figure is then
+one run of folio-assistant-core’s <code class="language-plaintext highlighter-rouge">Process_VisualDevelopment</code> (skill
+<a href="visual-development.html"><code class="language-plaintext highlighter-rouge">visual-development</code></a>), the meta-process every visual in a folio goes
+through: a stated need, a spec, two or more candidates, generic checks, a
+blind review panel, a caption checked by a cold reader, and the author’s
+choice. Its math slot is core’s <code class="language-plaintext highlighter-rouge">Process_VisualComputed</code>
+(<a href="../../en/cat-harness/processes/visual-computed.html"><code class="language-plaintext highlighter-rouge">processes/content/visual-computed.bpmn</code></a> in folio-assistant-core), which is
+steps 3 to 5 above, with the generator’s identity checks and this design
+checklist as gateways that send the work back. This skill is the method that
+slot follows in a math paper.</p><p>Map the steps onto the meta-process’s fields:</p><div class="table-wrapper"><table><thead><tr><th>This skill</th><th>Figure node field</th></tr></thead><tbody><tr><td>The point of the figure (section 3, “Message first”)</td><td><code class="language-plaintext highlighter-rouge">need.point</code></td></tr><tr><td>Placement criteria met, block path</td><td><code class="language-plaintext highlighter-rouge">need.purpose</code>, <code class="language-plaintext highlighter-rouge">need.placement</code></td></tr><tr><td>Exact values, identities, illustrative parameters</td><td><code class="language-plaintext highlighter-rouge">spec.parameters</code>, <code class="language-plaintext highlighter-rouge">spec.invariants</code></td></tr><tr><td>Interpretive readings and their status</td><td><code class="language-plaintext highlighter-rouge">spec.claims</code> (status <code class="language-plaintext highlighter-rouge">conditional</code> for a construction)</td></tr><tr><td>Generator and witness</td><td><code class="language-plaintext highlighter-rouge">computation</code></td></tr><tr><td>The caption (section 3, “Captions are not optional”)</td><td><code class="language-plaintext highlighter-rouge">caption</code>, written last</td></tr></tbody></table></div><h3 id="the-math-review-panel"><a href="#the-math-review-panel" class="anchor-heading" aria-labelledby="the-math-review-panel"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The math review panel
+  
+  
+</h3><p>The meta-process puts every candidate to at least three blind reviewer
+agents, five for a figure on the paper’s main line. For a math figure the
+perspectives are:</p><ul><li><strong>Mathematical correctness.</strong> Recompute independently from <code class="language-plaintext highlighter-rouge">spec.sources</code>:
+coordinates, crossing signs, orientations, invariants, every label. A
+witness residual above tolerance fails.</li><li><strong>Mathematical visualization.</strong> Sections 1 and 3 of this skill: one point,
+data-ink within reason, the classical limit as a grey ghost, small
+multiples on one scale, direct labels, 3D only for a 3D object.</li><li><strong>Graphic design.</strong> Hierarchy, alignment, one accent, the folio’s type.</li><li><strong>Cold reader.</strong> Sees only the picture and the caption and states the
+point; a mismatch with <code class="language-plaintext highlighter-rouge">need.point</code> fails.</li></ul><h2 id="6-review-checklist"><a href="#6-review-checklist" class="anchor-heading" aria-labelledby="6-review-checklist"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 6. Review checklist
+  
+  
+</h2><ul class="task-list"><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />The figure meets at least one placement criterion, and the proposal says which.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />No machine float in the generator; every algebraic value is exact.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />The generator asserts its identities and records residuals in the witness.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Illustrative parameter values are simple exact numbers, are not an empirical pin, and the caption says they are illustrative.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Any interpretive reading is drawn beside the exact object and labelled as a construction.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Panels that are compared share one scale; the classical limit is drawn as a grey reference.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Labels are direct; one accent colour; meaning survives greyscale.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />3D is used only for a 3D object, with hidden lines dashed and a flat reference.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />The rendered figure was inspected at print width.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />The caption is complete without the surrounding prose.</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />The figure node carries <code class="language-plaintext highlighter-rouge">need</code> and <code class="language-plaintext highlighter-rouge">spec</code> apart from the caption, and a blind panel of at least three reviewers (one a cold reader) recorded its entries in the QA sidecar.</li></ul><h2 id="worked-example"><a href="#worked-example" class="anchor-heading" aria-labelledby="worked-example"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Worked example
+  
+  
+</h2><p>The QOU folio’s q-deformed triangle (2026-11-29). The word V = σ₀σ₁⁻¹ in the
+Hecke algebra H₃ satisfies V³ = 1 + h²V − h²V² with h = q − q⁻¹, so its powers
+have exact coefficients in the plane A + B + C = 1 and lie on an ellipse,
+turning by θ with 2 cos θ = −(1 + h²). Figure 1 draws that orbit as small
+multiples at q = 1, 6/5, 4/3, 3/2 with the q = 1 triangle as the ghost.
+Figures 2 and 3 add a reading, labelled as a construction: taking θ as a turning
+angle gives a regular hyperbolic triangle of area 3θ − 2π, and the regular
+hyperbolic tetrahedron with those faces, drawn in the Poincaré ball with a flat
+reference and a geodesic grid. Every radius and cosine is a rational function of
+h², computed exactly. The generator and witness are kept with the QOU project.</p><h2 id="sources"><a href="#sources" class="anchor-heading" aria-labelledby="sources"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Sources
+  
+  
+</h2><p>Read for this skill on 2026-11-29; cited and paraphrased, never copied. Nothing
+from them is stored in this repository except Tufte CSS (MIT, vendored with its
+licence). Wilke’s text is CC BY-NC-ND, so it is not adapted here, only cited by
+chapter.</p><div class="table-wrapper"><table><thead><tr><th>Source</th><th>Licence</th><th>What was read</th><th>What it contributed</th></tr></thead><tbody><tr><td>Edward R. Tufte, <em>The Visual Display of Quantitative Information</em>, 2nd ed., Graphics Press, 2001</td><td>All rights reserved</td><td>Not read here; cited through the works below</td><td>Data-ink, chartjunk, small multiples, graphical integrity</td></tr><tr><td>Claus O. Wilke, <em>Fundamentals of Data Visualization</em>, O’Reilly, 2019; clauswilke.com/dataviz, source github.com/clauswilke/dataviz</td><td>CC BY-NC-ND 4.0</td><td>Chapters “The principle of proportional ink”, “Multi-panel figures”, “Redundant coding”, “Don’t go 3D”, “Balance the data and the context”, “Titles, captions, and tables”, “Your axis labels are too small”, “Color pitfalls”, “Image file formats”, “Telling a story and making a point”</td><td>“Within reason” qualification of data-ink; caption-first title; small multiples against compound figures; direct labelling; when 3D is appropriate and that rotation helps; building towards complex figures</td></tr><tr><td>Nicolas P. Rougier, Michael Droettboom and Philip E. Bourne, “Ten simple rules for better figures”, <em>PLoS Computational Biology</em> 10(9): e1003833, 2014, doi:10.1371/journal.pcbi.1003833</td><td>CC BY 4.0</td><td>The ten rules</td><td>Audience, message, medium, captions, defaults, colour, integrity, chartjunk, message over beauty, the right tool</td></tr><tr><td>Nicolas P. Rougier, <em>Scientific Visualization: Python + Matplotlib</em>, 2021; hal-03427242, github.com/rougier/scientific-visualization-book</td><td>Text CC BY-NC-SA 4.0, code MIT</td><td>README and table of contents</td><td>Where the Matplotlib mechanics live (coordinates, typography, layout, 3D); a pointer, not a source of rules here</td></tr><tr><td>Kieran Healy, <em>Data Visualization: A Practical Introduction</em>, Princeton University Press, 2018; socviz.co</td><td>Free online edition</td><td>Not fetched in this session (the site was unreachable); cited for chapter 1, “Look at data”</td><td>Tufte’s rules set beside Cleveland’s perception results</td></tr><tr><td>Hadley Wickham, Danielle Navarro and Thomas Lin Pedersen, <em>ggplot2: Elegant Graphics for Data Analysis</em>, 3rd ed.; ggplot2-book.org</td><td>Free online edition</td><td>Not fetched in this session</td><td>Grammar of graphics; facetting as the mechanism for small multiples</td></tr><tr><td>Dave Liepmann, Tufte CSS; github.com/edwardtufte/tufte-css</td><td>MIT</td><td><code class="language-plaintext highlighter-rouge">index.html</code> (the documentation page) and <code class="language-plaintext highlighter-rouge">tufte.css</code>, commit b5d7b7b</td><td>Figures kept with their text; full-width and margin figures; margin notes. Vendored as the HTML house style</td></tr></tbody></table></div><p>Implementation aids named in §4: the ET Book font (MIT, github.com/edwardtufte/et-book),
+Tufte-LaTeX (Apache 2.0, tufte-latex.github.io), Quarto margin figures, and
+Matplotlib range frames.</p><h2 id="processes-that-run-this-skill"><a href="#processes-that-run-this-skill" class="anchor-heading" aria-labelledby="processes-that-run-this-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes that run this skill
+  
+  
+</h2><p>This skill has its own process: <strong><a href="../../en/cat-harness/processes/mathematical-illustration.html">Mathematical illustration</a></strong>.</p><p><img src="../../assets/img/workflows/mathematical-illustration.svg" alt="BPMN diagram: Mathematical illustration" style="max-width:100%" /></p><p class="bpmn-actors"><span class="bpmn-actors-label">Actors:</span> <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/author" title="author">Author</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent" title="authoring-agent">Authoring agent</a></p><div class="table-wrapper"><table><thead><tr><th>process</th><th>step(s) that name it</th></tr></thead><tbody><tr><td><a href="../../en/cat-harness/processes/mathematical-illustration.html">Mathematical illustration</a></td><td>Survey blocks for placement; Propose placements; Develop each figure (calls a sub-process)</td></tr></tbody></table></div></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

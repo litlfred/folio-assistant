@@ -1,0 +1,139 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/process/workflow/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/workflow",
+      "@type": "cat-harness:SkillPackage",
+      "name": "workflow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/bpmn-authoring",
+      "@type": "bootstrap:Skill",
+      "name": "bpmn-authoring",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/43bc0368c9d51fbf51e7ccc861ca0f8812610a7cb772c3941e8faebde03a1700",
+        "bytes": 13977,
+        "sha256": "43bc0368c9d51fbf51e7ccc861ca0f8812610a7cb772c3941e8faebde03a1700"
+      },
+      "title": "bpmn-authoring"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/bpmn-detangle",
+      "@type": "bootstrap:Skill",
+      "name": "bpmn-detangle",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/017d30a9be1bda4b7fc8dfb9b68ea9212d78508bbfb0eb6a37925479ce275d60",
+        "bytes": 9607,
+        "sha256": "017d30a9be1bda4b7fc8dfb9b68ea9212d78508bbfb0eb6a37925479ce275d60"
+      },
+      "title": "bpmn-detangle"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/bpmn-processes",
+      "@type": "bootstrap:Skill",
+      "name": "bpmn-processes",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/541ca4ff56d7c663473a005e8b00d7516ad27ff9b6a86b650d3bed8cb77ad9ed",
+        "bytes": 17292,
+        "sha256": "541ca4ff56d7c663473a005e8b00d7516ad27ff9b6a86b650d3bed8cb77ad9ed"
+      },
+      "title": "Processes are BPMN, and the diagrams are executable"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/deterministic-and-agentic",
+      "@type": "bootstrap:Skill",
+      "name": "deterministic-and-agentic",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/99e7ef5cfa642c0c8c618f3df809c0249a62d2b74e391e100f7d4c20a7a37559",
+        "bytes": 13767,
+        "sha256": "99e7ef5cfa642c0c8c618f3df809c0249a62d2b74e391e100f7d4c20a7a37559"
+      },
+      "title": "The deterministic-to-agentic spectrum"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/dmn-authoring",
+      "@type": "bootstrap:Skill",
+      "name": "dmn-authoring",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/30f3f3a3cbb74d3bcf640b1a91e398bd1490742523cfe52818203d640b2e4cf5",
+        "bytes": 2949,
+        "sha256": "30f3f3a3cbb74d3bcf640b1a91e398bd1490742523cfe52818203d640b2e4cf5"
+      },
+      "title": "dmn-authoring"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/process-state",
+      "@type": "bootstrap:Skill",
+      "name": "process-state",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9671a58c2a92d72c149dec9ca935238db9238f4a8d8c3e018bec3ee71822ff28",
+        "bytes": 15824,
+        "sha256": "9671a58c2a92d72c149dec9ca935238db9238f4a8d8c3e018bec3ee71822ff28"
+      },
+      "title": "Process state — the task you are in, inside the process you are running"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/render-kg-to-cdn",
+      "@type": "bootstrap:Skill",
+      "name": "render-kg-to-cdn",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8723b967b361d03892307d501dce316c1c594cf2a7995968b39c07b451a55c8b",
+        "bytes": 3585,
+        "sha256": "8723b967b361d03892307d501dce316c1c594cf2a7995968b39c07b451a55c8b"
+      },
+      "title": "Render a Knowledge Graph to a CDN"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/session-context",
+      "@type": "bootstrap:Skill",
+      "name": "session-context",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/541c45696b1fba957a4cf6db3ec43b9ce9fac7956afe9b3deff38177eddefa8f",
+        "bytes": 6782,
+        "sha256": "541c45696b1fba957a4cf6db3ec43b9ce9fac7956afe9b3deff38177eddefa8f"
+      },
+      "title": "Session context"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/session-state-machine",
+      "@type": "bootstrap:Skill",
+      "name": "session-state-machine",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ef12201b53ae4390861bc08076950ccc1d242bb1f3e6f605a5326d201a514f01",
+        "bytes": 5804,
+        "sha256": "ef12201b53ae4390861bc08076950ccc1d242bb1f3e6f605a5326d201a514f01"
+      },
+      "title": "Playing a state machine"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/specification-compiled-agents",
+      "@type": "bootstrap:Skill",
+      "name": "specification-compiled-agents",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/36a1b73d79fd1ef33b65b5dd1c34e1a2eb05686989fb90c446155b2c8c2db6ff",
+        "bytes": 6172,
+        "sha256": "36a1b73d79fd1ef33b65b5dd1c34e1a2eb05686989fb90c446155b2c8c2db6ff"
+      },
+      "title": "Specification-compiled agents"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/workflow-state",
+      "@type": "bootstrap:Skill",
+      "name": "workflow-state",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/62cc5667c39e6480ffc531ec768ef1436d30879709a1ce58554926ae6af3a8f7",
+        "bytes": 6944,
+        "sha256": "62cc5667c39e6480ffc531ec768ef1436d30879709a1ce58554926ae6af3a8f7"
+      },
+      "title": "State in a running process"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/process/workflow",
+  "path": "skills/process/workflow/"
+}

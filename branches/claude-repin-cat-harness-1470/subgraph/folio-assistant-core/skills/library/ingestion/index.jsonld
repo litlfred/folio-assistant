@@ -1,0 +1,112 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/library/ingestion/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/document-intake",
+      "@type": "bootstrap:Skill",
+      "name": "document-intake",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c63c12242d8fa3b8225de30fd9413f371479bdaf58562feea72f8c732c1f3d86",
+        "bytes": 28067,
+        "sha256": "c63c12242d8fa3b8225de30fd9413f371479bdaf58562feea72f8c732c1f3d86"
+      },
+      "title": "Document Intake"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/empirical-paper-results",
+      "@type": "bootstrap:Skill",
+      "name": "empirical-paper-results",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79d589b6b91b2af481b86d685b0ae501727105e8008adc74cd8eb98c8597ddce",
+        "bytes": 2490,
+        "sha256": "79d589b6b91b2af481b86d685b0ae501727105e8008adc74cd8eb98c8597ddce"
+      },
+      "title": "Empirical Results from Papers — Extraction & Consistent Referencing"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/figure-rebuild",
+      "@type": "bootstrap:Skill",
+      "name": "figure-rebuild",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8b22bbba0aa6a142f9e2d37506f242ec04cf21df2cad6a156623585b2e347d1f",
+        "bytes": 22330,
+        "sha256": "8b22bbba0aa6a142f9e2d37506f242ec04cf21df2cad6a156623585b2e347d1f"
+      },
+      "title": "Figure rebuild: a figure is data, not a picture"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/l1-coverage",
+      "@type": "bootstrap:Skill",
+      "name": "l1-coverage",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/03754f0f9a921b82228d5fcdf180d19a487f13df0cdfefbce6e8d0d181274b5d",
+        "bytes": 4929,
+        "sha256": "03754f0f9a921b82228d5fcdf180d19a487f13df0cdfefbce6e8d0d181274b5d"
+      },
+      "title": "L1 coverage — nothing normative goes missing silently"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/l1-document-ingestion",
+      "@type": "bootstrap:Skill",
+      "name": "l1-document-ingestion",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4e0b8087056ff41fdda68794dad6b9b8cca2f6428a8f9c2cd0c506436a130a97",
+        "bytes": 67820,
+        "sha256": "4e0b8087056ff41fdda68794dad6b9b8cca2f6428a8f9c2cd0c506436a130a97"
+      },
+      "title": "L1 document ingestion"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/publish-extracted-statements",
+      "@type": "bootstrap:Skill",
+      "name": "publish-extracted-statements",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/32a5f740baf2cd8459176081df08cf6128177b3d51da61e64f7557bc26f7a523",
+        "bytes": 7008,
+        "sha256": "32a5f740baf2cd8459176081df08cf6128177b3d51da61e64f7557bc26f7a523"
+      },
+      "title": "Publish extracted statements with source links"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers",
+      "@type": "bootstrap:Skill",
+      "name": "realisation-layers",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0e6a64e6d7894db5c5306a7298ee14e98e11dd1d41c6434f02a62fc1a51ba46d",
+        "bytes": 7243,
+        "sha256": "0e6a64e6d7894db5c5306a7298ee14e98e11dd1d41c6434f02a62fc1a51ba46d"
+      },
+      "title": "Realisation layers: a source's statement beside its L2 and L3 forms"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/tabular-metadata",
+      "@type": "bootstrap:Skill",
+      "name": "tabular-metadata",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/598d59ad0778083f7f7359aabc39464493d063f1e176c5151e7e5af15623ef69",
+        "bytes": 8956,
+        "sha256": "598d59ad0778083f7f7359aabc39464493d063f1e176c5151e7e5af15623ef69"
+      },
+      "title": "Tabular metadata — CSVW, annotated, and honest about what it could not read"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/trusted-data-observatory",
+      "@type": "bootstrap:Skill",
+      "name": "trusted-data-observatory",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/53c51e0eb7f8270fbdd5d168e12d9ea946e73ce6d27b8511ca9f41874b050f80",
+        "bytes": 3296,
+        "sha256": "53c51e0eb7f8270fbdd5d168e12d9ea946e73ce6d27b8511ca9f41874b050f80"
+      },
+      "title": "Trusted Data Observatory Protocol for General Datasets"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/library/ingestion",
+  "path": "skills/library/ingestion/"
+}

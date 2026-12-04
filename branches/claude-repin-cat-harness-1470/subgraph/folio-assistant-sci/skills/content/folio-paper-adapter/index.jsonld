@@ -1,0 +1,622 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/build-docs",
+      "@type": "bootstrap:Skill",
+      "name": "build-docs",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7b7403027b162653e94cbde2d144f50b55d38486d9859efef128de6411249ccd",
+        "bytes": 2254,
+        "sha256": "7b7403027b162653e94cbde2d144f50b55d38486d9859efef128de6411249ccd"
+      },
+      "title": "/build-docs"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/build-pdf",
+      "@type": "bootstrap:Skill",
+      "name": "build-pdf",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/549cb93bc8d1c9e45049813b377d2158d18bd4cdd9f9e6a565a1260cdd7fd30e",
+        "bytes": 2439,
+        "sha256": "549cb93bc8d1c9e45049813b377d2158d18bd4cdd9f9e6a565a1260cdd7fd30e"
+      },
+      "title": "/build-pdf"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/category-theory",
+      "@type": "bootstrap:Skill",
+      "name": "category-theory",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6d7b6ec24252e30bb505a5f72819b69fed183a4871d39cbce57fcd530a01c648",
+        "bytes": 16103,
+        "sha256": "6d7b6ec24252e30bb505a5f72819b69fed183a4871d39cbce57fcd530a01c648"
+      },
+      "title": "Category Theory Formalization"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/chapter-analysis",
+      "@type": "bootstrap:Skill",
+      "name": "chapter-analysis",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0be923d8558757211239818488c9688c012f4cde6929787a6f9a97c1110535c9",
+        "bytes": 8325,
+        "sha256": "0be923d8558757211239818488c9688c012f4cde6929787a6f9a97c1110535c9"
+      },
+      "title": "Chapter Analysis & Formalization"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/cited-result-escalation",
+      "@type": "bootstrap:Skill",
+      "name": "cited-result-escalation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/135fa07cbdf9a4914a75e87080a127eb240669adc135fb6eefdd15dea852993e",
+        "bytes": 12648,
+        "sha256": "135fa07cbdf9a4914a75e87080a127eb240669adc135fb6eefdd15dea852993e"
+      },
+      "title": "Escalate a cited result: claim node, Lean statement, proof"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-audit",
+      "@type": "bootstrap:Skill",
+      "name": "compute-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9b9424dfe006dede032788103f2acec00264ff72e7a1bd48112dab5e89873477",
+        "bytes": 10387,
+        "sha256": "9b9424dfe006dede032788103f2acec00264ff72e7a1bd48112dab5e89873477"
+      },
+      "title": "Compute Audit Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-author",
+      "@type": "bootstrap:Skill",
+      "name": "compute-author",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b37d4d9ed8daafe828667547590d3216f4be2788fc3fa4f8ba9f3316c7846ef5",
+        "bytes": 17653,
+        "sha256": "b37d4d9ed8daafe828667547590d3216f4be2788fc3fa4f8ba9f3316c7846ef5"
+      },
+      "title": "Compute-author skill — read before writing compute code"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/compute-integration-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "compute-integration-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ddbcc8bd2ecca7518af1cd135feace50f4535b6f7547e9c4e77fcdb49960fb5d",
+        "bytes": 13202,
+        "sha256": "ddbcc8bd2ecca7518af1cd135feace50f4535b6f7547e9c4e77fcdb49960fb5d"
+      },
+      "title": "Compute Integration Watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/content-block-review",
+      "@type": "bootstrap:Skill",
+      "name": "content-block-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f0e25d6b8d2bee59cee6d006cc81e888ab3ab6324b2fcf609afecfa1a395acb0",
+        "bytes": 8636,
+        "sha256": "f0e25d6b8d2bee59cee6d006cc81e888ab3ab6324b2fcf609afecfa1a395acb0"
+      },
+      "title": "Content Block Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/content-validation",
+      "@type": "bootstrap:Skill",
+      "name": "content-validation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f1de853f4555094ded0c09ac594305b966b544ffff6c9460d6571a225882cee6",
+        "bytes": 13138,
+        "sha256": "f1de853f4555094ded0c09ac594305b966b544ffff6c9460d6571a225882cee6"
+      },
+      "title": "Content Validation Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/critical-path-analysis",
+      "@type": "bootstrap:Skill",
+      "name": "critical-path-analysis",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7939176201f95833bed03f19ebcf3224152c91927d234ac453fddf7da4c9ca5b",
+        "bytes": 6753,
+        "sha256": "7939176201f95833bed03f19ebcf3224152c91927d234ac453fddf7da4c9ca5b"
+      },
+      "title": "Critical Path Analysis & Context Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/definition-clarity-audit",
+      "@type": "bootstrap:Skill",
+      "name": "definition-clarity-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e43c0863efaa44dc416cd92885e9b8aa03aa850942b89103229247ad9ff1e31d",
+        "bytes": 17407,
+        "sha256": "e43c0863efaa44dc416cd92885e9b8aa03aa850942b89103229247ad9ff1e31d"
+      },
+      "title": "definition-clarity-audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/detangler-integration-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "detangler-integration-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ff6a401521138e701b25e2eece655a6c117adac12719f51f0ba77276b5238679",
+        "bytes": 19767,
+        "sha256": "ff6a401521138e701b25e2eece655a6c117adac12719f51f0ba77276b5238679"
+      },
+      "title": "/detangler-integration-watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/devils-advocate-paper",
+      "@type": "bootstrap:Skill",
+      "name": "devils-advocate-paper",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7578ff5889a2e5ea892762d78aca6807ffd8eed27d42b5fa85e596a49ba94332",
+        "bytes": 2856,
+        "sha256": "7578ff5889a2e5ea892762d78aca6807ffd8eed27d42b5fa85e596a49ba94332"
+      },
+      "title": "Devil's advocate on a paper folio"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/ffi-roundtrip-audit",
+      "@type": "bootstrap:Skill",
+      "name": "ffi-roundtrip-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1c9aea834ba7e99d6e859fb03c0425e6c376f60bd117d265a90809f6cd07f462",
+        "bytes": 7287,
+        "sha256": "1c9aea834ba7e99d6e859fb03c0425e6c376f60bd117d265a90809f6cd07f462"
+      },
+      "title": "FFI roundtrip audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formalizer",
+      "@type": "bootstrap:Skill",
+      "name": "formalizer",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ad355a5e29017970dc5eb5254e47b0375a97cc61f1a67f8f7ec737d4d240f1c0",
+        "bytes": 10594,
+        "sha256": "ad355a5e29017970dc5eb5254e47b0375a97cc61f1a67f8f7ec737d4d240f1c0"
+      },
+      "title": "Lean 4 Formalizer (Narrative to Proof)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/groebner-basis",
+      "@type": "bootstrap:Skill",
+      "name": "groebner-basis",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/da38b498adebc3a9310e0228a2b070e31107b69eb6eda928f2bc0fc8b06c8501",
+        "bytes": 3382,
+        "sha256": "da38b498adebc3a9310e0228a2b070e31107b69eb6eda928f2bc0fc8b06c8501"
+      },
+      "title": "Gröbner Basis Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-build-cache",
+      "@type": "bootstrap:Skill",
+      "name": "latex-build-cache",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3d6020243e459fbfa876cbab5e3a3915fa23aaab438ecb2b8b122e4aa7336e13",
+        "bytes": 9187,
+        "sha256": "3d6020243e459fbfa876cbab5e3a3915fa23aaab438ecb2b8b122e4aa7336e13"
+      },
+      "title": "LaTeX build performance — findings + what's safe"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-compilation",
+      "@type": "bootstrap:Skill",
+      "name": "latex-compilation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f5e13f2c64522152ab68de5dd43645b84fe5b71b9f8dc6c556056bccafb329b7",
+        "bytes": 2201,
+        "sha256": "f5e13f2c64522152ab68de5dd43645b84fe5b71b9f8dc6c556056bccafb329b7"
+      },
+      "title": "LaTeX Compilation Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/latex-validation",
+      "@type": "bootstrap:Skill",
+      "name": "latex-validation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bfbaff7d113c42eb7f735b2e1a0a01218fa711cce42b5ce921e69e62d47d508c",
+        "bytes": 8166,
+        "sha256": "bfbaff7d113c42eb7f735b2e1a0a01218fa711cce42b5ce921e69e62d47d508c"
+      },
+      "title": "LaTeX Validation Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-build-fix",
+      "@type": "bootstrap:Skill",
+      "name": "lean-build-fix",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d965b8f7b7c8aae94664c0c2b4093d4421805f9e73379d44764bb48baaaef5ce",
+        "bytes": 13128,
+        "sha256": "d965b8f7b7c8aae94664c0c2b4093d4421805f9e73379d44764bb48baaaef5ce"
+      },
+      "title": "Lean Build Fix Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-cache-restore",
+      "@type": "bootstrap:Skill",
+      "name": "lean-cache-restore",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3b9db4d1020e9cad1dd3da2605eb016187a1567e8fa865fb6e7bb9a6510268ac",
+        "bytes": 7516,
+        "sha256": "3b9db4d1020e9cad1dd3da2605eb016187a1567e8fa865fb6e7bb9a6510268ac"
+      },
+      "title": "Lean cache: the authoring loop"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-completeness-audit",
+      "@type": "bootstrap:Skill",
+      "name": "lean-completeness-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/659b63a0e3dd9b66e2077efd817a11c1c0cfffeea60a4908fcd0646e418e88fa",
+        "bytes": 11412,
+        "sha256": "659b63a0e3dd9b66e2077efd817a11c1c0cfffeea60a4908fcd0646e418e88fa"
+      },
+      "title": "Lean Completeness Audit Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-content-test",
+      "@type": "bootstrap:Skill",
+      "name": "lean-content-test",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/42af487b99d5ade2f506aebdeb8a135b3bc5ebc41d669d2d3acb7292bf57ff48",
+        "bytes": 2147,
+        "sha256": "42af487b99d5ade2f506aebdeb8a135b3bc5ebc41d669d2d3acb7292bf57ff48"
+      },
+      "title": "Lean content test"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-environment-setup",
+      "@type": "bootstrap:Skill",
+      "name": "lean-environment-setup",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5d3e17c7e418f5ef4efb67b54bf7f52660d205a7cc79325c5679259d9abd5d7c",
+        "bytes": 8176,
+        "sha256": "5d3e17c7e418f5ef4efb67b54bf7f52660d205a7cc79325c5679259d9abd5d7c"
+      },
+      "title": "Lean Environment Setup"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-formal-graph",
+      "@type": "bootstrap:Skill",
+      "name": "lean-formal-graph",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9706e83101b01eaf356405ca500aa242fd35f01136bfe9b886abab957a209b5d",
+        "bytes": 5424,
+        "sha256": "9706e83101b01eaf356405ca500aa242fd35f01136bfe9b886abab957a209b5d"
+      },
+      "title": "Lean formal dependency graph"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-generation",
+      "@type": "bootstrap:Skill",
+      "name": "lean-generation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8a91699d06b1a81a7f9417c52b4362290d3ab8fc118d6c3bc1c5faf192440838",
+        "bytes": 14629,
+        "sha256": "8a91699d06b1a81a7f9417c52b4362290d3ab8fc118d6c3bc1c5faf192440838"
+      },
+      "title": "Lean File Generation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-mathlibext-curator",
+      "@type": "bootstrap:Skill",
+      "name": "lean-mathlibext-curator",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d67bca3cbc3e32e0636502447b850c969f7575d768c3ced5c8040432a9a7a7d5",
+        "bytes": 5161,
+        "sha256": "d67bca3cbc3e32e0636502447b850c969f7575d768c3ced5c8040432a9a7a7d5"
+      },
+      "title": "`MathlibExt` Curator Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-proof-review",
+      "@type": "bootstrap:Skill",
+      "name": "lean-proof-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b2425d375bbf232e56cc7bc09c3fec09f6f8143b68eab9a14f4e29c94c006da7",
+        "bytes": 9700,
+        "sha256": "b2425d375bbf232e56cc7bc09c3fec09f6f8143b68eab9a14f4e29c94c006da7"
+      },
+      "title": "Lean Proof Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-proof-vacuity-audit",
+      "@type": "bootstrap:Skill",
+      "name": "lean-proof-vacuity-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b49f54ee51b60c81cf8a012961298ab038fa9b9171d06d3a5a5fbe63b725e37a",
+        "bytes": 20642,
+        "sha256": "b49f54ee51b60c81cf8a012961298ab038fa9b9171d06d3a5a5fbe63b725e37a"
+      },
+      "title": "lean-proof-vacuity-audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-substantive-pass",
+      "@type": "bootstrap:Skill",
+      "name": "lean-substantive-pass",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/888fc2a6220addc5c528a04796f3ed9a52051d69efb2d9c9886ae76d8ed75772",
+        "bytes": 8190,
+        "sha256": "888fc2a6220addc5c528a04796f3ed9a52051d69efb2d9c9886ae76d8ed75772"
+      },
+      "title": "/lean-substantive-pass"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-witness-audit",
+      "@type": "bootstrap:Skill",
+      "name": "lean-witness-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/103c357dcd9d02166c8cf8e4ebd1528c3743569dc74150956ea71a41818afedd",
+        "bytes": 6118,
+        "sha256": "103c357dcd9d02166c8cf8e4ebd1528c3743569dc74150956ea71a41818afedd"
+      },
+      "title": "Lean Witness Audit Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/math-render-check",
+      "@type": "bootstrap:Skill",
+      "name": "math-render-check",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2349c33e341ca99d8365847080601df15711edea9097455154a2af64200dc1f8",
+        "bytes": 3838,
+        "sha256": "2349c33e341ca99d8365847080601df15711edea9097455154a2af64200dc1f8"
+      },
+      "title": "Math render check"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-glossary-build",
+      "@type": "bootstrap:Skill",
+      "name": "paper-glossary-build",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b958353cf8ca1890cb0adcb7dc4e0a3f87c4fb072492727220276f53df97f833",
+        "bytes": 2303,
+        "sha256": "b958353cf8ca1890cb0adcb7dc4e0a3f87c4fb072492727220276f53df97f833"
+      },
+      "title": "Paper glossary build"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-importer",
+      "@type": "bootstrap:Skill",
+      "name": "paper-importer",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/649ea6e8a20c6fb0123c6e8b020d122f98ea8a018b922c5d5fedc93f6cffc3e7",
+        "bytes": 13429,
+        "sha256": "649ea6e8a20c6fb0123c6e8b020d122f98ea8a018b922c5d5fedc93f6cffc3e7"
+      },
+      "title": "Paper Importer"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-conciseness",
+      "@type": "bootstrap:Skill",
+      "name": "proof-conciseness",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0610b20877e08a49f0f29599c05f52a43628ca44611faef6b7794364ef904eaf",
+        "bytes": 9965,
+        "sha256": "0610b20877e08a49f0f29599c05f52a43628ca44611faef6b7794364ef904eaf"
+      },
+      "title": "Proof Conciseness"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-editor",
+      "@type": "bootstrap:Skill",
+      "name": "proof-editor",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79ddcefc18c6f7da41d1f00e3c98acff04986044ebb785aa41db4a183853e53a",
+        "bytes": 10574,
+        "sha256": "79ddcefc18c6f7da41d1f00e3c98acff04986044ebb785aa41db4a183853e53a"
+      },
+      "title": "Proof Editor (Coordinator)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-exposition-review",
+      "@type": "bootstrap:Skill",
+      "name": "proof-exposition-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8b6383058b2fd299d339d5f19acc5ef9b30e20c1e72675cd8df1ae3d36e9f609",
+        "bytes": 7999,
+        "sha256": "8b6383058b2fd299d339d5f19acc5ef9b30e20c1e72675cd8df1ae3d36e9f609"
+      },
+      "title": "Proof Exposition Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-gap-audit",
+      "@type": "bootstrap:Skill",
+      "name": "proof-gap-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/98ebb3acdb59593d8128c709148e8e4a44a1df955bb060e2e15982f403a42ec5",
+        "bytes": 18238,
+        "sha256": "98ebb3acdb59593d8128c709148e8e4a44a1df955bb060e2e15982f403a42ec5"
+      },
+      "title": "Proof Gap Audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-integration-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "proof-integration-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9e687478681051f3bdef1af7553080082dcb1c430087614e156248b7be313cad",
+        "bytes": 27126,
+        "sha256": "9e687478681051f3bdef1af7553080082dcb1c430087614e156248b7be313cad"
+      },
+      "title": "/proof-integration-watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-narrative-lean-equivalence",
+      "@type": "bootstrap:Skill",
+      "name": "proof-narrative-lean-equivalence",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d9d2bd63773394cefb6cac21564d0e09db3f0328b83a4ff7d431f72f5e66882b",
+        "bytes": 11109,
+        "sha256": "d9d2bd63773394cefb6cac21564d0e09db3f0328b83a4ff7d431f72f5e66882b"
+      },
+      "title": "Proof Narrative ↔ Lean Equivalence Audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-simplifier",
+      "@type": "bootstrap:Skill",
+      "name": "proof-simplifier",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4f0118f7d68d6a68f215acf85245f980a632b96844e6fa397a81dcf585d70575",
+        "bytes": 12697,
+        "sha256": "4f0118f7d68d6a68f215acf85245f980a632b96844e6fa397a81dcf585d70575"
+      },
+      "title": "Proof Simplifier"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-status-tracking",
+      "@type": "bootstrap:Skill",
+      "name": "proof-status-tracking",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a630f5f0584ba0d819f9aadc7d009b1fb335b8b68d951ebab70239d5354a0ffc",
+        "bytes": 8913,
+        "sha256": "a630f5f0584ba0d819f9aadc7d009b1fb335b8b68d951ebab70239d5354a0ffc"
+      },
+      "title": "Proof Status Tracking"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-triage",
+      "@type": "bootstrap:Skill",
+      "name": "proof-triage",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/299de3cb31cfd78762da7aaf45a717563720d66d9dfcbc253843d2df4a9ace01",
+        "bytes": 17308,
+        "sha256": "299de3cb31cfd78762da7aaf45a717563720d66d9dfcbc253843d2df4a9ace01"
+      },
+      "title": "Proof Triage & Resolution"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proposition-consolidation-audit",
+      "@type": "bootstrap:Skill",
+      "name": "proposition-consolidation-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b6f70a7917f4e695644efd82a5b30cadadb527ede347fcdc2dcc101b543d04cd",
+        "bytes": 12360,
+        "sha256": "b6f70a7917f4e695644efd82a5b30cadadb527ede347fcdc2dcc101b543d04cd"
+      },
+      "title": "/proposition-consolidation-audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/q-usage-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "q-usage-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/feb8eb91361fdb44d8737570f363f19dfb0b6a57d5d00488b318fe0407f0130f",
+        "bytes": 17067,
+        "sha256": "feb8eb91361fdb44d8737570f363f19dfb0b6a57d5d00488b318fe0407f0130f"
+      },
+      "title": "/q-usage-watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/remark-audit",
+      "@type": "bootstrap:Skill",
+      "name": "remark-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9ca64b85c3b3f8beffc4ae185cec1eed72a858375772d8aa08e3d92c4777dc0e",
+        "bytes": 6837,
+        "sha256": "9ca64b85c3b3f8beffc4ae185cec1eed72a858375772d8aa08e3d92c4777dc0e"
+      },
+      "title": "Remark Audit Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/rendering-auditor",
+      "@type": "bootstrap:Skill",
+      "name": "rendering-auditor",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bda815af364edb169e5cd2f0b5b28b887716426a2ca61185bd5c635f54bfe630",
+        "bytes": 19224,
+        "sha256": "bda815af364edb169e5cd2f0b5b28b887716426a2ca61185bd5c635f54bfe630"
+      },
+      "title": "Rendering Auditor"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/rendering-fixes",
+      "@type": "bootstrap:Skill",
+      "name": "rendering-fixes",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/33c4d1b016dfa675a529f2ab7738dbd4dba41aafec8d58ed852096e75b29b86b",
+        "bytes": 13375,
+        "sha256": "33c4d1b016dfa675a529f2ab7738dbd4dba41aafec8d58ed852096e75b29b86b"
+      },
+      "title": "Rendering Fixes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/semantic-review-scoping",
+      "@type": "bootstrap:Skill",
+      "name": "semantic-review-scoping",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/076ce019c004a5671ee7bf75e8af3625074dff0a3a71fd715ce400ffe2ec19c1",
+        "bytes": 3816,
+        "sha256": "076ce019c004a5671ee7bf75e8af3625074dff0a3a71fd715ce400ffe2ec19c1"
+      },
+      "title": "Semantic review scoping"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/simulator",
+      "@type": "bootstrap:Skill",
+      "name": "simulator",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/21e7fa06b2bc83ec409ceff02245823c1f82068427e61b2802b305a6f5c45177",
+        "bytes": 4838,
+        "sha256": "21e7fa06b2bc83ec409ceff02245823c1f82068427e61b2802b305a6f5c45177"
+      },
+      "title": "Simulator Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/simulator-math-audit",
+      "@type": "bootstrap:Skill",
+      "name": "simulator-math-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16674bd16cace91ce243f983c27dca9c010971eae5941c0f4c19919acd69c670",
+        "bytes": 2874,
+        "sha256": "16674bd16cace91ce243f983c27dca9c010971eae5941c0f4c19919acd69c670"
+      },
+      "title": "Simulator Math Audit"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/uses-formal-comparison",
+      "@type": "bootstrap:Skill",
+      "name": "uses-formal-comparison",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d3f9dc94daf315a93c016cdd03833e2d52ea799b8ad2af79fce78013a239b2c",
+        "bytes": 3550,
+        "sha256": "7d3f9dc94daf315a93c016cdd03833e2d52ea799b8ad2af79fce78013a239b2c"
+      },
+      "title": "`uses[]` against the formal graph"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/verify-local-substrate",
+      "@type": "bootstrap:Skill",
+      "name": "verify-local-substrate",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d862f2caeea1eb146566b47b85424f99af48a7446dda2f0a171cf7a066917deb",
+        "bytes": 4104,
+        "sha256": "d862f2caeea1eb146566b47b85424f99af48a7446dda2f0a171cf7a066917deb"
+      },
+      "title": "Verify Anchor Connectivity"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/witnessed-values",
+      "@type": "bootstrap:Skill",
+      "name": "witnessed-values",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8963709a334895cfb17319a58941a1380afe0ba5a3a549550fce50cc51f585f7",
+        "bytes": 13468,
+        "sha256": "8963709a334895cfb17319a58941a1380afe0ba5a3a549550fce50cc51f585f7"
+      },
+      "title": "Witnessed Values Skill"
+    }
+  ],
+  "hasSubgraph": [
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/formalizer/",
+    "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/content/folio-paper-adapter/lean-environment-setup/"
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/content/folio-paper-adapter",
+  "path": "skills/content/folio-paper-adapter/"
+}

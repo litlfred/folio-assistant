@@ -1,0 +1,95 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/process/crdm/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/crdm",
+      "@type": "cat-harness:SkillPackage",
+      "name": "crdm"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-data-model",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-data-model",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2c31257a9730747291ad0ed698f543ad6231437dd6ee1b218a895fb0649754bf",
+        "bytes": 3467,
+        "sha256": "2c31257a9730747291ad0ed698f543ad6231437dd6ee1b218a895fb0649754bf"
+      },
+      "title": "CRDM — the data-modelling phase"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-detect",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-detect",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1e7919b334cc40b4af31e9ee4f358e2e25d9ea8c631c2fccb991f1f2d8fe6868",
+        "bytes": 13018,
+        "sha256": "1e7919b334cc40b4af31e9ee4f358e2e25d9ea8c631c2fccb991f1f2d8fe6868"
+      },
+      "title": "Feature-request detection (CRDM trigger)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-impact-analysis",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-impact-analysis",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7435e8ba75b3487da6d3ba751e5d49efaeb2bc3ddc8cad1c38e8069df8735bca",
+        "bytes": 3989,
+        "sha256": "7435e8ba75b3487da6d3ba751e5d49efaeb2bc3ddc8cad1c38e8069df8735bca"
+      },
+      "title": "Phase 4 — Impact analysis (detail)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-needs-assessment",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-needs-assessment",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2df402d3b1f7ba2dc604e23cd46c2c3eb541251ac81a3b152bb99f1ae97f7a68",
+        "bytes": 4264,
+        "sha256": "2df402d3b1f7ba2dc604e23cd46c2c3eb541251ac81a3b152bb99f1ae97f7a68"
+      },
+      "title": "Phase 1 — Needs assessment (detail)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-recorded-walkthrough",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-recorded-walkthrough",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/41bfc72e905377cfdcebc41e8005bbe7dd2ad549011563edc6a7244b19e75ac8",
+        "bytes": 4281,
+        "sha256": "41bfc72e905377cfdcebc41e8005bbe7dd2ad549011563edc6a7244b19e75ac8"
+      },
+      "title": "Requirements from a recorded walkthrough"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-requirements-template",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-requirements-template",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f0ac6afdaf53fca49604cfd8ba71e1bd55d087e504c4333653a3d42054002fc8",
+        "bytes": 11555,
+        "sha256": "f0ac6afdaf53fca49604cfd8ba71e1bd55d087e504c4333653a3d42054002fc8"
+      },
+      "title": "Phase 3 — Requirements definition (detail)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/crdm-requirements-workflow",
+      "@type": "bootstrap:Skill",
+      "name": "crdm-requirements-workflow",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d43376b4b7a1d0aa301a36eee4feca159df59880c74d3cc7b954b33cd60bf884",
+        "bytes": 34553,
+        "sha256": "d43376b4b7a1d0aa301a36eee4feca159df59880c74d3cc7b954b33cd60bf884"
+      },
+      "title": "CRDM requirements workflow"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/process/crdm",
+  "path": "skills/process/crdm/"
+}

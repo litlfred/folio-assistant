@@ -1,0 +1,465 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_RealiseStatements",
+ "markers": [
+  {
+   "id": "Task_CiteStatement",
+   "name": "Cite the statement by its claim id",
+   "left": 28.22,
+   "top": 13.41,
+   "box": {
+    "left": 21.04,
+    "top": 31.71,
+    "width": 2.38,
+    "height": 5.85
+   }
+  },
+  {
+   "id": "Task_WriteL2",
+   "name": "Write the L2 reading (doc comment, DMN)",
+   "left": 45.05,
+   "top": 13.41,
+   "box": {
+    "left": 37.87,
+    "top": 31.71,
+    "width": 2.38,
+    "height": 5.85
+   }
+  },
+  {
+   "id": "Task_WriteL3",
+   "name": "Write the L3 form, linked to the claim",
+   "left": 61.88,
+   "top": 13.41,
+   "box": {
+    "left": 54.7,
+    "top": 31.71,
+    "width": 2.38,
+    "height": 5.85
+   }
+  },
+  {
+   "id": "Task_Produce",
+   "name": "Produce the realisation file",
+   "left": 61.88,
+   "top": 62.2,
+   "box": {
+    "left": 54.7,
+    "top": 80.49,
+    "width": 2.38,
+    "height": 5.85
+   }
+  },
+  {
+   "id": "Task_Show",
+   "name": "Show L1, L2, L3 on the entry and reference pages",
+   "left": 78.71,
+   "top": 62.2,
+   "box": {
+    "left": 71.53,
+    "top": 80.49,
+    "width": 2.38,
+    "height": 5.85
+   }
+  },
+  {
+   "id": "Task_Check",
+   "name": "Check each form links to its page and users",
+   "left": 95.54,
+   "top": 62.2,
+   "box": {
+    "left": 88.37,
+    "top": 80.49,
+    "width": 2.38,
+    "height": 5.85
+   }
+  }
+ ],
+ "processHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements",
+ "tasks": {
+  "Task_CiteStatement": {
+   "id": "Task_CiteStatement",
+   "name": "Cite the statement by its claim id",
+   "type": "bpmn:UserTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_CiteStatement",
+   "stepHref": "realise-statements.html#step-Task_CiteStatement",
+   "lane": "Folio author (person or agent)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "author",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../reference/skill-instructions/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../reference/skill-instructions/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../reference/skill-instructions/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../reference/skill-instructions/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../reference/skill-instructions/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../reference/skill-instructions/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html"
+     },
+     {
+      "name": "todo-manager",
+      "href": "../../../reference/skill-instructions/todo-manager.html"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "href": "../../../reference/skill-instructions/voice-authoring-guidance.html"
+     }
+    ]
+   }
+  },
+  "Task_WriteL2": {
+   "id": "Task_WriteL2",
+   "name": "Write the L2 reading (doc comment, DMN)",
+   "type": "bpmn:UserTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL2",
+   "stepHref": "realise-statements.html#step-Task_WriteL2",
+   "lane": "Folio author (person or agent)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "author",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../reference/skill-instructions/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../reference/skill-instructions/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../reference/skill-instructions/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../reference/skill-instructions/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../reference/skill-instructions/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../reference/skill-instructions/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html"
+     },
+     {
+      "name": "todo-manager",
+      "href": "../../../reference/skill-instructions/todo-manager.html"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "href": "../../../reference/skill-instructions/voice-authoring-guidance.html"
+     }
+    ]
+   }
+  },
+  "Task_WriteL3": {
+   "id": "Task_WriteL3",
+   "name": "Write the L3 form, linked to the claim",
+   "type": "bpmn:UserTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_WriteL3",
+   "stepHref": "realise-statements.html#step-Task_WriteL3",
+   "lane": "Folio author (person or agent)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Author",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "author",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../reference/skill-instructions/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../reference/skill-instructions/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../reference/skill-instructions/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../reference/skill-instructions/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../reference/skill-instructions/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../reference/skill-instructions/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html"
+     },
+     {
+      "name": "todo-manager",
+      "href": "../../../reference/skill-instructions/todo-manager.html"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "href": "../../../reference/skill-instructions/voice-authoring-guidance.html"
+     }
+    ]
+   }
+  },
+  "Task_Produce": {
+   "id": "Task_Produce",
+   "name": "Produce the realisation file",
+   "type": "bpmn:ServiceTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Produce",
+   "stepHref": "realise-statements.html#step-Task_Produce",
+   "lane": "Ingestion Engine (agent, runs unattended)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "ingestion-agent",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../reference/skill-instructions/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../reference/skill-instructions/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../reference/skill-instructions/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../reference/skill-instructions/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../reference/skill-instructions/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../reference/skill-instructions/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../reference/skill-instructions/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../reference/skill-instructions/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Task_Show": {
+   "id": "Task_Show",
+   "name": "Show L1, L2, L3 on the entry and reference pages",
+   "type": "bpmn:ServiceTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Show",
+   "stepHref": "realise-statements.html#step-Task_Show",
+   "lane": "Ingestion Engine (agent, runs unattended)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "ingestion-agent",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../reference/skill-instructions/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../reference/skill-instructions/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../reference/skill-instructions/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../reference/skill-instructions/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../reference/skill-instructions/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../reference/skill-instructions/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../reference/skill-instructions/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../reference/skill-instructions/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Task_Check": {
+   "id": "Task_Check",
+   "name": "Check each form links to its page and users",
+   "type": "bpmn:ServiceTask",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/node/Task_Check",
+   "stepHref": "realise-statements.html#step-Task_Check",
+   "lane": "Ingestion Engine (agent, runs unattended)",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_RealiseStatements/lane/Lane_Engine",
+   "skills": [
+    {
+     "name": "realisation-layers",
+     "href": "../../../reference/skill-instructions/realisation-layers.html"
+    }
+   ],
+   "role": {
+    "name": "ingestion-agent",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../reference/skill-instructions/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../reference/skill-instructions/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../reference/skill-instructions/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../reference/skill-instructions/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../reference/skill-instructions/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../reference/skill-instructions/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../reference/skill-instructions/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../reference/skill-instructions/upload-naming.html"
+     }
+    ]
+   }
+  }
+ }
+}

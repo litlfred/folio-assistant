@@ -1,0 +1,71 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/cited-result-audit/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/cited-result-audit.jsonld",
+      "@type": "cat-harness:Tool",
+      "description": "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "python3 folio-assistant-sci/scripts/cited-result-audit.py"
+      },
+      "io": {
+        "inputs": [
+          {
+            "arg": {
+              "flag": "--root"
+            },
+            "description": "The folio repository root (default: the working directory).",
+            "name": "root",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--json"
+            },
+            "description": "Print the full report as JSON (`cited-result-audit/v1`).",
+            "name": "json",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          },
+          {
+            "arg": {
+              "flag": "--queue"
+            },
+            "description": "Write one action per cited result that is not yet proved.",
+            "name": "queue",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          }
+        ],
+        "outputs": [
+          {
+            "description": "Counts by rung, then the cited results with the most citing sites first, each with its next action. A citation it cannot resolve is reported as unknown-reference or not-held, never dropped.",
+            "name": "report",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Text"
+          }
+        ]
+      },
+      "name": "cited-result-audit",
+      "requirements": {
+        "network": false,
+        "runtime": [
+          "python3"
+        ]
+      },
+      "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/cited-result-escalation",
+      "title": "Cited-result escalation audit"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/tools"
+  ],
+  "name": "tools/cited-result-audit",
+  "path": "tools/cited-result-audit/"
+}

@@ -1,0 +1,203 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/library/cataloguing/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/archiving-arxiv",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Materializing a paper from arXiv — why the version suffix is part of the identity rather than a detail, what to keep beside the PDF, and which facts must be read from the published API rather than recalled.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 133,
+      "instructionsPath": "skills/library/cataloguing/archiving-arxiv.md",
+      "name": "archiving-arxiv",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/543dfeb8e5e8867ef1f8a62403ae95edc342be754736bfa46d956cb72f705012",
+        "bytes": 6915,
+        "sha256": "543dfeb8e5e8867ef1f8a62403ae95edc342be754736bfa46d956cb72f705012"
+      },
+      "title": "Materializing from arXiv"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/archiving-web-pages",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Capturing a web page so it can be cited later — the two fidelities, what each one is evidence of, and why capturing only one of them loses something that cannot be recovered. A URL is not an archive.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 73,
+      "instructionsPath": "skills/library/cataloguing/archiving-web-pages.md",
+      "name": "archiving-web-pages",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/def832bbc5983180dad8bc3511e06d54693024ccdfb6246147282da27ebd048d",
+        "bytes": 3478,
+        "sha256": "def832bbc5983180dad8bc3511e06d54693024ccdfb6246147282da27ebd048d"
+      },
+      "title": "Archiving a web page"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/bib-human-review",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Human-validated bibliography workflow. Flag references that have not been human-reviewed against their source; drive the acquisition ladder (source-in-repo → acquire-legally → physical-library); open one GitHub issue per reference needing physical review (full project context + bibliographic data + page-photo request, assigned to the repo owner); hand off uploaded photos to the bib-photo-ingestion watcher. Use when auditing bib human-review status, ingesting an uploaded paper's results, or preparing a physical-review issue.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 78,
+      "instructionsPath": "skills/library/cataloguing/bib-human-review.md",
+      "name": "bib-human-review",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f5301603a5a3dad7f668606e26d78fcdc345df210cbd664f4c16bbd6eb99bd3",
+        "bytes": 3783,
+        "sha256": "0f5301603a5a3dad7f668606e26d78fcdc345df210cbd664f4c16bbd6eb99bd3"
+      },
+      "title": "bib-human-review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/bib-qa",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Bibliography quality-assurance agent — validates every reference in content/schema/references.ts against several QA checks: URL availability, URL resolution, metadata completeness, citation coverage, and screenshot/image evidence.  Generates bib-qa.json consumed by the standalone bib-qa.html dashboard.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 339,
+      "instructionsPath": "skills/library/cataloguing/bib-qa.md",
+      "name": "bib-qa",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d333e74158a33cccbb9db4c478ef63a6775e52ce3749fc9cec382e21b0bff3e",
+        "bytes": 14096,
+        "sha256": "7d333e74158a33cccbb9db4c478ef63a6775e52ce3749fc9cec382e21b0bff3e"
+      },
+      "title": "Bibliography QA Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/filing-dublin-core",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Cataloguing a source as it arrives — which facts are `dcterms`, which are this project's own, and why the line is drawn by the vocabulary rather than by convenience. The bibliographic layer only; the derived layer belongs to ingestion.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 101,
+      "instructionsPath": "skills/library/cataloguing/filing-dublin-core.md",
+      "name": "filing-dublin-core",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e0bb6688741da875e7a4a3bb1a8a3cec33e797bac48bb997c4a3c468d6d07fba",
+        "bytes": 4940,
+        "sha256": "e0bb6688741da875e7a4a3bb1a8a3cec33e797bac48bb997c4a3c468d6d07fba"
+      },
+      "title": "Filing a source: what Dublin Core carries, and what it does not"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/glossary-build",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 122,
+      "instructionsPath": "skills/library/cataloguing/glossary-build.md",
+      "name": "glossary-build",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d9678f6cd6c6bca5296f26aeee51096644eaacbe29840b8b04608da9ad6374a5",
+        "bytes": 6149,
+        "sha256": "d9678f6cd6c6bca5296f26aeee51096644eaacbe29840b8b04608da9ad6374a5"
+      },
+      "title": "Glossary Build Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/glossary-terms",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Add terms to a layer's glossary: local SKOS terms (folio-glossary/v1) with a definition, a code and links to external SKOS concepts, and references to whole external schemes. Rendered on the glossary/ page; gated by check:glossary. Authored terms go to gettext (.pot) for translation; a paper's glossary is one more scheme.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 511,
+      "instructionsPath": "skills/library/cataloguing/glossary-terms.md",
+      "name": "glossary-terms",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/db37799597d3fdc065ae15a51947283deaf597e4d15c0fa07ea347f8fa2a179c",
+        "bytes": 26989,
+        "sha256": "db37799597d3fdc065ae15a51947283deaf597e4d15c0fa07ea347f8fa2a179c"
+      },
+      "title": "Glossary terms"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/mesh-subject-indexing",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Assign Medical Subject Headings (MeSH) to a work as a DRAFT for a person to review, in the four stages of skill-pipeline-subject-indexing: over-generate concepts, filter them by NLM's own rules, validate every heading against NLM's MeSH authority with Tool `mesh-authority`, and write the reviewed list. Never emits a heading the authority does not hold.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 113,
+      "instructionsPath": "skills/library/cataloguing/mesh-subject-indexing.md",
+      "name": "mesh-subject-indexing",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8cba5621e1a6a003b0c26096472086e6c0209a1225918265541bbb25d4f9b1c8",
+        "bytes": 5401,
+        "sha256": "8cba5621e1a6a003b0c26096472086e6c0209a1225918265541bbb25d4f9b1c8"
+      },
+      "title": "MeSH subject indexing"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/ontologist",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Semantic Ontologist — scans narrative text for ambiguous terms, generates a formal glossary/registry, and produces a mapping linking narrative strings to formal identifiers. Acts as the \"Gatekeeper\" ensuring every term has a unique type/identity assignment before formalization proceeds.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 228,
+      "instructionsPath": "skills/library/cataloguing/ontologist.md",
+      "name": "ontologist",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cffee0d71a3ff9b8e10cfe37af59597bfe024fba8c1da984c180bab807143dec",
+        "bytes": 9511,
+        "sha256": "cffee0d71a3ff9b8e10cfe37af59597bfe024fba8c1da984c180bab807143dec"
+      },
+      "title": "Semantic Ontologist (Ambiguity Detection & Glossary)"
+    }
+  ],
+  "hasSubgraph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/library/cataloguing/bib-qa/",
+      "@type": "bootstrap:Subgraph",
+      "holdsGraph": [
+        "bootstrap:graphTypology/skills"
+      ],
+      "name": "skills/library/cataloguing/bib-qa",
+      "path": "skills/library/cataloguing/bib-qa/"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/library/cataloguing",
+  "path": "skills/library/cataloguing/"
+}

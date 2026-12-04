@@ -1,0 +1,748 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/skills/sdlc-core/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/sdlc-core",
+      "@type": "cat-harness:SkillPackage",
+      "name": "sdlc-core"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/activity-log",
+      "@type": "bootstrap:Skill",
+      "name": "activity-log",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5baaa0bb23644d0ce13b935ee743ae71991bea48c2147e55028629ebdd5e7da3",
+        "bytes": 9780,
+        "sha256": "5baaa0bb23644d0ce13b935ee743ae71991bea48c2147e55028629ebdd5e7da3"
+      },
+      "title": "Activity log — what an agent did, kept out of the graph"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/adversarial-code-review",
+      "@type": "bootstrap:Skill",
+      "name": "adversarial-code-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8f5045130462b08edb3e01b41ae79ff64c7fb57471c8c7b13965ea93bc10a0c9",
+        "bytes": 4819,
+        "sha256": "8f5045130462b08edb3e01b41ae79ff64c7fb57471c8c7b13965ea93bc10a0c9"
+      },
+      "title": "Adversarial code review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/agent-handoff",
+      "@type": "bootstrap:Skill",
+      "name": "agent-handoff",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/febd535f68c899c69e58b2edc53b8d9e5272338b137d5e91048ef767c7bc2208",
+        "bytes": 20570,
+        "sha256": "febd535f68c899c69e58b2edc53b8d9e5272338b137d5e91048ef767c7bc2208"
+      },
+      "title": "One task, two agents, one human between them"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/before-after-preview",
+      "@type": "bootstrap:Skill",
+      "name": "before-after-preview",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/da48c9383dd1f89231f3a4bc6d3d1e4befd2d67d4559e1b67bc3be950f66d609",
+        "bytes": 21000,
+        "sha256": "da48c9383dd1f89231f3a4bc6d3d1e4befd2d67d4559e1b67bc3be950f66d609"
+      },
+      "title": "/before-after-preview — show the reviewer the change, not a description of it"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/benchmarking-mode",
+      "@type": "bootstrap:Skill",
+      "name": "benchmarking-mode",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f2cd23b42e8bb82d4f46a2564aa7f8ebc308a5a46d066b34ee04522170453e96",
+        "bytes": 5247,
+        "sha256": "f2cd23b42e8bb82d4f46a2564aa7f8ebc308a5a46d066b34ee04522170453e96"
+      },
+      "title": "Benchmarking mode — reports across models, deliberately excluded from the KG"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/blocked-build-dependencies",
+      "@type": "bootstrap:Skill",
+      "name": "blocked-build-dependencies",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b0e5f8d806c7db07edb95fde96205a1cd4ce5b73bcd7ecbd60d26d6cf95ff233",
+        "bytes": 4608,
+        "sha256": "b0e5f8d806c7db07edb95fde96205a1cd4ce5b73bcd7ecbd60d26d6cf95ff233"
+      },
+      "title": "Blocked build dependencies — read the refusal before you work around it"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/branch-archaeology",
+      "@type": "bootstrap:Skill",
+      "name": "branch-archaeology",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3b353de72c2e957011fbe3517a0b0abb874afe72271d3ef41ee3b04cb6a7b48b",
+        "bytes": 9825,
+        "sha256": "3b353de72c2e957011fbe3517a0b0abb874afe72271d3ef41ee3b04cb6a7b48b"
+      },
+      "title": "Branch archaeology: what each branch holds that main does not"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/branch-freshness",
+      "@type": "bootstrap:Skill",
+      "name": "branch-freshness",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6accfb0a85f496234ee68d4957d6a160c9f344e27f0583dcfb61009749c08ee9",
+        "bytes": 5775,
+        "sha256": "6accfb0a85f496234ee68d4957d6a160c9f344e27f0583dcfb61009749c08ee9"
+      },
+      "title": "Branch freshness — stay current with main"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/bun-use",
+      "@type": "bootstrap:Skill",
+      "name": "bun-use",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4fff311af74b2dde3e75246b39715c0753e54cbdac9479ded08a1a4a08743363",
+        "bytes": 5869,
+        "sha256": "4fff311af74b2dde3e75246b39715c0753e54cbdac9479ded08a1a4a08743363"
+      },
+      "title": "Bun Runtime, Toolchain, and Multi-Repo Conventions"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/cache-first-ci",
+      "@type": "bootstrap:Skill",
+      "name": "cache-first-ci",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c78358e01265440f874715d14a8105feba17f7db793278aa41480aa440db305d",
+        "bytes": 6886,
+        "sha256": "c78358e01265440f874715d14a8105feba17f7db793278aa41480aa440db305d"
+      },
+      "title": "Cache-first CI — a step is a pure function of its inputs"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/code-review-process",
+      "@type": "bootstrap:Skill",
+      "name": "code-review-process",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b0c1c985e6f613fb88f437c03098e057c97cd1645af27af1195f6d2ad70b7101",
+        "bytes": 3873,
+        "sha256": "b0c1c985e6f613fb88f437c03098e057c97cd1645af27af1195f6d2ad70b7101"
+      },
+      "title": "Code review process — from PR to release approval"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/coordinate",
+      "@type": "bootstrap:Skill",
+      "name": "coordinate",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f64c317a9e5ca9d6b4eb75d3d0fa434d2531b226f69e17dcaf55d88512fcf79e",
+        "bytes": 29672,
+        "sha256": "f64c317a9e5ca9d6b4eb75d3d0fa434d2531b226f69e17dcaf55d88512fcf79e"
+      },
+      "title": "/coordinate — multi-agent / multi-PR coordination"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/delivery-summary",
+      "@type": "bootstrap:Skill",
+      "name": "delivery-summary",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/00ebebd6c9d1c2f86c8db1f7aff189ffcd52d557ac8943ed7d15edd928e3a0da",
+        "bytes": 3188,
+        "sha256": "00ebebd6c9d1c2f86c8db1f7aff189ffcd52d557ac8943ed7d15edd928e3a0da"
+      },
+      "title": "Delivery Summary"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/dispatch-agent",
+      "@type": "bootstrap:Skill",
+      "name": "dispatch-agent",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5d3f1cab17787275a7c0c8ff0f6b324c3e2c4f5aa682cca2cef05cf60bc34602",
+        "bytes": 24642,
+        "sha256": "5d3f1cab17787275a7c0c8ff0f6b324c3e2c4f5aa682cca2cef05cf60bc34602"
+      },
+      "title": "Parallel worker dispatch with live progress telemetry and human-consumable monitoring"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/finding-software",
+      "@type": "bootstrap:Skill",
+      "name": "finding-software",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c38d8954f9d1f4859fe3449a20a88bfd7d34a24d9fdc98bc5791effa53c77414",
+        "bytes": 4125,
+        "sha256": "c38d8954f9d1f4859fe3449a20a88bfd7d34a24d9fdc98bc5791effa53c77414"
+      },
+      "title": "Finding software — get it, do not route around it"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/gate-tree-mutation",
+      "@type": "bootstrap:Skill",
+      "name": "gate-tree-mutation",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c43994b4ad7bd3876ff15cf9e7dfa0f2f427460908793bbc391d4e880828156d",
+        "bytes": 6652,
+        "sha256": "c43994b4ad7bd3876ff15cf9e7dfa0f2f427460908793bbc391d4e880828156d"
+      },
+      "title": "\"NOT clean\" is a verdict about the RUN, not about your diff"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/generalise-the-fix",
+      "@type": "bootstrap:Skill",
+      "name": "generalise-the-fix",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/63b3adee782adc289296448f6a2a1192c08c008a9dbe7cf9858ad4a8d7894690",
+        "bytes": 9925,
+        "sha256": "63b3adee782adc289296448f6a2a1192c08c008a9dbe7cf9858ad4a8d7894690"
+      },
+      "title": "Generalise the fix, then attack the generalisation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/github-state-inspection",
+      "@type": "bootstrap:Skill",
+      "name": "github-state-inspection",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/38820c97d8e7fdcd050aaca522ed2a58ee5ab055eb165ec5be7cb0b3983418b6",
+        "bytes": 11608,
+        "sha256": "38820c97d8e7fdcd050aaca522ed2a58ee5ab055eb165ec5be7cb0b3983418b6"
+      },
+      "title": "Reading GitHub state — resolve the ref, do not compose the URL"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/goal-review",
+      "@type": "bootstrap:Skill",
+      "name": "goal-review",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/603dc79fa1f59ec5a63d8af2246ab3562d6b9fdef532b2670bcfd4c82d03da38",
+        "bytes": 17247,
+        "sha256": "603dc79fa1f59ec5a63d8af2246ab3562d6b9fdef532b2670bcfd4c82d03da38"
+      },
+      "title": "Goal review — cold start, sweep a window, prioritise against stated goals"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/handover-report",
+      "@type": "bootstrap:Skill",
+      "name": "handover-report",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1521ef061e533f69069cbacce79980bf9b7d712a87ce6027c17b9c2b05f954e8",
+        "bytes": 7448,
+        "sha256": "1521ef061e533f69069cbacce79980bf9b7d712a87ce6027c17b9c2b05f954e8"
+      },
+      "title": "Handover report"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/integration-backlog",
+      "@type": "bootstrap:Skill",
+      "name": "integration-backlog",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d5660d9f5325ed9baae0aa9d769b640274ab20e7355178f770eed08ca7b75b0a",
+        "bytes": 13602,
+        "sha256": "d5660d9f5325ed9baae0aa9d769b640274ab20e7355178f770eed08ca7b75b0a"
+      },
+      "title": "/integration-backlog — drive the backlog to zero, one PR at a time"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/integration-watch",
+      "@type": "bootstrap:Skill",
+      "name": "integration-watch",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/da007dbff2f9230d931466315056a1f9a8ec11779595ec4c119e99c5dadc1d7a",
+        "bytes": 8119,
+        "sha256": "da007dbff2f9230d931466315056a1f9a8ec11779595ec4c119e99c5dadc1d7a"
+      },
+      "title": "/integration-watch — dispatcher for the integration watchers"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/integration-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "integration-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fa1db95de97a72fa0d71f974831c2de8536b0c2ffbe26bd6d4b74ee81d8b8029",
+        "bytes": 12031,
+        "sha256": "fa1db95de97a72fa0d71f974831c2de8536b0c2ffbe26bd6d4b74ee81d8b8029"
+      },
+      "title": "integration-watcher (abstract parent)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/issue-working",
+      "@type": "bootstrap:Skill",
+      "name": "issue-working",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ff1661ce8035434dd4e88f135913f779105bb972b325b39fc5dcf7417df16289",
+        "bytes": 7787,
+        "sha256": "ff1661ce8035434dd4e88f135913f779105bb972b325b39fc5dcf7417df16289"
+      },
+      "title": "Working an issue — announce, then re-check"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/language-expectations",
+      "@type": "bootstrap:Skill",
+      "name": "language-expectations",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/75b8f69d74de0f60e6d221df2dfb22d624851cbc6abb4709e70924dedb1e9fed",
+        "bytes": 4477,
+        "sha256": "75b8f69d74de0f60e6d221df2dfb22d624851cbc6abb4709e70924dedb1e9fed"
+      },
+      "title": "Language expectations"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/lean-cache-manager",
+      "@type": "bootstrap:Skill",
+      "name": "lean-cache-manager",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3c1f9fbd040a8a4fa134d09cd121adfb06f664784d390dd39497046d8a4b9846",
+        "bytes": 7254,
+        "sha256": "3c1f9fbd040a8a4fa134d09cd121adfb06f664784d390dd39497046d8a4b9846"
+      },
+      "title": "Lean cache manager — a sub-lane of the merge manager"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/merge-conflict-patterns",
+      "@type": "bootstrap:Skill",
+      "name": "merge-conflict-patterns",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0bd76a2a7b77cd0c2aedcb33cddf3a83c7481435ebde2a0b820ac28b72b40f5f",
+        "bytes": 47785,
+        "sha256": "0bd76a2a7b77cd0c2aedcb33cddf3a83c7481435ebde2a0b820ac28b72b40f5f"
+      },
+      "title": "Merge-conflict patterns — what a merge may resolve on its own"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/merge-manager-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "merge-manager-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a57f8f328b82aae29978fb7f87c10fa7d73cff2f0b36aaea58c320b8b7fe456f",
+        "bytes": 48568,
+        "sha256": "a57f8f328b82aae29978fb7f87c10fa7d73cff2f0b36aaea58c320b8b7fe456f"
+      },
+      "title": "Merge manager watcher — the loop that runs the merge-steward role"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/merge-queue",
+      "@type": "bootstrap:Skill",
+      "name": "merge-queue",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e6c522936f23538f222340c8169fe8416df1eb7c089bd7a6402f8c6488637bb5",
+        "bytes": 68180,
+        "sha256": "e6c522936f23538f222340c8169fe8416df1eb7c089bd7a6402f8c6488637bb5"
+      },
+      "title": "Merge queue — what lands next, and as what"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/merge-to-main",
+      "@type": "bootstrap:Skill",
+      "name": "merge-to-main",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3174a232c94887ae250e4b49cb540d0d6927a9ece328d1ada019b6518564fb3e",
+        "bytes": 19065,
+        "sha256": "3174a232c94887ae250e4b49cb540d0d6927a9ece328d1ada019b6518564fb3e"
+      },
+      "title": "Merge to `main` — a sub-process with its own gate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/minimal-change",
+      "@type": "bootstrap:Skill",
+      "name": "minimal-change",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/406e9b20c57736097cb0a5a7ade22d45b8bd41504d8c07b17914479f9bffb2c3",
+        "bytes": 2688,
+        "sha256": "406e9b20c57736097cb0a5a7ade22d45b8bd41504d8c07b17914479f9bffb2c3"
+      },
+      "title": "Minimal change"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/narrative-asserts-code",
+      "@type": "bootstrap:Skill",
+      "name": "narrative-asserts-code",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ce587e96fb3d25bdf29556a8b98528fcf235c1dc0db0ecebdfcbaf982f1a9ba3",
+        "bytes": 4267,
+        "sha256": "ce587e96fb3d25bdf29556a8b98528fcf235c1dc0db0ecebdfcbaf982f1a9ba3"
+      },
+      "title": "Does the prose say what the code does?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/package-release",
+      "@type": "bootstrap:Skill",
+      "name": "package-release",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/77611d3448b43b0caa36f382e969c5a60a7845f1af4a2faafb54da2851e9c46a",
+        "bytes": 5372,
+        "sha256": "77611d3448b43b0caa36f382e969c5a60a7845f1af4a2faafb54da2851e9c46a"
+      },
+      "title": "Cutting a package release"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/pending-show",
+      "@type": "bootstrap:Skill",
+      "name": "pending-show",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d76b8f9ec9e7499dfe1dfc6de25b18a8db1cefa83c4d3de3db092176d5864fa6",
+        "bytes": 1946,
+        "sha256": "d76b8f9ec9e7499dfe1dfc6de25b18a8db1cefa83c4d3de3db092176d5864fa6"
+      },
+      "title": "/pending-show — what is this session working on?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/pickup",
+      "@type": "bootstrap:Skill",
+      "name": "pickup",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0df7284b526e9e5190b6ca0cf428a1de05448eb0057257272f77f11b1d2c5702",
+        "bytes": 9805,
+        "sha256": "0df7284b526e9e5190b6ca0cf428a1de05448eb0057257272f77f11b1d2c5702"
+      },
+      "title": "Pickup Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/pr-description",
+      "@type": "bootstrap:Skill",
+      "name": "pr-description",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c7a6364ee51449b57dc8e39bedbc03731724109c960ece650b328baa99d75189",
+        "bytes": 8663,
+        "sha256": "c7a6364ee51449b57dc8e39bedbc03731724109c960ece650b328baa99d75189"
+      },
+      "title": "pr-description — a PR body a first-time reader can follow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/prepare-for-handover",
+      "@type": "bootstrap:Skill",
+      "name": "prepare-for-handover",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/80a09ed4bdb23c4fe49fdeeb01af4b76e1573a7c682f9281cfed0737814ac34c",
+        "bytes": 4900,
+        "sha256": "80a09ed4bdb23c4fe49fdeeb01af4b76e1573a7c682f9281cfed0737814ac34c"
+      },
+      "title": "Prepare for a handover"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/prepare-merge",
+      "@type": "bootstrap:Skill",
+      "name": "prepare-merge",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/995379f08b9d543cbe0df988018ae3cad3373f7b4816adba16de229faf579d19",
+        "bytes": 37141,
+        "sha256": "995379f08b9d543cbe0df988018ae3cad3373f7b4816adba16de229faf579d19"
+      },
+      "title": "Prepare-merge — get a feature branch ready to land"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/prepare-merge-auto",
+      "@type": "bootstrap:Skill",
+      "name": "prepare-merge-auto",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d015a91dfbd74c4676fce512f337bd565599f292fffee011e66add42d8375672",
+        "bytes": 9089,
+        "sha256": "d015a91dfbd74c4676fce512f337bd565599f292fffee011e66add42d8375672"
+      },
+      "title": "/prepare-merge-auto — Autonomous merge pipeline"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/publish-verification",
+      "@type": "bootstrap:Skill",
+      "name": "publish-verification",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/020a9aae25d106085927e06de3d50a78ad6a3f8dd1ae734884ac2963f9c5f2b0",
+        "bytes": 4277,
+        "sha256": "020a9aae25d106085927e06de3d50a78ad6a3f8dd1ae734884ac2963f9c5f2b0"
+      },
+      "title": "Publish verification, and the one alert"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/qa-report-signing",
+      "@type": "bootstrap:Skill",
+      "name": "qa-report-signing",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ce4423aa45512c343916880bb1c5f39c46bb724be1afb6438027e1a339e84afe",
+        "bytes": 5543,
+        "sha256": "ce4423aa45512c343916880bb1c5f39c46bb724be1afb6438027e1a339e84afe"
+      },
+      "title": "QA report signing — two routes, chosen by the performer's reach"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/qa-reports",
+      "@type": "bootstrap:Skill",
+      "name": "qa-reports",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d1f4ea0490262ba5f537810a14a8bb27995fe56aed60c201f79883a94a4c366f",
+        "bytes": 9631,
+        "sha256": "d1f4ea0490262ba5f537810a14a8bb27995fe56aed60c201f79883a94a4c366f"
+      },
+      "title": "QA reports — derived results on a branch, judgements on `main`"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/qa-witness",
+      "@type": "bootstrap:Skill",
+      "name": "qa-witness",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/429913f32aa05027a1de2521b1b41e25bae89c1f0ca99b41e3989e35ed9d7dc3",
+        "bytes": 6536,
+        "sha256": "429913f32aa05027a1de2521b1b41e25bae89c1f0ca99b41e3989e35ed9d7dc3"
+      },
+      "title": "QA witnesses — the published projection of every verdict"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/ref-stewardship",
+      "@type": "bootstrap:Skill",
+      "name": "ref-stewardship",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2bf5629d4bd0649c0769ad5928330694f055f366c1e25c9e1ba94cb82a374448",
+        "bytes": 9151,
+        "sha256": "2bf5629d4bd0649c0769ad5928330694f055f366c1e25c9e1ba94cb82a374448"
+      },
+      "title": "Ref stewardship — one ref, many writers, one steward"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/related-work-coordination",
+      "@type": "bootstrap:Skill",
+      "name": "related-work-coordination",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/920a4c171ce812f376ebefbbeab22fd6524976d16b4dc569397b1300cafee2b9",
+        "bytes": 2770,
+        "sha256": "920a4c171ce812f376ebefbbeab22fd6524976d16b4dc569397b1300cafee2b9"
+      },
+      "title": "Related work: find it, sort it, ask"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/release-epic-planning",
+      "@type": "bootstrap:Skill",
+      "name": "release-epic-planning",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6a4ea8748d0169b74874ef399f83b68556f7ef43c6b486aa39268fbc19ec473b",
+        "bytes": 4994,
+        "sha256": "6a4ea8748d0169b74874ef399f83b68556f7ef43c6b486aa39268fbc19ec473b"
+      },
+      "title": "Release epic planning"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/release-lifecycle",
+      "@type": "bootstrap:Skill",
+      "name": "release-lifecycle",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/eb33b19349bf7b9f952961dd8008d3e2123be78e937093e0fbd4d70682079763",
+        "bytes": 6615,
+        "sha256": "eb33b19349bf7b9f952961dd8008d3e2123be78e937093e0fbd4d70682079763"
+      },
+      "title": "Release lifecycle — process and policy"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/rendered-impact",
+      "@type": "bootstrap:Skill",
+      "name": "rendered-impact",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/48743931960d6b3ec6b18520e0eb519ab6b4146e3a7923effe921fdc3d58382a",
+        "bytes": 10081,
+        "sha256": "48743931960d6b3ec6b18520e0eb519ab6b4146e3a7923effe921fdc3d58382a"
+      },
+      "title": "Rendered impact — which rendered files a Change Set changes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/repo-cache-manager",
+      "@type": "bootstrap:Skill",
+      "name": "repo-cache-manager",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9f696e747d1a34972728fe88d12124c479c06f68a7b40488e0e397ad8203a11b",
+        "bytes": 4037,
+        "sha256": "9f696e747d1a34972728fe88d12124c479c06f68a7b40488e0e397ad8203a11b"
+      },
+      "title": "Repository cache manager — the other caches, one lane"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/research-manager",
+      "@type": "bootstrap:Skill",
+      "name": "research-manager",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bf0af862d6bc74285e2d99474ee634f234070fe609342bdc66f17affb4a891af",
+        "bytes": 11866,
+        "sha256": "bf0af862d6bc74285e2d99474ee634f234070fe609342bdc66f17affb4a891af"
+      },
+      "title": "Research manager — alternatives on cards, chosen by priority, pursued by siblings"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/saturation-meta-merge",
+      "@type": "bootstrap:Skill",
+      "name": "saturation-meta-merge",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/40e9192a7c27aec9588fc9f98e580f437e344ff275ad7c9b74a6fa6237ffc6c7",
+        "bytes": 7120,
+        "sha256": "40e9192a7c27aec9588fc9f98e580f437e344ff275ad7c9b74a6fa6237ffc6c7"
+      },
+      "title": "Saturation meta-merge — drain the queue when the runners are full"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/secrets",
+      "@type": "bootstrap:Skill",
+      "name": "secrets",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79fa080a606449b035e3b0a32e5f7c9e659b5aeb4062f011ab3301c11fc48878",
+        "bytes": 10152,
+        "sha256": "79fa080a606449b035e3b0a32e5f7c9e659b5aeb4062f011ab3301c11fc48878"
+      },
+      "title": "Secrets — the person handles the value, the agent handles everything else"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/session-intent",
+      "@type": "bootstrap:Skill",
+      "name": "session-intent",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/11129ff04ec64aac4c032745c1196edf950d984659ef58a617b86bc349d074a0",
+        "bytes": 11959,
+        "sha256": "11129ff04ec64aac4c032745c1196edf950d984659ef58a617b86bc349d074a0"
+      },
+      "title": "/session-intent — durable session intent + results"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/signing",
+      "@type": "bootstrap:Skill",
+      "name": "signing",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/46cdd209424aee36fc81c9f197c5a5736e6cb15f50ef6a881976dfa340183f15",
+        "bytes": 11767,
+        "sha256": "46cdd209424aee36fc81c9f197c5a5736e6cb15f50ef6a881976dfa340183f15"
+      },
+      "title": "Signing — the process, not the code"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/specification-management",
+      "@type": "bootstrap:Skill",
+      "name": "specification-management",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d7f9939d52036300a26ceb656313b8859fe06bf8ea18492f6edd24af48f2bb85",
+        "bytes": 6271,
+        "sha256": "d7f9939d52036300a26ceb656313b8859fe06bf8ea18492f6edd24af48f2bb85"
+      },
+      "title": "Specification and requirements management"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/stalled-agent-triage",
+      "@type": "bootstrap:Skill",
+      "name": "stalled-agent-triage",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f9fee3bb205605695b47d5295e0d2cee443b6f1f1c2cfc0350156bd244bb6b48",
+        "bytes": 10575,
+        "sha256": "f9fee3bb205605695b47d5295e0d2cee443b6f1f1c2cfc0350156bd244bb6b48"
+      },
+      "title": "Stalled-agent triage and bidirectional relay re-entry"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/swarm-management",
+      "@type": "bootstrap:Skill",
+      "name": "swarm-management",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2f8699230cf214fd948fcae9d5403f7269237614bdfeebe24f0fd4239e8a7767",
+        "bytes": 23695,
+        "sha256": "2f8699230cf214fd948fcae9d5403f7269237614bdfeebe24f0fd4239e8a7767"
+      },
+      "title": "Swarm management"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/swarm-monitor",
+      "@type": "bootstrap:Skill",
+      "name": "swarm-monitor",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b6b4e4f34399c4fca368f11f79323a3127829e0674dcd83a711b9cc505be6a37",
+        "bytes": 41351,
+        "sha256": "b6b4e4f34399c4fca368f11f79323a3127829e0674dcd83a711b9cc505be6a37"
+      },
+      "title": "Supervising active swarms, maintaining cold-start handover continuity, and translating worker state for humans"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/test-data-sets",
+      "@type": "bootstrap:Skill",
+      "name": "test-data-sets",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ccc64c8c4d741b2cf22c6cafa17029bdd0177aaf530fbd765e5a6797895fd3f8",
+        "bytes": 7759,
+        "sha256": "ccc64c8c4d741b2cf22c6cafa17029bdd0177aaf530fbd765e5a6797895fd3f8"
+      },
+      "title": "Test Data Sets & SME Case/Verdict Review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/test-engineer",
+      "@type": "bootstrap:Skill",
+      "name": "test-engineer",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/451cb21debe6e647aaa628470e29591306146634e3138eef4aeb9b663bae884e",
+        "bytes": 12409,
+        "sha256": "451cb21debe6e647aaa628470e29591306146634e3138eef4aeb9b663bae884e"
+      },
+      "title": "Test Engineer Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/test-plan-execution",
+      "@type": "bootstrap:Skill",
+      "name": "test-plan-execution",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2bcf9b52c91151e139fc71be97e9a68888adf2733b85b93628cf49fd3de51025",
+        "bytes": 8531,
+        "sha256": "2bcf9b52c91151e139fc71be97e9a68888adf2733b85b93628cf49fd3de51025"
+      },
+      "title": "Running a test plan — from a request to a signed certification"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/turn-reporting",
+      "@type": "bootstrap:Skill",
+      "name": "turn-reporting",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/de8c3ef3fc3ec907157472bf0f19808218b6675adad345e700bd119b6c8178ac",
+        "bytes": 14929,
+        "sha256": "de8c3ef3fc3ec907157472bf0f19808218b6675adad345e700bd119b6c8178ac"
+      },
+      "title": "Turn reporting — say which bean you are on, every turn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/two-phase-move",
+      "@type": "bootstrap:Skill",
+      "name": "two-phase-move",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4889929f81f62d70c5e0c2cff5ea9cca994e492a53692ecffe3ff81f2ce65f6a",
+        "bytes": 3990,
+        "sha256": "4889929f81f62d70c5e0c2cff5ea9cca994e492a53692ecffe3ff81f2ce65f6a"
+      },
+      "title": "Two-phase move"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/visual-diff",
+      "@type": "bootstrap:Skill",
+      "name": "visual-diff",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d385d4115419d8fc7581675c11aa8d8549f3c35d9db54079f000ad26bf05d7d9",
+        "bytes": 6382,
+        "sha256": "d385d4115419d8fc7581675c11aa8d8549f3c35d9db54079f000ad26bf05d7d9"
+      },
+      "title": "Visual diff — see a figure change"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/watch",
+      "@type": "bootstrap:Skill",
+      "name": "watch",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4fda9988d90c9fe807f1894c9e5205b573eabac562c91f0c7a890f4b57dbca57",
+        "bytes": 13424,
+        "sha256": "4fda9988d90c9fe807f1894c9e5205b573eabac562c91f0c7a890f4b57dbca57"
+      },
+      "title": "/watch — background watcher with integration check"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/where-a-proposal-goes",
+      "@type": "bootstrap:Skill",
+      "name": "where-a-proposal-goes",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/00aaebd730ef9c648104174589b3b9f6daca360080843e9d0bc49d94f8981252",
+        "bytes": 2664,
+        "sha256": "00aaebd730ef9c648104174589b3b9f6daca360080843e9d0bc49d94f8981252"
+      },
+      "title": "Where a proposal goes — `docs/proposals/`"
+    }
+  ],
+  "hasSubgraph": [
+    "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/skills/sdlc-core/coordinate/",
+    "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/sdlc/skills/sdlc-core/integration-watcher/"
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "sdlc/skills/sdlc-core",
+  "path": "sdlc/skills/sdlc-core/"
+}

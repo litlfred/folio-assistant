@@ -1,0 +1,183 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/skills/process/process-core/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
+      "@type": "cat-harness:SkillPackage",
+      "name": "process-core"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/adjudication",
+      "@type": "bootstrap:Skill",
+      "name": "adjudication",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4f23fc4b56956741c1da4d6978e6e1f9ed13801891eca545bb10a42184131702",
+        "bytes": 14329,
+        "sha256": "4f23fc4b56956741c1da4d6978e6e1f9ed13801891eca545bb10a42184131702"
+      },
+      "title": "Adjudication — judgement, when the mechanism ran out of facts"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/ci-health",
+      "@type": "bootstrap:Skill",
+      "name": "ci-health",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0e054ad7d95dfa3d817a9e315b091441f3ab5521b10b0bfaaa00c5e6b7df7be9",
+        "bytes": 18491,
+        "sha256": "0e054ad7d95dfa3d817a9e315b091441f3ab5521b10b0bfaaa00c5e6b7df7be9"
+      },
+      "title": "CI health — a red workflow looks exactly like a green one from in here"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/compiled-artefact-cache",
+      "@type": "bootstrap:Skill",
+      "name": "compiled-artefact-cache",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5b2911fc8703b79610bace03e01e0fef9d6aa326830c02759893c892d34320c1",
+        "bytes": 6461,
+        "sha256": "5b2911fc8703b79610bace03e01e0fef9d6aa326830c02759893c892d34320c1"
+      },
+      "title": "Compiled Artefact Cache"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/decision-audit",
+      "@type": "bootstrap:Skill",
+      "name": "decision-audit",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39da3e771014cdecdb97cf7130ad6f52c75088ac820c4d9d09b286a837bc2e12",
+        "bytes": 4644,
+        "sha256": "39da3e771014cdecdb97cf7130ad6f52c75088ac820c4d9d09b286a837bc2e12"
+      },
+      "title": "A decision is not a finding, and neither is a substitute for the other"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/decision-methodology-selector",
+      "@type": "bootstrap:Skill",
+      "name": "decision-methodology-selector",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f54adcb7183f21384ee9b5bb620b029cd0c4b3f75ac254c86d59ea12d4aafb97",
+        "bytes": 11899,
+        "sha256": "f54adcb7183f21384ee9b5bb620b029cd0c4b3f75ac254c86d59ea12d4aafb97"
+      },
+      "title": "Decision methodology selector"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/git-friendly-churn",
+      "@type": "bootstrap:Skill",
+      "name": "git-friendly-churn",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/63ec422b20ff29b63a60cf4ea68d1675ca05c3544e2fbf216732075fb3323d98",
+        "bytes": 6774,
+        "sha256": "63ec422b20ff29b63a60cf4ea68d1675ca05c3544e2fbf216732075fb3323d98"
+      },
+      "title": "Files git keeps many versions of"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/methodology-adoption",
+      "@type": "bootstrap:Skill",
+      "name": "methodology-adoption",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd78ee43c5947eba1538c24a51d8b74e7111c38b247e594943145fb52df018d0",
+        "bytes": 11872,
+        "sha256": "dd78ee43c5947eba1538c24a51d8b74e7111c38b247e594943145fb52df018d0"
+      },
+      "title": "Adopting a methodology, and choosing between them"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+      "@type": "bootstrap:Skill",
+      "name": "platform-gates",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3094b1eefab1fcccfb34886c2bd6d800abb4c1f8961b32300c883b1a5a1bc83a",
+        "bytes": 11429,
+        "sha256": "3094b1eefab1fcccfb34886c2bd6d800abb4c1f8961b32300c883b1a5a1bc83a"
+      },
+      "title": "The platform's own gates — run what CI will run"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
+      "@type": "bootstrap:Skill",
+      "name": "propose-and-cull",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/746bb225d33625caaddbcf9c89db1134280c83a0f9c136378a07b694fbef1753",
+        "bytes": 6718,
+        "sha256": "746bb225d33625caaddbcf9c89db1134280c83a0f9c136378a07b694fbef1753"
+      },
+      "title": "Propose and cull"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/role-model",
+      "@type": "bootstrap:Skill",
+      "name": "role-model",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/06fb0b073620e06b2a0087e3ffa7e08091e8cebc33044f52af86989785b62e37",
+        "bytes": 32797,
+        "sha256": "06fb0b073620e06b2a0087e3ffa7e08091e8cebc33044f52af86989785b62e37"
+      },
+      "title": "Roles are swimlanes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/swimlane-glossary",
+      "@type": "bootstrap:Skill",
+      "name": "swimlane-glossary",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/62b7c472dbb9e4a8f1b0ba3671b1d4d7a548d4c41295148e5efd3b88a8c6709c",
+        "bytes": 6948,
+        "sha256": "62b7c472dbb9e4a8f1b0ba3671b1d4d7a548d4c41295148e5efd3b88a8c6709c"
+      },
+      "title": "Swimlane Glossary Skill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/swot-analysis",
+      "@type": "bootstrap:Skill",
+      "name": "swot-analysis",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39c1a8b8b55e83b5aa8033e525c5591d3d7a462ab38d4cde0bd21987083a9cfb",
+        "bytes": 4215,
+        "sha256": "39c1a8b8b55e83b5aa8033e525c5591d3d7a462ab38d4cde0bd21987083a9cfb"
+      },
+      "title": "Running a SWOT scan"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/task-authorization",
+      "@type": "bootstrap:Skill",
+      "name": "task-authorization",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/db479dc48bea242b7d3fb105e10ff38f3326c23962c5bcee132d23d70fe59d3e",
+        "bytes": 16983,
+        "sha256": "db479dc48bea242b7d3fb105e10ff38f3326c23962c5bcee132d23d70fe59d3e"
+      },
+      "title": "Task authorization — four questions before every task"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "@type": "bootstrap:Skill",
+      "name": "untainted-verification",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4d91bd8bd64b6d301741a55b2117cd0f79e93d16a31857a841cb306f03a01291",
+        "bytes": 8762,
+        "sha256": "4d91bd8bd64b6d301741a55b2117cd0f79e93d16a31857a841cb306f03a01291"
+      },
+      "title": "Untainted verification — the producer never writes the verdict"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/upstream-version-adoption",
+      "@type": "bootstrap:Skill",
+      "name": "upstream-version-adoption",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7fe1f9fe6cd80ac7e6cc17b1e8958292afea819b4580c5a358138deeff1453ab",
+        "bytes": 9846,
+        "sha256": "7fe1f9fe6cd80ac7e6cc17b1e8958292afea819b4580c5a358138deeff1453ab"
+      },
+      "title": "Adopting an upstream version bump"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/process/process-core",
+  "path": "skills/process/process-core/"
+}

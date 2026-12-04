@@ -1,0 +1,46 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/skills/lean/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-formal-edges",
+      "@type": "bootstrap:Skill",
+      "name": "lean-formal-edges",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/580941537f2345eacd8c3060c8d73a9d5ae90b9e20d1ebe5542c5f1180a646f2",
+        "bytes": 6464,
+        "sha256": "580941537f2345eacd8c3060c8d73a9d5ae90b9e20d1ebe5542c5f1180a646f2"
+      },
+      "title": "Lean formal edges (elaborated)"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-html-docs",
+      "@type": "bootstrap:Skill",
+      "name": "lean-html-docs",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f78781cf6d4973b457313cf748db3c1848e91fd35c2585dafaf7157b57fb98c",
+        "bytes": 15833,
+        "sha256": "0f78781cf6d4973b457313cf748db3c1848e91fd35c2585dafaf7157b57fb98c"
+      },
+      "title": "Lean HTML docs — a folio's Lean render, from its branch store to its site"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-library-ingestion",
+      "@type": "bootstrap:Skill",
+      "name": "lean-library-ingestion",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6fcb865e20b179155df48153b2eeaf6b8c6267839ce8cf33acd4c3b4b84d96b8",
+        "bytes": 12790,
+        "sha256": "6fcb865e20b179155df48153b2eeaf6b8c6267839ce8cf33acd4c3b4b84d96b8"
+      },
+      "title": "Lean library ingestion: from a formal library to a textbook"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/lean",
+  "path": "skills/lean/"
+}

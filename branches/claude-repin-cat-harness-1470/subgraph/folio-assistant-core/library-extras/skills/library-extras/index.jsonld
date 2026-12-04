@@ -1,0 +1,46 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/library-extras/skills/library-extras/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/audio-transcription",
+      "@type": "bootstrap:Skill",
+      "name": "audio-transcription",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941",
+        "bytes": 8406,
+        "sha256": "f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941"
+      },
+      "title": "Audio transcription: which recogniser, when, and how to check it"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/bib-photo-ingestion-watcher",
+      "@type": "bootstrap:Skill",
+      "name": "bib-photo-ingestion-watcher",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4",
+        "bytes": 2898,
+        "sha256": "a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4"
+      },
+      "title": "bib-photo-ingestion-watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/oxigraph-catalogue-search",
+      "@type": "bootstrap:Skill",
+      "name": "oxigraph-catalogue-search",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094",
+        "bytes": 8851,
+        "sha256": "8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094"
+      },
+      "title": "Oxigraph Multi-Graph Static Search & Catalog Discovery"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "library-extras/skills/library-extras",
+  "path": "library-extras/skills/library-extras/"
+}

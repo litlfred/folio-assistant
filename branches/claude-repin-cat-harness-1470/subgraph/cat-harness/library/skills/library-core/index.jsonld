@@ -1,0 +1,175 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/library-core/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/library-core",
+      "@type": "cat-harness:SkillPackage",
+      "name": "library-core"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/adopt-methodology-from-source",
+      "@type": "bootstrap:Skill",
+      "name": "adopt-methodology-from-source",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/518585874e411f74ef00c0d929b634f127b639f63bc549c693f4b828e07cf5f5",
+        "bytes": 3520,
+        "sha256": "518585874e411f74ef00c0d929b634f127b639f63bc549c693f4b828e07cf5f5"
+      },
+      "title": "Adopt a methodology from a source document"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/asset-extraction",
+      "@type": "bootstrap:Skill",
+      "name": "asset-extraction",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a97bc0b28c568c6a4829986bf90d1907cbc5fbef3d1f1b1da5acdda56e336fd1",
+        "bytes": 8370,
+        "sha256": "a97bc0b28c568c6a4829986bf90d1907cbc5fbef3d1f1b1da5acdda56e336fd1"
+      },
+      "title": "Asset extraction — the index goes in, the contents do not"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/code-lists",
+      "@type": "bootstrap:Skill",
+      "name": "code-lists",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e48bc782e222e08fb7316b8372820ad520f935efad069056014c9e1120e4a15a",
+        "bytes": 2697,
+        "sha256": "e48bc782e222e08fb7316b8372820ad520f935efad069056014c9e1120e4a15a"
+      },
+      "title": "Code lists"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-acquisition",
+      "@type": "bootstrap:Skill",
+      "name": "content-acquisition",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/537c8ed0e5e2cc729a20318db0ee55a4db8cc6904e9eac171c40b0c809215bdf",
+        "bytes": 4573,
+        "sha256": "537c8ed0e5e2cc729a20318db0ee55a4db8cc6904e9eac171c40b0c809215bdf"
+      },
+      "title": "Acquisition is the step before ingestion"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/library-ingestion",
+      "@type": "bootstrap:Skill",
+      "name": "library-ingestion",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4078b887cb94062663c66283e4987a49d543cd937a1a339c94e7cb2fb3860fc0",
+        "bytes": 9471,
+        "sha256": "4078b887cb94062663c66283e4987a49d543cd937a1a339c94e7cb2fb3860fc0"
+      },
+      "title": "Library ingestion — the basic flow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/literature-search",
+      "@type": "bootstrap:Skill",
+      "name": "literature-search",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7edc3118577e6266270c469347cfa7120c0390bcfaf8f6cb2e9d185e23e8bb5f",
+        "bytes": 8050,
+        "sha256": "7edc3118577e6266270c469347cfa7120c0390bcfaf8f6cb2e9d185e23e8bb5f"
+      },
+      "title": "Literature search — finding the source a citation points at"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/term-disagreement",
+      "@type": "bootstrap:Skill",
+      "name": "term-disagreement",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6cc4adad584c09e0386f16eb4c66d052ab7a64111fd6276c9d12e30717af9366",
+        "bytes": 7423,
+        "sha256": "6cc4adad584c09e0386f16eb4c66d052ab7a64111fd6276c9d12e30717af9366"
+      },
+      "title": "Term disagreement — the extractor and the terminology disagree"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-adjudication",
+      "@type": "bootstrap:Skill",
+      "name": "translation-adjudication",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3480f18955b3b81ac316fe4de4d55257f00e8147588fb510be7cb0c5acbf1b4a",
+        "bytes": 11670,
+        "sha256": "3480f18955b3b81ac316fe4de4d55257f00e8147588fb510be7cb0c5acbf1b4a"
+      },
+      "title": "Translation adjudication — the review loop"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-candidate-source",
+      "@type": "bootstrap:Skill",
+      "name": "translation-candidate-source",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f7660a610855903a5ab25e018a93fa1327a18f45725f44ba60360732901bfff9",
+        "bytes": 5416,
+        "sha256": "f7660a610855903a5ab25e018a93fa1327a18f45725f44ba60360732901bfff9"
+      },
+      "title": "Translation candidate source — one interface, many engines"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-manager",
+      "@type": "bootstrap:Skill",
+      "name": "translation-manager",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e0c45f9cd78a125b2df908cfd918357225377f16e5a277df7ee7230b052cb872",
+        "bytes": 54235,
+        "sha256": "e0c45f9cd78a125b2df908cfd918357225377f16e5a277df7ee7230b052cb872"
+      },
+      "title": "Translation manager"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/translation-refresh",
+      "@type": "bootstrap:Skill",
+      "name": "translation-refresh",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/27a7b6df60a03274c374bc2a72fc929977ac7b49fdfc52fa596687dfca5a5a91",
+        "bytes": 13176,
+        "sha256": "27a7b6df60a03274c374bc2a72fc929977ac7b49fdfc52fa596687dfca5a5a91"
+      },
+      "title": "Translation refresh — the watcher"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/upload-naming",
+      "@type": "bootstrap:Skill",
+      "name": "upload-naming",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/67179227c707a370bed8df4c5222e490bc981522a654ff689551dd1dabe2c99c",
+        "bytes": 5919,
+        "sha256": "67179227c707a370bed8df4c5222e490bc981522a654ff689551dd1dabe2c99c"
+      },
+      "title": "Upload naming — the name is normalised, not the link escaped"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/upload-routes",
+      "@type": "bootstrap:Skill",
+      "name": "upload-routes",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/64657a96e2193a73b5936bd14fd5ec40807ec792492052bba1c629d591d74d64",
+        "bytes": 7105,
+        "sha256": "64657a96e2193a73b5936bd14fd5ec40807ec792492052bba1c629d591d74d64"
+      },
+      "title": "Two mechanisms and a persona"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/uploads-watch",
+      "@type": "bootstrap:Skill",
+      "name": "uploads-watch",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56bf6fbf54c565690e433fd81ac05b548e750cb89e8ea4b27dbfbc2bf79dd1b6",
+        "bytes": 2674,
+        "sha256": "56bf6fbf54c565690e433fd81ac05b548e750cb89e8ea4b27dbfbc2bf79dd1b6"
+      },
+      "title": "Watching the queue"
+    }
+  ],
+  "hasSubgraph": [
+    "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/library-core/library-ingestion/"
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "library/skills/library-core",
+  "path": "library/skills/library-core/"
+}

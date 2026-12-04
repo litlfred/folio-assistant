@@ -1,0 +1,123 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/fhir-harness/skills/fhir-ig-base/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/fhir-ig-create",
+      "@type": "bootstrap:Skill",
+      "name": "fhir-ig-create",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2b51acad4fdd7b7242b0800f7e8935a6d4f6f2ed1ebb2e129a09ba5ba12da264",
+        "bytes": 18029,
+        "sha256": "2b51acad4fdd7b7242b0800f7e8935a6d4f6f2ed1ebb2e129a09ba5ba12da264"
+      },
+      "title": "fhir-ig-create"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-ast-delta",
+      "@type": "bootstrap:Skill",
+      "name": "ig-ast-delta",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a08d573d0f51549c79fa1232d0e38d2b6a68888f43f1da65c3a30d979cff309d",
+        "bytes": 11584,
+        "sha256": "a08d573d0f51549c79fa1232d0e38d2b6a68888f43f1da65c3a30d979cff309d"
+      },
+      "title": "ig-ast-delta"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-binary-artefacts",
+      "@type": "bootstrap:Skill",
+      "name": "ig-binary-artefacts",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0fa3c2f4b7ce14dc3567b646136e0e5d60e2a9f1580bc6b515d3e56797f12eff",
+        "bytes": 8875,
+        "sha256": "0fa3c2f4b7ce14dc3567b646136e0e5d60e2a9f1580bc6b515d3e56797f12eff"
+      },
+      "title": "ig-binary-artefacts"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-build-pipeline",
+      "@type": "bootstrap:Skill",
+      "name": "ig-build-pipeline",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/af78a7bb5836db60d5e554fb1eba1f19a71285b5430fcebd61e65bada8a03974",
+        "bytes": 37398,
+        "sha256": "af78a7bb5836db60d5e554fb1eba1f19a71285b5430fcebd61e65bada8a03974"
+      },
+      "title": "ig-build-pipeline"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-content-qa",
+      "@type": "bootstrap:Skill",
+      "name": "ig-content-qa",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d4deccbae4881425529ba186e8466a7bf52244ebdaa987b89553d822e3c02fdb",
+        "bytes": 9124,
+        "sha256": "d4deccbae4881425529ba186e8466a7bf52244ebdaa987b89553d822e3c02fdb"
+      },
+      "title": "ig-content-qa"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-publisher-fork",
+      "@type": "bootstrap:Skill",
+      "name": "ig-publisher-fork",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3f0cacb23bf26a05ef275502e5db889a5ac25aae878a73d97b802f95ef32cdf3",
+        "bytes": 14152,
+        "sha256": "3f0cacb23bf26a05ef275502e5db889a5ac25aae878a73d97b802f95ef32cdf3"
+      },
+      "title": "ig-publisher-fork"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-publisher-reduction",
+      "@type": "bootstrap:Skill",
+      "name": "ig-publisher-reduction",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8766e4af66d3dedd8be281c4ab807ac5daf68446533355af63d822ba4d3514da",
+        "bytes": 11299,
+        "sha256": "8766e4af66d3dedd8be281c4ab807ac5daf68446533355af63d822ba4d3514da"
+      },
+      "title": "ig-publisher-reduction"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-render-jekyll",
+      "@type": "bootstrap:Skill",
+      "name": "ig-render-jekyll",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/36821f01b6116e882b47490f40ff41599df5df85c5108595a492be006593f218",
+        "bytes": 15418,
+        "sha256": "36821f01b6116e882b47490f40ff41599df5df85c5108595a492be006593f218"
+      },
+      "title": "ig-render-jekyll"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-site-links",
+      "@type": "bootstrap:Skill",
+      "name": "ig-site-links",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/506bfc0a4621381b25e5d2d2a161cb7c382fc949d945fa1d80ef0e4f49cf1a74",
+        "bytes": 6314,
+        "sha256": "506bfc0a4621381b25e5d2d2a161cb7c382fc949d945fa1d80ef0e4f49cf1a74"
+      },
+      "title": "ig-site-links"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/skill/ig-site-theme",
+      "@type": "bootstrap:Skill",
+      "name": "ig-site-theme",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1a98985d7e016305d8d0403ed6f44102296995721eb02260d9e244f192d423f1",
+        "bytes": 4410,
+        "sha256": "1a98985d7e016305d8d0403ed6f44102296995721eb02260d9e244f192d423f1"
+      },
+      "title": "ig-site-theme"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/fhir-ig-base",
+  "path": "skills/fhir-ig-base/"
+}

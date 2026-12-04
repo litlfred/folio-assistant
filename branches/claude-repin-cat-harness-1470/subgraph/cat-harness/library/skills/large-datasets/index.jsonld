@@ -1,0 +1,73 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/library/skills/large-datasets/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/package/large-datasets",
+      "@type": "cat-harness:SkillPackage",
+      "name": "large-datasets"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/copy-out-materialized",
+      "@type": "bootstrap:Skill",
+      "name": "copy-out-materialized",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/836e18636f5a99c12f517cbc44ae33929110305fa5cd14b81293789fc775dca6",
+        "bytes": 4988,
+        "sha256": "836e18636f5a99c12f517cbc44ae33929110305fa5cd14b81293789fc775dca6"
+      },
+      "title": "Working on materialized content — copy it out"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/kg-subscription",
+      "@type": "bootstrap:Skill",
+      "name": "kg-subscription",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5ab22a3ca51ebe0326aecf8aa2923fa7b2710821457c92a8ab4ae791d64e6aa3",
+        "bytes": 12086,
+        "sha256": "5ab22a3ca51ebe0326aecf8aa2923fa7b2710821457c92a8ab4ae791d64e6aa3"
+      },
+      "title": "Subscribing to a knowledge graph"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/materialize-on-demand",
+      "@type": "bootstrap:Skill",
+      "name": "materialize-on-demand",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9f25e947e26d81d70246f7847bd5ca571fc50ec1ee346518813c7b33ae5a0464",
+        "bytes": 3101,
+        "sha256": "9f25e947e26d81d70246f7847bd5ca571fc50ec1ee346518813c7b33ae5a0464"
+      },
+      "title": "Materialize on demand"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/materialize-remote",
+      "@type": "bootstrap:Skill",
+      "name": "materialize-remote",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d72dad7e194c410397c706d519432463fb5e2908c3b83c3dab9940f0177bd863",
+        "bytes": 4089,
+        "sha256": "d72dad7e194c410397c706d519432463fb5e2908c3b83c3dab9940f0177bd863"
+      },
+      "title": "Materializing remote content"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/sample-import",
+      "@type": "bootstrap:Skill",
+      "name": "sample-import",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/992c698ebea91f318b8218dae207305bbb92daa5c674b633a3f31783b8d73997",
+        "bytes": 3910,
+        "sha256": "992c698ebea91f318b8218dae207305bbb92daa5c674b633a3f31783b8d73997"
+      },
+      "title": "Sample import"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "library/skills/large-datasets",
+  "path": "library/skills/large-datasets/"
+}

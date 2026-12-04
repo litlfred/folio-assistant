@@ -1,0 +1,35 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-core/skills/content/requirements-planning/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/plan-request-gate",
+      "@type": "bootstrap:Skill",
+      "name": "plan-request-gate",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/892305040a30f94392daaccc70b532f1fc7c4a075bb94579446bd49497d92f6d",
+        "bytes": 6620,
+        "sha256": "892305040a30f94392daaccc70b532f1fc7c4a075bb94579446bd49497d92f6d"
+      },
+      "title": "A plan request stops at a signed-off plan"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/requirement-definition",
+      "@type": "bootstrap:Skill",
+      "name": "requirement-definition",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b1771a0ae8a2f11cd85962b414f3bdb1c7a966e4ab6357158ac6f3e1ba714dd0",
+        "bytes": 6360,
+        "sha256": "b1771a0ae8a2f11cd85962b414f3bdb1c7a966e4ab6357158ac6f3e1ba714dd0"
+      },
+      "title": "One definition of a requirement"
+    }
+  ],
+  "holdsGraph": [
+    "bootstrap:graphTypology/skills"
+  ],
+  "name": "skills/content/requirements-planning",
+  "path": "skills/content/requirements-planning/"
+}
