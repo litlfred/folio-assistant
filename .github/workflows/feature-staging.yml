@@ -2512,6 +2512,16 @@ jobs:
             # loop so each attempt decides against the tree it will push onto.
             bun run cat-harness-tools/scripts/staging-rotate.ts --dir pages \
               --current "$STAGING_SLUG" --run "$RUN_URL" --summary-out "$ROTATED"
+            # The feature-builds list main's landing links (cat-harness-tools#2621):
+            # `branches/index.jsonld` and `branches/index.html`, regenerated from
+            # every live preview's record on each attempt, so the last push wins
+            # with a list computed from the tree it pushes onto.
+            if [ -f cat-harness-tools/scripts/staging-index.ts ]; then
+              bun run cat-harness-tools/scripts/staging-index.ts --dir pages \
+                --site-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" \
+                --repo-url "https://github.com/$GITHUB_REPOSITORY"
+              git -C pages add "$PREVIEW_DIR/index.jsonld" "$PREVIEW_DIR/index.html"
+            fi
             git -C pages add -A "$PREVIEW_DIR/$STAGING_SLUG" _render-log
             MSG=(-m "staging($STAGING_SLUG): from $GITHUB_SHA" -m "render-log: rendered $PREVIEW_DIR/$STAGING_SLUG")
             if [ -s "$ROTATED" ]; then
