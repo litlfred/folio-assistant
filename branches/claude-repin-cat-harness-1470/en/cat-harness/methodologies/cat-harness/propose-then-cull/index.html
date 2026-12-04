@@ -128,7 +128,7 @@ harness; useful, not a theorem. <strong>Measured</strong> — counted in this ch
 the date given; re-run the command rather than quote the number.</p></blockquote><h2 id="1-the-model-in-one-paragraph"><a href="#1-the-model-in-one-paragraph" class="anchor-heading" aria-labelledby="1-the-model-in-one-paragraph"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. The model, in one paragraph
   
   
-</h2><p>Everything an agent writes — a content block, a proof, a script, a bean, a
+</h2><p>Everything an agent writes — a content block, a proof, a script, a work item, a
 commit — is a <strong>proposal</strong>: a draw from a distribution nobody can write down,
 shaped by the model, the prompt, the skill it was given and the context it
 read. The harness does not try to make that distribution correct. It
@@ -167,7 +167,7 @@ the MCP server that implements the tools reads the field, so a pattern written t
 nothing. In the mounted layers, BPMN activities carry about 1,450 <code class="language-plaintext highlighter-rouge">skill ref</code>
 annotations against 44 <code class="language-plaintext highlighter-rouge">no-skill</code> reasons; 19 gateways are computed and 28 are
 declared judgements. Those counts include every mounted layer and are a
-snapshot, not a target.</p><p><strong>What is missing</strong>, each filed as a bean under the epic named in §5:</p><ol><li>no check that two skills’ descriptions do not claim the same trigger (an overlap check);</li><li>no check that every request class in the classification table reaches a process or a skill (a coverage check);</li><li>no “which skill applies to this?” lookup that an agent can ask instead of matching descriptions from memory;</li><li><code class="language-plaintext highlighter-rouge">routingPatterns</code> is declared and unread: either a consumer is written or the field goes to the bin;</li><li>the skill an agent chose outside a process is not recorded anywhere a later check could read.</li></ol><h2 id="4-what-this-explains-and-what-it-does-not-claim"><a href="#4-what-this-explains-and-what-it-does-not-claim" class="anchor-heading" aria-labelledby="4-what-this-explains-and-what-it-does-not-claim"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. What this explains, and what it does not claim
+snapshot, not a target.</p><p><strong>What is missing</strong>, each filed as a work item under the epic named in §5:</p><ol><li>no check that two skills’ descriptions do not claim the same trigger (an overlap check);</li><li>no check that every request class in the classification table reaches a process or a skill (a coverage check);</li><li>no “which skill applies to this?” lookup that an agent can ask instead of matching descriptions from memory;</li><li><code class="language-plaintext highlighter-rouge">routingPatterns</code> is declared and unread: either a consumer is written or the field goes to the bin;</li><li>the skill an agent chose outside a process is not recorded anywhere a later check could read.</li></ol><h2 id="4-what-this-explains-and-what-it-does-not-claim"><a href="#4-what-this-explains-and-what-it-does-not-claim" class="anchor-heading" aria-labelledby="4-what-this-explains-and-what-it-does-not-claim"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. What this explains, and what it does not claim
   
   
 </h2><p><strong>It explains</strong> why the harness invests in gates rather than in better
@@ -192,6 +192,6 @@ where the correspondence is exact (rejection by an indicator) and labelled a
 it supports and what it does not, is
 <a href="https://github.com/litlfred/cat-harness/blob/main/docs/research-and-analysis/propose-then-cull-literature.md"><code class="language-plaintext highlighter-rouge">docs/research-and-analysis/propose-then-cull-literature.md</code></a>.
 Follow-up skills, tools, process changes and gates suggested by that reading
-are beans under one epic, listed at the end of that page.</p></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+are work items under one epic, listed at the end of that page.</p></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
   deployed
   <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

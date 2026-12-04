@@ -365,6 +365,16 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
       &quot;script&quot;: &quot;caches:viz:check&quot;,
       &quot;kind&quot;: &quot;covered-by&quot;,
       &quot;reason&quot;: &quot;this layer&#39;s own CI runs it: `layer-pr-checks.yml` runs every `*:check` script of the calling instance on every pull request, and an index mounts this layer at a pin that has passed it. The committed `caches/viewer.md` is rendered with the layer as root and no cache report, so the check is a byte comparison that does not depend on the checkout.&quot;
+    },
+    {
+      &quot;script&quot;: &quot;gen:library-jsonld:check&quot;,
+      &quot;kind&quot;: &quot;covered-by&quot;,
+      &quot;reason&quot;: &quot;this layer&#39;s own CI runs it with every other `*:check` script of the instance (`layer-pr-checks.yml`), and the push precheck runs it per library entry whose record files changed (`scripts/precheck.ts`).&quot;
+    },
+    {
+      &quot;script&quot;: &quot;check:chunk-capacity&quot;,
+      &quot;kind&quot;: &quot;report&quot;,
+      &quot;reason&quot;: &quot;REPORTS by default and exits 0 with its findings (`--strict` exits 1): it counts list items and sibling headings, and whether a grouping is meaningful is the `chunk-capacity` skill&#39;s judgement, not a gate&#39;s.&quot;
     }
   ]
 }</pre></dd><dt>seedsWith</dt><dd><pre>[
