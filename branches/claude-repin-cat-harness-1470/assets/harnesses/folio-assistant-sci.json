@@ -2,14 +2,14 @@
   "$schema": "folio-harness-state/v1",
   "harness": "folio-assistant-sci",
   "initialization": {
-    "position": "directory:qa",
+    "position": "directory:attestations",
     "next": {
-      "step": "directory:qa",
-      "action": "create test/results/ with its first qa file (an empty directory is not tracked by git), or remove the entry from folio-assistant-sci.json"
+      "step": "directory:attestations",
+      "action": "create test/attestations/ with its first attestations file (an empty directory is not tracked by git), or remove the entry from folio-assistant-sci.json"
     },
     "counts": {
-      "done": 31,
-      "not-done": 2,
+      "done": 32,
+      "not-done": 1,
       "could-not-determine": 3,
       "stated": 0
     },
@@ -193,9 +193,8 @@
         "id": "directory:qa",
         "namedBy": "folio-assistant-sci",
         "what": "declared directory test/results/ exists",
-        "state": "not-done",
-        "detail": "test/results/ is declared and absent — a consumer would scan nothing and call it clean",
-        "action": "create test/results/ with its first qa file (an empty directory is not tracked by git), or remove the entry from folio-assistant-sci.json"
+        "state": "done",
+        "detail": "holds qa"
       },
       {
         "id": "directory:attestations",
@@ -278,7 +277,7 @@
       {
         "id": "initialization",
         "state": "finding",
-        "label": "2 setup step(s) not done"
+        "label": "1 setup step(s) not done"
       },
       {
         "id": "repository",

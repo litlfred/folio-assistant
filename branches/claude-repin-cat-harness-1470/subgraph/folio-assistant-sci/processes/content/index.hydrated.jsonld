@@ -245,7 +245,7 @@
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "relaxable": true,
-      "requires": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/visual-computed",
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/visual-development",
       "touchesWorkPlan": false
     },
     {
@@ -379,10 +379,7 @@
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/reviewer",
       "relaxable": true,
-      "requires": [
-        "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/claim-status-discipline",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/devils-advocate-watcher"
-      ],
+      "requires": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/claim-status-discipline",
       "touchesWorkPlan": false
     },
     {
@@ -978,11 +975,7 @@
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_FormalizedPublicationAuthoring",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "relaxable": true,
-      "requires": [
-        "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-gap-audit",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/handover-report",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/stalled-agent-triage"
-      ],
+      "requires": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/proof-gap-audit",
       "touchesWorkPlan": false
     },
     {

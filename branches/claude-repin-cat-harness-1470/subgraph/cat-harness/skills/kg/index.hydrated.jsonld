@@ -336,17 +336,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Harness or ingest content that already exists — a repository, a formal library, a dataset, a standard — by OVERLAYING knowledge-graph information on it, never by editing it. The source stays byte-for-byte as its owners wrote it; the graph lives beside it and points in. The overlay reuses an existing schema, or generalises one, before it invents a new one. Read before ingesting a new content type, adding KG fields to someone else's files, or writing a schema for overlay data.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 93,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 95,
           "instructionsPath": "skills/kg/kg-core/content-overlay.md",
           "name": "content-overlay",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b3ce961485074da31a2a68a7b949a9da77dbf7f2bdfeb94110cffbe477210004",
-            "bytes": 4661,
-            "sha256": "b3ce961485074da31a2a68a7b949a9da77dbf7f2bdfeb94110cffbe477210004"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b82f2c218c2338c38aa4187e9dede19f76744f7e0ef116c91c0ed765aeeb3b89",
+            "bytes": 4840,
+            "sha256": "b82f2c218c2338c38aa4187e9dede19f76744f7e0ef116c91c0ed765aeeb3b89"
           },
           "title": "Overlay, never modify — and reuse the schema you already have"
         },

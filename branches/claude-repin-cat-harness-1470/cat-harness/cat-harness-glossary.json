@@ -1114,6 +1114,27 @@
       "source": "cat-harness/library/processes/translation-round-trip.bpmn"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/role/blind-checker",
+      "@type": "skos:Concept",
+      "prefLabel": "Blind checker",
+      "title": "Blind checker",
+      "notation": "blind-checker",
+      "definition": "Reconstructs what a piece of agent-written content says from the content alone, without having written it and without tools, so that an adjudicator can compare the reconstruction with what the content was meant to say (blind-round-trip.bpmn, req:propose-and-cull#blind-round-trip). Inherits `reviewer`: a blind checker reads and reports, and never settles.",
+      "inScheme": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/cat-harness-glossary.jsonld",
+      "usage": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Checker"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Checker",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/role/blind-checker",
+      "inProcess": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/process/Process_BlindRoundTrip",
+      "label": "Blind checker",
+      "scopeNote": "Sees only what the criterion's checker_sees declares, uses no tools, and says so (TOOLS_USED). Never the producer.",
+      "source": "cat-harness/processes/process/blind-round-trip.bpmn"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/cat-harness/role/adjudicator",
       "@type": "skos:Concept",
       "prefLabel": "Adjudicator",

@@ -1,17 +1,18 @@
 {
   "$schema": "folio-qa-availability/v1",
-  "source": "unavailable",
+  "source": "fetched-fallback",
   "requested": [
-    "pr/3229/f4c8493578ef52aaa640d6cad34076581242914a",
+    "pr/3229/0a24bc2f6ca77d3d2f4754fe9b8a2d7d5c1f6d45",
     "pr/3229"
   ],
-  "reason": "QA not available for this ref: the checkout holds no QA corpus and qa-reports had no entry for any requested ref",
+  "key": "pr/3229/e0655b39cc9cf2414b392b6113b0d20ad8b41650",
+  "reason": "no entry for the requested ref; fetched pr/3229/e0655b39cc9cf2414b392b6113b0d20ad8b41650 instead — QA evidence from ANOTHER commit, labelled as such",
   "expected": {
-    "witnesses": 0,
-    "results": 0
+    "witnesses": 95,
+    "results": 19
   },
   "published": {
-    "witnesses": 0,
-    "results": 0
+    "witnesses": 110,
+    "results": 19
   }
 }

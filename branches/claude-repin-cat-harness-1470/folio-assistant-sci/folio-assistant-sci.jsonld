@@ -371,10 +371,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/cfed8a53378937f29c3d7e6e4287f328862015b5",
-  "sourceCommitSha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
-  "sourceTree": "822f07e5e29b616d37c2dae1431c3c7f67f4f7fe",
-  "sourceCommitAt": "2026-12-04T16:09:29Z",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/426db855cfe554337d9082056184211111a933bb",
+  "sourceCommitSha": "426db855cfe554337d9082056184211111a933bb",
+  "sourceTree": "dda20262aca8e8cb1e31aaaf13d4656d3688c32f",
+  "sourceCommitAt": "2026-12-04T19:08:13Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
@@ -384,7 +384,7 @@
     "Lane": 21,
     "ProcessNode": 88,
     "Decision": 1,
-    "TranslationSource": 35,
+    "TranslationSource": 40,
     "GraphTypology": 25,
     "Voice": 5,
     "Role": 4,
@@ -2013,7 +2013,7 @@
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "inLane": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/lane/Lane_Agent",
       "requires": [
-        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/visual-computed"
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/visual-development"
       ],
       "touchesWorkPlan": false,
       "relaxable": true,
@@ -2036,8 +2036,7 @@
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/reviewer",
       "inLane": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_EstimateWithError/lane/Lane_Reviewer",
       "requires": [
-        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/claim-status-discipline",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/devils-advocate-watcher"
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/claim-status-discipline"
       ],
       "touchesWorkPlan": false,
       "relaxable": true,
@@ -2892,9 +2891,7 @@
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "inLane": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/process/Process_FormalizedPublicationAuthoring/lane/Lane_Agent",
       "requires": [
-        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/proof-gap-audit",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/handover-report",
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/stalled-agent-triage"
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/skill/proof-gap-audit"
       ],
       "touchesWorkPlan": false,
       "relaxable": true,
@@ -4872,6 +4869,16 @@
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/ar/block-kinds.pot"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/ar/glossary/folio-assistant-sci--estimate-status.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "glossary/folio-assistant-sci--estimate-status (ar, template)",
+      "description": "The gettext template of the strings glossary/folio-assistant-sci--estimate-status holds, extracted for the ar locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/glossary/folio-assistant-sci--estimate-status.pot",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/ar/glossary/folio-assistant-sci--estimate-status.pot"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/ar/processes/atomic-mass-drift-check.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "processes/atomic-mass-drift-check (ar, template)",
@@ -4940,6 +4947,16 @@
       "sourcePath": "translations/es/block-kinds.pot",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/es/block-kinds.pot"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/es/glossary/folio-assistant-sci--estimate-status.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "glossary/folio-assistant-sci--estimate-status (es, template)",
+      "description": "The gettext template of the strings glossary/folio-assistant-sci--estimate-status holds, extracted for the es locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/glossary/folio-assistant-sci--estimate-status.pot",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/es/glossary/folio-assistant-sci--estimate-status.pot"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/es/processes/atomic-mass-drift-check.pot",
@@ -5012,6 +5029,16 @@
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/fr/block-kinds.pot"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/fr/glossary/folio-assistant-sci--estimate-status.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "glossary/folio-assistant-sci--estimate-status (fr, template)",
+      "description": "The gettext template of the strings glossary/folio-assistant-sci--estimate-status holds, extracted for the fr locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/glossary/folio-assistant-sci--estimate-status.pot",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/fr/glossary/folio-assistant-sci--estimate-status.pot"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/fr/processes/atomic-mass-drift-check.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "processes/atomic-mass-drift-check (fr, template)",
@@ -5082,6 +5109,16 @@
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/ru/block-kinds.pot"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/ru/glossary/folio-assistant-sci--estimate-status.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "glossary/folio-assistant-sci--estimate-status (ru, template)",
+      "description": "The gettext template of the strings glossary/folio-assistant-sci--estimate-status holds, extracted for the ru locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/glossary/folio-assistant-sci--estimate-status.pot",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/ru/glossary/folio-assistant-sci--estimate-status.pot"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/ru/processes/atomic-mass-drift-check.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "processes/atomic-mass-drift-check (ru, template)",
@@ -5150,6 +5187,16 @@
       "sourcePath": "translations/zh/block-kinds.pot",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/zh/block-kinds.pot"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/zh/glossary/folio-assistant-sci--estimate-status.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "glossary/folio-assistant-sci--estimate-status (zh, template)",
+      "description": "The gettext template of the strings glossary/folio-assistant-sci--estimate-status holds, extracted for the zh locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/glossary/folio-assistant-sci--estimate-status.pot",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/folio-assistant-sci-translations",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/translationSource/zh/glossary/folio-assistant-sci--estimate-status.pot"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/translationSource/zh/processes/atomic-mass-drift-check.pot",
@@ -5960,6 +6007,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/qa"
       ],
       "description": "What auditing THIS instance produced, committed so a consumer can tell \"never audited\" from \"audited clean\" — a printed verdict cannot, which is why every QA verdict here is a sidecar. TWO kinds live here and the files declare which they are via $schema: kg-qa/v1, one per audited subject, in a tree mirroring the subject’s own path, and ONE kg-qa-manifest/v1 recording the auditor’s identity for all of them. No qa-results/v1 and no witnesses: this instance runs no document build and no witness-producing computation, and declaring kinds it does not hold would be an over-claim. dependents: reproduce, because a dependent audits its OWN graph — these verdicts are about this instance’s nodes, and inheriting them would attribute one instance’s findings to another.",
+      "fileCount": 0,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/folio-assistant-sci/directory/qa",
       "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/qa"
     },
@@ -8264,8 +8312,8 @@
   ],
   "staging": {
     "branch": "claude/repin-cat-harness-1470",
-    "sha": "cfed8a53378937f29c3d7e6e4287f328862015b5",
+    "sha": "426db855cfe554337d9082056184211111a933bb",
     "pr": "3229/merge",
-    "run": "47372780617"
+    "run": "47405113405"
   }
 }
