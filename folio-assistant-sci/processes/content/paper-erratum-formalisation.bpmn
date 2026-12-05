@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns/"
+                  id="Definitions_Process_PaperErratumFormalisation" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="ingesting-agent" name="Ingesting agent"/>
+  <bpmn:resource id="reviewer" name="Reviewer"/>
+  <bpmn:resource id="author" name="Author"/>
+  <bpmn:collaboration id="Collaboration_Process_PaperErratumFormalisation">
+    <bpmn:participant id="Participant_Process_PaperErratumFormalisation" name="Formalise a paper erratum" processRef="Process_PaperErratumFormalisation"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_PaperErratumFormalisation" name="Formalise a paper erratum" isExecutable="false">
+    <bpmn:documentation>An erratum found while a paper is ingested into Lean becomes a PAIR linked by its erratum id: the statement as printed, kept with sorry, a -- Ref: line and an -- Erratum: line, and the corrected statement, proved with no sorry; a counterexample is a third, refuting declaration. The paper block keeps the printed text beside the correction. Mechanical checks (erratum-pairs, lean-direct, #print axioms) run before the author rules. Owner, 2026-12-04. Skill: paper-importer, Phase 4b. Requirement: req:math-sci-discipline#erratum-pair.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_PaperErratumFormalisation">
+      <bpmn:lane id="Lane_Agent" name="Ingesting agent" partitionElementRef="ingesting-agent">
+        <bpmn:documentation>Formalises the paper. Keeps the printed statement, tests it, proposes and proves the correction, records the erratum in the paper, and runs the mechanical checks before anything reaches the author.</bpmn:documentation>
+        <bpmn:flowNodeRef>Start_Found</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Printed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Test</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Holds</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_NoErratum</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Correct</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Paper</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Checks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Changed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Settled</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Reviewer" name="Reviewer" partitionElementRef="reviewer">
+        <bpmn:documentation>Reads the pair against the source page: is the as-printed statement the paper&#x27;s claim, unchanged in meaning, and is the correction the least change that holds?</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_Review</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Author" name="Author" partitionElementRef="author">
+        <bpmn:documentation>The paper&#x27;s author or the folio&#x27;s owner. Rules on each erratum: printed statement false, which reading is right, or no erratum at all.</bpmn:documentation>
+        <bpmn:flowNodeRef>Call_Ruling</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Found" name="Printed statement fails to formalise">
+      <bpmn:documentation>While a paper is ingested into Lean (paper-importer, Phase 4b), a printed statement cannot be proved as printed: a counterexample appears, two of the paper&#x27;s own statements disagree, or a sign or constant is off.</bpmn:documentation>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Printed" name="State it as printed, with sorry">
+      <bpmn:documentation>Write the paper&#x27;s statement in Lean unchanged in meaning, in the paper&#x27;s setting, and close it with sorry, a `-- Ref:` line citing where the paper states it and an `-- Erratum: &lt;id&gt;` line. Its doc comment carries `Erratum: &lt;id&gt; (as printed)`. Name it `&lt;name&gt;_as_printed`. It is never deleted and never silently corrected: it is the record of what the paper claims.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="paper-importer"/>
+        <bootstrap.processes:skill ref="lean-discipline"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Test" name="Test the printed statement">
+      <bpmn:documentation>Try to prove it; then try to refute it. A counterexample is a sorry-free Lean proof that the printed statement fails, marked `Erratum: &lt;id&gt; (refutes printed)`. A disagreement between two printed statements is a proof that they cannot both hold. No measured value enters either proof.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="paper-importer"/>
+        <bootstrap.processes:skill ref="formalize-first"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Holds" name="Printed statement provable?">
+      <bpmn:documentation>`yes`: there is no erratum; prove it, drop the markers and the `_as_printed` suffix. `no or open`: the erratum stands.</bpmn:documentation>
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_NoErratum" name="No erratum">
+      <bpmn:documentation>The printed statement is proved as printed; nothing is corrected.</bpmn:documentation>
+      <bpmn:incoming>F4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_Correct" name="State and prove the correction">
+      <bpmn:documentation>State what this edition asserts instead, the least change that holds (a sign, a constant, a hypothesis, or the negation when the statement is withdrawn), and prove it with no sorry. Its doc comment carries `Erratum: &lt;id&gt; (corrected)`; name it `&lt;name&gt;_corrected` or by what it states.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="paper-importer"/>
+        <bootstrap.processes:skill ref="lean-discipline"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Paper" name="Record the erratum in the paper">
+      <bpmn:documentation>In the block: the printed text stays, then an `Erratum &lt;id&gt;` blockquote, then a `Corrected ... (this edition, erratum &lt;id&gt;)` section. In the errata chapter: an entry in the list (marked proposed), and a remark `Erratum &lt;id&gt;, formalised` tagged erratum and lean, interpreting the block, whose lean ref is the corrected declaration and whose text names both.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="paper-importer"/>
+        <bootstrap.processes:skill ref="math-md-authoring"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Checks" name="Run the mechanical checks">
+      <bpmn:documentation>Before adjudication, and again at merge: erratum-pairs (every erratum a pair; the printed one sorry with Ref and Erratum lines; the corrected one sorry-free), lean-direct on every changed file with -DautoImplicit=false, `#print axioms` on the corrected and refuting declarations (no sorryAx), and the folio validator. The report goes to the reviewer and the author with the pair.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-discipline"/>
+        <bootstrap.processes:skill ref="paper-importer"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Review" name="Review the pair against the source">
+      <bpmn:documentation>Read the as-printed statement against the source page and the correction against the paper&#x27;s intent, with the mechanical report in hand. A reading the paper does not support goes back to the agent.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="proof-narrative-lean-equivalence"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Call_Ruling" name="Author rules on the erratum" calledElement="Process_Adjudication">
+      <bpmn:documentation>Process_Adjudication (cat-harness): the author sees the printed text, both declarations, the counterexample and the check report, and rules: false as stated, which statement is right, or no erratum.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="adjudication"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Task_Record" name="Record the ruling">
+      <bpmn:documentation>Mark the errata entry settled with the date and the ruling; put the ruling in the as-printed doc comment and in the owner rulings; close or answer the issue. A ruling that changes the correction goes back to it.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="paper-importer"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Changed" name="Ruling changes the correction?">
+      <bpmn:documentation>`yes` returns to the correction; `no` ends.</bpmn:documentation>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Settled" name="Erratum settled">
+      <bpmn:documentation>Both statements are in Lean and in the paper, linked by the erratum id, the printed one kept with sorry and the corrected one proved, and the ruling recorded.</bpmn:documentation>
+      <bpmn:incoming>F12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_Found" targetRef="Task_Printed"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_Printed" targetRef="Task_Test"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_Test" targetRef="GW_Holds"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="GW_Holds" targetRef="End_NoErratum" name="yes"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="GW_Holds" targetRef="Task_Correct" name="no or open"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="Task_Correct" targetRef="Task_Paper"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Task_Paper" targetRef="Task_Checks"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="Task_Checks" targetRef="Task_Review"/>
+    <bpmn:sequenceFlow id="F9" sourceRef="Task_Review" targetRef="Call_Ruling"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Call_Ruling" targetRef="Task_Record"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Task_Record" targetRef="GW_Changed"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="GW_Changed" targetRef="End_Settled" name="no"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="GW_Changed" targetRef="Task_Correct" name="yes"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_PaperErratumFormalisation">
+    <bpmndi:BPMNPlane id="Plane_Process_PaperErratumFormalisation" bpmnElement="Collaboration_Process_PaperErratumFormalisation">
+      <bpmndi:BPMNShape id="Participant_Process_PaperErratumFormalisation_di" bpmnElement="Participant_Process_PaperErratumFormalisation" isHorizontal="true"><dc:Bounds x="30" y="40" width="1888" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true"><dc:Bounds x="60" y="40" width="1858" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Reviewer_di" bpmnElement="Lane_Reviewer" isHorizontal="true"><dc:Bounds x="60" y="240" width="1858" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Author_di" bpmnElement="Lane_Author" isHorizontal="true"><dc:Bounds x="60" y="440" width="1858" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Found_di" bpmnElement="Start_Found"><dc:Bounds x="132" y="122" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Printed_di" bpmnElement="Task_Printed"><dc:Bounds x="240" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Test_di" bpmnElement="Task_Test"><dc:Bounds x="390" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Holds_di" bpmnElement="GW_Holds"><dc:Bounds x="575" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_NoErratum_di" bpmnElement="End_NoErratum"><dc:Bounds x="652" y="52" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Correct_di" bpmnElement="Task_Correct"><dc:Bounds x="730" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Paper_di" bpmnElement="Task_Paper"><dc:Bounds x="880" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Checks_di" bpmnElement="Task_Checks"><dc:Bounds x="1030" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Review_di" bpmnElement="Task_Review"><dc:Bounds x="1180" y="300" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Ruling_di" bpmnElement="Call_Ruling"><dc:Bounds x="1330" y="500" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Record_di" bpmnElement="Task_Record"><dc:Bounds x="1480" y="100" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Changed_di" bpmnElement="GW_Changed"><dc:Bounds x="1665" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Settled_di" bpmnElement="End_Settled"><dc:Bounds x="1822" y="122" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1"><di:waypoint x="168" y="140"/><di:waypoint x="240" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2"><di:waypoint x="360" y="140"/><di:waypoint x="390" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3"><di:waypoint x="510" y="140"/><di:waypoint x="575" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4"><di:waypoint x="600" y="115"/><di:waypoint x="600" y="70"/><di:waypoint x="652" y="70"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5"><di:waypoint x="625" y="140"/><di:waypoint x="730" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6"><di:waypoint x="850" y="140"/><di:waypoint x="880" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7"><di:waypoint x="1000" y="140"/><di:waypoint x="1030" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8"><di:waypoint x="1150" y="140"/><di:waypoint x="1240" y="140"/><di:waypoint x="1240" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9"><di:waypoint x="1300" y="340"/><di:waypoint x="1390" y="340"/><di:waypoint x="1390" y="500"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10"><di:waypoint x="1450" y="540"/><di:waypoint x="1540" y="540"/><di:waypoint x="1540" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11"><di:waypoint x="1600" y="140"/><di:waypoint x="1665" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12"><di:waypoint x="1715" y="140"/><di:waypoint x="1822" y="140"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13"><di:waypoint x="1690" y="165"/><di:waypoint x="1690" y="195"/><di:waypoint x="790" y="195"/><di:waypoint x="790" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
