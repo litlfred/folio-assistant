@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns/"
+                  id="Definitions_Process_EstimateWithError" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="authoring-agent" name="Authoring agent"/>
+  <bpmn:resource id="reviewer" name="Reviewer / SME"/>
+  <bpmn:resource id="author" name="Author"/>
+  <bpmn:collaboration id="Collaboration_Process_EstimateWithError">
+    <bpmn:participant id="Participant_Process_EstimateWithError" name="Model estimate with error" processRef="Process_EstimateWithError"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_EstimateWithError" name="Model estimate with error" isExecutable="false">
+    <bpmn:documentation>Set a model value beside a measured value, with error: observation (value, standard uncertainty, provenance) in; estimate with propagated uncertainty, comparison and a two-axis status (derivation status x agreement, estimate-status.dmn) out. Reuses Process_VisualComputed for the table and Process_Adjudication for a disputed status. No measured value enters a formal proof. Skill: model-estimates-with-error (folio-assistant-sci#253).</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_EstimateWithError">
+      <bpmn:lane id="Lane_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:documentation>Records the observation, computes and propagates, compares and writes the estimate record. Never sets a status by hand.</bpmn:documentation>
+        <bpmn:flowNodeRef>Start_Value</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Observation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Inputs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Compute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Compare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Status</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Visual</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Reviewer" name="Reviewer / SME" partitionElementRef="reviewer">
+        <bpmn:documentation>Checks the status against its basis and the computation, and raises a dispute when they disagree.</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Disputed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Published</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Author" name="Author" partitionElementRef="author">
+        <bpmn:documentation>Owns the declared calibration inputs and the paper. Decides adjudicated disputes that change what the paper claims.</bpmn:documentation>
+        <bpmn:flowNodeRef>Call_Adjudication</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Value" name="Value to quote">
+      <bpmn:documentation>A science folio is about to set a value its model computes beside a measured value: an accuracy table, a scorecard row, or a sentence in a block.</bpmn:documentation>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Observation" name="Record the observation">
+      <bpmn:documentation>Ingest the measured value once, with its exact decimal value, unit, standard uncertainty (or null when exact by definition), correlations when published, and provenance (edition or locator, where obtained, sha256). Reference tables go through reference-dataset-ingestion, observatory datasets through trusted-data-observatory, a value from one paper through empirical-paper-results. Address it; never type it.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="model-estimates-with-error"/>
+        <bootstrap.processes:skill ref="reference-dataset-ingestion"/>
+        <bootstrap.processes:skill ref="trusted-data-observatory"/>
+        <bootstrap.processes:skill ref="empirical-paper-results"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Inputs" name="Declare the inputs">
+      <bpmn:documentation>List every measured value the model takes as an input, with its role. Only the folio&#x27;s declared calibration inputs may be fixed from data; anything else so fixed is a fit (req:math-sci-discipline#no-fitting-beyond-declared-calibration).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="model-estimates-with-error"/>
+        <bootstrap.processes:skill ref="fitting-discipline"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Compute" name="Compute and propagate">
+      <bpmn:documentation>Compute f(x) in a witnessed computation and propagate the inputs&#x27; uncertainty: linear (u_f^2 = J Sigma J^T, correlations included), monte-carlo, interval or exact-inputs. Record any model (truncation) uncertainty apart, with the bound that gives it, never sized from the residual. No measured value enters a formal proof.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="model-estimates-with-error"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Compare" name="Compare with the observation">
+      <bpmn:documentation>Residual, relative residual, combined uncertainty (observation, propagated and model uncertainty in quadrature, with correlations) and pull, all as exact decimal strings.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="model-estimates-with-error"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Status" name="Compute the two-axis status">
+      <bpmn:documentation>Write the folio-model-estimate/v1 record with its basis (file and verbatim excerpt), its named hypotheses and any selection. estimate-status.dmn computes derivation status (Decision_DerivationStatus) and agreement (Decision_Agreement); the schema refuses a stored status the facts do not give. Open is read off the axes as agreement = discrepant.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="model-estimates-with-error"/>
+        <bootstrap.processes:skill ref="claim-status-discipline"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Call_Visual" name="Draw the table from the records" calledElement="Process_VisualComputed">
+      <bpmn:documentation>Process_VisualComputed (folio-assistant-core), with the estimate records as the bound inputs: every row shows both axes, and the page links the estimate-status SKOS scheme.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="visual-development"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Task_Review" name="Review status against its basis">
+      <bpmn:documentation>Read each record&#x27;s basis, hypotheses, selection and witness. Ask the devil&#x27;s-advocate question for every close agreement: was anything chosen because it lands near the measurement?</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="claim-status-discipline"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Disputed" name="Status disputed?">
+      <bpmn:documentation>`no` publishes. `yes` sends the disagreement to adjudication.</bpmn:documentation>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Adjudication" name="Adjudicate the dispute" calledElement="Process_Adjudication">
+      <bpmn:documentation>Process_Adjudication (cat-harness): the finding and the record&#x27;s facts go to an adjudicator who sees the basis and the computation, not the prose. A ruling changes the record&#x27;s facts (a selection, a hypothesis, a basis), and the status is computed again.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="adjudication"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="End_Published" name="Estimate published">
+      <bpmn:documentation>The record, its witness and the drawn table are in a pull request, each status computed from its facts.</bpmn:documentation>
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_Value" targetRef="Task_Observation"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_Observation" targetRef="Task_Inputs"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_Inputs" targetRef="Task_Compute"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="Task_Compute" targetRef="Task_Compare"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="Task_Compare" targetRef="Task_Status"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="Task_Status" targetRef="Call_Visual"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Call_Visual" targetRef="Task_Review"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="Task_Review" targetRef="GW_Disputed"/>
+    <bpmn:sequenceFlow id="F9" sourceRef="GW_Disputed" targetRef="End_Published" name="no"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="GW_Disputed" targetRef="Call_Adjudication" name="yes"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Call_Adjudication" targetRef="Task_Status" name="facts changed"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_EstimateWithError">
+    <bpmndi:BPMNPlane id="Plane_Process_EstimateWithError" bpmnElement="Collaboration_Process_EstimateWithError">
+      <bpmndi:BPMNShape id="Participant_Process_EstimateWithError_di" bpmnElement="Participant_Process_EstimateWithError" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="1255" height="540"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true">
+        <dc:Bounds x="60" y="0" width="1225" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Reviewer_di" bpmnElement="Lane_Reviewer" isHorizontal="true">
+        <dc:Bounds x="60" y="180" width="1225" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Author_di" bpmnElement="Lane_Author" isHorizontal="true">
+        <dc:Bounds x="60" y="360" width="1225" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Value_di" bpmnElement="Start_Value">
+        <dc:Bounds x="112" y="72" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Observation_di" bpmnElement="Task_Observation">
+        <dc:Bounds x="200" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Inputs_di" bpmnElement="Task_Inputs">
+        <dc:Bounds x="325" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Compute_di" bpmnElement="Task_Compute">
+        <dc:Bounds x="450" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Compare_di" bpmnElement="Task_Compare">
+        <dc:Bounds x="575" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Status_di" bpmnElement="Task_Status">
+        <dc:Bounds x="700" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Visual_di" bpmnElement="Call_Visual">
+        <dc:Bounds x="825" y="55" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Review_di" bpmnElement="Task_Review">
+        <dc:Bounds x="825" y="235" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Disputed_di" bpmnElement="GW_Disputed">
+        <dc:Bounds x="980" y="245" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Adjudication_di" bpmnElement="Call_Adjudication">
+        <dc:Bounds x="950" y="415" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Published_di" bpmnElement="End_Published">
+        <dc:Bounds x="1112" y="252" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="148" y="90"/>
+        <di:waypoint x="200" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="310" y="90"/>
+        <di:waypoint x="325" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="435" y="90"/>
+        <di:waypoint x="450" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="560" y="90"/>
+        <di:waypoint x="575" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="685" y="90"/>
+        <di:waypoint x="700" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="810" y="90"/>
+        <di:waypoint x="825" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="880" y="125"/>
+        <di:waypoint x="880" y="235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="935" y="270"/>
+        <di:waypoint x="980" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="1030" y="270"/>
+        <di:waypoint x="1112" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1005" y="295"/>
+        <di:waypoint x="1005" y="415"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1005" y="485"/>
+        <di:waypoint x="1005" y="525"/>
+        <di:waypoint x="755" y="525"/>
+        <di:waypoint x="755" y="125"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

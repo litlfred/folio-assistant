@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Status of a model estimate on two axes (folio-assistant-sci#253; owner chose
+  two axes, 2026-11-29). Terms: glossary/estimate-status.glossary.json.
+
+  Derivation status, meaning how the value was made (hit policy FIRST):
+    isCalibration    the value is one of the folio's declared calibration inputs
+    hasSelection     an ingredient was chosen because it lands near the observation
+    classified       a basis file with a verbatim excerpt decides the status
+    openHypotheses   number of stated, unproved hypotheses the value rests on
+
+  Agreement, meaning how well it matches its observation (hit policy FIRST):
+    observationIsInput  the observation was an input (a calibration's own row)
+    compared            an observation with a stated uncertainty is set beside it
+    absPull             |estimate - observation| / combined uncertainty
+
+  "Open" is not an output: it is read off the axes as agreement = discrepant.
+-->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="Definitions_EstimateStatus"
+             name="Model estimate status"
+             namespace="https://litlfred.github.io/folio-assistant-sci/decisions">
+  <decision id="Decision_DerivationStatus" name="Derivation status of a model estimate">
+    <decisionTable id="Table_DerivationStatus" hitPolicy="FIRST">
+      <input id="In_IsCalibration" label="declared calibration input">
+        <inputExpression id="Expr_IsCalibration" typeRef="boolean">
+          <text>isCalibration</text>
+        </inputExpression>
+      </input>
+      <input id="In_HasSelection" label="an ingredient was selected by closeness to the observation">
+        <inputExpression id="Expr_HasSelection" typeRef="boolean">
+          <text>hasSelection</text>
+        </inputExpression>
+      </input>
+      <input id="In_Classified" label="a basis decides the status">
+        <inputExpression id="Expr_Classified" typeRef="boolean">
+          <text>classified</text>
+        </inputExpression>
+      </input>
+      <input id="In_OpenHypotheses" label="stated unproved hypotheses">
+        <inputExpression id="Expr_OpenHypotheses" typeRef="number">
+          <text>openHypotheses</text>
+        </inputExpression>
+      </input>
+      <output id="Out_DerivationStatus" name="derivationStatus" typeRef="string" />
+
+      <rule id="Rule_Calibration">
+        <description>The value is one of the folio's declared calibration inputs.</description>
+        <inputEntry id="IE_Cal_1"><text>true</text></inputEntry>
+        <inputEntry id="IE_Cal_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Cal_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Cal_4"><text>-</text></inputEntry>
+        <outputEntry id="OE_Cal"><text>"calibration"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Selected">
+        <description>Some ingredient was chosen from alternatives because it lands near the observation. Selection wins over derived and conditional.</description>
+        <inputEntry id="IE_Sel_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sel_2"><text>true</text></inputEntry>
+        <inputEntry id="IE_Sel_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sel_4"><text>-</text></inputEntry>
+        <outputEntry id="OE_Sel"><text>"selected"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Unclassified">
+        <description>No basis file and excerpt decide the status yet.</description>
+        <inputEntry id="IE_Unc_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Unc_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Unc_3"><text>false</text></inputEntry>
+        <inputEntry id="IE_Unc_4"><text>-</text></inputEntry>
+        <outputEntry id="OE_Unc"><text>"unclassified"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Conditional">
+        <description>The value rests on at least one stated, unproved hypothesis.</description>
+        <inputEntry id="IE_Con_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Con_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Con_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Con_4"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="OE_Con"><text>"conditional"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Derived">
+        <description>Classified, not a calibration, nothing selected and no open hypothesis.</description>
+        <inputEntry id="IE_Der_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Der_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Der_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Der_4"><text>-</text></inputEntry>
+        <outputEntry id="OE_Der"><text>"derived"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="Decision_Agreement" name="Agreement of a model estimate with its observation">
+    <decisionTable id="Table_Agreement" hitPolicy="FIRST">
+      <input id="In_ObservationIsInput" label="the observation was an input">
+        <inputExpression id="Expr_ObservationIsInput" typeRef="boolean">
+          <text>observationIsInput</text>
+        </inputExpression>
+      </input>
+      <input id="In_Compared" label="an observation with stated uncertainty is set beside it">
+        <inputExpression id="Expr_Compared" typeRef="boolean">
+          <text>compared</text>
+        </inputExpression>
+      </input>
+      <input id="In_AbsPull" label="absolute pull">
+        <inputExpression id="Expr_AbsPull" typeRef="number">
+          <text>absPull</text>
+        </inputExpression>
+      </input>
+      <output id="Out_Agreement" name="agreement" typeRef="string" />
+
+      <rule id="Rule_ByConstruction">
+        <description>The observation was an input to the estimate.</description>
+        <inputEntry id="IE_ByC_1"><text>true</text></inputEntry>
+        <inputEntry id="IE_ByC_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_ByC_3"><text>-</text></inputEntry>
+        <outputEntry id="OE_ByC"><text>"by-construction"</text></outputEntry>
+      </rule>
+      <rule id="Rule_NotCompared">
+        <description>No observation with a stated uncertainty is set beside the estimate.</description>
+        <inputEntry id="IE_NoC_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_NoC_2"><text>false</text></inputEntry>
+        <inputEntry id="IE_NoC_3"><text>-</text></inputEntry>
+        <outputEntry id="OE_NoC"><text>"not-compared"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Within1">
+        <description>Absolute pull at most 1.</description>
+        <inputEntry id="IE_W1_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_W1_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_W1_3"><text>&lt;= 1</text></inputEntry>
+        <outputEntry id="OE_W1"><text>"within-1-sigma"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Within3">
+        <description>Absolute pull at most 3.</description>
+        <inputEntry id="IE_W3_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_W3_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_W3_3"><text>&lt;= 3</text></inputEntry>
+        <outputEntry id="OE_W3"><text>"within-3-sigma"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Discrepant">
+        <description>Absolute pull greater than 3.</description>
+        <inputEntry id="IE_Dis_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Dis_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Dis_3"><text>-</text></inputEntry>
+        <outputEntry id="OE_Dis"><text>"discrepant"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>
