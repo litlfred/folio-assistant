@@ -10,7 +10,7 @@
       "reran": [
         "uml:overview"
       ],
-      "seconds": 460.55315472700005
+      "seconds": 522.7688981580001
     },
     {
       "cause": "its script, imports or tools",
@@ -27,7 +27,7 @@
         "avatars:css",
         "kind:json-schemas"
       ],
-      "seconds": 322.75123830200056
+      "seconds": 384.70237915300015
     },
     {
       "cause": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
@@ -37,7 +37,7 @@
         "tools:viz",
         "docs:pages"
       ],
-      "seconds": 52.817871619000094
+      "seconds": 60.69321928400011
     },
     {
       "cause": "not recorded: the trace is 859400653 bytes, more than 536870912",
@@ -45,7 +45,7 @@
       "reran": [
         "subgraph:jsonld"
       ],
-      "seconds": 41.76273305299995
+      "seconds": 45.64556667999993
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
@@ -55,7 +55,7 @@
         "schema:viz",
         "processes:viz"
       ],
-      "seconds": 30.296470919999756
+      "seconds": 35.42889730300009
     },
     {
       "cause": "",
@@ -64,7 +64,23 @@
         "node-kind:pages",
         "slice:sqlite"
       ],
-      "seconds": 28.784507137999867
+      "seconds": 34.741702957000115
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html)",
+      "writtenBy": "-",
+      "reran": [
+        "state:visualizer"
+      ],
+      "seconds": 17.842654121000088
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg)",
+      "writtenBy": "-",
+      "reran": [
+        "render:bpmn"
+      ],
+      "seconds": 14.497296250000131
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
@@ -74,23 +90,7 @@
         "smart:pages",
         "smart-base:pages"
       ],
-      "seconds": 18.53629330799973
-    },
-    {
-      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html)",
-      "writtenBy": "-",
-      "reran": [
-        "state:visualizer"
-      ],
-      "seconds": 17.492962894999888
-    },
-    {
-      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg)",
-      "writtenBy": "-",
-      "reran": [
-        "render:bpmn"
-      ],
-      "seconds": 11.9628241979999
+      "seconds": 13.996534894999932
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
@@ -99,7 +99,7 @@
         "auto:docs",
         "fsh-guts:viz"
       ],
-      "seconds": 10.074196451000171
+      "seconds": 12.081130880000071
     },
     {
       "cause": "bootstrap-tools/schemas",
@@ -113,7 +113,7 @@
         "folio:viz",
         "kg:viewer"
       ],
-      "seconds": 7.148624346999684
+      "seconds": 8.590789119000082
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
@@ -122,7 +122,7 @@
         "docs:harness",
         "navbar:include"
       ],
-      "seconds": 3.4674507490000686
+      "seconds": 4.077800181000028
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
@@ -131,7 +131,7 @@
         "voices:viz",
         "methodologies:viz"
       ],
-      "seconds": 2.9964565320000984
+      "seconds": 3.6396003289998045
     },
     {
       "cause": "not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git)",
@@ -139,7 +139,7 @@
       "reran": [
         "site:viz"
       ],
-      "seconds": 1.8443863849998452
+      "seconds": 1.7969001690000295
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json)",
@@ -147,15 +147,7 @@
       "reran": [
         "smart-base:document-kinds"
       ],
-      "seconds": 1.0183920599999838
-    },
-    {
-      "cause": "not recorded: git ls-remote is not a read-only command the cone replays",
-      "writtenBy": "-",
-      "reran": [
-        "ig-ast:pages"
-      ],
-      "seconds": 0.8562439809998031
+      "seconds": 1.26242392500001
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json)",
@@ -163,7 +155,15 @@
       "reran": [
         "smart-trust:pages"
       ],
-      "seconds": 0.7943143760000821
+      "seconds": 0.9532649360001088
+    },
+    {
+      "cause": "not recorded: git ls-remote is not a read-only command the cone replays",
+      "writtenBy": "-",
+      "reran": [
+        "ig-ast:pages"
+      ],
+      "seconds": 0.7431618790000212
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json)",
@@ -171,7 +171,7 @@
       "reran": [
         "smart-trust-phw:pages"
       ],
-      "seconds": 0.5924136960001196
+      "seconds": 0.6998276859999168
     },
     {
       "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css)",
@@ -179,7 +179,7 @@
       "reran": [
         "themes:css"
       ],
-      "seconds": 0.5081982579999603
+      "seconds": 0.6229678210001439
     }
   ],
   "writers": [
@@ -187,7 +187,7 @@
       "writer": "auto:docs",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
-      "seconds": 8.337703067000025
+      "seconds": 9.980347723999992
     },
     {
       "writer": "avatars:css",
@@ -196,7 +196,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.12598182699992322
+      "seconds": 0.15063023500004782
     },
     {
       "writer": "bibliography:page",
@@ -205,19 +205,19 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 1.9446043829999398
+      "seconds": 2.3159923989998643
     },
     {
       "writer": "docs:harness",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
-      "seconds": 3.3189265610000582
+      "seconds": 3.8834750310000965
     },
     {
       "writer": "docs:pages",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
-      "seconds": 2.4654604579999577
+      "seconds": 2.962221121000126
     },
     {
       "writer": "document-kinds:viz",
@@ -227,7 +227,7 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.6788550970000214
+      "seconds": 0.8140659649998415
     },
     {
       "writer": "external-schemas:viz",
@@ -236,7 +236,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 7.745219472000143
+      "seconds": 9.424886318000034
     },
     {
       "writer": "folio:viz",
@@ -246,25 +246,25 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.6789341380000115
+      "seconds": 0.8462439280000981
     },
     {
       "writer": "fsh-guts:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
-      "seconds": 1.7364933840001469
+      "seconds": 2.1007831560000776
     },
     {
       "writer": "ig-ast:pages",
       "did": "ran",
       "why": "not recorded: git ls-remote is not a read-only command the cone replays",
-      "seconds": 0.8562439809998031
+      "seconds": 0.7431618790000212
     },
     {
       "writer": "ig-index:build",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
-      "seconds": 17.032565619999893
+      "seconds": 12.213807138000034
     },
     {
       "writer": "jsonld:contexts",
@@ -273,7 +273,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 2.460208338000113
+      "seconds": 3.024451990000205
     },
     {
       "writer": "kg:viewer",
@@ -283,7 +283,7 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.465444390000077
+      "seconds": 0.5836674679999705
     },
     {
       "writer": "kind:json-schemas",
@@ -292,7 +292,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.9201039840001612
+      "seconds": 1.1556972580000293
     },
     {
       "writer": "kind:table",
@@ -301,7 +301,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.153925196000142
+      "seconds": 0.1902397270000074
     },
     {
       "writer": "library:keywords",
@@ -310,31 +310,31 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 307.59503192999983
+      "seconds": 366.283300698
     },
     {
       "writer": "library:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
-      "seconds": 18.041079050999834
+      "seconds": 20.774958679999923
     },
     {
       "writer": "methodologies:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
-      "seconds": 2.0315538530000485
+      "seconds": 2.5040562009999996
     },
     {
       "writer": "navbar:include",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
-      "seconds": 0.14852418800001033
+      "seconds": 0.19432514999993145
     },
     {
       "writer": "node-kind:pages",
       "did": "ran",
       "why": "",
-      "seconds": 14.826139782999874
+      "seconds": 18.650198143000015
     },
     {
       "writer": "node-kinds",
@@ -343,7 +343,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.9987263319999911
+      "seconds": 1.1573417689998169
     },
     {
       "writer": "openapi:viz",
@@ -353,49 +353,49 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.19556893699988723
+      "seconds": 0.24588031599996613
     },
     {
       "writer": "processes:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
-      "seconds": 9.368691157999914
+      "seconds": 11.228441699000076
     },
     {
       "writer": "render:bpmn",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg)",
-      "seconds": 11.9628241979999
+      "seconds": 14.497296250000131
     },
     {
       "writer": "schema:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
-      "seconds": 2.886700711000012
+      "seconds": 3.4254969240000936
     },
     {
       "writer": "site:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git)",
-      "seconds": 1.8443863849998452
+      "seconds": 1.7969001690000295
     },
     {
       "writer": "skills:docs",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
-      "seconds": 17.94139868800016
+      "seconds": 20.407585980999983
     },
     {
       "writer": "slice:sqlite",
       "did": "ran",
       "why": "",
-      "seconds": 13.958367354999995
+      "seconds": 16.091504814000103
     },
     {
       "writer": "smart-base:document-kinds",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json)",
-      "seconds": 1.0183920599999838
+      "seconds": 1.26242392500001
     },
     {
       "writer": "smart-base:l1-extraction:pages",
@@ -405,43 +405,43 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.629415700999787
+      "seconds": 0.7792926610000431
     },
     {
       "writer": "smart-base:pages",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
-      "seconds": 0.768782692000037
+      "seconds": 0.9894143999998923
     },
     {
       "writer": "smart-trust-phw:pages",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json)",
-      "seconds": 0.5924136960001196
+      "seconds": 0.6998276859999168
     },
     {
       "writer": "smart-trust:pages",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json)",
-      "seconds": 0.7943143760000821
+      "seconds": 0.9532649360001088
     },
     {
       "writer": "smart:pages",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
-      "seconds": 0.7349449959998019
+      "seconds": 0.7933133570000064
     },
     {
       "writer": "state:visualizer",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html)",
-      "seconds": 17.492962894999888
+      "seconds": 17.842654121000088
     },
     {
       "writer": "subgraph:jsonld",
       "did": "ran",
       "why": "not recorded: the trace is 859400653 bytes, more than 536870912",
-      "seconds": 41.76273305299995
+      "seconds": 45.64556667999993
     },
     {
       "writer": "subscriptions:viz",
@@ -450,7 +450,7 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.19204726800019853
+      "seconds": 0.2506546110000927
     },
     {
       "writer": "theme:viz",
@@ -459,25 +459,25 @@
       "cause": {
         "kind": "script"
       },
-      "seconds": 0.615389572000131
+      "seconds": 0.7491841480000876
     },
     {
       "writer": "themes:css",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css)",
-      "seconds": 0.5081982579999603
+      "seconds": 0.6229678210001439
     },
     {
       "writer": "tools:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
-      "seconds": 32.41101247299998
+      "seconds": 37.323412182
     },
     {
       "writer": "uml:overview",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md)",
-      "seconds": 460.55315472700005
+      "seconds": 522.7688981580001
     },
     {
       "writer": "uploads:viz",
@@ -487,13 +487,13 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 4.1314865649999115
+      "seconds": 4.855157874000026
     },
     {
       "writer": "voices:viz",
       "did": "ran",
       "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
-      "seconds": 0.9649026790000498
+      "seconds": 1.1355441279998049
     },
     {
       "writer": "web-apps:build",
@@ -503,7 +503,7 @@
         "kind": "path",
         "path": "bootstrap-tools/schemas"
       },
-      "seconds": 0.3689195189999882
+      "seconds": 0.4664809070001356
     }
   ]
 }

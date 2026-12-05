@@ -137,9 +137,9 @@ declaration's page cannot drift. It tries the node, then the module shard and
 signature chunk, says which it is loading, and lists every source with its
 error when none loads.
 
-**Axioms** are not in doc-gen4's data. `lean-axioms.ts --lake-root <dir> --kg
-<viewer> --out axioms.json` runs `#print axioms` for every paged declaration
-with `lake env lean` (it needs the package built; it starts no build), and
+**Axioms** are not in doc-gen4's data.
+`lean-axioms.ts --lake-root <dir> --kg <viewer> --out axioms.json` runs
+`#print axioms` for every paged declaration with `lake env lean` (it needs the package built; it starts no build), and
 `lean-kg-publish.ts --axioms axioms.json` records them; with `--from-kg` the
 store's own `data/axioms.json` is carried. Until then a node says "not
 recorded", never "none". **Cited results** link to the library entry's
