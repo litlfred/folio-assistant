@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/bootstrap-tools.jsonld",
   "staging": {
     "branch": "claude/repin-cat-harness-1470",
-    "sha": "4377c912c9b90c1b9915ddcc4460c0820cf8e386",
+    "sha": "380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
     "pr": "3229/merge",
-    "run": "47421834493"
+    "run": "47443432864"
   },
   "@graph": [
     {
@@ -16,9 +16,11 @@
       "title": "Render a Knowledge Graph to GitHub Pages",
       "description": "Render a Knowledge Graph, or a list of its Subgraphs, to GitHub Pages at a publication root URL, and report the push: a status (pushed, not pushed, could not determine) and one message carrying the deployed commit and the QA result. The same steps for a staging preview and for a release; only the root URL differs.",
       "instructionsPath": "skills/render-kg-to-github-pages.md",
-      "instructionLines": 93,
+      "instructionLines": 95,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-skills",
       "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/skill/render-kg-to-github-pages"

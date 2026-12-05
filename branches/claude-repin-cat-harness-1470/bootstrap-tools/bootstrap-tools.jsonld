@@ -371,10 +371,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/4377c912c9b90c1b9915ddcc4460c0820cf8e386",
-  "sourceCommitSha": "4377c912c9b90c1b9915ddcc4460c0820cf8e386",
-  "sourceTree": "0c8c3c917d731b03e5807c7df3691493c10376e1",
-  "sourceCommitAt": "2026-12-04T20:45:32Z",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
+  "sourceCommitSha": "380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
+  "sourceTree": "3229a83f4e54673b6340f787e5435c14a11fdafe",
+  "sourceCommitAt": "2026-12-04T23:02:42Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
@@ -387,23 +387,9 @@
     "Role": 2,
     "Subgraph": 5,
     "Asset": 2,
-    "Schema": 6
+    "Schema": 7
   },
   "@graph": [
-    {
-      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/skill/github-pages",
-      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
-      "name": "github-pages",
-      "title": "GitHub Pages' contract",
-      "description": "The contract GitHub Pages keeps as the host of a rendered Knowledge Graph: serve the gh-pages branch at the publication root URL, exactly as committed, and answer 404 for what is not there. A mechanical Actor plays this Role; this is what it must do, and what it is tested against.",
-      "instructionsPath": "skills/github-pages.md",
-      "instructionLines": 39,
-      "hasInstructions": true,
-      "hasIOContract": false,
-      "ambiguous": false,
-      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-skills",
-      "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/skill/github-pages"
-    },
     {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/skill/bootstrap-contract-semver",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
@@ -411,9 +397,11 @@
       "title": "Bootstrap contract semver",
       "description": "What MAJOR, MINOR and PATCH mean for bootstrap's PUBLISHED schemas and graph, and why the bump is computed from a diff of the generated documents rather than asserted. Read before changing any Zod that bootstrap's `schemas/*.schema.json` are generated from, and before publishing one.",
       "instructionsPath": "skills/bootstrap-contract-semver.md",
-      "instructionLines": 94,
+      "instructionLines": 96,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-skills",
       "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/skill/bootstrap-contract-semver"
@@ -425,12 +413,30 @@
       "title": "Render a Knowledge Graph to GitHub Pages",
       "description": "Render a Knowledge Graph, or a list of its Subgraphs, to GitHub Pages at a publication root URL, and report the push: a status (pushed, not pushed, could not determine) and one message carrying the deployed commit and the QA result. The same steps for a staging preview and for a release; only the root URL differs.",
       "instructionsPath": "skills/render-kg-to-github-pages.md",
-      "instructionLines": 93,
+      "instructionLines": 95,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-skills",
       "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/skill/render-kg-to-github-pages"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/skill/github-pages",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "github-pages",
+      "title": "GitHub Pages' contract",
+      "description": "The contract GitHub Pages keeps as the host of a rendered Knowledge Graph: serve the gh-pages branch at the publication root URL, exactly as committed, and answer 404 for what is not there. A mechanical Actor plays this Role; this is what it must do, and what it is tested against.",
+      "instructionsPath": "skills/github-pages.md",
+      "instructionLines": 41,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/skill/github-pages"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/process/Process_RenderKgToGitHubPages",
@@ -1065,6 +1071,20 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/message",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "message",
+      "title": "message",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "module": "schemas/message.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-schemas",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/message",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/zod/message/MessageLinkSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/zod/message/MessageSchema.schema.json"
+      ]
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/model-registry",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
       "name": "model-registry",
@@ -1132,8 +1152,8 @@
   ],
   "staging": {
     "branch": "claude/repin-cat-harness-1470",
-    "sha": "4377c912c9b90c1b9915ddcc4460c0820cf8e386",
+    "sha": "380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
     "pr": "3229/merge",
-    "run": "47421834493"
+    "run": "47443432864"
   }
 }

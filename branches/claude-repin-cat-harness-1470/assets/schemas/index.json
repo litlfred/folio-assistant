@@ -109,6 +109,14 @@
       "isTest": false
     },
     {
+      "module": "bootstrap-tools/schemas/message.ts",
+      "instance": "bootstrap-tools",
+      "name": "message",
+      "graphNode": "schema",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "isTest": false
+    },
+    {
       "module": "bootstrap-tools/schemas/model-registry.ts",
       "instance": "bootstrap-tools",
       "name": "model-registry",
@@ -5673,6 +5681,79 @@
       "unresolved": [],
       "external": [
         "RELATIVE_INSIDE",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "name": "MessageLinkSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "href",
+          "type": "z.string().describe(\"A URL or a path in the repository.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "label",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "name": "MessageSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "markdown",
+          "type": "z .string() .describe(\"The message itself, in markdown: the request, the answer, the report, the question.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .string()"
+        },
+        {
+          "name": "links",
+          "type": "z .array(MessageLinkSchema) .optional() .describe(\"Things the message points at, kept apart from the prose so a reader …",
+          "optional": true,
+          "array": true,
+          "card": "0..*"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "bootstrap-tools/schemas/message.ts#MessageLinkSchema"
+      ],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -159536,6 +159617,14 @@
       "via": "graphTypologies",
       "kind": "field",
       "optional": false,
+      "array": true
+    },
+    {
+      "from": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "to": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "via": "links",
+      "kind": "field",
+      "optional": true,
       "array": true
     },
     {

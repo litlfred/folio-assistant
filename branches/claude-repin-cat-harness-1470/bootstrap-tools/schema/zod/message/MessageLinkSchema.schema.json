@@ -1,0 +1,30 @@
+{
+  "$ref": "#/definitions/MessageLink",
+  "definitions": {
+    "MessageLink": {
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "A URL or a path in the repository."
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/zod/message/MessageLinkSchema.schema.json",
+  "title": "MessageLinkSchema",
+  "description": "Generated from `MessageLinkSchema` in schemas/message.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
+    "pr": "3229/merge",
+    "run": "47443432864"
+  }
+}

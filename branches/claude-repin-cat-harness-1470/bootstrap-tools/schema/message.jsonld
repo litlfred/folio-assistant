@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/bootstrap-tools.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/message.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/bootstrap-tools.jsonld",
+  "staging": {
+    "branch": "claude/repin-cat-harness-1470",
+    "sha": "380b1df78b6b06c132b80d98dce4f5bdf8e0cd3f",
+    "pr": "3229/merge",
+    "run": "47443432864"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/message",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "message",
+      "title": "message",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "module": "schemas/message.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/directory/bootstrap-tools-schemas",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/message",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/zod/message/MessageLinkSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-cat-harness-1470/bootstrap-tools/schema/zod/message/MessageSchema.schema.json"
+      ]
+    }
+  ]
+}
