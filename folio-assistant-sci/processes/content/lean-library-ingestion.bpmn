@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  id="Definitions_Process_LeanLibraryIngestion" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:collaboration id="Collaboration_Process_LeanLibraryIngestion">
+    <bpmn:participant id="Participant_Process_LeanLibraryIngestion" name="Ingest a Lean library as a textbook volume" processRef="Process_LeanLibraryIngestion"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_LeanLibraryIngestion" name="Ingest a Lean library as a textbook volume" isExecutable="false">
+    <bpmn:documentation>Turn one library of a Lean code base (a mathlib top-level library, or a Lake package) into a volume of a folio: a paper whose structure is chosen on purpose and whose results are narrated from what the library and its literature already say. Skill: `lean-library-ingestion`.
+
+Two levels, kept apart. GLOBAL: where a result sits in the broader corpus is decided by a semantic structure chosen from author and editor guidance, Bourbaki's Éléments de mathématique and open-access textbooks in the subject, in that order of authority. The library's own curriculum maps (mathlib `docs/overview.yaml`, `docs/undergrad.yaml`) are not a structural source (owner, 2026-12-03); they are linked from the rendered Lean documentation. The import graph only constrains the order inside a section and places what no source covers. LOCAL: each result is drafted from its declaration and module docstrings and from the literature its module cites for the same result.
+
+The editor approves the structure before any narrative is written. A volume is ready only when the round-trip and glossary checks pass; the next library then starts this process again, in the order `libraries.md` gives.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_Process_LeanLibraryIngestion">
+      <bpmn:lane id="Lane_Ingest" name="Ingestion agent">
+        <bpmn:documentation>Reads the library and its sources and proposes the volume's structure. Writes `kg.json`, `outline.md` and `structure.md` under `folio/&lt;Library&gt;/`; writes no narrative.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="ingestion-agent"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Start_Library</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Extract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Linearise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Structure</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Placed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Unplaced</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Editor" name="Editor">
+        <bpmn:documentation>The folio's owner or editor. Decides how the subject is organised; their ruling overrides every structural source and is recorded verbatim in `structure.md`.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="editor"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Approved</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Author" name="Authoring agent">
+        <bpmn:documentation>Writes the glossary entries and the narrative blocks of an approved structure, and runs the checks that decide whether the volume is ready.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="authoring-agent"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_Glossary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Narrate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_QA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_QA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Ready</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Library" name="A library to&#10;narrate">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Extract" name="Extract the&#10;import graph">
+      <bpmn:documentation>Tool `lean-library-ingest` (`scripts/lean-library-ingest.ts --root &lt;lake-root&gt; --lib &lt;Lib&gt; --libraries --exclude &lt;internal libraries&gt;`). Deterministic, no build. Writes `kg.json` per library: modules, imports, module and declaration docstrings, declaration headers, `[Key2020]` citations, authors, revision.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Linearise" name="Linearise by&#10;imports">
+      <bpmn:documentation>The same tool writes `outline.md` and `libraries.md`: libraries by median prerequisite closure, chapters and sections in a topological order of the import DAG. This order is a constraint and a fallback, not the book's structure.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Structure" name="Choose the volume's&#10;semantic structure">
+      <bpmn:documentation>Take parts, chapters and sections from, in order of authority: author and editor guidance; Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access); best-practice principles. Assign every module to one section; inside a section, modules keep the import order. Write `folio/&lt;Library&gt;/structure.md`, each heading with the source it came from. On a return from review, apply the editor's changes and record the ruling.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Placed" name="Every module&#10;placed?">
+      <bpmn:documentation>Answered by `structure.md`: does every module of the library sit in a section that a source names?</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Unplaced" name="List the unplaced&#10;modules">
+      <bpmn:documentation>Modules no source places go under **Unplaced** in `structure.md`, grouped by the import graph and flagged, so the editor sees a fallback as a fallback and can rule on it.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Task_Review" name="Review the&#10;volume structure">
+      <bpmn:documentation>The editor reads `structure.md`: its headings, the source named for each, and the Unplaced list. They approve it, or say what to change (a different textbook, a regrouping, a ruling on how the subject is organised). When the owner has waived this review for the folio (recorded verbatim in structure.md), the agent records the waiver as the approval and the gateway reads it as approved.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Approved" name="Structure&#10;approved?">
+      <bpmn:documentation>Answered by the editor's verdict on Task_Review.</bpmn:documentation>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Glossary" name="Seed the&#10;glossary">
+      <bpmn:documentation>Each mathematical term a section of the approved structure introduces becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it. The curriculum maps may suggest candidate terms; they decide nothing.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Narrate" name="Narrate each result&#10;in its section">
+      <bpmn:documentation>Draft each result from its declaration and module docstrings and its formal statement; cite Bourbaki first, as a fair-use excerpt of the specific result in French and English (owner, 2026-12-03), then the module's `[Key2020]` references and other published statements of the same result (`evidence-gathering-and-provenance`); then weave it into its thread: a paragraph before each definition or theorem saying why it is needed, one after saying what it gives and where it leads, and the modules described in connected sentences, never a bullet list; no section is titled by block kind (owner, 2026-12-04). Voices `lean-textbook` and `milnor`. Blocks point `lean.ref` at the library's declarations; nothing is re-formalised.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_QA" name="Round-trip and&#10;glossary checks">
+      <bpmn:documentation>Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Verdicts go to each block's `.qa.json` sidecar.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="lean-library-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_QA" name="Checks&#10;pass?">
+      <bpmn:documentation>Answered by Task_QA's sidecar verdicts: every block passes, or the failing blocks go back to narration.</bpmn:documentation>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Ready" name="Volume ready;&#10;next library">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Start_Library" targetRef="Task_Extract"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Task_Extract" targetRef="Task_Linearise"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Linearise" targetRef="Task_Structure"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Structure" targetRef="GW_Placed"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="GW_Placed" targetRef="Task_Unplaced" name="no"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="GW_Placed" targetRef="Task_Review" name="yes"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Unplaced" targetRef="Task_Review"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_Review" targetRef="GW_Approved"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="GW_Approved" targetRef="Task_Structure" name="changes"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="GW_Approved" targetRef="Task_Glossary" name="approved"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_Glossary" targetRef="Task_Narrate"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_Narrate" targetRef="Task_QA"/>
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_QA" targetRef="GW_QA"/>
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="GW_QA" targetRef="End_Ready" name="pass"/>
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="GW_QA" targetRef="Task_Narrate" name="fail"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_LeanLibraryIngestion">
+    <bpmndi:BPMNPlane id="Plane_Process_LeanLibraryIngestion" bpmnElement="Collaboration_Process_LeanLibraryIngestion">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_LeanLibraryIngestion" bpmnElement="Participant_Process_LeanLibraryIngestion" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1800" height="520" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Ingest" bpmnElement="Lane_Ingest" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1770" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Editor" bpmnElement="Lane_Editor" isHorizontal="true">
+        <dc:Bounds x="90" y="260" width="1770" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Author" bpmnElement="Lane_Author" isHorizontal="true">
+        <dc:Bounds x="90" y="420" width="1770" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Library" bpmnElement="Start_Library">
+        <dc:Bounds x="150" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="133" y="162" width="70" height="35" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Extract" bpmnElement="Task_Extract">
+        <dc:Bounds x="220" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Linearise" bpmnElement="Task_Linearise">
+        <dc:Bounds x="380" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Structure" bpmnElement="Task_Structure">
+        <dc:Bounds x="540" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Placed" bpmnElement="GW_Placed" isMarkerVisible="true">
+        <dc:Bounds x="700" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="685" y="80" width="80" height="32" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Unplaced" bpmnElement="Task_Unplaced">
+        <dc:Bounds x="800" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Review" bpmnElement="Task_Review">
+        <dc:Bounds x="940" y="300" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Approved" bpmnElement="GW_Approved" isMarkerVisible="true">
+        <dc:Bounds x="1100" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1160" y="295" width="80" height="35" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Glossary" bpmnElement="Task_Glossary">
+        <dc:Bounds x="1220" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Narrate" bpmnElement="Task_Narrate">
+        <dc:Bounds x="1380" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_QA" bpmnElement="Task_QA">
+        <dc:Bounds x="1540" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_QA" bpmnElement="GW_QA" isMarkerVisible="true">
+        <dc:Bounds x="1700" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1685" y="435" width="80" height="35" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Ready" bpmnElement="End_Ready">
+        <dc:Bounds x="1790" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1768" y="522" width="80" height="35" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_0" bpmnElement="Flow_0">
+        <di:waypoint x="186" y="140" />
+        <di:waypoint x="220" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="340" y="140" />
+        <di:waypoint x="380" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="500" y="140" />
+        <di:waypoint x="540" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="660" y="140" />
+        <di:waypoint x="700" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="750" y="140" />
+        <di:waypoint x="800" y="140" />
+        <bpmndi:BPMNLabel><dc:Bounds x="760" y="120" width="30" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="725" y="165" />
+        <di:waypoint x="725" y="340" />
+        <di:waypoint x="940" y="340" />
+        <bpmndi:BPMNLabel><dc:Bounds x="732" y="180" width="30" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="920" y="140" />
+        <di:waypoint x="1000" y="140" />
+        <di:waypoint x="1000" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="1060" y="340" />
+        <di:waypoint x="1100" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="1125" y="315" />
+        <di:waypoint x="1125" y="72" />
+        <di:waypoint x="600" y="72" />
+        <di:waypoint x="600" y="100" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1132" y="230" width="60" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="1125" y="365" />
+        <di:waypoint x="1125" y="500" />
+        <di:waypoint x="1220" y="500" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1132" y="440" width="60" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="1340" y="500" />
+        <di:waypoint x="1380" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="1500" y="500" />
+        <di:waypoint x="1540" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_12" bpmnElement="Flow_12">
+        <di:waypoint x="1660" y="500" />
+        <di:waypoint x="1700" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_13" bpmnElement="Flow_13">
+        <di:waypoint x="1750" y="500" />
+        <di:waypoint x="1790" y="500" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1752" y="480" width="34" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_14" bpmnElement="Flow_14">
+        <di:waypoint x="1725" y="525" />
+        <di:waypoint x="1725" y="565" />
+        <di:waypoint x="1440" y="565" />
+        <di:waypoint x="1440" y="540" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1600" y="545" width="30" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
