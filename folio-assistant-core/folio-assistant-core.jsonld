@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/7b4a8fd6b30ab1f834b9ce7b312ed74f2df31f2c",
-  "sourceCommitSha": "7b4a8fd6b30ab1f834b9ce7b312ed74f2df31f2c",
-  "sourceTree": "33d8f3402476078dc70f758c428d83bec58889f1",
-  "sourceCommitAt": "2026-12-05T11:43:04+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/03b17ae1cdaa62475c69e0479e16a266528358c2",
+  "sourceCommitSha": "03b17ae1cdaa62475c69e0479e16a266528358c2",
+  "sourceTree": "cb14b1af9e2da15cdb183fc09deeecea7882c029",
+  "sourceCommitAt": "2026-12-05T17:27:59+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
@@ -20439,7 +20439,7 @@
       "holdsGraph": [
         "https://litlfred.github.io/folio-assistant-core/v0/ns/graphTypology/glossary"
       ],
-      "description": "Core's glossary: folio-glossary/v1 documents, each a SKOS concept scheme of local terms linked to external SKOS concepts by exactMatch/closeMatch, plus external concepts listed as members without being copied. A whole external scheme is referenced through remoteGraphs with graphTypologies [\"glossary\"]. `dependents: reproduce` so every folio built on core gets its own glossary/. Rendered on the glossary/ page with the swimlane ledger (cat-harness's `swimlane-glossary`) as one more source; checked by `check:glossary`.",
+      "description": "Core's glossary: folio-glossary/v1 documents, each a SKOS concept scheme of local terms linked to external SKOS concepts by exactMatch/closeMatch, plus external concepts listed as members without being copied. A whole external scheme is referenced through remoteGraphs with graphTypologies [\"glossary\"]. A new folio gets its own `glossary/` from the document adapter's `initDirectories` (a paper too, through `extends`; owner, 2026-12-05). Rendered on the glossary/ page with the swimlane ledger (cat-harness's `swimlane-glossary`) as one more source; checked by `check:glossary`.",
       "readmePath": "glossary/README.md",
       "fileCount": 0,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/glossary"

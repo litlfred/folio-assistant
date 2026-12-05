@@ -53,16 +53,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "GRADE — the grading system a WHO guideline folio declares for certainty of evidence, and the Evidence-to-Decision judgement a recommendation rests on. Read when a folio's `Task_AppraiseGrade` runs under GRADE, before recording a certainty, an EtD judgement or a recommendation's direction and strength.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "http://smart.who.int/base/directory/smart-base-L1",
-          "instructionLines": 94,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 96,
           "instructionsPath": "L1/skills/smart-l1/grade.md",
           "name": "grade",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/22daf20d31a9b1dc7b1595dc9b7ecd3afdd51c33352afad5c587ce6373f217a0",
-            "bytes": 4787,
-            "sha256": "22daf20d31a9b1dc7b1595dc9b7ecd3afdd51c33352afad5c587ce6373f217a0"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c262dbdba3e4a5d9214eb96fe588d1843efb8aa9bb968f3c6311e486a9aea19a",
+            "bytes": 4972,
+            "sha256": "c262dbdba3e4a5d9214eb96fe588d1843efb8aa9bb968f3c6311e486a9aea19a"
           },
           "title": "grade"
         },

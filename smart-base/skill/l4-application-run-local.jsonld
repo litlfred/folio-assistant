@@ -11,9 +11,11 @@
       "title": "l4-application-run-local",
       "description": "Run an L4 application that is already built, on the agent's own machine, against a clean IG build, so a person can try or demonstrate it before anything is hosted. Read before starting a local copy of an L4 app for a review, a demo or a country adaptation check.",
       "instructionsPath": "L4/skills/smart-l4/l4-application-run-local.md",
-      "instructionLines": 37,
+      "instructionLines": 39,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "http://smart.who.int/base/directory/smart-base-L4"
     }

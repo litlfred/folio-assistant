@@ -290,7 +290,7 @@
   {
     &quot;id&quot;: &quot;glossary&quot;,
     &quot;path&quot;: &quot;glossary/&quot;,
-    &quot;description&quot;: &quot;Core&#39;s glossary: folio-glossary/v1 documents, each a SKOS concept scheme of local terms linked to external SKOS concepts by exactMatch/closeMatch, plus external concepts listed as members without being copied. A whole external scheme is referenced through remoteGraphs with graphTypologies [\&quot;glossary\&quot;]. `dependents: reproduce` so every folio built on core gets its own glossary/. Rendered on the glossary/ page with the swimlane ledger (cat-harness&#39;s `swimlane-glossary`) as one more source; checked by `check:glossary`.&quot;,
+    &quot;description&quot;: &quot;Core&#39;s glossary: folio-glossary/v1 documents, each a SKOS concept scheme of local terms linked to external SKOS concepts by exactMatch/closeMatch, plus external concepts listed as members without being copied. A whole external scheme is referenced through remoteGraphs with graphTypologies [\&quot;glossary\&quot;]. A new folio gets its own `glossary/` from the document adapter&#39;s `initDirectories` (a paper too, through `extends`; owner, 2026-12-05). Rendered on the glossary/ page with the swimlane ledger (cat-harness&#39;s `swimlane-glossary`) as one more source; checked by `check:glossary`.&quot;,
     &quot;graphTypologies&quot;: [
       &quot;glossary&quot;
     ]
@@ -529,7 +529,17 @@
   {
     &quot;contentType&quot;: &quot;document&quot;,
     &quot;module&quot;: &quot;adapters/document/index.ts&quot;,
-    &quot;className&quot;: &quot;DocumentContentAdapter&quot;
+    &quot;className&quot;: &quot;DocumentContentAdapter&quot;,
+    &quot;initDirectories&quot;: [
+      {
+        &quot;id&quot;: &quot;glossary&quot;,
+        &quot;path&quot;: &quot;glossary/&quot;,
+        &quot;graphTypologies&quot;: [
+          &quot;glossary&quot;
+        ],
+        &quot;description&quot;: &quot;This folio&#39;s glossary: folio-glossary/v1 documents, each a SKOS concept scheme of its own terms, linked to external SKOS concepts by exactMatch/closeMatch. A paper&#39;s definition blocks are authored terms. Rendered on the glossary/ page with SKOS JSON-LD beside it; checked by `check:glossary`.&quot;
+      }
+    ]
   }
 ]</pre></dd><dt>taskIo</dt><dd><pre>{
   &quot;check:glossary&quot;: {

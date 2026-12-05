@@ -2591,16 +2591,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "How a WHO Digital Transformation Handbook (DTH) is produced, from sources to publication, in the seven stages and milestones of dth-authoring.bpmn — and the rules the diagram cannot carry: which review sheet each stage uses, the DAK kinds every DTH is written in, and how a term is deprecated. Read before starting a new DTH, before moving one to its next stage, and before setting up its feedback or public-comment sheet.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "http://smart.who.int/base/directory/smart-base-L2",
-              "instructionLines": 114,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 116,
               "instructionsPath": "L2/skills/smart-l2/dth-authoring.md",
               "name": "dth-authoring",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79931b0b60dd0ca57e320a770217fecb6a6b6bb7fb53cde775a2ef951ead21ae",
-                "bytes": 6244,
-                "sha256": "79931b0b60dd0ca57e320a770217fecb6a6b6bb7fb53cde775a2ef951ead21ae"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d44600f04b9398dae00d0ac57c9c467a72e2432528c09717a4f813c4c6083808",
+                "bytes": 6439,
+                "sha256": "d44600f04b9398dae00d0ac57c9c467a72e2432528c09717a4f813c4c6083808"
               },
               "title": "dth-authoring"
             },
@@ -2609,16 +2611,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Turn a WHO Digital Transformation Handbook that exists only as an L1 publication (ingested in who-iris) into an L2 DTH in its own repository that depends on smart-ra: write the handbook's workplan first (what goes in its repo, what goes in smart-ra, which BPMN, roles and DMN to model), then scaffold and seed it. Read before starting work on any dth-* handbook repo.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "http://smart.who.int/base/directory/smart-base-L2",
-              "instructionLines": 136,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 138,
               "instructionsPath": "L2/skills/smart-l2/dth-l1-to-l2-ingest.md",
               "name": "dth-l1-to-l2-ingest",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f695237bd9025d647173305d14e6d38930c8b69082891077ebe2c9b135941fcd",
-                "bytes": 7446,
-                "sha256": "f695237bd9025d647173305d14e6d38930c8b69082891077ebe2c9b135941fcd"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e8d46a748b5e99d373daca7b96a51161a80dcf843af9fc1fc81b36c7d96772c9",
+                "bytes": 7641,
+                "sha256": "e8d46a748b5e99d373daca7b96a51161a80dcf843af9fc1fc81b36c7d96772c9"
               },
               "title": "dth-l1-to-l2-ingest"
             },
@@ -2627,16 +2631,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "How one L2 DAK component is edited by the agent and reviewed by a person: personas and user scenarios, BPMN business processes, DMN decision and scheduling logic, core data elements and glossary with their terminology bindings, indicators and requirements. One subprocess for all of them. The agent edits, checks, renders and stages with a before/after, then hands the component on, and review forks alongside it without blocking. Per component, it lists the authoring skill, checker, renderer and diff, reviewing role, and what the reviewer judges. Read before authoring or reviewing any L2 component, and when an L2 track asks what its reviewer needs to see.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "http://smart.who.int/base/directory/smart-base-L2",
-              "instructionLines": 129,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 131,
               "instructionsPath": "L2/skills/smart-l2/l2-component-edit-review.md",
               "name": "l2-component-edit-review",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cc287c716680124a4526735ead7c1433791f9d1f0762776e5bebaca6bfdd68ee",
-                "bytes": 10653,
-                "sha256": "cc287c716680124a4526735ead7c1433791f9d1f0762776e5bebaca6bfdd68ee"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5df0d62c948902b0376bafc11fd6c00a40d58501e4b9429e7d664ced78ba6b68",
+                "bytes": 10848,
+                "sha256": "5df0d62c948902b0376bafc11fd6c00a40d58501e4b9429e7d664ced78ba6b68"
               },
               "title": "l2-component-edit-review"
             },

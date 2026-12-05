@@ -153,16 +153,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Run an L4 application that is already built, on the agent's own machine, against a clean IG build, so a person can try or demonstrate it before anything is hosted. Read before starting a local copy of an L4 app for a review, a demo or a country adaptation check.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "http://smart.who.int/base/directory/smart-base-L4",
-          "instructionLines": 37,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 39,
           "instructionsPath": "L4/skills/smart-l4/l4-application-run-local.md",
           "name": "l4-application-run-local",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/edc1ce2b9b7c71c819603327bc91350950b512cfd08a7c38838f822a36299458",
-            "bytes": 1545,
-            "sha256": "edc1ce2b9b7c71c819603327bc91350950b512cfd08a7c38838f822a36299458"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8f6d7b47584205609ff5053cd3300d66a846ed36a3000f115e6e47474d1181bb",
+            "bytes": 1724,
+            "sha256": "8f6d7b47584205609ff5053cd3300d66a846ed36a3000f115e6e47474d1181bb"
           },
           "title": "l4-application-run-local"
         },

@@ -13,16 +13,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "What the DAK post-processing phase produces after the IG Publisher runs — the JSON/JSON-LD surface, the DAK API hub, and the metadata-to-Liquid bridge — and how an IG repository's own site gets the same sidecars from the cached AST (`ig-site:sidecars`). Read before changing a post-processing step, and before assuming the Publisher produced something it did not.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "http://smart.who.int/base/directory/smart-base-L3",
-          "instructionLines": 189,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 191,
           "instructionsPath": "L3/skills/smart-l3/dak-postprocessing.md",
           "name": "dak-postprocessing",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2bdaab65910911eb7c009ae252ee342f2bd91f3b4e2dd288311cbbe2cfdcdf74",
-            "bytes": 9896,
-            "sha256": "2bdaab65910911eb7c009ae252ee342f2bd91f3b4e2dd288311cbbe2cfdcdf74"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4eb2a080131b8b6a91f1d25010549e3a6e3cfa89e71adc76e76098797d80386c",
+            "bytes": 10091,
+            "sha256": "4eb2a080131b8b6a91f1d25010549e3a6e3cfa89e71adc76e76098797d80386c"
           },
           "title": "dak-postprocessing"
         },
@@ -31,16 +33,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "What each DAK pre-processing step does before the IG Publisher runs, which steps exist only to feed the Publisher's page index, and how the phase runs as the overlay on fhir-harness's AST cache refresh (`dak-pre-export.sh`). Also which files in a DAK repository are authored and which are generated, and the SEMVER rule for DAK and IG versions. Read before changing, assuming or moving a pre-processing step.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "http://smart.who.int/base/directory/smart-base-L3",
-          "instructionLines": 224,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 226,
           "instructionsPath": "L3/skills/smart-l3/dak-preprocessing.md",
           "name": "dak-preprocessing",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f112310d7de864bd438d9363d6a264d75cbf68f52ec43c2c13364cd7093fdb7f",
-            "bytes": 16090,
-            "sha256": "f112310d7de864bd438d9363d6a264d75cbf68f52ec43c2c13364cd7093fdb7f"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/41830f750a04b6ca1f79ef0fcc1cd2e912a18daa0668f0283f6feb36f938fbbe",
+            "bytes": 16285,
+            "sha256": "41830f750a04b6ca1f79ef0fcc1cd2e912a18daa0668f0283f6feb36f938fbbe"
           },
           "title": "dak-preprocessing"
         },
@@ -48,16 +52,18 @@
           "@id": "http://smart.who.int/base/skill/ig-artifact-ingestion",
           "@type": "bootstrap:Skill",
           "ambiguous": false,
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "http://smart.who.int/base/directory/smart-base-L3",
-          "instructionLines": 177,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 179,
           "instructionsPath": "L3/skills/smart-l3/ig-artifact-ingestion.md",
           "name": "ig-artifact-ingestion",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7c4484f45b4544be6e0be7f03ac15e546f03926d4074dc63ab77dbdfb29f1fd5",
-            "bytes": 8726,
-            "sha256": "7c4484f45b4544be6e0be7f03ac15e546f03926d4074dc63ab77dbdfb29f1fd5"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9caabbd3e5f11938e11d469565759924ab16dba10089ce19c5a299fcb43a8a55",
+            "bytes": 8921,
+            "sha256": "9caabbd3e5f11938e11d469565759924ab16dba10089ce19c5a299fcb43a8a55"
           },
           "title": "ig-artifact-ingestion"
         },
