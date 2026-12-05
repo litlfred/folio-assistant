@@ -10,9 +10,11 @@
       "title": "ig-publisher-reduction",
       "description": "The phased transition that reduces the IG Publisher to AST + QA — five phases, each with an exit criterion that is measured rather than asserted, and the staleness contract that makes an AST-backed staging build honest. Read before starting any phase, and before claiming one is done.",
       "instructionsPath": "skills/fhir-ig-base/ig-publisher-reduction.md",
-      "instructionLines": 195,
+      "instructionLines": 197,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills"
     }

@@ -757,7 +757,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Author reviews the rendered feature branch at <pages-url>/branches/<branch-slug>/ and compares against the main site. The staging banner shows the commit SHA. The agent's before/after preview (skill before-after-preview) sits beside the URLs, with its counts and status line.",
+          "@value": "Author reviews the rendered feature branch at <pages-url>/branches/<branch-slug>/ and compares against the main site. No preview means the PR lacks the `preview` label: add it, and the head is staged. The main site's review page (<pages-url>/<locale>/review/) lists every live preview. The staging banner shows the commit SHA. The agent's before/after preview (skill before-after-preview) sits beside the URLs, with its counts and status line.",
           "@language": "en"
         }
       ],
@@ -1065,7 +1065,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Agent commits all changes to the feature branch and pushes. The feature-staging.yml workflow automatically deploys to branches/<branch-slug>/ and comments the URL on the PR. For a rendered change the agent also produces the before/after preview (skill before-after-preview) and links it in the PR body.",
+          "@value": "Agent commits all changes to the feature branch and pushes. When the change is ready for a rendered look, the agent adds the `preview` label to the PR (owner, 2026-12-04): only a labelled PR is staged, to branches/<branch-slug>/, with the URL commented on the PR, and every later push to it is staged again. For a rendered change the agent also produces the before/after preview (skill before-after-preview) and links it in the PR body.",
           "@language": "en"
         }
       ],
@@ -3419,7 +3419,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "The reviewer this folio binds. authoring-document relaxes the base SME step precisely because no single lane fits every document. Review the rendered folio — including negative-voice hygiene (zero agent-to-author/editor/coder discussions), agent-audit-update warnings, author's voice calibrated to the subject-matter audience, and KG-kind-bound empirical paper and trusted-data-observatory references — and record the feedback. The outcome is iterate — back to authoring — or approved for the publication path.",
+          "@value": "The reviewer this folio binds. authoring-document relaxes the base SME step precisely because no single lane fits every document. Review the rendered folio — on its staging preview, which exists only once the pull request carries the `preview` label (add it if it is missing; owner, 2026-12-04), and which the main site's review page lists — including negative-voice hygiene (zero agent-to-author/editor/coder discussions), agent-audit-update warnings, author's voice calibrated to the subject-matter audience, and KG-kind-bound empirical paper and trusted-data-observatory references — and record the feedback. The outcome is iterate — back to authoring — or approved for the publication path.",
           "@language": "en"
         }
       ],
@@ -6125,7 +6125,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "The author sees the candidates side by side, with captions and the QA summary (any `figure-spec-conformance` warning shown beside its candidate, as a warning that does not block), and picks one, or sends it back. Also where a stalled panel lands: the author settles it with lettered options.",
+          "@value": "The author sees the candidates side by side, with captions and the QA summary (any `figure-spec-conformance` warning shown beside its candidate, as a warning that does not block), and picks one, or sends it back. Also where a stalled panel lands: the author settles it with lettered options. Where cat-harness's opt-in `sdlc` group is switched on, its `before-after-preview` skill puts the candidates where the review reads them.",
           "@language": "en"
         }
       ],
@@ -6213,7 +6213,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Each reviewer sees `need`, `spec` and the renders, not the other entries. One QA entry per criterion of its perspective: pass, fail with a located finding and its target (draft, spec or need), or not applicable with a reason. Every panel also writes `figure-spec-conformance` for each candidate that has a `spec`: one or more agents read the render against `spec.mustShow`, parameters, invariants and claims, and its verdict is pass or warn, never fail. A person may write that entry too, and a human entry leads. The perspectives are the kind's (visual-development, section Panels). From the second round, each candidate carries a before/after picture.",
+          "@value": "Each reviewer sees `need`, `spec` and the renders, not the other entries. One QA entry per criterion of its perspective: pass, fail with a located finding and its target (draft, spec or need), or not applicable with a reason. Every panel also writes `figure-spec-conformance` for each candidate that has a `spec`: one or more agents read the render against `spec.mustShow`, parameters, invariants and claims, and its verdict is pass or warn, never fail. A person may write that entry too, and a human entry leads. The perspectives are the kind's (visual-development, section Panels). From the second round, each candidate carries a before/after picture. Where cat-harness's opt-in `sdlc` group is switched on, its `visual-diff` skill gives the before and after pictures of a changed figure.",
           "@language": "en"
         }
       ],

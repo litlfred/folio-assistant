@@ -10,9 +10,11 @@
       "title": "Proof Simplifier",
       "description": "Analyse small clusters (2–4) of connected proofs to find simplifications: shared lemmas, redundant constructions, factored abstractions, or shorter proof paths through the dependency graph.",
       "instructionsPath": "skills/content/folio-paper-adapter/proof-simplifier.md",
-      "instructionLines": 238,
+      "instructionLines": 240,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

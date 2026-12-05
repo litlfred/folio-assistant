@@ -10,9 +10,11 @@
       "title": "Rendering Auditor",
       "description": "Multi-pass rendering auditor for content blocks. Validates markdown+TeX syntax, notation consistency, compilation, layout, and visual output across both HTML and PDF pipelines. Used by author agents after edits and as part of QC reports.",
       "instructionsPath": "skills/content/folio-paper-adapter/rendering-auditor.md",
-      "instructionLines": 410,
+      "instructionLines": 412,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

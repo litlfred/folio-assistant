@@ -625,12 +625,34 @@
       ],
       "skos:definition": [
         {
-          "@value": "`UntaintedDispatch` on the criterion declares what each party is given; the caller names a subject and a criterion and does not hand-assemble a brief, because the party composing a brief by hand is the producer. `untaintedPartitionDefects` reports `overlap` when the checker and the adjudicator can read the same file — one of them is then grading its own input, and the verdict measures nothing while raising no error.",
+          "@value": "`UntaintedDispatch` on the criterion declares what each party is given; the caller names a subject and a criterion and does not hand-assemble a brief, because the party composing a brief by hand is the producer. The QA report from A_RunChecks, with every verdict including failures and could-not-run, is part of what the adjudicator sees; the artefact still is not. `untaintedPartitionDefects` reports `overlap` when the checker and the adjudicator can read the same file — one of them is then grading its own input, and the verdict measures nothing while raising no error.",
           "@language": "en"
         }
       ],
       "skos:notation": "A_Dispatch",
       "dcterms:source": "cat-harness/processes/process/adjudication.bpmn#A_Dispatch",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_adjudication.a_runchecks",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Run every mechanical check; record each verdict",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Before anything is adjudicated, every mechanical check that applies has RUN and its verdict is in the QA report. Run, not passed: a failing check is often why the case is here, and its failure is evidence the adjudicator needs. A check that could not run is recorded as could-not-run, never as a pass and never dropped. Owner, 2026-12-04: \"mechanical checks need to be run (not passed) before adjudication. qa given to adjudication as part of review\" (req:propose-and-cull#checks-before-adjudication).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_RunChecks",
+      "dcterms:source": "cat-harness/processes/process/adjudication.bpmn#A_RunChecks",
       "skos:note": "candidate"
     },
     {
@@ -653,6 +675,28 @@
       ],
       "skos:notation": "A_StateFinding",
       "dcterms:source": "cat-harness/processes/process/adjudication.bpmn#A_StateFinding",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_adjudication.call_clarify",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Ask the author or editor",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The adjudicator's question goes to whoever wrote or owns the content, about intent only, so the adjudicator still never sees the artefact. If the answer is a general rule, the person is asked whether to keep it, and where.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Clarify",
+      "dcterms:source": "cat-harness/processes/process/adjudication.bpmn#Call_Clarify",
       "skos:note": "candidate"
     },
     {
@@ -1250,6 +1294,248 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.a_build",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "One build, one variable",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Prefer one build with the change toggled; else base and head built with the same tooling; a local build against a published one only as a last resort, said in the first line. Record which (skill §1).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Build",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#A_Build",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.a_capture",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Capture both shots, settled",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Lazy media eager, one full scroll, network idle, fonts ready, smooth scrolling off; then shoot before and after at each viewport and scheme that matters (skill §2, §4). Record whether scrollY and a reference element's top match.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Capture",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#A_Capture",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.a_measure",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Count k of n, with the method",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A yes/no question asked at many positions, before and after, from the rendered geometry; the method tried on a known positive and a known negative first (skill §3).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Measure",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#A_Measure",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.a_publish",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Publish clean pairs, words outside",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Each picture shows only the rendered page: no arrows, boxes, labels or notes drawn on it, and before and after are separate images, never one composite. Every explanation goes outside the picture: a label in words (\"Before, phone, light\"), alt text saying what to see, the count and its method, and the one-line status with what was not checked (skill §5, §6). Published as one private page updated in place, linked from the PR.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Publish",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#A_Publish",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.a_work",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Turn comments into work items",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "One work item per comment, linking the pair it is about (skill §8). The revised change comes back through this process.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Work",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#A_Work",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_beforeafterpreview.r_look",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Look and comment",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The reviewer compares the pairs and reads the count; each comment names a pair or a position.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "R_Look",
+      "dcterms:source": "cat-harness/sdlc/processes/before-after-preview.bpmn#R_Look",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_blindroundtrip.a_record",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record both witnesses",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write pass, warn or fail, with the checker's reconstruction, the adjudicator's findings, and both parties' tools_used, hashed to the content. Editing the content makes the verdict stale.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Record",
+      "dcterms:source": "cat-harness/processes/process/blind-round-trip.bpmn#A_Record",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_blindroundtrip.a_recordna",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record could not decide",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "One entry, result n/a with dispatch unavailable or no method for this kind, and the reason. It is never a pass, and the QA report says so. The only entry the producer may write.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_RecordNA",
+      "dcterms:source": "cat-harness/processes/process/blind-round-trip.bpmn#A_RecordNA",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_blindroundtrip.c_reconstruct",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Reconstruct from the content alone",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Code: state what the code does. Narrative: list the claims it makes. Given only checker_sees; the requirement, outline or sources it was written from are withheld.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "C_Reconstruct",
+      "dcterms:source": "cat-harness/processes/process/blind-round-trip.bpmn#C_Reconstruct",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_blindroundtrip.call_translation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Translation round trip",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The translation overlay: back-translate the target, adjudicate against the source.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Translation",
+      "dcterms:source": "cat-harness/processes/process/blind-round-trip.bpmn#Call_Translation",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_blindroundtrip.j_compare",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Compare with the intent, name each drift",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Compare the reconstruction with the requirement, outline or sources. Drift is a claim or behaviour added, dropped, weakened, strengthened or reversed; wording, order and style are not drift.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "J_Compare",
+      "dcterms:source": "cat-harness/processes/process/blind-round-trip.bpmn#J_Compare",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_cache.task_deps",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1489,6 +1775,94 @@
       ],
       "skos:notation": "Task_Check",
       "dcterms:source": "cat-harness/sdlc/processes/ci-health-watch.bpmn#Task_Check",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_clarification.a_ask",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Ask the author or editor",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "One question at a time, about intent: what was meant, which source governs, whether a case was meant to be covered. The question carries what the adjudicator was given and nothing more, and the answer is about intent, never a copy of the content, so the adjudicator stays untainted (untainted-verification). When the author is a person, the question is put through ask-the-person.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Ask",
+      "dcterms:source": "cat-harness/processes/process/clarification.bpmn#A_Ask",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_clarification.a_save",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Save it where its scope says",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Where the rule lives follows its scope: a rule about how the harness works becomes a statement in a requirement or a skill in the knowledge graph; a rule about one repository goes in that repository's rulings record; a person's own working preference goes in their memory, where the platform keeps one. The person's words are quoted and dated. A rule kept only in chat is not kept.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Save",
+      "dcterms:source": "cat-harness/processes/process/clarification.bpmn#A_Save",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_clarification.call_askkeep",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Ask whether to keep it as a rule",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The rule as one sentence, the place it would be kept, and what changes if it is kept. Asked only where the platform has somewhere that can hold it; otherwise the answer is recorded with the adjudication and the person is told it could not be kept.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_AskKeep",
+      "dcterms:source": "cat-harness/processes/process/clarification.bpmn#Call_AskKeep",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_clarification.r_answer",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Answer about intent",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The author or editor answers in terms of intent. The question and the answer are kept with the adjudication record, so a later reader sees what the judgement rested on.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "R_Answer",
+      "dcterms:source": "cat-harness/processes/process/clarification.bpmn#R_Answer",
       "skos:note": "candidate"
     },
     {
@@ -2193,6 +2567,138 @@
       ],
       "skos:notation": "P_Upload",
       "dcterms:source": "cat-harness/library/processes/content-acquisition.bpmn#P_Upload",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_checksource",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Check the source is unchanged",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Empty diff against the pinned revision, and no source path in the overlay's commit.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_CheckSource",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_CheckSource",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_findschema",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Find an existing schema to reuse",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Ask in order: content block, glossary entry, library entry, QA sidecar, reference-dataset entry. Record which were tried.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_FindSchema",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_FindSchema",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_generalise",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Generalise the nearest schema",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Extend the closest schema with only the fields that carry new behaviour. A new schema only when none can be extended, with the reasons in the PR.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Generalise",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_Generalise",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_pinsource",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Pin the source read-only",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Record the source's repository and revision. From here on its tree is read, never written.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_PinSource",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_PinSource",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_revert",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Revert the source edit, move it over",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Undo the edit to the source and carry the information it held into the overlay instead.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Revert",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_Revert",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_contentoverlay.task_writeoverlay",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Write the overlay beside the source",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Overlay records live under the instance's own directory and point into the source by typed reference; the source never names its overlay.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_WriteOverlay",
+      "dcterms:source": "cat-harness/processes/kg/content-overlay.bpmn#Task_WriteOverlay",
       "skos:note": "candidate"
     },
     {
@@ -9245,6 +9751,132 @@
       ],
       "skos:notation": "Task_Sweep",
       "dcterms:source": "cat-harness/sdlc/processes/pr-checks-present.bpmn#Task_Sweep",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.a_chooseskill",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Choose the skill and its culls",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Inside a process the diagram already names the skill (processes:skill ref). Outside one, classify the request and say which process and skill were entered (process-state); when two skills fit or none does, ask. Record the choice and the culls it declares in the skill's input, so a later check can read them.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_ChooseSkill",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#A_ChooseSkill",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.a_propose",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Propose",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Produce the output in the shape the chosen skill's output schema declares, so every cull has a declared shape to check. Prefer emitting a rule a program can execute over emitting a result (hybrid-llm-deterministic).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Propose",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#A_Propose",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.a_repair",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Read the findings and revise",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Revise against the failing verdicts' findings, then propose again. This is an adaptive search, not an independent re-draw, so an acceptance rate measured over repaired retries is not a probability of anything without that caveat (methodology statement 5). Each repair spends one unit of the budget the skill's input declares.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "A_Repair",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#A_Repair",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.call_adjudicate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Adjudicate the undecided cull",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A cull is a criterion, so the question asked is the QA-criterion one, and criterion-adjudication fixes its answers (stands, scope, dispensation). Its recorded entry is the new verdict; the culls are then read again.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Adjudicate",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#Call_Adjudicate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.call_askperson",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Ask the person",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_AskPerson",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#Call_AskPerson",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities/process_proposeandcull.g_runculls",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Run the declared culls",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Run each declared cull on the proposal and write one verdict per cull, hashed to the proposal it saw. A cull that examined nothing reports could-not-decide, never pass. Cheap culls first: hard culls compose by intersection, so order changes cost, not what is accepted.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "G_RunCulls",
+      "dcterms:source": "cat-harness/processes/process/propose-and-cull.bpmn#G_RunCulls",
       "skos:note": "candidate"
     },
     {

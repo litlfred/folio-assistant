@@ -13,16 +13,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Turn recorded speech (a meeting recording, a video with audio, an interview) into a transcript the library can cite, and choose WHICH open-source recogniser to run for the job: whisper.cpp by default, faster-whisper, WhisperX with pyannote, Vosk, NVIDIA Parakeet/Canary, or Distil-Whisper. Covers audio extraction, why two exports of one recogniser are one opinion, how to compare transcripts (WER, CER, DER), translation, and what blocks a run. Use when an upload contains audio or video, when someone asks which transcription tool to use, or before declaring a new transcription Tool.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
-          "instructionLines": 145,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 147,
           "instructionsPath": "library-extras/skills/library-extras/audio-transcription.md",
           "name": "audio-transcription",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cafc699e08d4b54a1e81cb78cbb4983f9c8b3a0bd56602fbbd127877c5d7ff1e",
-            "bytes": 8211,
-            "sha256": "cafc699e08d4b54a1e81cb78cbb4983f9c8b3a0bd56602fbbd127877c5d7ff1e"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941",
+            "bytes": 8406,
+            "sha256": "f7a616b952a954eac75d68ec41d6f8372e7b6d31a4913a069350482b51a2e941"
           },
           "title": "Audio transcription: which recogniser, when, and how to check it"
         },
@@ -31,16 +33,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Integration-watcher for bib physical-review issues. When a page photo is uploaded to a `bib-physical-review` issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result (if the project has a formal-proof pipeline), confirm the project's usage matches the source, run machine + agent bib validation, then set the reference status to `validated` and refresh references.review.json. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
-          "instructionLines": 53,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 55,
           "instructionsPath": "library-extras/skills/library-extras/bib-photo-ingestion-watcher.md",
           "name": "bib-photo-ingestion-watcher",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b6ab9a109460a3476af9a997c780ec6447b6a32c5d92847bf4855768bb923e79",
-            "bytes": 2705,
-            "sha256": "b6ab9a109460a3476af9a997c780ec6447b6a32c5d92847bf4855768bb923e79"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4",
+            "bytes": 2898,
+            "sha256": "a2d88531c7ca5f9c55261c85b724e0ab7b9f24d9e1afc0b9925902277e8755a4"
           },
           "title": "bib-photo-ingestion-watcher"
         },
@@ -49,16 +53,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How to compile, partition, distribute via CDN, and query digital library catalogue and Qualified Dublin Core metadata using Oxigraph in-memory WebAssembly on the static edge. Establishes the 2-tier on-demand loading hierarchy, upstream skolemization for zero blank nodes, append-only streaming partition writes, and SPARQL 1.1 cross-graph query recipes.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/library-extras",
-          "instructionLines": 216,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 218,
           "instructionsPath": "library-extras/skills/library-extras/oxigraph-catalogue-search.md",
           "name": "oxigraph-catalogue-search",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0517da62963a0801ccb2d0a068c189a462ce57bf2b356d4870fbfb012d439155",
-            "bytes": 8666,
-            "sha256": "0517da62963a0801ccb2d0a068c189a462ce57bf2b356d4870fbfb012d439155"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094",
+            "bytes": 8851,
+            "sha256": "8e8179d772a922e2d6e278e58e69f53633068f6b54cd8adf87832529da355094"
           },
           "title": "Oxigraph Multi-Graph Static Search & Catalog Discovery"
         }

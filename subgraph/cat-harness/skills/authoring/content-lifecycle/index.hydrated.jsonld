@@ -111,17 +111,19 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-appraisal",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/content-lifecycle",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 82,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 86,
       "instructionsPath": "skills/authoring/content-lifecycle/evidence-appraisal.md",
       "name": "evidence-appraisal",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e137085e8d376a74ce357aa5ac14db7185c7fe9a6e16715ec75bbc6666178fbc",
-        "bytes": 3616,
-        "sha256": "e137085e8d376a74ce357aa5ac14db7185c7fe9a6e16715ec75bbc6666178fbc"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6b0d93d1d30d2eda722d34f0430ebb425d2bcf83e72bc9ead48b47a468423835",
+        "bytes": 3723,
+        "sha256": "6b0d93d1d30d2eda722d34f0430ebb425d2bcf83e72bc9ead48b47a468423835"
       },
       "title": "Evidence Appraisal"
     },
@@ -130,17 +132,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The deep-link rule for every request for feedback, review, sign-off or acceptance on something rendered: carry the staging preview, one deep link per changed page with the same page on main, pages taken from the change rather than chosen, the third state said rather than hidden, and the request placed where the person will look.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/content-lifecycle",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 56,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 58,
       "instructionsPath": "skills/authoring/content-lifecycle/feedback-deep-links.md",
       "name": "feedback-deep-links",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/767ad16637eadddc331c0aa799104bf2b21bf200fa8986f110e5db1702a9822a",
-        "bytes": 3423,
-        "sha256": "767ad16637eadddc331c0aa799104bf2b21bf200fa8986f110e5db1702a9822a"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/598fe369e38aaa8db6ca8caad14b78c10a100046d1185fe5952e873b22a6b87b",
+        "bytes": 3602,
+        "sha256": "598fe369e38aaa8db6ca8caad14b78c10a100046d1185fe5952e873b22a6b87b"
       },
       "title": "The deep-link rule — every request for feedback"
     }

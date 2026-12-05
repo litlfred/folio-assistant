@@ -5,37 +5,61 @@
   {
    "id": "A_StateFinding",
    "name": "State the finding and what it read",
-   "left": 34.49,
-   "top": 5.56,
+   "left": 29.24,
+   "top": 4.39,
    "box": {
-    "left": 26.35,
-    "top": 26.67,
-    "width": 2.7,
-    "height": 5.33
+    "left": 22.33,
+    "top": 21.05,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "A_RunChecks",
+   "name": "Run every mechanical check; record each verdict",
+   "left": 46.86,
+   "top": 4.39,
+   "box": {
+    "left": 39.95,
+    "top": 21.05,
+    "width": 2.29,
+    "height": 4.21
    }
   },
   {
    "id": "A_Dispatch",
    "name": "Dispatch with adjudicator_sees — never the artefact",
-   "left": 55.28,
-   "top": 45.56,
+   "left": 46.86,
+   "top": 35.96,
    "box": {
-    "left": 47.13,
-    "top": 66.67,
-    "width": 2.7,
-    "height": 5.33
+    "left": 39.95,
+    "top": 52.63,
+    "width": 2.29,
+    "height": 4.21
    }
   },
   {
    "id": "A_Adjudicate",
    "name": "Adjudicate the disagreement",
-   "left": 72.13,
-   "top": 45.56,
+   "left": 61.14,
+   "top": 35.96,
    "box": {
-    "left": 63.99,
-    "top": 66.67,
-    "width": 2.7,
-    "height": 5.33
+    "left": 54.24,
+    "top": 52.63,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "Call_Clarify",
+   "name": "Ask the author or editor",
+   "left": 74,
+   "top": 71.05,
+   "box": {
+    "left": 67.1,
+    "top": 87.72,
+    "width": 2.29,
+    "height": 4.21
    }
   }
  ],
@@ -53,6 +77,40 @@
     {
      "name": "content-feedback",
      "href": "../../../reference/skill-instructions/content-feedback.html"
+    }
+   ],
+   "role": {
+    "name": "feedback-provider",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/feedback-provider",
+    "title": "Feedback provider",
+    "skills": [
+     {
+      "name": "content-feedback",
+      "href": "../../../reference/skill-instructions/content-feedback.html"
+     },
+     {
+      "name": "todo-review",
+      "href": "../../../reference/skill-instructions/todo-review.html"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../reference/skill-instructions/wireframe-design-review.html"
+     }
+    ]
+   }
+  },
+  "A_RunChecks": {
+   "id": "A_RunChecks",
+   "name": "Run every mechanical check; record each verdict",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks",
+   "stepHref": "adjudication.html#step-A_RunChecks",
+   "lane": "Feedback provider",
+   "laneHref": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_FeedbackProvider",
+   "skills": [
+    {
+     "name": "platform-gates",
+     "href": "../../../reference/skill-instructions/platform-gates.html"
     }
    ],
    "role": {
@@ -163,6 +221,85 @@
      "href": "../../../reference/skill-instructions/adjudication.html"
     }
    ],
+   "role": {
+    "name": "adjudicator",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+    "title": "Adjudicator",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../reference/skill-instructions/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../reference/skill-instructions/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "href": "../../../reference/skill-instructions/narrative-asserts-code.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "rendered-impact",
+      "href": "../../../reference/skill-instructions/rendered-impact.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../reference/skill-instructions/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "untainted-verification",
+      "href": "../../../reference/skill-instructions/untainted-verification.html"
+     },
+     {
+      "name": "visual-diff",
+      "href": "../../../reference/skill-instructions/visual-diff.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../reference/skill-instructions/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "Call_Clarify": {
+   "id": "Call_Clarify",
+   "name": "Ask the author or editor",
+   "type": "bpmn:CallActivity",
+   "href": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify",
+   "stepHref": "adjudication.html#step-Call_Clarify",
+   "lane": "Adjudicator",
+   "laneHref": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_Adjudicator",
+   "skills": [
+    {
+     "name": "untainted-verification",
+     "href": "../../../reference/skill-instructions/untainted-verification.html"
+    }
+   ],
+   "calls": {
+    "name": "Clarification",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+    "diagram": "clarification.html"
+   },
    "role": {
     "name": "adjudicator",
     "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",

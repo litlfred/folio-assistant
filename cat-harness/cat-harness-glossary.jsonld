@@ -68,6 +68,7 @@
         "Human actor",
         "Log operator (human)",
         "Owner",
+        "Person",
         "Reader (any actor)",
         "Subscriber (the folio's owner)"
       ],
@@ -82,6 +83,8 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_RefreshMaterialized/Lane_0",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SampleImport/Lane_0",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SubscribeKg/Lane_0",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Person",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Person",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_RelatedWork/Lane_User",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SecureAgentPermissions/Lane_Owner",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SessionStateMachine/Lane_Human",
@@ -175,6 +178,24 @@
       "label": "Subscriber (the folio's owner)",
       "scopeNote": "Every CHOICE in the walk is made here and nowhere else: which substrate and at which commit, which of its subgraphs, asset classes and harnesses to hold. The engine never chooses a part on the subscriber's behalf — a subgraph not chosen stays referenced, which is a state, not an omission — and the pre-check on harness needs sends the choice back here rather than resolving it silently.",
       "source": "cat-harness/library/processes/subscribe-kg.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Person",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "label": "Person",
+      "scopeNote": "Decides whether a general answer becomes a standing rule.",
+      "source": "cat-harness/processes/process/clarification.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Person",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "label": "Person",
+      "scopeNote": "Decides what no gate encodes, and what to do when the repair budget is spent. Adjudication sits here because it is the cull of last resort when a check cannot decide.",
+      "source": "cat-harness/processes/process/propose-and-cull.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_RelatedWork/Lane_User",
@@ -284,6 +305,7 @@
       "definition": "Writes and revises folio content. The position, not the person: an editor and a guideline developer both act as author when they are changing a block.",
       "altLabel": [
         "App author",
+        "Author or editor",
         "Copier's own folio/",
         "Downstream author",
         "Folio author",
@@ -294,6 +316,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyOutMaterialized/Lane_Folio",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyIntoFolio/Lane_Author",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_MountDependency/Lane_Author",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Author",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ArchimatePublish/Lane_Author",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_WebAppPublish/Lane_Author"
       ]
@@ -324,6 +347,15 @@
       "label": "Downstream author",
       "scopeNote": "A person decides WHICH harness and WHICH pin, and whether to override a default. Nothing below chooses a pin: a branch name is refused, and so is an abbreviated SHA.",
       "source": "cat-harness/processes/kg/mount-dependency.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Author",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "label": "Author or editor",
+      "scopeNote": "Whoever wrote or owns the content: an agent author, a human author, or an editor.",
+      "source": "cat-harness/processes/process/clarification.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ArchimatePublish/Lane_Author",
@@ -1082,6 +1114,27 @@
       "source": "cat-harness/library/processes/translation-round-trip.bpmn"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "@type": "skos:Concept",
+      "prefLabel": "Blind checker",
+      "title": "Blind checker",
+      "notation": "blind-checker",
+      "definition": "Reconstructs what a piece of agent-written content says from the content alone, without having written it and without tools, so that an adjudicator can compare the reconstruction with what the content was meant to say (blind-round-trip.bpmn, req:propose-and-cull#blind-round-trip). Inherits `reviewer`: a blind checker reads and reports, and never settles.",
+      "inScheme": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld",
+      "usage": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Checker"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Checker",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "label": "Blind checker",
+      "scopeNote": "Sees only what the criterion's checker_sees declares, uses no tools, and says so (TOOLS_USED). Never the producer.",
+      "source": "cat-harness/processes/process/blind-round-trip.bpmn"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
       "@type": "skos:Concept",
       "prefLabel": "Adjudicator",
@@ -1091,6 +1144,8 @@
       "inScheme": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld",
       "usage": [
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Adjudication/Lane_Adjudicator",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Adjudicator",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Adjudicator",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CriterionAdjudication/Lane_CriterionAdjudicator",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_WireframeDesignReview/Lane_Adjudicator"
       ]
@@ -1103,6 +1158,24 @@
       "label": "Adjudicator",
       "scopeNote": "Every decision and every write is here, and that concentration is the accountability: a reviewer reports, an adjudicator settles, and a process where the settling were spread across lanes would have no way to say who decided. The role admits person and agent — `refresh-materialized` already states the reason, \"a human or agentic decision, never a merge rule\" — and the judgement steps are drawn as plain tasks rather than user tasks so the diagram does not assert a person where an agent is legitimate.\n\nA_Dispatch is in this lane although the adjudicator is its SUBJECT rather than its performer, and that is deliberate: whoever composes the brief chooses what the adjudicator may see, so putting it anywhere else would let the composing party grade its own input. `untainted-verification` states the rule the step enforces — the adjudicator is given the checker's output and never the artefact.",
       "source": "cat-harness/processes/process/adjudication.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Adjudicator",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "label": "Adjudicator",
+      "scopeNote": "Sees the reconstruction and the statement of intent, never the content itself, and names each drift.",
+      "source": "cat-harness/processes/process/blind-round-trip.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Clarification/Lane_Adjudicator",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "label": "Adjudicator",
+      "scopeNote": "Asks; never fills the gap with its own reading.",
+      "source": "cat-harness/processes/process/clarification.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CriterionAdjudication/Lane_CriterionAdjudicator",
@@ -1130,12 +1203,14 @@
       "notation": "feedback-provider",
       "definition": "Offers a finding on content or code — a script checker, a review agent, a reader, an SME. PLURAL by design: an adjudication is the judgement of one or more feedback providers' feedback, and the process draws the lane once for any number of them. Not an adjudicator: this role states what it found and on what evidence, and has no entitlement to settle the disagreement its finding creates.",
       "altLabel": [
-        "Feedback providers"
+        "Feedback providers",
+        "Reviewer"
       ],
       "inScheme": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld",
       "usage": [
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Adjudication/Lane_FeedbackProvider",
-        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_WireframeDesignReview/Lane_Reviewers"
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_WireframeDesignReview/Lane_Reviewers",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeforeAfterPreview/Lane_Reviewer"
       ]
     },
     {
@@ -1155,6 +1230,15 @@
       "label": "Feedback providers",
       "scopeNote": "One or more reviewers (agent and human) who see candidates shuffled, without their author, and record pass, warn or fail per criterion with a reason. There are no scores and no averages.",
       "source": "cat-harness/processes/ui/wireframe-design-review.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeforeAfterPreview/Lane_Reviewer",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/feedback-provider",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview",
+      "label": "Reviewer",
+      "scopeNote": "The person or agent the preview is for. Did not make the change.",
+      "source": "cat-harness/sdlc/processes/before-after-preview.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/role/stakeholder",
@@ -1247,6 +1331,7 @@
         "Dispatched agent",
         "Drainer",
         "Niche research specialists",
+        "Producer",
         "Query Caller (CLI / MCP / Web)",
         "Research and authoring agent",
         "Triage / re-entering agent",
@@ -1258,6 +1343,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_MethodologyFromSource/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_Translation/Lane_Platform",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_EvidenceGatheringAndProvenance/Lane_AuthoringResearch",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ContentOverlay/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyIntoFolio/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_GraphDetanglement/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_KgSeparationAuthorise/Lane_Agent",
@@ -1265,6 +1351,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_KgSeparation/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SubKgLifecycle/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_AskThePerson/Lane_Agent",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_Close/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_DataModel/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_Deliver/Lane_Agent",
@@ -1273,6 +1360,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_Requirements/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_Signoff/Lane_Agent",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_RelatedWork/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SecureAgentPermissions/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_SessionStateMachine/Lane_Machine",
@@ -1282,6 +1370,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeanDrain/Lane_Drainer",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeanLifecycle/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeanOpen/Lane_Agent",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeforeAfterPreview/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CodeChangeReview/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_MergeBase/Lane_Agent",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_MergeRefusal/Lane_Dispatched",
@@ -1330,6 +1419,15 @@
       "label": "Research and authoring agent",
       "scopeNote": "Decomposes topic areas, compiles source and dataset shortlists, queries external scholarly and data databases, records blocked fetches or gaps honestly, assesses opened sources for exact locators and claim boundaries, and wires authoring provenance notes and formal citations into authored blocks.",
       "source": "cat-harness/processes/content/evidence-gathering-and-provenance.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ContentOverlay/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "label": "Authoring agent",
+      "scopeNote": "Pins the source revision, looks for an existing schema that fits, writes the overlay beside the source and points into it by reference, and checks that the source is byte-for-byte unchanged. Never edits the ingested content.",
+      "source": "cat-harness/processes/kg/content-overlay.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyIntoFolio/Lane_Agent",
@@ -1393,6 +1491,15 @@
       "label": "Agent",
       "scopeNote": "Composes, writes and offers the question, then acts on the answer or the default. Never treats a dismissed card as a choice. The person's answer step is drawn in bootstrap's discussion, in its Requestor lane: Answers with one tap. Typing is never required: the person this was written for has very limited hand function.",
       "source": "cat-harness/processes/process/ask-the-person.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BlindRoundTrip/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "label": "Producer",
+      "scopeNote": "Wrote the content. May record only that no round trip could run; never a verdict.",
+      "source": "cat-harness/processes/process/blind-round-trip.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CRDM_Close/Lane_Agent",
@@ -1465,6 +1572,15 @@
       "label": "Agent",
       "scopeNote": "Turns Lane_BA's two decisions into durable artefacts: A_CreateBeans and A_RecordKg each mint their own bean directly with the CLI, since the engine's own vocabulary has no create, only claim, note and resolve on an instance's bean. A_AnnounceBranch then closes the phase on its one path to End with no loop of its own, so it fires exactly once — Phase 6's own loops re-enter implementation on the same branch without ever crossing back through this edge.",
       "source": "cat-harness/processes/process/crdm-signoff.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "label": "Agent",
+      "scopeNote": "Chooses the skill, proposes, and repairs. It never writes a verdict on its own proposal: a producer's verdict is not independent of what it produced (untainted-verification).",
+      "source": "cat-harness/processes/process/propose-and-cull.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_RelatedWork/Lane_Agent",
@@ -1546,6 +1662,15 @@
       "label": "Agent (this session)",
       "scopeNote": "Checks, creates and claims a bean it may hold. Open_Owner is the one branch this lane cannot finish itself: a bean that turns out to be someone else's goes to Lane_Sibling, and nothing on it is resolved, scrapped or edited from here.",
       "source": "cat-harness/sdlc/processes/bean-open.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_BeforeAfterPreview/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview",
+      "label": "Authoring agent",
+      "scopeNote": "Made the change. Builds, captures, measures and publishes the preview; never decides that it is good.",
+      "source": "cat-harness/sdlc/processes/before-after-preview.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CodeChangeReview/Lane_Agent",
@@ -2331,6 +2456,7 @@
       "notation": "validation-pipeline",
       "definition": "The mechanical half of the HCI validation gate. Its findings are inputs to the editor's decision, never the decision.",
       "altLabel": [
+        "Gates",
         "Validation and QA (mechanical + agents)",
         "Verification"
       ],
@@ -2338,6 +2464,7 @@
       "usage": [
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyOutMaterialized/Lane_Verify",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_CopyIntoFolio/Lane_Validate",
+        "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Gates",
         "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_QaReportSigning/Lane_Qa"
       ]
     },
@@ -2358,6 +2485,15 @@
       "label": "Validation pipeline",
       "scopeNote": "Verifies that the target folio's newly declared `KgAsset` resolves on disk (`check:declaration-resolution` / `check:declared-assets`), carries a well-formed `KgAsset.source` (`{ instance, path, ref }`), and left the source graph untouched.",
       "source": "cat-harness/processes/kg/copy-into-folio.bpmn"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_ProposeAndCull/Lane_Gates",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/LaneUsage",
+      "ofConcept": "https://litlfred.github.io/folio-assistant/cat-harness/role/validation-pipeline",
+      "inProcess": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "label": "Gates",
+      "scopeNote": "Runs every cull the step declares and records one verdict each: pass, fail, warn or n/a, or could-not-decide. Only fail, a missing required verdict, and could-not-decide affect the outcome; warn is reported and never conditioned on.",
+      "source": "cat-harness/processes/process/propose-and-cull.bpmn"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness-glossary.jsonld#glossary-usage/Process_QaReportSigning/Lane_Qa",

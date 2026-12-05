@@ -24,17 +24,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "A visual fact — a colour, a glyph, a theme — lives in a graph node, and the stylesheet the site serves is a rendering of it. Read before adding a colour, an icon or a theme, before hand-editing any generated stylesheet, and before referencing a generated asset from a page.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 90,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 92,
       "instructionsPath": "skills/ui/theming/site-presentation-assets.md",
       "name": "site-presentation-assets",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7080cee21a19d40d5078fae827fab430ab9c5665d4bcfb214de035a9b5a4027c",
-        "bytes": 4290,
-        "sha256": "7080cee21a19d40d5078fae827fab430ab9c5665d4bcfb214de035a9b5a4027c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/557c83b3f7348816dea165bd69ad2e781478804ba93a8a9e34b4b405d6ad205d",
+        "bytes": 4469,
+        "sha256": "557c83b3f7348816dea165bd69ad2e781478804ba93a8a9e34b4b405d6ad205d"
       },
       "title": "Site presentation assets — the node is the source, the stylesheet is a rendering"
     },
@@ -43,17 +45,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Accept or refuse a set of three theme/avatar layouts arriving through document ingestion, with a named reason for every refusal.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 117,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 119,
       "instructionsPath": "skills/ui/theming/theme-art-intake.md",
       "name": "theme-art-intake",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e96b1075868ae79df781a3c76034701a744939295a890a4f01e7a51bd772dd2a",
-        "bytes": 6008,
-        "sha256": "e96b1075868ae79df781a3c76034701a744939295a890a4f01e7a51bd772dd2a"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c0200294372e73f096c63915219c4469e7ac72a17fdd93362ea516ec6dfb1bee",
+        "bytes": 6107,
+        "sha256": "c0200294372e73f096c63915219c4469e7ac72a17fdd93362ea516ec6dfb1bee"
       },
       "title": "Theme art intake"
     },
@@ -62,17 +66,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The map of this subgraph: theming is split on PIPELINE STAGE first — intake, declaration, generation, contrast — with producer/consumer as the direction each stage faces, and per-artefact specialisation last. Read this to find which stage owns the fact you need; read the stage for the fact.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 83,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 85,
       "instructionsPath": "skills/ui/theming/theming.md",
       "name": "theming",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7c4e4ace00cc0a1376749c10746a9e30f81c5dc90d82d487238a23a9f13f2a2b",
-        "bytes": 4529,
-        "sha256": "7c4e4ace00cc0a1376749c10746a9e30f81c5dc90d82d487238a23a9f13f2a2b"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16956b41326a4b4117e60e47a38df22e6eda97f92e0386a9034f401d47a6628b",
+        "bytes": 4708,
+        "sha256": "16956b41326a4b4117e60e47a38df22e6eda97f92e0386a9034f401d47a6628b"
       },
       "title": "Theming, split on the stage it fails at"
     }

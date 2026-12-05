@@ -38,6 +38,128 @@
       "name": "Pull request, push to main, or dispatch"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError",
+      "@type": "bootstrap:Process",
+      "name": "Model estimate with error"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F10",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F11",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "facts changed"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F4",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F5",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F6",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F8",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError#flow/F9",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "name": "Authoring agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Author"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/lane/Lane_Reviewer",
+      "@type": "cat-harness:Lane",
+      "name": "Reviewer / SME"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Adjudication",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Adjudicate the dispute"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Call_Visual",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Draw the table from the records"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/End_Published",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Estimate published"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/GW_Disputed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Status disputed?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Start_Value",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Value to quote"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compare",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Compare with the observation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Compute",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Compute and propagate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Inputs",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Declare the inputs"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Observation",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Record the observation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Review",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Review status against its basis"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_EstimateWithError/node/Task_Status",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Compute the two-axis status"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_FormalizedPublicationAuthoring",
       "@type": "bootstrap:Process",
       "name": "Formalized Scientific Publication Authoring"
@@ -411,6 +533,383 @@
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanDocsPublish/node/Task_Store",
       "@type": "bootstrap:ProcessNode",
       "name": "Write the KG render to the Lean branch store"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion",
+      "@type": "bootstrap:Process",
+      "name": "Ingest a Lean library as a textbook volume"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_0",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_10",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_11",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_12",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_13",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "pass"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_14",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "fail"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_4",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_5",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_6",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_8",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "changes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion#flow/Flow_9",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "approved"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Authoring agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/lane/Lane_Editor",
+      "@type": "cat-harness:Lane",
+      "name": "Editor"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/lane/Lane_Ingest",
+      "@type": "cat-harness:Lane",
+      "name": "Ingestion agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/End_Ready",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Volume ready; next library"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/GW_Approved",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Structure approved?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/GW_Placed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Every module placed?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/GW_QA",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Checks pass?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Start_Library",
+      "@type": "bootstrap:ProcessNode",
+      "name": "A library to narrate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Extract",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Extract the import graph"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Glossary",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Seed the glossary"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Linearise",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Linearise by imports"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Narrate",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Narrate each result in its section"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_QA",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Round-trip and glossary checks"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Review",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Review the volume structure"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Structure",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Choose the volume's semantic structure"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_LeanLibraryIngestion/node/Task_Unplaced",
+      "@type": "bootstrap:ProcessNode",
+      "name": "List the unplaced modules"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration",
+      "@type": "bootstrap:Process",
+      "name": "Mathematical illustration"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F4",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F5",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F6",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration#flow/F7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "name": "Authoring agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Author"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/Call_VisualDevelopment",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Develop each figure"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/End_None",
+      "@type": "bootstrap:ProcessNode",
+      "name": "No figure"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/End_Proposed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Figures proposed in PR"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/GW_Any",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Any chosen?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/Start_Need",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Paper needs figures"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/Task_Choose",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Choose placements"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/Task_Propose",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Propose placements"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_MathematicalIllustration/node/Task_Survey",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Survey blocks for placement"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation",
+      "@type": "bootstrap:Process",
+      "name": "Formalise a paper erratum"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F10",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F11",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F12",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F13",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F4",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F5",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no or open"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F6",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F8",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F9",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "name": "Ingesting agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "name": "Author"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Reviewer",
+      "@type": "cat-harness:Lane",
+      "name": "Reviewer"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Call_Ruling",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Author rules on the erratum"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/End_NoErratum",
+      "@type": "bootstrap:ProcessNode",
+      "name": "No erratum"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/End_Settled",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Erratum settled"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/GW_Changed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Ruling changes the correction?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/GW_Holds",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Printed statement provable?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Start_Found",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Printed statement fails to formalise"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Checks",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Run the mechanical checks"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Correct",
+      "@type": "bootstrap:ProcessNode",
+      "name": "State and prove the correction"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Paper",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Record the erratum in the paper"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Printed",
+      "@type": "bootstrap:ProcessNode",
+      "name": "State it as printed, with sorry"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Record",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Record the ruling"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Review",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Review the pair against the source"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Test",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Test the printed statement"
     }
   ],
   "holdsGraph": [

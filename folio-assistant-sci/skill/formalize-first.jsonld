@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formalize-first.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/formalize-first",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "formalize-first",
+      "title": "Formalize first, then narrow the search",
+      "description": "Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. Covers the four-step probe discipline, the caveat for cheap decisive probes, and why scaffolding alone unlocks nothing downstream.",
+      "instructionsPath": "skills/content/authoring-math/formalize-first.md",
+      "instructionLines": 71,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
+    }
+  ]
+}

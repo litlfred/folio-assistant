@@ -278,12 +278,7 @@ Process that reads a file, where a diagram says so.
 
 | file | what it is | used by |
 |---|---|---|
-| [`discussion.input.schema.json`](schemas/discussion.input.schema.json) | Discussion Input |  |
-| [`discussion.output.schema.json`](schemas/discussion.output.schema.json) | Discussion Output |  |
-| [`graph.schema.json`](schemas/graph.schema.json) | Knowledge Graph declaration |  |
-| [`model-registry.schema.json`](schemas/model-registry.schema.json) | Model Registry |  |
-| [`requirement-set.schema.json`](schemas/requirement-set.schema.json) | Requirement Set |  |
-| [`requirement.schema.json`](schemas/requirement.schema.json) | Requirement |  |
+| [`schemas/`](schemas/) | 7 files, in subdirectories | |
 
 **[`scenarios/`](scenarios/README.md)**: bootstrap's four Roles: Bootstrapping Agent, Requestor, Knowledge Graph Data Store and Logger.
 

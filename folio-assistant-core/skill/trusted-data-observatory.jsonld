@@ -10,9 +10,11 @@
       "title": "Trusted Data Observatory Protocol for General Datasets",
       "description": "Ingest general datasets from trusted data observatories (WHO GHO, World Bank, Eurostat, UN Data, CDC/ECDC, NIST/CODATA, IAEA/AME, PDG, clinical registries) into `library/<slug>/` under `folio-observatory-dataset/v1`, preserving Qualified Dublin Core and CSL-JSON bibliographic records, associating every reference to its KG node kind, and overlaying extracted KG onto the same content source node.",
       "instructionsPath": "skills/library/ingestion/trusted-data-observatory.md",
-      "instructionLines": 43,
+      "instructionLines": 45,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     }

@@ -25,17 +25,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Where a value becomes program rather than data — workflow expressions, shell strings, and archive members. What the gate covers, why a step output carries a severity rather than having one, and the argv rule.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/security",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 138,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 140,
       "instructionsPath": "skills/conduct/security/injection-boundaries.md",
       "name": "injection-boundaries",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8f8a2d4dddb71dcf21903dbf9d5e5e6c23a6ab4168943dc70636730763590ce3",
-        "bytes": 6192,
-        "sha256": "8f8a2d4dddb71dcf21903dbf9d5e5e6c23a6ab4168943dc70636730763590ce3"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5b626f8771ea9e3cf1c27fcd2962805fabd11b73d6f37c29c94d5cdfd3f75e3c",
+        "bytes": 6371,
+        "sha256": "5b626f8771ea9e3cf1c27fcd2962805fabd11b73d6f37c29c94d5cdfd3f75e3c"
       },
       "title": "Injection — the value became program"
     },
@@ -44,17 +46,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Turning a value from outside into a path. The two different questions — a URL path versus a single identifier — why collapsing them is a defect, and how to find every sink that needs a check.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/security",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 70,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 72,
       "instructionsPath": "skills/conduct/security/path-containment.md",
       "name": "path-containment",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/759bcc70ef7d7a7d939c80992d50c9233fd47955547eae2988bfa3851a8a8f44",
-        "bytes": 3276,
-        "sha256": "759bcc70ef7d7a7d939c80992d50c9233fd47955547eae2988bfa3851a8a8f44"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0df0ab7d019b3c12aac050ef6b2225dd3ad6dfebf0c15a48f836047a74080269",
+        "bytes": 3455,
+        "sha256": "0df0ab7d019b3c12aac050ef6b2225dd3ad6dfebf0c15a48f836047a74080269"
       },
       "title": "Path containment — two questions that look like one"
     },
@@ -63,17 +67,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The security sub-KG's entry point. What the boundaries are, which machinery already guards each one, and the single rule that unifies them — refuse, never repair. Read this before adding a check, so the answer that already exists is reused rather than rebuilt in a fourth place.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/security",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 69,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 71,
       "instructionsPath": "skills/conduct/security/security.md",
       "name": "security",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8f97febfe4ebe139ae0b565e798fea5171368ee3d59e8fbd6de279ce7fb8f3d2",
-        "bytes": 5578,
-        "sha256": "8f97febfe4ebe139ae0b565e798fea5171368ee3d59e8fbd6de279ce7fb8f3d2"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b55b3bc14a1b92c17fe48d79f42888e804f6d272f498061b5d311d03ec07e607",
+        "bytes": 5757,
+        "sha256": "b55b3bc14a1b92c17fe48d79f42888e804f6d272f498061b5d311d03ec07e607"
       },
       "title": "Security — one question, asked at every boundary"
     },
@@ -82,17 +88,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "How this platform applies zero trust (the zero-trust-architecture methodology, NIST SP 800-207) to every hand-over between agents, skills, tools and graphs: rules H1-H9, the hand-over screen and where it is wired, the remote-mount trust gate, per-tool risk read from a tool's sinks, and the release security gate. A house application, not a methodology: read the node for the method, read this for what to do at a boundary.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/security",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 387,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 389,
       "instructionsPath": "skills/conduct/security/zero-trust-handover.md",
       "name": "zero-trust-handover",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d4fbb32e83d90cf66ec63c7cacf0e5bd82edef8eb7c69233f7378ef06c70ad7f",
-        "bytes": 27323,
-        "sha256": "d4fbb32e83d90cf66ec63c7cacf0e5bd82edef8eb7c69233f7378ef06c70ad7f"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7268e7654adeaaad5ba1e572a5557c67216e919ce97bd5257db23215b9d241a5",
+        "bytes": 27502,
+        "sha256": "7268e7654adeaaad5ba1e572a5557c67216e919ce97bd5257db23215b9d241a5"
       },
       "title": "Zero-trust handover"
     }

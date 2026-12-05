@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/32220d8438a5162333db434aca6ed8e925374d53",
-  "sourceCommitSha": "32220d8438a5162333db434aca6ed8e925374d53",
-  "sourceTree": "fa20912039bc579ce6c11798872e759877d24754",
-  "sourceCommitAt": "2026-11-29T19:00:42+01:00",
+  "sourceCommit": "https://github.com/litlfred/folio-assistant/commit/add4690f9418627e4a66466a877627876d52031d",
+  "sourceCommitSha": "add4690f9418627e4a66466a877627876d52031d",
+  "sourceTree": "7591cc01a9e8e00eb382000818d40937b60c4862",
+  "sourceCommitAt": "2026-12-05T11:17:18+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "this instance declares no `canonicalUrl`, and §3.4's record is `{packageId, version, uri}` — `canonicalUrl` is what plays `uri`, so the record cannot be expressed rather than being withheld on purpose",
   "counts": {
@@ -383,7 +383,7 @@
     "Role": 2,
     "Subgraph": 5,
     "Asset": 2,
-    "Schema": 6
+    "Schema": 7
   },
   "@graph": [
     {
@@ -393,9 +393,11 @@
       "title": "Bootstrap contract semver",
       "description": "What MAJOR, MINOR and PATCH mean for bootstrap's PUBLISHED schemas and graph, and why the bump is computed from a diff of the generated documents rather than asserted. Read before changing any Zod that bootstrap's `schemas/*.schema.json` are generated from, and before publishing one.",
       "instructionsPath": "skills/bootstrap-contract-semver.md",
-      "instructionLines": 94,
+      "instructionLines": 96,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/bootstrap-tools/directory/bootstrap-tools-skills"
     },
@@ -406,9 +408,11 @@
       "title": "Render a Knowledge Graph to GitHub Pages",
       "description": "Render a Knowledge Graph, or a list of its Subgraphs, to GitHub Pages at a publication root URL, and report the push: a status (pushed, not pushed, could not determine) and one message carrying the deployed commit and the QA result. The same steps for a staging preview and for a release; only the root URL differs.",
       "instructionsPath": "skills/render-kg-to-github-pages.md",
-      "instructionLines": 93,
+      "instructionLines": 95,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/bootstrap-tools/directory/bootstrap-tools-skills"
     },
@@ -419,9 +423,11 @@
       "title": "GitHub Pages' contract",
       "description": "The contract GitHub Pages keeps as the host of a rendered Knowledge Graph: serve the gh-pages branch at the publication root URL, exactly as committed, and answer 404 for what is not there. A mechanical Actor plays this Role; this is what it must do, and what it is tested against.",
       "instructionsPath": "skills/github-pages.md",
-      "instructionLines": 39,
+      "instructionLines": 41,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/bootstrap-tools/directory/bootstrap-tools-skills"
     },
@@ -1017,6 +1023,19 @@
         "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/graph/GraphTypologySchema.schema.json",
         "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/graph/KnowledgeGraphDeclarationSchema.schema.json",
         "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/graph/SubgraphSchema.schema.json"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/message",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "message",
+      "title": "message",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "module": "schemas/message.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/bootstrap-tools/directory/bootstrap-tools-schemas",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/message/MessageLinkSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/message/MessageSchema.schema.json"
       ]
     },
     {

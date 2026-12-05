@@ -5,6 +5,8 @@ description: >
   no tools, no harness. Named `bootstrap-` so it
   cannot be confused with a navigation Skill of a Harness that is installed.
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Reading a knowledge graph before you have anything

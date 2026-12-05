@@ -4,6 +4,8 @@ description: >
   Say what you are doing, to the Logger, in a form a reader can act on. Five
   required fields and one optional body; an incomplete message is not logged.
   Callable from any task in any process, and required by some.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Logging what you are doing

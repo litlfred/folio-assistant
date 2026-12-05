@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link rel="stylesheet" href="../../assets/css/just-the-docs-default.css"><link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"><script src="../../assets/js/just-the-docs.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claim-status discipline: open, refuted, decomposed, established | folio-assistant</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Claim-status discipline: open, refuted, decomposed, established" /><meta property="og:locale" content="en_US" /><meta name="description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><link rel="canonical" href="https://litlfred.github.io/folio-assistant/reference/skill-instructions/claim-status-discipline.html" /><meta property="og:url" content="https://litlfred.github.io/folio-assistant/reference/skill-instructions/claim-status-discipline.html" /><meta property="og:site_name" content="folio-assistant" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Claim-status discipline: open, refuted, decomposed, established" /><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model.","headline":"Claim-status discipline: open, refuted, decomposed, established","url":"https://litlfred.github.io/folio-assistant/reference/skill-instructions/claim-status-discipline.html"}</script><script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin --><script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script><style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style><!-- fa-first-paint:end --><meta name="fa-render-regions" content="1"><script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "reference-skill-instructions-claim-status-discipline",
+    "src": "../../assets/qa/reference-skill-instructions-claim-status-discipline/page.translation.json",
+    "index": "../../assets/qa/reference-skill-instructions-claim-status-discipline/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": null,
+    "run": true,
+    "sweptAt": "2026-10-04T09:01:48.552Z",
+    "totalPages": 689,
+    "pagesWithTranslations": 49,
+    "complete": true
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"../../folio-assistant-core/","jsonld":"../../folio-assistant-core/folio-assistant-core.jsonld","source":"https://github.com/litlfred/folio-assistant"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json"><meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data"><meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;core-processes&quot;,&quot;core-tools&quot;,&quot;core-skills&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><meta name="fa-fsh-guts-src" content="../../fsh-guts.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92"><link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=37c8ab192a5f"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=51703e4b5e83"><script type="application/json" id="fa-declared-kinds">["beans","block-kinds","cat-harness","code","code-list","content-adapters","docs","folio","fsh-guts","glossary","health","issue-marks","memory","merge-reviews","methodology","pipeline-plugins","processes","qa","qa-checkers","scenarios","schemas","skills","software-library","todos","tools","translation-sources","typologies","uploads","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script><script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=156f2296372b" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-giobbw31pa.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript></head><body><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-giobbw31pa","here":"/reference/skill-instructions/claim-status-discipline.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#1-before-declaring-open","label":"Before declaring “open”","icon":"1","children":[{"href":"#check-the-claims-shape-not-only-its-topic","label":"Check the claim’s shape, not only its topic","depth":1}],"fold":"1 sub-section"},{"href":"#2-before-declaring-refuted-ruled-out-or-dead-end","label":"Before declaring “refuted”, “ruled out” or “dead end”","icon":"2"},{"href":"#3-a-defined-residual-is-not-a-derived-decomposition","label":"A defined residual is not a derived decomposition","icon":"3"},{"href":"#4-a-conditional-proof-does-not-establish-its-premise","label":"A conditional proof does not establish its premise","icon":"4"},{"href":"#related","label":"Related"},{"href":"#processes-that-run-this-skill","label":"Processes that run this skill"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Folio Assistant Core</a></nav><a class="skip-to-main" href="#main-content">Skip to main content</a> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="svg-link" viewBox="0 0 24 24"><title>Link</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></symbol><symbol id="svg-menu" viewBox="0 0 24 24"><title>Menu</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></symbol><symbol id="svg-arrow-right" viewBox="0 0 24 24"><title>Expand</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></symbol><!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE --><symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><title id="svg-external-link-title">(external link)</title><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></symbol><symbol id="svg-doc" viewBox="0 0 24 24"><title>Document</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></symbol><symbol id="svg-search" viewBox="0 0 24 24"><title>Search</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></symbol><!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md --><symbol id="svg-copy" viewBox="0 0 16 16"><title>Copy</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></symbol><symbol id="svg-copied" viewBox="0 0 16 16"><title>Copied</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16"><path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/></svg></symbol></svg><div class="main" id="top"><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Folio Assistant Core</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant" autocomplete="off"> <label for="search-input" class="search-label"> <span class="sr-only">Search folio-assistant</span> <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg> </label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="main-content-wrap"><nav aria-label="Breadcrumb" class="breadcrumb-nav"><ol class="breadcrumb-nav-list"><li class="breadcrumb-nav-list-item"><a href="../../reference/">Reference</a></li><li class="breadcrumb-nav-list-item"><a href="../../reference/skill-instructions/">Skill instructions</a></li><li class="breadcrumb-nav-list-item"><span>Claim-status discipline: open, refuted, decomposed, established</span></li></ol></nav><div id="main-content" class="main-content"><main><blockquote class="note"><p>Generated from <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md"><code class="language-plaintext highlighter-rouge">folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md</code></a> — do not edit here.</p><p><a href="https://github.com/litlfred/folio-assistant/edit/main/folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md" class="fa-edit-source" data-fa-link="edit" data-src="folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md" data-repo="litlfred/folio-assistant">✎ Edit this page’s source</a></p></blockquote><h1 id="claim-status-discipline-open-refuted-decomposed-established"><a href="#claim-status-discipline-open-refuted-decomposed-established" class="anchor-heading" aria-labelledby="claim-status-discipline-open-refuted-decomposed-established"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Claim-status discipline: open, refuted, decomposed, established
+  
+  
+</h1><p>A research corpus keeps going wrong in the same few ways. An agent declares an
+item <strong>open</strong> when the corpus already settled it. It declares a route
+<strong>refuted</strong> when it only tested that route on its own. It reads a defined
+residual as <strong>the</strong> named part of a quantity. Or it restates a conditional
+lemma’s premise as <strong>established</strong>. Each mistake ends up in a durable
+artifact, such as an audit doc, a content block, a Lean comment, a PR body,
+a witness verdict or a bean, and later agents build on it.</p><p>This skill gates <strong>durable status claims</strong> and <strong>factual claims about what
+the corpus contains</strong>. It does not gate skeptical discussion: “this looks
+fitted” or “I doubt this closes” said in chat is covered by
+<a href="../../reference/skill-instructions/critical-distance.html"><code class="language-plaintext highlighter-rouge">critical-distance</code></a> and needs no checklist.</p><p>Origin: litlfred/qou <code class="language-plaintext highlighter-rouge">AGENTS.md</code> (2026-05 to 2026-08), where each rule below
+was added after a specific incident. The qou instantiation, with its paths,
+counts and worked cases, is qou’s <code class="language-plaintext highlighter-rouge">skills/local/corpus-grep-checklist.md</code>.</p><h2 id="1-before-declaring-open"><a href="#1-before-declaring-open" class="anchor-heading" aria-labelledby="1-before-declaring-open"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. Before declaring “open”
+  
+  
+</h2><p>Do not write “open”, “TODO”, “pending derivation”, “open problem” or any
+equivalent into a durable artifact, and do not assert in chat that an item is
+open in the corpus, until <strong>every</strong> path below comes back empty. The
+originating file itself does not count.</p><ol><li><strong>Search the knowledge graph first</strong> (<code class="language-plaintext highlighter-rouge">corpus_search</code> over MCP, or its CLI
+twin). Every later path is a grep, and a grep finds prior work only if that
+work used <em>your</em> words. The graph seeds lexically and then expands along
+<code class="language-plaintext highlighter-rouge">uses</code> edges, so prior work written in different words is one hop away.
+Read its answer for three things. Was each hit <em>matched</em> or <em>reached</em>, and
+by which edge? How many hits were authored and how many ingested? Many
+ingested hits with no authored one means “cite it, don’t derive it”. Did
+any root come back empty? A root with no generated graph nodes answers
+every query with silence, so generate them before you read an absence as
+real. Raise the seed limit before concluding that nothing ingested matched.</li><li><strong>Audit and resolution docs.</strong> Resolutions often land there weeks before
+the source file’s status note catches up.</li><li><strong>The whole content tree</strong>, not only the chapter you started in. Related
+claims cut across chapters.</li><li><strong>Compute code.</strong> Implemented scripts may already realise what the prose
+still calls open.</li><li><strong>Coordination ledgers</strong> for the theme.</li><li><strong>The ingested library, in tiers, cheapest first:</strong> the one-line index,
+then per-document summaries, then section text, then <strong>OCR text</strong>. A
+section-text grep is blind to documents whose real text lives only in OCR
+pages. Check that the index is current: directories minus index rows
+should equal duplicates plus containers. A mismatch means the index is
+behind, and a clean index scan is then evidence about the index, not the
+library. Count one hit per <em>work</em>: preprint and published copies of one
+paper are one source.</li><li><strong>The work plan</strong> (beans or equivalent), on the mounted branch. Read the
+status and the whole body. A <em>completed</em> item may hold the answer as a
+single sentence that exists nowhere else, and a <em>scrapped</em> one names its
+successor.</li><li><strong>The block’s own QA sidecar</strong>, when the item concerns one block. Agent
+verdicts are filed under whichever criterion invoked them, so no topic grep
+reaches them. Check that a verdict’s hash still matches before relying on
+it.</li></ol><p>Only after all of these come back empty may you declare the item open. Step 0
+is the one most likely to stop you early, but an empty result from it alone
+licenses nothing.</p><p>The source file’s own “Status” or “Open” notes are <strong>not authoritative</strong>. The
+corpus is.</p><h3 id="check-the-claims-shape-not-only-its-topic"><a href="#check-the-claims-shape-not-only-its-topic" class="anchor-heading" aria-labelledby="check-the-claims-shape-not-only-its-topic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Check the claim’s shape, not only its topic
+  
+  
+</h3><p>The paths above answer “has anyone worked on this topic?”. They do not answer
+“does the corpus actually assert the proposition I am about to reason from?”.
+Before you write an equivalence, identification or exclusion, look up each
+symbol’s formal declaration and check its <strong>arity</strong>:</p><ol><li><strong>Is it one proposition, or a family?</strong> <code class="language-plaintext highlighter-rouge">κ : ℕ → Prop</code> is a level-indexed
+family. There is no single truth value to be faithful to.</li><li><strong>Is it pointwise, or the universal closure?</strong> <code class="language-plaintext highlighter-rouge">∀ P, v ↔ Pred P</code> and
+<code class="language-plaintext highlighter-rouge">v ↔ ∀ P, Pred P</code> are different claims, and the second is trivially
+inhabited.</li><li><strong>Is the type shared, or the instance?</strong> A theorem that fixes one instance
+couples two questions inside that instance. It says nothing about two legs
+instantiated differently.</li><li><strong>Is a set-level premise being used for a truth-value conclusion?</strong>
+“Undecidable”, “not cut out by an ideal” and “cofinite locus” are facts
+about sets. They are logically independent of whether a scalar is
+equivalent to one proposition.</li></ol><h2 id="2-before-declaring-refuted-ruled-out-or-dead-end"><a href="#2-before-declaring-refuted-ruled-out-or-dead-end" class="anchor-heading" aria-labelledby="2-before-declaring-refuted-ruled-out-or-dead-end"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. Before declaring “refuted”, “ruled out” or “dead end”
+  
+  
+</h2><p>This is the mirror of the “open” over-claim. An agent tests one construction
+<strong>on its own</strong>, gets a bad number, and writes “refuted”. That narrows the
+search: later agents then avoid an ingredient that was never excluded.</p><p>Classify every durable refutation into exactly one scope and phrase it to
+match:</p><ul><li><strong>(a) Scope-limited negative.</strong> “This construction, on its own, does not
+reproduce the numbers as it stands.” This is what a failed probe actually
+shows, and it is the default phrasing. It constrains magnitudes and
+combinations, not ingredients.</li><li><strong>(b) Structural exclusion.</strong> “This ingredient cannot appear in any
+closure.” This is permitted <strong>only</strong> when a proved invariant forbids it,
+such as parity or sign, a dimension, orbit or degree bound, a Lean-proved
+impossibility, or an entropy-versus-precision bound. <strong>Cite the
+invariant.</strong> Without one, you may not write (b).</li></ul><p>Two principles make most (b) claims wrong:</p><ol><li><strong>A proved or structurally exact piece is permanent,</strong> even while the
+current total is inaccurate. Being inaccurate on its own is not the same
+as being excluded. A missing term adds to or re-weights the piece; it does
+not void it.</li><li><strong>A compositional, additive or trace object is already many-body.</strong> For
+example, <code class="language-plaintext highlighter-rouge">1 − ∏ fᵢ</code> expands into cross terms. A probe of one factor
+measures the size of the missing higher term. It does not exclude the
+factor.</li></ol><p>When you find an over-claimed (b) in the corpus, <strong>re-scope it to (a)</strong>. Do
+not delete it: the numerical result stands and only the scope was wrong. Note
+the re-scoping in the commit.</p><h2 id="3-a-defined-residual-is-not-a-derived-decomposition"><a href="#3-a-defined-residual-is-not-a-derived-decomposition" class="anchor-heading" aria-labelledby="3-a-defined-residual-is-not-a-derived-decomposition"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3. A defined residual is not a derived decomposition
+  
+  
+</h2><p><code class="language-plaintext highlighter-rouge">X_resid := X − C</code> is a <strong>definition</strong>. If you then reason about it as <em>the</em>
+odd part, <em>the</em> anomalous part or <em>the</em> non-perturbative part of <code class="language-plaintext highlighter-rouge">X</code>, you
+smuggle in an unproved identification. Before treating a residual as a
+decomposition, check three things:</p><ol><li><strong>Can the split be reached empirically at all?</strong> A bar-decomposition
+<code class="language-plaintext highlighter-rouge">X^even(q) = (X(q) + X(1/q))/2</code> needs <code class="language-plaintext highlighter-rouge">X</code> at both <code class="language-plaintext highlighter-rouge">q</code> and <code class="language-plaintext highlighter-rouge">1/q</code>. If every
+data anchor sits on one side, the split comes from an assumed structural
+form. Say which form.</li><li><strong>Is the offset forced, or only in range?</strong> If the interesting feature is a
+sign change across two anchors, <strong>any</strong> constant strictly between the two
+values produces it. Compute that window and report its width before you
+call the feature evidence for your particular <code class="language-plaintext highlighter-rouge">C</code>.</li><li><strong>Does the corpus already carry a different split of the same object?</strong>
+If there are two inequivalent “even parts”, at most one is canonical. Grep
+before building on either.</li></ol><p>Theorems stated for a generic function, with the residual’s signs taken as
+hypotheses, stay valid. The defect is always in the interpretive step, never
+in that Lean.</p><h2 id="4-a-conditional-proof-does-not-establish-its-premise"><a href="#4-a-conditional-proof-does-not-establish-its-premise" class="anchor-heading" aria-labelledby="4-a-conditional-proof-does-not-establish-its-premise"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4. A conditional proof does not establish its premise
+  
+  
+</h2><p>A Lean lemma that carries a hypothesis proves the <strong>implication</strong>, never the
+premise. Do not restate the antecedent as established fact in constraint
+lists, audit docs, ledgers or chat.</p><ol><li><strong>Give constraint lists a per-row epistemic tier,</strong> such as
+<code class="language-plaintext highlighter-rouge">proved-lean</code>, <code class="language-plaintext highlighter-rouge">symbolic-exact</code>, <code class="language-plaintext highlighter-rouge">conditional</code> (with the hypothesis named),
+<code class="language-plaintext highlighter-rouge">empirical</code> or <code class="language-plaintext highlighter-rouge">gate</code>. Keep one registry per family of constraints rather
+than scattered status notes.</li><li><strong>Conditional lemmas carry their hypothesis in the name,</strong> in Mathlib’s
+<code class="language-plaintext highlighter-rouge">_of_</code> style.</li><li><strong>Attributes do not transfer across overloaded symbols.</strong> Distinct objects
+that share a glyph are a recurring root cause. Check which object a symbol
+denotes before asserting a property of it.</li></ol><p>This is the same family of error as “sorry-free is not derived” and “an axiom
+is not a proof”: see <a href="../../reference/skill-instructions/lean-discipline.html"><code class="language-plaintext highlighter-rouge">lean-discipline</code></a>.</p><h2 id="related"><a href="#related" class="anchor-heading" aria-labelledby="related"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Related
+  
+  
+</h2><ul><li><a href="../../reference/skill-instructions/formalize-first.html"><code class="language-plaintext highlighter-rouge">formalize-first</code></a> is the forward complement. It
+prunes a hypothesis class by a structural argument <em>before</em> a wide search,
+where this skill prunes backward against what is already known.</li><li><a href="../../reference/skill-instructions/proof-gap-audit.html"><code class="language-plaintext highlighter-rouge">proof-gap-audit</code></a> applies the
+“open” checklist to proof-gap declarations.</li><li><a href="../../reference/skill-instructions/devils-advocate-paper.html"><code class="language-plaintext highlighter-rouge">devils-advocate-paper</code></a>
+carries the arity-conflation criterion.</li></ul><h2 id="processes-that-run-this-skill"><a href="#processes-that-run-this-skill" class="anchor-heading" aria-labelledby="processes-that-run-this-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes that run this skill
+  
+  
+</h2><div class="table-wrapper"><table><thead><tr><th>process</th><th>step(s) that name it</th></tr></thead><tbody><tr><td><a href="../../en/cat-harness/processes/estimate-with-error.html">Model estimate with error</a></td><td>Compute the two-axis status; Review status against its basis</td></tr></tbody></table></div></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

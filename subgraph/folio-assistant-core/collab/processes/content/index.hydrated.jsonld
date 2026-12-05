@@ -1467,22 +1467,40 @@
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
       "@type": "bootstrap:Process",
       "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/content-change-review-stage.svg",
-      "description": "Putting one push of a content change where a person can look at it: build the staging site, deploy it under the branch's slug, link it on the pull request, and watch the branch's CI.\n\nCalled from content-change-review after the first push and after every revision, so the author and the committee never review a stale preview.",
+      "description": "Putting one push of a content change where a person can look at it: build the staging site, deploy it under the branch's slug, link it on the pull request, and watch the branch's CI.\n\nCalled from content-change-review after the first push and after every revision, so the author and the committee never review a stale preview.\n\nOnly a pull request labelled `preview` is staged (owner, 2026-12-04): the author adds the label when the change is ready for a rendered look, and the reviewer may add it too. Every later push to a labelled pull request is staged again. An unlabelled push ends at End_NotStaged, which is a correct outcome, not a skipped step. The main site's review page lists every live preview.",
       "enforcement": "strict",
-      "flowCount": 5,
+      "flowCount": 7,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
       "name": "Stage the content change",
-      "nodeCount": 6,
+      "nodeCount": 8,
       "sourcePath": "collab/processes/content/content-change-review-stage.bpmn",
       "sourceUrl": "https://github.com/litlfred/folio-assistant-core/blob/main/collab/processes/content/content-change-review-stage.bpmn",
       "startNode": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/Start_Pipeline",
       "summary": "Putting one push of a content change where a person can look at it: build the staging site, deploy it under the branch's slug, link it on the pull request, and watch the branch's CI."
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1",
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0",
       "@type": "bootstrap:SequenceFlow",
       "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/Start_Pipeline",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/GW_PreviewLabel"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0n",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/GW_PreviewLabel",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
+      "name": "not labelled",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
+      "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/End_NotStaged"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/GW_PreviewLabel",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
+      "name": "labelled",
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
       "to": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/Task_BuildStaging"
     },
@@ -1527,6 +1545,20 @@
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/End_NotStaged",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/lane/Lane_Pipeline",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
+      "incoming": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0n",
+      "name": "Not staged: no preview label",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/End_Staged",
       "@type": "bootstrap:ProcessNode",
       "bpmnType": "bpmn:EndEvent",
@@ -1541,6 +1573,24 @@
       "touchesWorkPlan": false
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/GW_PreviewLabel",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/lane/Lane_Pipeline",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
+      "incoming": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0",
+      "name": "Labelled preview?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0n",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/Start_Pipeline",
       "@type": "bootstrap:ProcessNode",
       "bpmnType": "bpmn:StartEvent",
@@ -1548,7 +1598,7 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/collab",
       "name": "Push to feature branch",
       "nodeKind": "start",
-      "outgoing": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1",
+      "outgoing": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0",
       "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/build-pipeline",
       "relaxable": true,

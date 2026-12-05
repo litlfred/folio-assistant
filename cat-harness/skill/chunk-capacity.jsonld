@@ -1,0 +1,25 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/chunk-capacity.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/chunk-capacity",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "chunk-capacity",
+      "title": "Chunk capacity",
+      "description": "Keep what a reader must compare at once to a few groups: 3 to 5 for simultaneous comparison (Cowan), with 7±2 only as the older warning line, and the limit counted in chunks, which grouping raises (Miller). Applies to any classification or category scheme, menus and navigation, tables of contents and chapter outlines, overviews and syntheses of notes or discussion for a paper, chapter or section, API and library reference documentation, decision-card options, QA and status reports, and charts. Says how to group rather than cut, when a long list is fine, how to exempt one, and how to run the check (check:chunk-capacity). The evidence and what it does NOT support: methodology chunk-capacity.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core"
+      ],
+      "instructionsPath": "skills/ui/ui-core/chunk-capacity.md",
+      "instructionLines": 171,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/chunk-capacity/input.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/chunk-capacity/output.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills"
+    }
+  ]
+}

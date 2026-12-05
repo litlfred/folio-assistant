@@ -732,6 +732,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/chunk-capacity",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "chunk-capacity",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Keep what a reader must compare at once to a few groups: 3 to 5 for simultaneous comparison (Cowan), with 7±2 only as the older warning line, and the limit counted in chunks, which grouping raises (Miller). Applies to any classification or category scheme, menus and navigation, tables of contents and chapter outlines, overviews and syntheses of notes or discussion for a paper, chapter or section, API and library reference documentation, decision-card options, QA and status reports, and charts. Says how to group rather than cut, when a long list is fine, how to exempt one, and how to run the check (check:chunk-capacity). The evidence and what it does NOT support: methodology chunk-capacity.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "chunk-capacity",
+      "dcterms:source": "cat-harness/skills/ui/ui-core/chunk-capacity.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/ci-health",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -965,6 +987,28 @@
       ],
       "skos:notation": "content-graph",
       "dcterms:source": "cat-harness/skills/authoring/authoring-core/content-graph.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/content-overlay",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "content-overlay",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Harness or ingest content that already exists — a repository, a formal library, a dataset, a standard — by OVERLAYING knowledge-graph information on it, never by editing it. The source stays byte-for-byte as its owners wrote it; the graph lives beside it and points in. The overlay reuses an existing schema, or generalises one, before it invents a new one. Read before ingesting a new content type, adding KG fields to someone else's files, or writing a schema for overlay data.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "content-overlay",
+      "dcterms:source": "cat-harness/skills/kg/kg-core/content-overlay.md",
       "skos:note": "candidate"
     },
     {
@@ -3580,6 +3624,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/propose-and-cull",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "propose-and-cull",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Run one step as propose-then-cull: declare the skill and the culls before proposing, propose in the skill's output shape, record one verdict per cull from someone other than the producer, and let the cull-outcome decision table say accept, repair, adjudicate or ask the person. Also how a skill is chosen for a step, and what checks that choice. Process: processes/process/propose-and-cull.bpmn.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "propose-and-cull",
+      "dcterms:source": "cat-harness/skills/process/process-core/propose-and-cull.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/publish-verification",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -4015,7 +4081,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Run research as a managed portfolio of alternatives: when a goal has more than one way forward, put every alternative on a research-path card with its cost, risk and commitment and one recommended, prioritise which to pursue, dispatch a sibling research thread (or agent) per chosen path with a bean of its own, record the rejected paths, prod stalled children, and report usage-limit pauses instead of prodding them. Use for \"pursue the alternatives\", \"which route should we try\", \"dispatch research agents\", \"research manager\", and whenever a thread ends with more than one possible next direction.",
+          "@value": "Run research as a managed portfolio of alternatives: when a goal has more than one way forward, put every alternative on a research-path card with its cost, risk and commitment and one recommended, prioritise which to pursue, dispatch a sibling research thread (or agent) per chosen path with a work item of its own, record the rejected paths, prod stalled children, and report usage-limit pauses instead of prodding them. Use for \"pursue the alternatives\", \"which route should we try\", \"dispatch research agents\", \"research manager\", and whenever a thread ends with more than one possible next direction.",
           "@language": "en"
         }
       ],
@@ -4531,7 +4597,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. Enforces Bidirectional Relay Continuity: write-ahead epic checkpointing at dispatch time paired with the five-step non-destructive takeover and re-entry reconciliation (remote commit and beans delta, epic Live Relay Snapshot, four-way open/draft PR classification, non-destructive worktree/overlay/donor-cache inspection with `claude/salvage-*` rescue instead of `git reset --hard`, and lease-table plus Merge Steward queue resumption). Use when a session or swarm has stalled, timed out, hit a quota cap, or lost its container, when the owner says \"pick up what X was doing\", or whenever an agent returns on its next turn after another agent advanced `main`, PRs, or `beans`.",
+          "@value": "Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. Enforces Bidirectional Relay Continuity: write-ahead epic checkpointing at dispatch time paired with the five-step non-destructive takeover and re-entry reconciliation (remote commit and work items delta, epic Live Relay Snapshot, four-way open/draft PR classification, non-destructive worktree/overlay/donor-cache inspection with `claude/salvage-*` rescue instead of `git reset --hard`, and lease-table plus Merge Steward queue resumption). Use when a session or swarm has stalled, timed out, hit a quota cap, or lost its container, when the owner says \"pick up what X was doing\", or whenever an agent returns on its next turn after another agent advanced `main`, PRs, or `beans`.",
           "@language": "en"
         }
       ],

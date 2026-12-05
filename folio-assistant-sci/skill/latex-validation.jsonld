@@ -9,9 +9,11 @@
       "name": "latex-validation",
       "title": "LaTeX Validation Skill",
       "instructionsPath": "skills/content/folio-paper-adapter/latex-validation.md",
-      "instructionLines": 161,
+      "instructionLines": 163,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

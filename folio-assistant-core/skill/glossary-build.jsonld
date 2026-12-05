@@ -9,9 +9,11 @@
       "name": "glossary-build",
       "title": "Glossary Build Skill",
       "instructionsPath": "skills/library/cataloguing/glossary-build.md",
-      "instructionLines": 120,
+      "instructionLines": 122,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     }

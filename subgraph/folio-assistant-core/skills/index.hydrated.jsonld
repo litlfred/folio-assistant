@@ -26,16 +26,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Answer a question from a corpus this folio already holds, iteratively, and stop on a stated condition. The four roles, the two stopping conditions and why both are load-bearing, the granularity choice, and the three things this repository must NOT adopt along with the method.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 97,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 99,
       "instructionsPath": "skills/deep-document-research.md",
       "name": "deep-document-research",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fde8bda70db2d1e240196b5fcd8a1632f05e9e6351c16e87d2d5e1077398f39a",
-        "bytes": 4473,
-        "sha256": "fde8bda70db2d1e240196b5fcd8a1632f05e9e6351c16e87d2d5e1077398f39a"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4d7f0062b32882f7649fb080ca1819dea4829ce4e0dd27a04f18ef22179d496f",
+        "bytes": 4658,
+        "sha256": "4d7f0062b32882f7649fb080ca1819dea4829ce4e0dd27a04f18ef22179d496f"
       },
       "title": "Deep document research"
     }
@@ -54,16 +56,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Post-delivery content block change summary for a folio edit-set: extract changed block labels across `.md`, `.ts` and content-type sibling files, present a per-chapter table with `.md`-first GitHub blob links, modified sibling links, local viewer anchors, and change categories. Refines `delivery-summary` for content folios.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 104,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 106,
               "instructionsPath": "skills/content/content-lifecycle-ext/block-change-summary.md",
               "name": "block-change-summary",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/37dfa18a8d48eec08c09c312a35585fb492b2de34362d34a689752ead75e1634",
-                "bytes": 4334,
-                "sha256": "37dfa18a8d48eec08c09c312a35585fb492b2de34362d34a689752ead75e1634"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/736db29002bc14ae42d7105a62c0851b4483b6b59ba5649ce1926d94b909bdef",
+                "bytes": 4529,
+                "sha256": "736db29002bc14ae42d7105a62c0851b4483b6b59ba5649ce1926d94b909bdef"
               },
               "title": "Block Change Summary"
             },
@@ -91,16 +95,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Field-level conventions every content block follows and agents keep getting wrong: formalization status is derived, never stored; uses[] lists immediate neighbours only, in three reference scopes; author-tracking notes go in authorNotes, never in the prose; and content to-dos live outside the content, where only a human closes them.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 83,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 85,
               "instructionsPath": "skills/content/content-lifecycle-ext/content-block-conventions.md",
               "name": "content-block-conventions",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7",
-                "bytes": 3096,
-                "sha256": "de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e1d52e598d9f959489f98823d9a5a72978e6bf2be7535ed5603134a335e0530d",
+                "bytes": 3281,
+                "sha256": "e1d52e598d9f959489f98823d9a5a72978e6bf2be7535ed5603134a335e0530d"
               },
               "title": "Content-block conventions"
             },
@@ -146,16 +152,18 @@
               "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/content-retire",
               "@type": "bootstrap:Skill",
               "ambiguous": false,
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 28,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 32,
               "instructionsPath": "skills/content/content-lifecycle-ext/content-retire.md",
               "name": "content-retire",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0461e4044e3d917944a15d9b3f1f565fb0c5ae8e6a41a2bd1f939435f8165609",
-                "bytes": 649,
-                "sha256": "0461e4044e3d917944a15d9b3f1f565fb0c5ae8e6a41a2bd1f939435f8165609"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd311da8f372b9b78670b6b7708e07267340c6c0e805f3ae652f3a252a5ba940",
+                "bytes": 852,
+                "sha256": "dd311da8f372b9b78670b6b7708e07267340c6c0e805f3ae652f3a252a5ba940"
               },
               "title": "Content Retirement"
             },
@@ -164,16 +172,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The contract the `corpus` role is held to when an accepted edit is committed into it: take the write only on the editor's acceptance, as one change with its QA sidecars, under the commit-hygiene requirement and with no relaxing of that policy. The narrowest contract the editing diagram requires. A mechanical role's skill is a contract to test against, not instructions to read.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 56,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 58,
               "instructionsPath": "skills/content/content-lifecycle-ext/corpus-commit-contract.md",
               "name": "corpus-commit-contract",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd1bd39e0c68ba5aa4dc6bf1dfea70942b2da17f6405ce5d7f3b5a4eb553cfe2",
-                "bytes": 2571,
-                "sha256": "dd1bd39e0c68ba5aa4dc6bf1dfea70942b2da17f6405ce5d7f3b5a4eb553cfe2"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56334f7bfddafd978e16aed4a7c8d00167a94ebc8fd2b0fda5e1c39c13e0de6d",
+                "bytes": 2750,
+                "sha256": "56334f7bfddafd978e16aed4a7c8d00167a94ebc8fd2b0fda5e1c39c13e0de6d"
               },
               "title": "Corpus — committing an accepted edit"
             },
@@ -182,16 +192,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Show per-block content changes with viewer links, changelog, and undo impact analysis",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 164,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 166,
               "instructionsPath": "skills/content/content-lifecycle-ext/diff.md",
               "name": "diff",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9941234f1c135b245ea7ce2849f0ff88c19caaa068076c5e5d2da4a24ed897fa",
-                "bytes": 6363,
-                "sha256": "9941234f1c135b245ea7ce2849f0ff88c19caaa068076c5e5d2da4a24ed897fa"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c4f0b16b56429850d7cd7701c7507dcdee1a4fa263f9d11e0dd73fa081777ec4",
+                "bytes": 6548,
+                "sha256": "c4f0b16b56429850d7cd7701c7507dcdee1a4fa263f9d11e0dd73fa081777ec4"
               },
               "title": "Diff — Content Block Change Report"
             },
@@ -219,16 +231,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The contract the `external-registry` role is held to when a candidate source is checked against the body that publishes it: resolve the identifier through its own API and return the record, so authority is a resolved fact. When the answer is uncertain or absent the verdict is not invented here; the work plan records the citation as unverified. A role played by an external party is held to a contract, not handed instructions.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 54,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 56,
               "instructionsPath": "skills/content/content-lifecycle-ext/registry-authority-contract.md",
               "name": "registry-authority-contract",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b8272711ca7619c6f76f87174df700c3d0df25ad4127a622d3f7a2a478558159",
-                "bytes": 2546,
-                "sha256": "b8272711ca7619c6f76f87174df700c3d0df25ad4127a622d3f7a2a478558159"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/58cb7b9ca064396df9a36891b60f41fc9aca57847b2ab142b3bb46e04a9c6641",
+                "bytes": 2733,
+                "sha256": "58cb7b9ca064396df9a36891b60f41fc9aca57847b2ab142b3bb46e04a9c6641"
               },
               "title": "External registry — confirming a source's authority"
             },
@@ -237,16 +251,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Reviewer comments on a folio's edit-set, from a tagged pull-request comment to a structured todo on the review page. Covers the tag a reviewer types, how the comments are ingested into `review-comment/1.0.0` todos, where the published `review-comments.json` comes from and when it refreshes, how a comment follows a renamed block and survives a removed one, who may change a comment's status, and how to change this process. Use when a reviewer asks how to comment on a block, when the review page shows no comments or a wrong one, when editing the ingestion, or when a folio's staging workflow is set up.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 376,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 378,
               "instructionsPath": "skills/content/content-lifecycle-ext/review-comments.md",
               "name": "review-comments",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2f03149ee410f5b2f4edf345e920dc0654033f6056c95de7d522a320e93449dc",
-                "bytes": 19060,
-                "sha256": "2f03149ee410f5b2f4edf345e920dc0654033f6056c95de7d522a320e93449dc"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2201c7196e10c89b66bbb69b2ec546da133f18c48b0bd4da0ae7002285f31701",
+                "bytes": 19253,
+                "sha256": "2201c7196e10c89b66bbb69b2ec546da133f18c48b0bd4da0ae7002285f31701"
               },
               "title": "Review comments — from a PR comment to a structured todo"
             },
@@ -255,16 +271,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Make any visual in a folio (a mathematical figure, a sketch, a business diagram, a BPMN process) through one process: state the business need, write the spec, generate two or more candidates, run the generic and kind-specific checks, put them to a blind panel of reviewer agents, send each finding back to the stage that owns it, write the caption last and have a cold reader check it, then let the author choose. Read before drawing, redrawing or reviewing any figure.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 213,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 224,
               "instructionsPath": "skills/content/content-lifecycle-ext/visual-development.md",
               "name": "visual-development",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a",
-                "bytes": 10270,
-                "sha256": "84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9335e9c5a7e9487adadd10db48ba453da69f3b8bb2272e1512a400a2053ee039",
+                "bytes": 11102,
+                "sha256": "9335e9c5a7e9487adadd10db48ba453da69f3b8bb2272e1512a400a2053ee039"
               },
               "title": "Visual development"
             }
@@ -284,16 +302,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Every block of a rendered document links back to where it can be changed: [edit] opens the block's Markdown source in GitHub's editor, and [feedback] opens a GitHub issue about that block, from the folio's own issue form when it has one, listing the change-sets that already discuss the block. Use when a reader, reviewer or agent needs to propose a change to one block, when setting up a folio's feedback issue form, or when a document site's links point nowhere.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 211,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 213,
               "instructionsPath": "skills/content/folio-document-adapter/block-actions.md",
               "name": "block-actions",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/598950466ecf4ef6b4cdcb7b43e51e694866a85315606216db9da2b68ba6f89c",
-                "bytes": 11961,
-                "sha256": "598950466ecf4ef6b4cdcb7b43e51e694866a85315606216db9da2b68ba6f89c"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/24bf40e39dc597dd8b52146bb7e32f4a98d496fc980773d9c570a91db9e59391",
+                "bytes": 12146,
+                "sha256": "24bf40e39dc597dd8b52146bb7e32f4a98d496fc980773d9c570a91db9e59391"
               },
               "title": "Block actions: [edit] and [feedback] on every block"
             },
@@ -324,14 +344,14 @@
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
               "inputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/skills/document-publishing/input.schema.json",
-              "instructionLines": 212,
+              "instructionLines": 219,
               "instructionsPath": "skills/content/folio-document-adapter/document-publishing.md",
               "name": "document-publishing",
               "outputSchema": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/skills/document-publishing/output.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0b4a1d68af925f80216857793a1b1ae0ca98abeb7de8c6b6a12c09d6c8aeb3bb",
-                "bytes": 10669,
-                "sha256": "0b4a1d68af925f80216857793a1b1ae0ca98abeb7de8c6b6a12c09d6c8aeb3bb"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3674f7ea840c06edd4539ca83464ed8d09391bb3b4d90385f648655849a46c08",
+                "bytes": 10931,
+                "sha256": "3674f7ea840c06edd4539ca83464ed8d09391bb3b4d90385f648655849a46c08"
               },
               "title": "document-publishing"
             },
@@ -359,16 +379,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Compute and record the SHA-256 cryptographic digest of a signed Data Sharing Agreement's legal text as a W3C DCAT 3 `spdx:checksum` (`spdx:Checksum` with `spdx:checksumAlgorithm_sha256` and 64-character lowercase hex `spdx:checksumValue`), verified by `check:dsa-hash` (DSA building block B3, process steps P2.2 `Task_Hash` and P2.2a `Task_HashSummary`).",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 79,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 81,
               "instructionsPath": "skills/content/folio-document-adapter/dsa-checksum.md",
               "name": "dsa-checksum",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/098183a4d564b2eab9f28c6f22a3ef7e1863209b0e1e782dda760bbed4264e56",
-                "bytes": 3378,
-                "sha256": "098183a4d564b2eab9f28c6f22a3ef7e1863209b0e1e782dda760bbed4264e56"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1ec210ef6ffa1b9e859f1872c7d6814d25542c914eb35c7ac81d8777bab1a701",
+                "bytes": 3573,
+                "sha256": "1ec210ef6ffa1b9e859f1872c7d6814d25542c914eb35c7ac81d8777bab1a701"
               },
               "title": "`dsa-checksum` — Compute and record the SHA-256 of the legal text (P2.2)"
             },
@@ -377,16 +399,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The content-folio half of the content-lifecycle skills (the harness's content-feedback, content-review, content-test, content-validate and evidence-appraisal; this layer's content-plan, content-author, content-publish and content-retire): binds core lifecycle diagrams, quality-control and review-comments gates, and empirical vs. formal evidence rules.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 69,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 71,
               "instructionsPath": "skills/content/folio-document-adapter/folio-content-lifecycle.md",
               "name": "folio-content-lifecycle",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39cbc4f57687e1843d211494d01ca53180b80dfe5810781b5249ec03f2ecbb90",
-                "bytes": 4176,
-                "sha256": "39cbc4f57687e1843d211494d01ca53180b80dfe5810781b5249ec03f2ecbb90"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f59b14612595eefb45fb97bd3ef280916468253a2352ff33c8bb725313158f63",
+                "bytes": 4361,
+                "sha256": "f59b14612595eefb45fb97bd3ef280916468253a2352ff33c8bb725313158f63"
               },
               "title": "Folio content lifecycle and evidence appraisal"
             },
@@ -395,16 +419,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The content-folio half of the harness's content-profiles skill: how a document folio is structured prose and how a paper folio extends it, block-kind discovery across block-kinds/ graphs, profile-check enforcement, and the TeX-free document render path.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 55,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 57,
               "instructionsPath": "skills/content/folio-document-adapter/folio-content-profiles.md",
               "name": "folio-content-profiles",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d0959a92d6690639693dd3dcdab0dbbf5207603f0df710fcd49eb401fd380783",
-                "bytes": 2885,
-                "sha256": "d0959a92d6690639693dd3dcdab0dbbf5207603f0df710fcd49eb401fd380783"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2d57ca710f9e054548158c8231c034b1d78aae65ec4891dc86b282ad27d18026",
+                "bytes": 3070,
+                "sha256": "2d57ca710f9e054548158c8231c034b1d78aae65ec4891dc86b282ad27d18026"
               },
               "title": "Folio content profiles — `document` base and `paper` extension"
             },
@@ -413,16 +439,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The content-folio half of the harness's editor, content-graph, md-authoring, canonical-watcher, and uses-editorial-review skills: routes glossary and notation work to ontologist and glossary-build, bibliography audits to bib-qa, and term-ordering checks to glossary-terms.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 44,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 46,
               "instructionsPath": "skills/content/folio-document-adapter/folio-editorial-workflow.md",
               "name": "folio-editorial-workflow",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/80f8de814012887b5085a5e8c27a1b62b50cc23f7140cd0e099eb15850d6ca8c",
-                "bytes": 2446,
-                "sha256": "80f8de814012887b5085a5e8c27a1b62b50cc23f7140cd0e099eb15850d6ca8c"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/87a72cf69e55c1fa02152821b4c3e341e80ae5faccac1e802fcd9fe8e00305cc",
+                "bytes": 2631,
+                "sha256": "87a72cf69e55c1fa02152821b4c3e341e80ae5faccac1e802fcd9fe8e00305cc"
               },
               "title": "Folio editorial workflow — glossary, bibliography, and block routing"
             },
@@ -431,16 +459,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The content-folio half of the harness's getting-started skill: binds collab/processes/conduct/getting-started.bpmn and decisions/folio-intent.dmn, interprets describeRepository() content-type markers (folio, harness, dak, sushi), and routes new-content and specialised IG/DAK creation requests.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 53,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 55,
               "instructionsPath": "skills/content/folio-document-adapter/folio-getting-started.md",
               "name": "folio-getting-started",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fd3d2bf88bf90efa6f0cbac8105d057c0066526e93a458fce9bc2da5bf4342a4",
-                "bytes": 2980,
-                "sha256": "fd3d2bf88bf90efa6f0cbac8105d057c0066526e93a458fce9bc2da5bf4342a4"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c1f7ab44d59ce3631934f3276192b2a7a1458a52ad2e672c2f7ee27f4d5bba29",
+                "bytes": 3165,
+                "sha256": "c1f7ab44d59ce3631934f3276192b2a7a1458a52ad2e672c2f7ee27f4d5bba29"
               },
               "title": "Folio getting started — content-type triage and routing"
             },
@@ -449,16 +479,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The content-folio half of the harness's repo-conversion skill: outside-content evidence and refutation candidate scanning, content-type marker declarations, and dispatching library and content buckets to document-intake and folio authoring.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 55,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 57,
               "instructionsPath": "skills/content/folio-document-adapter/folio-repo-conversion.md",
               "name": "folio-repo-conversion",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16db86d478f3d39f5229faf13faf153c19b56bd6fbbab2d9a4bb2450dfd7603c",
-                "bytes": 2943,
-                "sha256": "16db86d478f3d39f5229faf13faf153c19b56bd6fbbab2d9a4bb2450dfd7603c"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cd21702120cb56475db8c4351fdba8e0617fe28aa0cd797bf442211edbf4cea1",
+                "bytes": 3128,
+                "sha256": "cd21702120cb56475db8c4351fdba8e0617fe28aa0cd797bf442211edbf4cea1"
               },
               "title": "Folio repository conversion — markers, orphaned evidence, and intake handoff"
             },
@@ -505,34 +537,58 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Set up the channels a public-comment release goes out on (an offline Excel sheet, a Google Form, a GitHub issue form, and the review sheet), each limited to the release's fixed references, with the editor's instructions and the announcement, and bring every channel back in through one intake path that ends in agent triage into thematic change-sets. Use when a draft is released for public comment, when a channel is added to a running review, or when returned comments arrive from any channel.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 212,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 214,
               "instructionsPath": "skills/content/folio-document-adapter/public-comment-channels.md",
               "name": "public-comment-channels",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3ee7e254c1d6ef7562c1cce383bd3a12218ef7523ddea95c9c5b3e331a4e23a4",
-                "bytes": 12204,
-                "sha256": "3ee7e254c1d6ef7562c1cce383bd3a12218ef7523ddea95c9c5b3e331a4e23a4"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9096825353eb399897762e37e5994d016720b964bdce1202df3c203e2467ab90",
+                "bytes": 12399,
+                "sha256": "9096825353eb399897762e37e5994d016720b964bdce1202df3c203e2467ab90"
               },
               "title": "Public comment channels and intake"
+            },
+            {
+              "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/repository-pages",
+              "@type": "bootstrap:Skill",
+              "ambiguous": false,
+              "description": "A folio site's landing page and README.md come from one source, INDEX.md, through one pipeline (HTML for the landing, Markdown for README.md); every standard repository file (CONTRIBUTING, LICENSE, CODE_OF_CONDUCT, SECURITY, CHANGELOG, GOVERNANCE, CITATION.cff, …) present in the repository is rendered as a site page with edit, source and feedback links and listed on the landing. Use when editing the landing or README, adding a standard file, or when the check reports a stale README or a missing page.",
+              "hasIOContract": true,
+              "hasInstructions": true,
+              "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 77,
+              "instructionsPath": "skills/content/folio-document-adapter/repository-pages.md",
+              "name": "repository-pages",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+              "payload": {
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b3edfbcee509a2afcc90a83dba27c0ac0ace189556e1ccfe3966a5e7941b1429",
+                "bytes": 3706,
+                "sha256": "b3edfbcee509a2afcc90a83dba27c0ac0ace189556e1ccfe3966a5e7941b1429"
+              },
+              "title": "Repository pages"
             },
             {
               "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/review-log-watch",
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Poll a review log (a drafting Contributor Feedback sheet, or a public-comment sheet's Review Change Sets) and its folio repository's issues mechanically, with Tool `review-log-watch`, and start agent work only when a cell people set or an open issue changed. Each issue that no row links yet becomes a Contributor Feedback row, and a closed issue's row is hidden with its text struck through. Use on every wake of a review-log watcher, and when setting up a watcher for a new log.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 279,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 281,
               "instructionsPath": "skills/content/folio-document-adapter/review-log-watch.md",
               "name": "review-log-watch",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/29febbf09f580468e53d01c19ed44519620de639fb54b341ae8c51126f8465ba",
-                "bytes": 13783,
-                "sha256": "29febbf09f580468e53d01c19ed44519620de639fb54b341ae8c51126f8465ba"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fc284a95394179761c369383e033ad42d8df7dce722e34da2d6cf12c563788ea",
+                "bytes": 13976,
+                "sha256": "fc284a95394179761c369383e033ad42d8df7dce722e34da2d6cf12c563788ea"
               },
               "title": "Review-log watch"
             },
@@ -541,16 +597,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Whenever an agent works on a change set of a folio whose review sheet is kept by the Tool `review-sheet-sync`, it writes the Agent tabs' columns for that change set and its comments as it goes: status, step, what it did, the PR, the staging page and its build, what the PR changed and when it finished. Use on every change-set edit, draft, PR, push, merge or close, in a sheet sync or not.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 185,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 187,
               "instructionsPath": "skills/content/folio-document-adapter/review-sheet-agent-columns.md",
               "name": "review-sheet-agent-columns",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c17c0fa5e72fd199d1455f8a396c419fa3cacd1750d19e4db5104f54f582bf83",
-                "bytes": 10681,
-                "sha256": "c17c0fa5e72fd199d1455f8a396c419fa3cacd1750d19e4db5104f54f582bf83"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/551cde0a234294fd0f7a8d849d85c3968a9c24fbd4ef39e88295eb5fe4c346bb",
+                "bytes": 10876,
+                "sha256": "551cde0a234294fd0f7a8d849d85c3968a9c24fbd4ef39e88295eb5fe4c346bb"
               },
               "title": "Keep the review sheet's Agent columns current"
             },
@@ -559,16 +617,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Build, install and reuse the Google Apps Script that keeps a review sheet's links and joined columns current (Tool `review-sheet-sync`). Public-comment mode: comment numbers, sections, pages and lines link into the frozen review draft, and Review Change Sets joins its comments. Drafting mode: one Contributor Feedback tab where each row is a change set with its own GitHub issue, and Sections pick from the document's table of contents. Use when setting up either sheet for a document, when its links are missing or stale, or after a tab, header, anchor or draft link changes.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 1335,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 1337,
               "instructionsPath": "skills/content/folio-document-adapter/review-sheet-script.md",
               "name": "review-sheet-script",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c13d3449e8eeccfe2935714c521ebfe8e1624c810f0eac878f3eaa188dbe8fb8",
-                "bytes": 84896,
-                "sha256": "c13d3449e8eeccfe2935714c521ebfe8e1624c810f0eac878f3eaa188dbe8fb8"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/212bfecea9f22433ee7bb41ffb21ccd8dd71ee76e6cd5664960acf0587c0e4d5",
+                "bytes": 85091,
+                "sha256": "212bfecea9f22433ee7bb41ffb21ccd8dd71ee76e6cd5664960acf0587c0e4d5"
               },
               "title": "The review sheet's Apps Script"
             }
@@ -588,16 +648,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "When somebody asks for a PLAN — \"plan\", \"approach\", \"proposal\", \"how would you\", \"come up with\" — produce a requirements document and a work plan, post or commit them where the governing methodology says, hand over both as absolute GitHub permalinks, and STOP until sign-off is recorded on the issue. Applies to content requests as much as to feature requests. The operation both requirements methodologies (crdm, spec-kit) point at; neither is replaced by it.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 140,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 142,
               "instructionsPath": "skills/content/requirements-planning/plan-request-gate.md",
               "name": "plan-request-gate",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/aab7cbac8fd7fb6b21b72a946d5ea6402fa3e1167e9dc23f2a1ea5ba0d4029cc",
-                "bytes": 6441,
-                "sha256": "aab7cbac8fd7fb6b21b72a946d5ea6402fa3e1167e9dc23f2a1ea5ba0d4029cc"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/892305040a30f94392daaccc70b532f1fc7c4a075bb94579446bd49497d92f6d",
+                "bytes": 6620,
+                "sha256": "892305040a30f94392daaccc70b532f1fc7c4a075bb94579446bd49497d92f6d"
               },
               "title": "A plan request stops at a signed-off plan"
             },
@@ -606,16 +668,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "What a requirement IS, said once for both requirements methodologies: a statement, a conformance level, a source, at least one success criterion with its verification method, and a sign-off owner. How that maps onto the `req:` schema's `successCriteria`, onto CRDM's REQ-### and spec-kit's FR/SC, and why a work plan is beans whose `## Done when` is copied from the success criteria of the statements they name.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 129,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 131,
               "instructionsPath": "skills/content/requirements-planning/requirement-definition.md",
               "name": "requirement-definition",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4eae26f3fc967f56551724588dad1721861d4f748766f55279e4a7b29fddba93",
-                "bytes": 6181,
-                "sha256": "4eae26f3fc967f56551724588dad1721861d4f748766f55279e4a7b29fddba93"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b1771a0ae8a2f11cd85962b414f3bdb1c7a966e4ab6357158ac6f3e1ba714dd0",
+                "bytes": 6360,
+                "sha256": "b1771a0ae8a2f11cd85962b414f3bdb1c7a966e4ab6357158ac6f3e1ba714dd0"
               },
               "title": "One definition of a requirement"
             }
@@ -646,16 +710,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Render a catalogue's Dublin Core records in the two standard forms an outside reader can use: Dublin Core XML, which a harvester reads, and JSON-LD bound to DCMI Metadata Terms. Each rendering is published beside the item's page. Covers which records get one, which XML form is used and why, how every field maps from the record's own data (never composed), what cannot be expressed and how that is reported, and the gate. Read this before changing the mapping, adding a catalogue layer, or linking a rendering from a page.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 150,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 152,
               "instructionsPath": "skills/library/catalogue/dublin-core-renderings.md",
               "name": "dublin-core-renderings",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8a552cd44c7c9e17e096c0a1158cdcf82f7a7d0b440229b160723b72a56353af",
-                "bytes": 6992,
-                "sha256": "8a552cd44c7c9e17e096c0a1158cdcf82f7a7d0b440229b160723b72a56353af"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/788adaa6a6432d6b50df94ac4e179183e6b278af219b609eb4b7e3aeffd98c61",
+                "bytes": 7187,
+                "sha256": "788adaa6a6432d6b50df94ac4e179183e6b278af219b609eb4b7e3aeffd98c61"
               },
               "title": "Dublin Core renderings"
             }
@@ -675,16 +741,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Materializing a paper from arXiv — why the version suffix is part of the identity rather than a detail, what to keep beside the PDF, and which facts must be read from the published API rather than recalled.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 131,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 133,
               "instructionsPath": "skills/library/cataloguing/archiving-arxiv.md",
               "name": "archiving-arxiv",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ac46647f505f689eec96d95b1bc7865edb467de536ea62920becbf3da1b08027",
-                "bytes": 6726,
-                "sha256": "ac46647f505f689eec96d95b1bc7865edb467de536ea62920becbf3da1b08027"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/543dfeb8e5e8867ef1f8a62403ae95edc342be754736bfa46d956cb72f705012",
+                "bytes": 6915,
+                "sha256": "543dfeb8e5e8867ef1f8a62403ae95edc342be754736bfa46d956cb72f705012"
               },
               "title": "Materializing from arXiv"
             },
@@ -693,16 +761,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Capturing a web page so it can be cited later — the two fidelities, what each one is evidence of, and why capturing only one of them loses something that cannot be recovered. A URL is not an archive.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 71,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 73,
               "instructionsPath": "skills/library/cataloguing/archiving-web-pages.md",
               "name": "archiving-web-pages",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/44170f801044b16476b2b2ef8aebdee13d977e99f839137b10d4574624f93d1d",
-                "bytes": 3283,
-                "sha256": "44170f801044b16476b2b2ef8aebdee13d977e99f839137b10d4574624f93d1d"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/def832bbc5983180dad8bc3511e06d54693024ccdfb6246147282da27ebd048d",
+                "bytes": 3478,
+                "sha256": "def832bbc5983180dad8bc3511e06d54693024ccdfb6246147282da27ebd048d"
               },
               "title": "Archiving a web page"
             },
@@ -711,16 +781,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Human-validated bibliography workflow. Flag references that have not been human-reviewed against their source; drive the acquisition ladder (source-in-repo → acquire-legally → physical-library); open one GitHub issue per reference needing physical review (full project context + bibliographic data + page-photo request, assigned to the repo owner); hand off uploaded photos to the bib-photo-ingestion watcher. Use when auditing bib human-review status, ingesting an uploaded paper's results, or preparing a physical-review issue.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 76,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 78,
               "instructionsPath": "skills/library/cataloguing/bib-human-review.md",
               "name": "bib-human-review",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d66b435ba4679b81ad5d283ad1cbe8f7d79412477aade2e329dd9d290680009c",
-                "bytes": 3590,
-                "sha256": "d66b435ba4679b81ad5d283ad1cbe8f7d79412477aade2e329dd9d290680009c"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f5301603a5a3dad7f668606e26d78fcdc345df210cbd664f4c16bbd6eb99bd3",
+                "bytes": 3783,
+                "sha256": "0f5301603a5a3dad7f668606e26d78fcdc345df210cbd664f4c16bbd6eb99bd3"
               },
               "title": "bib-human-review"
             },
@@ -729,16 +801,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Bibliography quality-assurance agent — validates every reference in content/schema/references.ts against several QA checks: URL availability, URL resolution, metadata completeness, citation coverage, and screenshot/image evidence.  Generates bib-qa.json consumed by the standalone bib-qa.html dashboard.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 337,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 339,
               "instructionsPath": "skills/library/cataloguing/bib-qa.md",
               "name": "bib-qa",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/28f5333e6545f63d8a503797910d003d9fbbb0d5a54a83af6b2439304b10b883",
-                "bytes": 13903,
-                "sha256": "28f5333e6545f63d8a503797910d003d9fbbb0d5a54a83af6b2439304b10b883"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d333e74158a33cccbb9db4c478ef63a6775e52ce3749fc9cec382e21b0bff3e",
+                "bytes": 14096,
+                "sha256": "7d333e74158a33cccbb9db4c478ef63a6775e52ce3749fc9cec382e21b0bff3e"
               },
               "title": "Bibliography QA Skill"
             },
@@ -747,16 +821,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Cataloguing a source as it arrives — which facts are `dcterms`, which are this project's own, and why the line is drawn by the vocabulary rather than by convenience. The bibliographic layer only; the derived layer belongs to ingestion.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 99,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 101,
               "instructionsPath": "skills/library/cataloguing/filing-dublin-core.md",
               "name": "filing-dublin-core",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a2f12d0f5bfd5df22b5929a3d750f84e4c1c989dd90ed3a7b8247d5bc587034d",
-                "bytes": 4745,
-                "sha256": "a2f12d0f5bfd5df22b5929a3d750f84e4c1c989dd90ed3a7b8247d5bc587034d"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e0bb6688741da875e7a4a3bb1a8a3cec33e797bac48bb997c4a3c468d6d07fba",
+                "bytes": 4940,
+                "sha256": "e0bb6688741da875e7a4a3bb1a8a3cec33e797bac48bb997c4a3c468d6d07fba"
               },
               "title": "Filing a source: what Dublin Core carries, and what it does not"
             },
@@ -764,16 +840,18 @@
               "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/glossary-build",
               "@type": "bootstrap:Skill",
               "ambiguous": false,
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 120,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 122,
               "instructionsPath": "skills/library/cataloguing/glossary-build.md",
               "name": "glossary-build",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/432889cc295b98630bab982fc628b6d4b80d98354746a5457d1f7a392ea7e0d7",
-                "bytes": 5954,
-                "sha256": "432889cc295b98630bab982fc628b6d4b80d98354746a5457d1f7a392ea7e0d7"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d9678f6cd6c6bca5296f26aeee51096644eaacbe29840b8b04608da9ad6374a5",
+                "bytes": 6149,
+                "sha256": "d9678f6cd6c6bca5296f26aeee51096644eaacbe29840b8b04608da9ad6374a5"
               },
               "title": "Glossary Build Skill"
             },
@@ -782,16 +860,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Add terms to a layer's glossary: local SKOS terms (folio-glossary/v1) with a definition, a code and links to external SKOS concepts, and references to whole external schemes. Rendered on the glossary/ page; gated by check:glossary. Authored terms go to gettext (.pot) for translation; a paper's glossary is one more scheme.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 509,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 511,
               "instructionsPath": "skills/library/cataloguing/glossary-terms.md",
               "name": "glossary-terms",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5394b97d7c7ab828bad458a5f5235d7b4ba709e4f621081606709d6b1f5a6e20",
-                "bytes": 26794,
-                "sha256": "5394b97d7c7ab828bad458a5f5235d7b4ba709e4f621081606709d6b1f5a6e20"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/db37799597d3fdc065ae15a51947283deaf597e4d15c0fa07ea347f8fa2a179c",
+                "bytes": 26989,
+                "sha256": "db37799597d3fdc065ae15a51947283deaf597e4d15c0fa07ea347f8fa2a179c"
               },
               "title": "Glossary terms"
             },
@@ -800,16 +880,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Assign Medical Subject Headings (MeSH) to a work as a DRAFT for a person to review, in the four stages of skill-pipeline-subject-indexing: over-generate concepts, filter them by NLM's own rules, validate every heading against NLM's MeSH authority with Tool `mesh-authority`, and write the reviewed list. Never emits a heading the authority does not hold.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 111,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 113,
               "instructionsPath": "skills/library/cataloguing/mesh-subject-indexing.md",
               "name": "mesh-subject-indexing",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c7e874554ad2c022f01d38e16404b66134f77d45f8a0f4f1e649ca266f243422",
-                "bytes": 5206,
-                "sha256": "c7e874554ad2c022f01d38e16404b66134f77d45f8a0f4f1e649ca266f243422"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8cba5621e1a6a003b0c26096472086e6c0209a1225918265541bbb25d4f9b1c8",
+                "bytes": 5401,
+                "sha256": "8cba5621e1a6a003b0c26096472086e6c0209a1225918265541bbb25d4f9b1c8"
               },
               "title": "MeSH subject indexing"
             },
@@ -818,16 +900,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Semantic Ontologist — scans narrative text for ambiguous terms, generates a formal glossary/registry, and produces a mapping linking narrative strings to formal identifiers. Acts as the \"Gatekeeper\" ensuring every term has a unique type/identity assignment before formalization proceeds.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 226,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 228,
               "instructionsPath": "skills/library/cataloguing/ontologist.md",
               "name": "ontologist",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/91637dec1200bcc266493872a478f689f136a0cca4c3553a340840ba62bbd337",
-                "bytes": 9322,
-                "sha256": "91637dec1200bcc266493872a478f689f136a0cca4c3553a340840ba62bbd337"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/cffee0d71a3ff9b8e10cfe37af59597bfe024fba8c1da984c180bab807143dec",
+                "bytes": 9511,
+                "sha256": "cffee0d71a3ff9b8e10cfe37af59597bfe024fba8c1da984c180bab807143dec"
               },
               "title": "Semantic Ontologist (Ambiguity Detection & Glossary)"
             }
@@ -858,16 +942,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Process uploaded documents (PDFs, scans, LaTeX, structured/normative guidelines, etc.) from uploads/ into structured content objects. Handles OCR extraction, environment detection, structural analysis, and content-object generation. Supports multi-stage pipelines: raw upload → extracted text → structured blocks → .ts/.md content objects.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 569,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 571,
               "instructionsPath": "skills/library/ingestion/document-intake.md",
               "name": "document-intake",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/74f4d2a7cf6d17efdba940d111501512b791e80809a1b04b7fcd98697e0ef7b0",
-                "bytes": 27872,
-                "sha256": "74f4d2a7cf6d17efdba940d111501512b791e80809a1b04b7fcd98697e0ef7b0"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c63c12242d8fa3b8225de30fd9413f371479bdaf58562feea72f8c732c1f3d86",
+                "bytes": 28067,
+                "sha256": "c63c12242d8fa3b8225de30fd9413f371479bdaf58562feea72f8c732c1f3d86"
               },
               "title": "Document Intake"
             },
@@ -876,16 +962,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Extract and consistently reference empirical measurements, clinical endpoints, and benchmark table entries from ingested papers (`folio-empirical-results/v1`), overlaid as KG node kind `empirical-results` onto `library/<bib-slug>/` beside Qualified Dublin Core and `references/<bib-slug>`.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 38,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 40,
               "instructionsPath": "skills/library/ingestion/empirical-paper-results.md",
               "name": "empirical-paper-results",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/12915fe0162196ea4ce3883f65c8aa534ef6463d8a9dc27d15a059f6a26debe3",
-                "bytes": 2295,
-                "sha256": "12915fe0162196ea4ce3883f65c8aa534ef6463d8a9dc27d15a059f6a26debe3"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/79d589b6b91b2af481b86d685b0ae501727105e8008adc74cd8eb98c8597ddce",
+                "bytes": 2490,
+                "sha256": "79d589b6b91b2af481b86d685b0ae501727105e8008adc74cd8eb98c8597ddce"
               },
               "title": "Empirical Results from Papers — Extraction & Consistent Referencing"
             },
@@ -894,16 +982,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Turn a figure into a computable diagram: every figure of a source publication when a folio is built from its L1 entry, and any hand-drawn figure in a folio, an IG or a demonstrator that is redrawn from a source. Every declared figure gets a block, and each one is rebuilt in the form its type calls for: an ArchiMate view, BPMN, DMN, a FHIR logical model, or an SVG generated from data, always from one schema-backed source. The PDF crop stays beside the rebuild as the cited source, and the rebuild keeps the original's layout. The figure-coverage check counts what is missing and what is still only a picture.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 370,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 372,
               "instructionsPath": "skills/library/ingestion/figure-rebuild.md",
               "name": "figure-rebuild",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7e5014d4c9c67a6dee45e4cb9c919d874e7eafae3d50d3cf8d35566b1b6160ac",
-                "bytes": 22135,
-                "sha256": "7e5014d4c9c67a6dee45e4cb9c919d874e7eafae3d50d3cf8d35566b1b6160ac"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8b22bbba0aa6a142f9e2d37506f242ec04cf21df2cad6a156623585b2e347d1f",
+                "bytes": 22330,
+                "sha256": "8b22bbba0aa6a142f9e2d37506f242ec04cf21df2cad6a156623585b2e347d1f"
               },
               "title": "Figure rebuild: a figure is data, not a picture"
             },
@@ -912,16 +1002,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Check that an L1 extraction accounted for every normative sentence in its source publication — captured as a node, or excluded for a fixed-list reason a person signed off. Per-page counts, captured %, accounted-for %, and a non-zero exit below 100 % accounted-for. Generic: three input files, nothing folio-specific. Implements the methodology l1-coverage, the report contract.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 93,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 95,
               "instructionsPath": "skills/library/ingestion/l1-coverage.md",
               "name": "l1-coverage",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8caa26eb41321cd9910312d5f22a6b429e602416e838fdbea99100a16249c4cc",
-                "bytes": 4736,
-                "sha256": "8caa26eb41321cd9910312d5f22a6b429e602416e838fdbea99100a16249c4cc"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/03754f0f9a921b82228d5fcdf180d19a487f13df0cdfefbce6e8d0d181274b5d",
+                "bytes": 4929,
+                "sha256": "03754f0f9a921b82228d5fcdf180d19a487f13df0cdfefbce6e8d0d181274b5d"
               },
               "title": "L1 coverage — nothing normative goes missing silently"
             },
@@ -930,16 +1022,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The detailed method for turning a DOCUMENT in `uploads/` into a complete L1 entry in `library/<bib-slug>/` — which rung reads it and why, what a complete L1 entry holds, why an inferred structure is refused rather than guessed, and the archive, dataset, narrative, image and vector-label arms. Refines the harness's basic `library-ingestion` flow; one entry point: `bun run cat ingest`.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 1203,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 1205,
               "instructionsPath": "skills/library/ingestion/l1-document-ingestion.md",
               "name": "l1-document-ingestion",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2ac3d19ab19a6f7d0235a102e7dacacc772f67a8494391320c2bf9eb912c2c3f",
-                "bytes": 67625,
-                "sha256": "2ac3d19ab19a6f7d0235a102e7dacacc772f67a8494391320c2bf9eb912c2c3f"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4e0b8087056ff41fdda68794dad6b9b8cca2f6428a8f9c2cd0c506436a130a97",
+                "bytes": 67820,
+                "sha256": "4e0b8087056ff41fdda68794dad6b9b8cca2f6428a8f9c2cd0c506436a130a97"
               },
               "title": "L1 document ingestion"
             },
@@ -948,16 +1042,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The standard step of adding source documents to a folio's working artifact: every statement extracted from a library source is published readably in the artifact's own pages AND in the shared extraction viewer, each with a link to its library entry and to the section it came from, and CI fails when the generated pages are stale. Generic across content types; each type's adapter says only how its pages look. Executable form: `processes/library/publish-extracted-statements.bpmn`.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 135,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 137,
               "instructionsPath": "skills/library/ingestion/publish-extracted-statements.md",
               "name": "publish-extracted-statements",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fb4988690cc1284ef4bbf9d799ccd410dcfc8b547dcbd22a40b3af864b2eb1f0",
-                "bytes": 6813,
-                "sha256": "fb4988690cc1284ef4bbf9d799ccd410dcfc8b547dcbd22a40b3af864b2eb1f0"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/32a5f740baf2cd8459176081df08cf6128177b3d51da61e64f7557bc26f7a523",
+                "bytes": 7008,
+                "sha256": "32a5f740baf2cd8459176081df08cf6128177b3d51da61e64f7557bc26f7a523"
               },
               "title": "Publish extracted statements with source links"
             },
@@ -966,16 +1062,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Take a statement from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and show all three side by side wherever the source is shown: the library entry's page and the bibliography. The same process for every content type: a math paper's theorem to a Lean doc comment and a Lean declaration, a guideline's decision-tree figure to a decision table (DMN) and CQL. Producers write one `library-realisation/v1` file per entry; the viewers read it. Executable form: `processes/library/realise-statements.bpmn`.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 133,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 135,
               "instructionsPath": "skills/library/ingestion/realisation-layers.md",
               "name": "realisation-layers",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4df72c015562cb9eb0870b43f92e37389d7b8bf2ccc3b5d388813932bad7036f",
-                "bytes": 7135,
-                "sha256": "4df72c015562cb9eb0870b43f92e37389d7b8bf2ccc3b5d388813932bad7036f"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0e6a64e6d7894db5c5306a7298ee14e98e11dd1d41c6434f02a62fc1a51ba46d",
+                "bytes": 7243,
+                "sha256": "0e6a64e6d7894db5c5306a7298ee14e98e11dd1d41c6434f02a62fc1a51ba46d"
               },
               "title": "Realisation layers: a source's statement beside its L2 and L3 forms"
             },
@@ -984,16 +1082,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Extract tabular metadata from a CSV or spreadsheet as CSVW — tables, rows, headers, columns, datatypes and location on sheet — recording every field as determined or explicitly undetermined. Read before touching a tabular ingest arm, adding a format, or deciding what a sheet is in the graph.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 175,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 177,
               "instructionsPath": "skills/library/ingestion/tabular-metadata.md",
               "name": "tabular-metadata",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/14f960dcc246b11ef675fdb764415982740549d0c07238666792121677b8063a",
-                "bytes": 8761,
-                "sha256": "14f960dcc246b11ef675fdb764415982740549d0c07238666792121677b8063a"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/598d59ad0778083f7f7359aabc39464493d063f1e176c5151e7e5af15623ef69",
+                "bytes": 8956,
+                "sha256": "598d59ad0778083f7f7359aabc39464493d063f1e176c5151e7e5af15623ef69"
               },
               "title": "Tabular metadata — CSVW, annotated, and honest about what it could not read"
             },
@@ -1002,16 +1102,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Ingest general datasets from trusted data observatories (WHO GHO, World Bank, Eurostat, UN Data, CDC/ECDC, NIST/CODATA, IAEA/AME, PDG, clinical registries) into `library/<slug>/` under `folio-observatory-dataset/v1`, preserving Qualified Dublin Core and CSL-JSON bibliographic records, associating every reference to its KG node kind, and overlaying extracted KG onto the same content source node.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-              "instructionLines": 43,
+              "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+              "instructionLines": 45,
               "instructionsPath": "skills/library/ingestion/trusted-data-observatory.md",
               "name": "trusted-data-observatory",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6b04a57a1e16f893e3ed1d5ae6538ff76b49213f4f6317a0a3913c027eec4367",
-                "bytes": 3101,
-                "sha256": "6b04a57a1e16f893e3ed1d5ae6538ff76b49213f4f6317a0a3913c027eec4367"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/53c51e0eb7f8270fbdd5d168e12d9ea946e73ce6d27b8511ca9f41874b050f80",
+                "bytes": 3296,
+                "sha256": "53c51e0eb7f8270fbdd5d168e12d9ea946e73ce6d27b8511ca9f41874b050f80"
               },
               "title": "Trusted Data Observatory Protocol for General Datasets"
             }
@@ -1038,16 +1140,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Where to start when a person or an agent reviews a document folio larger than one chapter, such as a DAK or an L1 digital transformation handbook. A pointer, not a method: it names the review skills that already exist, says which question each one answers, and gives the order to read them in. Use when someone asks \"how do I review this\", when a review session starts on a large folio, or before writing a new review skill, so it is not written twice.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-          "instructionLines": 54,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 56,
           "instructionsPath": "skills/review/review.md",
           "name": "review",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/83638ac7d69b16e4ea80c664c0b7ea956fd0c19e99cea85beea1df90267bd15c",
-            "bytes": 3630,
-            "sha256": "83638ac7d69b16e4ea80c664c0b7ea956fd0c19e99cea85beea1df90267bd15c"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e",
+            "bytes": 3823,
+            "sha256": "efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e"
           },
           "title": "Review: a pointer to the review skills"
         }

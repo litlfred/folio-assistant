@@ -9216,6 +9216,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/cat-harness.contentadapterdeclaration.initdirectories",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ContentAdapterDeclaration.initDirectories",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Directories a NEW folio of this content type declares from its first commit, beside `folio/` ({@link ContentAdapterInitDirectory}). Declared by the layer that ships the adapter, because the kinds they hold are that layer's (core's `glossary`), and `init-folio`, a layer below, may not name them. A specialisation inherits its base's: `paper` gets what `document` lists. Owner, 2026-12-05: `init-folio` declares `glossary/` for a new paper folio, through the adapter's declaration.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterDeclaration.initDirectories",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/cat-harness.contentadapterdeclaration.module",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -9234,6 +9255,27 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterDeclaration.module",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/cat-harness.contentadapterinitdirectory.path",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ContentAdapterInitDirectory.path",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Folio-relative, ending in `/`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory.path",
       "skos:note": "candidate"
     },
     {
@@ -26205,6 +26247,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.content",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFinding.content",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The content the finding is about: its source file and where it renders.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding.content",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.detail",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -26226,6 +26289,69 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.fix",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFinding.fix",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Where the fix is made: a one-line hint, the process and the skill to follow.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding.fix",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.run",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFinding.run",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The run that recorded it: the report file, the commit, the time and the log.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding.run",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.source",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFinding.source",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The test that produced it: the tool, the check id and the skill that defines the check.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding.source",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfinding.where",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -26244,6 +26370,300 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding.where",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingcontent.edit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingContent.edit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "URL that opens the source file in an editor.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent.edit",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingcontent.path",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingContent.path",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Repository-relative path of the source file.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent.path",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingcontent.rendered",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingContent.rendered",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "URL of the rendered page, anchored to the finding where possible.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent.rendered",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingcontent.view",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingContent.view",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "URL of the source file on its forge.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent.view",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingfix.hint",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingFix.hint",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What to change, in one sentence.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix.hint",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingfix.process",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingFix.process",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The process (BPMN id or path) in which the fix is made.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix.process",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingfix.skill",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingFix.skill",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The skill to follow while fixing.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix.skill",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingrun.at",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingRun.at",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "ISO time of the run.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun.at",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingrun.commit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingRun.commit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Commit the run checked.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun.commit",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingrun.log",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingRun.log",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "URL of the run log.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun.log",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingrun.report",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingRun.report",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Path or URL of the report file holding this finding.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun.report",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingsource.check",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingSource.check",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The check (criterion) id, when it differs from the entry it sits in.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource.check",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingsource.skill",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingSource.skill",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The skill that defines what the check means.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource.skill",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/kg-qa.kgfindingsource.tool",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "KgFindingSource.tool",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Repository-relative path or URL of the tool that ran the check.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource.tool",
       "skos:note": "candidate"
     },
     {
@@ -26961,6 +27381,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.libraryrealisationschema.source",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "LibraryRealisationSchema.source",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Who wrote the source and where to read it (owner, 2026-12-04: \"only fair use for lean w/ links back to source\"). From the folio's reference record.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema.source",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisationschema.description",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -27147,6 +27588,27 @@
         }
       ],
       "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema.claim",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields/library-realisation.realisedstatementschema.rung",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "RealisedStatementSchema.rung",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The ladder rung of the citation (`cited-result-escalation`): `extracted`, `stated`, `proved`, `defect`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema.rung",
       "skos:note": "candidate"
     },
     {

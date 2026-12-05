@@ -18,6 +18,22 @@
       "dcterms:source": "DMN decisions of cat-harness"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions/decision_culloutcome",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Is the proposal accepted, repaired, adjudicated or handed to the person?",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Decision_CullOutcome",
+      "dcterms:source": "cat-harness/processes/process/decisions/cull-outcome.dmn#Decision_CullOutcome",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions/decision_detanglementgate",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -114,6 +130,22 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions/decision_previewcheck",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Is the before/after preview ready to show?",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Decision_PreviewCheck",
+      "dcterms:source": "cat-harness/sdlc/processes/decisions/preview-check.dmn#Decision_PreviewCheck",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions/decision_requirementsignoffrecorded",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -127,6 +159,22 @@
       ],
       "skos:notation": "Decision_RequirementSignoffRecorded",
       "dcterms:source": "cat-harness/processes/process/decisions/requirement-signoff-recorded.dmn#Decision_RequirementSignoffRecorded",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions/decision_roundtripmethod",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-dmn-decisions"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Which blind round trip applies to this content?",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Decision_RoundTripMethod",
+      "dcterms:source": "cat-harness/processes/process/decisions/round-trip-method.dmn#Decision_RoundTripMethod",
       "skos:note": "candidate"
     },
     {

@@ -70,16 +70,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "The contract the `ig-publisher-service` role is held to: what the JVM services an IG build shells out to must produce, and how a caller tells a pass from a run that never happened. A mechanical role's skill is a contract to test against, not instructions to read.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 47,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 49,
           "instructionsPath": "skills/content/fhir-ig-authoring/ig-publisher-service-contract.md",
           "name": "ig-publisher-service-contract",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/38dc46508df5e10893245d29fc3fb4f84ee4ecbca2c5947b47d782983f775461",
-            "bytes": 2257,
-            "sha256": "38dc46508df5e10893245d29fc3fb4f84ee4ecbca2c5947b47d782983f775461"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e8c034a1df33e53d45703e82ecbc9bdcfc565882fdd0beda6be9daa1a31ca5d7",
+            "bytes": 2436,
+            "sha256": "e8c034a1df33e53d45703e82ecbc9bdcfc565882fdd0beda6be9daa1a31ca5d7"
           },
           "title": "IG publisher + validator — the role's contract"
         },
@@ -107,16 +109,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Model IHE Privacy Consent on FHIR (PCF 1.1.0, Trial Implementation) and HL7 FHIR R4 `Consent` (Trial Use) resources referenced by canonical URL only, translate PCF Basic and Additional `PurposeOfUse` Consents plus the four IHE PCF Volume 1 §1:53.2.1 implicit-policy `Set`s into W3C ODRL 2.2 `Set` policies (`consentToOdrl()`), and evaluate three-valued access-control decisions (`permit` | `deny` | `unknown`) across `decide()` / `permits()`, `odrl:obtainConsent` duties, IHE ITI-108 Consent Registry reads, and PROV-O decision records citing `Consent.id` and `Consent.meta.versionId`.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 323,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 325,
           "instructionsPath": "skills/content/fhir-ig-authoring/pcf-consent.md",
           "name": "pcf-consent",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/beab2a010a0a84256a891a0c3531e275509646a6ec296e03d7fb022894babeaf",
-            "bytes": 21253,
-            "sha256": "beab2a010a0a84256a891a0c3531e275509646a6ec296e03d7fb022894babeaf"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4103424cc4c69cd385efb21d5e765f75a8f926de51d0e01559b7d4fcbf3a00e9",
+            "bytes": 21442,
+            "sha256": "4103424cc4c69cd385efb21d5e765f75a8f926de51d0e01559b7d4fcbf3a00e9"
           },
           "title": "pcf-consent"
         },

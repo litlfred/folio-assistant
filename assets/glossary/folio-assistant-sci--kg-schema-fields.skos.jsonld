@@ -627,6 +627,27 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/mathpaper-vocabulary.mathpaperconstraintcontext.leanrefdeclared",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "MathpaperConstraintContext.leanRefDeclared",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "True when some file in the ref's Lake tree declares the ref's declaration.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#MathpaperConstraintContext.leanRefDeclared",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/mathpaper-vocabulary.proofblock.computation",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -682,11 +703,137 @@
       ],
       "skos:definition": [
         {
-          "@value": "Label of the provable block this proof establishes (reverse link of `ProvableBase.proofs[]`). Canonical field name — use in preference to `proves`.",
+          "@value": "Label of the provable block this proof establishes (reverse navigation link of `ProvableBase.proofs[]`, validated by `ProofSchema` and `proof-of-provable-prefix`). Editorial prerequisites read by `content-graph.ts` belong in `uses[]`, which is deliberately independent of `of` when a proof states its goal self-containedly.",
           "@language": "en"
         }
       ],
       "dcterms:source": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProofBlock.of",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.basisschema.excerpt",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "BasisSchema.excerpt",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A verbatim excerpt that must still occur in `file`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema.excerpt",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.basisschema.file",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "BasisSchema.file",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The repository file that decides the status.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema.file",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.inputschema.ref",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "InputSchema.ref",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A library address (`<instance>.library.<entry>.<slug>`) or another estimate's id.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema.ref",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.inputschema.uncertainty",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "InputSchema.uncertainty",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Standard uncertainty, or null when exact.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema.uncertainty",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.modelestimateschema.observation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ModelEstimateSchema.observation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The observation compared with, if any.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema.observation",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields/model-estimate.modelestimateschema.witness",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-schema-fields"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ModelEstimateSchema.witness",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The computation witness that produced `value`.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:source": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema.witness",
       "skos:note": "candidate"
     },
     {

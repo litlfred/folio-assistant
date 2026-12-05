@@ -10,9 +10,11 @@
       "title": "Content-block conventions",
       "description": "Field-level conventions every content block follows and agents keep getting wrong: formalization status is derived, never stored; uses[] lists immediate neighbours only, in three reference scopes; author-tracking notes go in authorNotes, never in the prose; and content to-dos live outside the content, where only a human closes them.",
       "instructionsPath": "skills/content/content-lifecycle-ext/content-block-conventions.md",
-      "instructionLines": 83,
+      "instructionLines": 85,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     }

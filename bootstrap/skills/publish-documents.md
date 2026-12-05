@@ -6,6 +6,8 @@ description: >
   diagram vocabulary, graph export, each with its @context) is published AT
   that address, and the address answers. Checked first, right after the
   declaration is read.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The documents at their addresses: the primary step

@@ -10,9 +10,11 @@
       "title": "Lean Proof Review",
       "description": "Review Lean 4 proofs for correctness, style, and completeness. Tracks review scores from multiple reviewers (human and agentic) in proof-objects.json.  Integrates with the agent-review pipeline.",
       "instructionsPath": "skills/content/folio-paper-adapter/lean-proof-review.md",
-      "instructionLines": 225,
+      "instructionLines": 227,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

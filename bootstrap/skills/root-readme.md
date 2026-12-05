@@ -4,6 +4,8 @@ description: >
   Write the repository's root README when there is none, carrying a link to the
   harness that was installed and the overall install status. Never replaces one
   that exists. It runs only once the install has succeeded.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The root README, and the one fact it must carry

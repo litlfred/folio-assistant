@@ -20,17 +20,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "RACI over this repository's processes — who is Responsible, Accountable, Consulted and Informed for each activity. Three declared edge kinds over the roles and BPMN activities that already exist, not a new party registry. Use it to work out involvement when a project is initiated, and to sketch its breakdown.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/raci",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 116,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 118,
       "instructionsPath": "skills/process/raci/raci.md",
       "name": "raci",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/155a26abc520966562a158e235b2968d2e5a54cfab3d52dae74b4ca27f516157",
-        "bytes": 5327,
-        "sha256": "155a26abc520966562a158e235b2968d2e5a54cfab3d52dae74b4ca27f516157"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8d9614dcba5e37efb0f570b77e4cfe16db66fb77c653d5d104c797cebd3a88a3",
+        "bytes": 5506,
+        "sha256": "8d9614dcba5e37efb0f570b77e4cfe16db66fb77c653d5d104c797cebd3a88a3"
       },
       "title": "RACI — involvement, over the graph that already exists"
     }

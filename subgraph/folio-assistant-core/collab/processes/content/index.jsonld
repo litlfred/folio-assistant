@@ -572,8 +572,18 @@
       "name": "Stage the content change"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1",
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0",
       "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p0n",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "not labelled"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p1",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "labelled"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage#flow/p2",
@@ -597,9 +607,19 @@
       "name": "CI/CD Pipeline"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/End_NotStaged",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Not staged: no preview label"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/End_Staged",
       "@type": "bootstrap:ProcessNode",
       "name": "Staged for review"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/GW_PreviewLabel",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Labelled preview?"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/process/Process_ContentChangeReviewStage/node/Start_Pipeline",

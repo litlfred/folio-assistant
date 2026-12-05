@@ -78,6 +78,75 @@
       "path": "tools/check-dependencies/"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/cited-result-audit/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/cited-result-audit.jsonld",
+          "@type": "cat-harness:Tool",
+          "description": "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+          "install": {
+            "none": true
+          },
+          "invoke": {
+            "shell": "python3 folio-assistant-sci/scripts/cited-result-audit.py"
+          },
+          "io": {
+            "inputs": [
+              {
+                "arg": {
+                  "flag": "--root"
+                },
+                "description": "The folio repository root (default: the working directory).",
+                "name": "root",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--json"
+                },
+                "description": "Print the full report as JSON (`cited-result-audit/v1`).",
+                "name": "json",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              },
+              {
+                "arg": {
+                  "flag": "--queue"
+                },
+                "description": "Write one action per cited result that is not yet proved.",
+                "name": "queue",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              }
+            ],
+            "outputs": [
+              {
+                "description": "Counts by rung, then the cited results with the most citing sites first, each with its next action. A citation it cannot resolve is reported as unknown-reference or not-held, never dropped.",
+                "name": "report",
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Text"
+              }
+            ]
+          },
+          "name": "cited-result-audit",
+          "requirements": {
+            "network": false,
+            "runtime": [
+              "python3"
+            ]
+          },
+          "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/cited-result-escalation",
+          "title": "Cited-result escalation audit"
+        }
+      ],
+      "holdsGraph": [
+        "cat-harness:graphTypology/tools"
+      ],
+      "name": "tools/cited-result-audit",
+      "path": "tools/cited-result-audit/"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/content-manifest-validate/",
       "@type": "bootstrap:Subgraph",
       "hasMember": [
@@ -139,6 +208,75 @@
       ],
       "name": "tools/content-manifest-validate",
       "path": "tools/content-manifest-validate/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/erratum-pairs/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/erratum-pairs.jsonld",
+          "@type": "cat-harness:Tool",
+          "description": "Reads the erratum markers in a paper's Lean doc comments (`Erratum: <id> (as printed)`, `(corrected)`, `(refutes printed)`) and, with `--folio`, the erratum remark blocks tagged `erratum` and `lean`. Fails, naming the erratum, the rule and the declaration, when an erratum lacks its as-printed or its corrected declaration, when the as-printed one is not closed by `sorry` with `-- Ref:` and `-- Erratum:` lines, or when a corrected or refuting one uses `sorry`. The mechanical check of Process_PaperErratumFormalisation, run before the author adjudicates and again at merge.",
+          "install": {
+            "none": true
+          },
+          "invoke": {
+            "shell": "bun run folio-assistant-sci/adapters/paper/lean/erratum-pairs.ts"
+          },
+          "io": {
+            "inputs": [
+              {
+                "arg": {
+                  "flag": "--lean"
+                },
+                "description": "The paper's Lake package directory.",
+                "name": "lean",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--folio"
+                },
+                "description": "The paper's content directory, whose erratum remarks tagged `lean` must each have a pair.",
+                "name": "folio",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--json"
+                },
+                "description": "Print the declarations found and the findings as JSON.",
+                "name": "json",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              }
+            ],
+            "outputs": [
+              {
+                "description": "One line per finding (erratum, rule, file:line declaration, how to clear it), or one summary line; exit 1 on any finding.",
+                "name": "report",
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Text"
+              }
+            ]
+          },
+          "name": "erratum-pairs",
+          "requirements": {
+            "network": false,
+            "runtime": [
+              "bun"
+            ]
+          },
+          "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-importer",
+          "title": "Every formalised erratum is a pair: the printed statement kept with a cited sorry, the correction proved"
+        }
+      ],
+      "holdsGraph": [
+        "cat-harness:graphTypology/tools"
+      ],
+      "name": "tools/erratum-pairs",
+      "path": "tools/erratum-pairs/"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/headless-render-qc/",
@@ -513,6 +651,94 @@
       ],
       "name": "tools/lean-audit",
       "path": "tools/lean-audit/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-axioms/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-axioms.jsonld",
+          "@type": "cat-harness:Tool",
+          "description": "Writes one `.lean` file that imports the modules of a published Lean KG's paged declarations (`data/d/*.jsonld`) and runs `#print axioms` for each, runs it with `lake env lean` under the package's Lake root, and writes Lean's answers as `folio-lean-axioms/v1`, the file `lean-kg-publish --axioms` records into each declaration node (and the ∀ panel shows). A declaration Lean cannot find is left out, so its node keeps saying \"not recorded\" rather than \"none\".",
+          "install": {
+            "none": true
+          },
+          "invoke": {
+            "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-axioms.ts"
+          },
+          "io": {
+            "inputs": [
+              {
+                "arg": {
+                  "flag": "--lake-root"
+                },
+                "description": "The Lake package root, built (`lean-cache-restore`).",
+                "name": "lakeRoot",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--kg"
+                },
+                "description": "A published Lean KG viewer directory, or its `data/`.",
+                "name": "kg",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--out"
+                },
+                "description": "Where to write `axioms.json`.",
+                "name": "out",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--ref"
+                },
+                "description": "The commit the answers were computed at.",
+                "name": "ref",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Branch"
+              },
+              {
+                "arg": {
+                  "flag": "--dry-run"
+                },
+                "description": "Print the first batch's `.lean` source and the command; run nothing.",
+                "name": "dryRun",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              }
+            ],
+            "outputs": [
+              {
+                "description": "`folio-lean-axioms/v1`: `{ axioms: { <decl>: [<axiom>, …] } }`.",
+                "name": "axioms",
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              }
+            ]
+          },
+          "name": "lean-axioms",
+          "requirements": {
+            "network": false,
+            "runtime": [
+              "bun",
+              "lake"
+            ]
+          },
+          "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-html-docs",
+          "title": "Record the axioms each paged Lean declaration depends on"
+        }
+      ],
+      "holdsGraph": [
+        "cat-harness:graphTypology/tools"
+      ],
+      "name": "tools/lean-axioms",
+      "path": "tools/lean-axioms/"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-build/",
@@ -911,7 +1137,7 @@
         {
           "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-kg-publish.jsonld",
           "@type": "cat-harness:Tool",
-          "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site with a single viewer page that loads modules, signature chunks and the search list on demand. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
+          "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site as thin pages (one per module, one per paged declaration, each naming its JSON-LD node; `lean-kg-pages.ts`) that load modules, signature chunks, declaration nodes and the search list on demand. Each paged declaration's node (`data/d/<stem>.jsonld`) is the rendered declaration with its build status, axioms, formalized blocks and cited results: what the document site's ∀ panel loads. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
           "install": {
             "none": true
           },
@@ -924,10 +1150,28 @@
                 "arg": {
                   "flag": "--doc-data"
                 },
-                "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`.",
+                "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`. This or `--from-kg`.",
                 "name": "docData",
-                "required": true,
+                "required": false,
                 "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--from-kg"
+                },
+                "description": "An already-published combined KG (a viewer directory holding `data/`, e.g. the mounted Lean store, or its `data/`): cut this sub-KG out of it with no Lean build. Needs `--modules`.",
+                "name": "fromKg",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--sibling"
+                },
+                "description": "`<package>/<Root>[,…]`: a link into module root `<Root>` goes to package `<package>`'s sub-KG, published beside this one (`../<package>/`). Repeat for several.",
+                "name": "sibling",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/IdList"
               },
               {
                 "arg": {
@@ -994,6 +1238,33 @@
               },
               {
                 "arg": {
+                  "flag": "--decl-pages"
+                },
+                "description": "Which declarations get a page and a node: `paper` (default: a block formalizes it or it cites a result), `all`, or `none`.",
+                "name": "declPages",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Slug"
+              },
+              {
+                "arg": {
+                  "flag": "--library-base"
+                },
+                "description": "The library entry pages, relative to the viewer root (`../../cat-harness/library/qou/`): a cited result links to `<doc-id>/#real-<claim>` there.",
+                "name": "libraryBase",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--axioms"
+                },
+                "description": "A `folio-lean-axioms/v1` file from `lean-axioms`; with `--from-kg` the store's own `data/axioms.json` is used.",
+                "name": "axioms",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
                   "flag": "--base"
                 },
                 "description": "Published `data/` of the base graph; enables the STAGING overlay.",
@@ -1049,7 +1320,7 @@
             ],
             "outputs": [
               {
-                "description": "`<site>/<route>/`: index.html, viewer.js/css, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, overlay.json).",
+                "description": "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json).",
                 "name": "viewer",
                 "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
               }
@@ -1194,6 +1465,111 @@
       ],
       "name": "tools/lean-render-publish",
       "path": "tools/lean-render-publish/"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-subkgs/",
+      "@type": "bootstrap:Subgraph",
+      "hasMember": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-subkgs.jsonld",
+          "@type": "cat-harness:Tool",
+          "description": "Reads the folio's Lake packages from its root lakefile (each `[[require]]` with a local `path`) and joins them to the directories its instance declaration marks with graph typology `lean`, whose `coverage.visualiser` names the route (`en/lean/<package>/index.html`). `--check` fails, naming what to declare, when a package has no viewer; `--list` prints package, directory, route and title; otherwise it cuts each package's sub-KG out of the mounted Lean store with `lean-kg-publish --from-kg`, with `--sibling` for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with `--strict`). Replaces a hand-kept package list in a folio's site step, so a paper that gains Lean gains its viewer.",
+          "install": {
+            "none": true
+          },
+          "invoke": {
+            "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+          },
+          "io": {
+            "inputs": [
+              {
+                "arg": {
+                  "flag": "--instance"
+                },
+                "description": "The folio's instance declaration (`<instance>.json`).",
+                "name": "instance",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--lakefile"
+                },
+                "description": "The folio's root `lakefile.toml`.",
+                "name": "lakefile",
+                "required": true,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--check"
+                },
+                "description": "Only check that every package has a declared viewer.",
+                "name": "check",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              },
+              {
+                "arg": {
+                  "flag": "--list"
+                },
+                "description": "Print `<package>\\t<dir>\\t<route>\\t<title>` per package.",
+                "name": "list",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              },
+              {
+                "arg": {
+                  "flag": "--store"
+                },
+                "description": "The mounted Lean store (a viewer directory holding `data/index.json`).",
+                "name": "store",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--site"
+                },
+                "description": "Where the sub-KGs are written, each at its declared route.",
+                "name": "site",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              },
+              {
+                "arg": {
+                  "flag": "--strict"
+                },
+                "description": "A package missing from the store is an error, not a placeholder.",
+                "name": "strict",
+                "required": false,
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+              }
+            ],
+            "outputs": [
+              {
+                "description": "`<site>/<route>/` per package: a `lean-kg-publish` viewer, or a placeholder page when the store is behind.",
+                "name": "subKgs",
+                "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+              }
+            ]
+          },
+          "name": "lean-subkgs",
+          "requirements": {
+            "network": false,
+            "runtime": [
+              "bun"
+            ]
+          },
+          "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-html-docs",
+          "title": "One Lean sub-KG viewer per Lake package, derived from the folio's declarations"
+        }
+      ],
+      "holdsGraph": [
+        "cat-harness:graphTypology/tools"
+      ],
+      "name": "tools/lean-subkgs",
+      "path": "tools/lean-subkgs/"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-toolchain-setup/",

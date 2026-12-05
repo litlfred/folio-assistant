@@ -164,7 +164,15 @@
         },
         "x-satisfies": [
           "graph-rendering"
-        ]
+        ],
+        "x-skill-contracts": {
+          "graph-rendering.change-set": {
+            "$ref": "#/components/schemas/skill.graph-rendering.change-set"
+          },
+          "graph-rendering.target": {
+            "$ref": "#/components/schemas/skill.graph-rendering.target"
+          }
+        }
       }
     },
     "/tools/as-drawn-svg": {
@@ -319,7 +327,15 @@
         },
         "x-satisfies": [
           "graph-rendering"
-        ]
+        ],
+        "x-skill-contracts": {
+          "graph-rendering.change-set": {
+            "$ref": "#/components/schemas/skill.graph-rendering.change-set"
+          },
+          "graph-rendering.target": {
+            "$ref": "#/components/schemas/skill.graph-rendering.target"
+          }
+        }
       }
     },
     "/tools/block-actions": {
@@ -1071,6 +1087,11 @@
         "x-satisfies": [
           "visual-diff"
         ],
+        "x-skill-contracts": {
+          "visual-diff.target": {
+            "$ref": "#/components/schemas/skill.visual-diff.target"
+          }
+        },
         "x-selection": {
           "when": "A staging build changed a figure, diagram, table, equation or simulator, whose markup diff says little, and the reviewer needs to see before and after.",
           "limits": "The number is how MUCH changed, never whether the change is right. A block's picture is its anchor down to the next anchor, so a page whose anchors are missing or misplaced pictures the wrong region. Pictures are of the light theme.",
@@ -1733,7 +1754,15 @@
         },
         "x-satisfies": [
           "graph-rendering"
-        ]
+        ],
+        "x-skill-contracts": {
+          "graph-rendering.change-set": {
+            "$ref": "#/components/schemas/skill.graph-rendering.change-set"
+          },
+          "graph-rendering.target": {
+            "$ref": "#/components/schemas/skill.graph-rendering.target"
+          }
+        }
       }
     },
     "/tools/glossary-table": {
@@ -1806,6 +1835,14 @@
         "x-satisfies": [
           "graph-rendering"
         ],
+        "x-skill-contracts": {
+          "graph-rendering.change-set": {
+            "$ref": "#/components/schemas/skill.graph-rendering.change-set"
+          },
+          "graph-rendering.target": {
+            "$ref": "#/components/schemas/skill.graph-rendering.target"
+          }
+        },
         "x-selection": {
           "when": "A document's glossary, acronyms or element-types tables should come from its SKOS glossaries (and, for element types, its ArchiMate metamodel view). For a References list use references-render.",
           "limits": "Only the tables `glossary/glossary-tables.json` names; captions and footnotes are left alone.",
@@ -2294,6 +2331,14 @@
         "x-satisfies": [
           "graph-rendering"
         ],
+        "x-skill-contracts": {
+          "graph-rendering.change-set": {
+            "$ref": "#/components/schemas/skill.graph-rendering.change-set"
+          },
+          "graph-rendering.target": {
+            "$ref": "#/components/schemas/skill.graph-rendering.target"
+          }
+        },
         "x-selection": {
           "when": "A document's References list should come from the reference nodes its block cites. For glossary or acronyms tables use glossary-table.",
           "limits": "Only blocks with `meta.referenceList`; the whole `.md` is regenerated. A cited key with no reference node fails the run.",
@@ -2824,6 +2869,64 @@
         "description": "A path relative to the repository root. No `..` segments.",
         "x-iri": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
       },
+      "skill.graph-rendering.change-set": {
+        "title": "Change set",
+        "description": "The message, enriched with what the skill changed. The output of a skill that writes: files, nodes, branches, pull requests or work items. The message says why; the fields say where, so a reviewer can open every change.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "changed"
+        ],
+        "properties": {
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every path, node id or work item created, edited or removed. Empty when the skill decided nothing needed changing, which the message says."
+          },
+          "branch": {
+            "type": "string"
+          },
+          "pullRequest": {
+            "type": "string",
+            "description": "The pull request the change is in, as a URL."
+          },
+          "commits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "skill.graph-rendering.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
+      },
       "skill.public-comment.input": {
         "title": "Public Comment Input",
         "description": "Input schema for the public-comment skill: one operation on the public-review comment store of a document folio.",
@@ -3221,6 +3324,29 @@
           }
         },
         "$comment": "Copy of cat-harness schemas/staging-comparison.schema.json; cat-harness schemas/staging.test.ts fails when a copy drifts."
+      },
+      "skill.visual-diff.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
       },
       "Slug": {
         "type": "string",

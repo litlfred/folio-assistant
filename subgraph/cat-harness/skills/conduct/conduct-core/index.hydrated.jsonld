@@ -42,17 +42,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Durable memory for a subagent — the three entry labels and what each promises, why entries are authored as graph nodes rather than in the generated file, the injection budget that silently truncates, and archiving as the third state between \"reaches everybody\" and \"deleted\".",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 197,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 199,
       "instructionsPath": "skills/conduct/conduct-core/agent-memory.md",
       "name": "agent-memory",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/67bf5fffc8ce317bc8a8c8e29c288d435b00b150b78d069b4cad13f933ae2ee1",
-        "bytes": 10491,
-        "sha256": "67bf5fffc8ce317bc8a8c8e29c288d435b00b150b78d069b4cad13f933ae2ee1"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/47c3edb62fcd7680d97c588c642a5096c49b5c98a0083c28f493098dbccfbc3f",
+        "bytes": 10592,
+        "sha256": "47c3edb62fcd7680d97c588c642a5096c49b5c98a0083c28f493098dbccfbc3f"
       },
       "title": "Subagent memory — what a durable entry may claim"
     },
@@ -61,17 +63,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Securing what a coding agent may do without asking, from the person who can grant it: the `secure-agent-permissions` sub-process, run at session start and on demand when an action is denied. Vendor-neutral: the coding agent is a Tool (Claude Code is one; Gemini CLI, Cursor, Copilot and Codex are others), and each Tool's own config format belongs to its adapter, not here. Covers the permissions the harness's processes need, least privilege, how each one is explained before it is granted, how a grant is recorded, and the rules that no grant relaxes: never self-granted, generated projections are CI's, and merging to main is never a standing permission.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 136,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 138,
       "instructionsPath": "skills/conduct/conduct-core/agent-permissions.md",
       "name": "agent-permissions",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8d79170abd56f7e6a62b6548b94649106af81a44d779b39ca1769855aaeb51c0",
-        "bytes": 7579,
-        "sha256": "8d79170abd56f7e6a62b6548b94649106af81a44d779b39ca1769855aaeb51c0"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5aea94f8c3b2c35eeb4ed04be228a05a40f7f32c31cbfd9f238bebe618d23e85",
+        "bytes": 7758,
+        "sha256": "5aea94f8c3b2c35eeb4ed04be228a05a40f7f32c31cbfd9f238bebe618d23e85"
       },
       "title": "Agent permissions — asked for, explained, granted by a person, recorded"
     },
@@ -101,17 +105,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Determine the language an agent SPEAKS IN — the language of a turn, as against the language of content. Covers the four inputs and their order, why a model's own languages are never the answer, the boundary between speaking to the person and writing durable artefacts, where the determination is recorded so a sibling session does not re-ask, and when to re-ask.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 120,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 122,
       "instructionsPath": "skills/conduct/conduct-core/communication-language.md",
       "name": "communication-language",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1881d61eadc5cf77060c5082a0de5fc58346a9ddae5bbb0c3afbfea11f909a23",
-        "bytes": 5299,
-        "sha256": "1881d61eadc5cf77060c5082a0de5fc58346a9ddae5bbb0c3afbfea11f909a23"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1feb14734cebc3206ea5b967eb9a85f4a34d8e4c3c9fbbfad4aa0b07f8344b80",
+        "bytes": 5478,
+        "sha256": "1feb14734cebc3206ea5b967eb9a85f4a34d8e4c3c9fbbfad4aa0b07f8344b80"
       },
       "title": "The language you communicate in"
     },
@@ -120,17 +126,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "A human may waive a confirmation they are owed — for a session, for a process run, or until a stated time. Covers what a waiver is made of, where it is recorded (the context graph, never the work plan), the gates that can be waived and the rules that cannot, why every waiver carries an expiry, and the one thing an agent may never do: grant itself one.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 122,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 124,
       "instructionsPath": "skills/conduct/conduct-core/confirmation-waiver.md",
       "name": "confirmation-waiver",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/abeaa7d3f084944a14b58e63600c884a242a45c2c80a73b05f0fcdd73e7eb7c1",
-        "bytes": 7365,
-        "sha256": "abeaa7d3f084944a14b58e63600c884a242a45c2c80a73b05f0fcdd73e7eb7c1"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/49b661f12552383e1e30b7e5c6a7b4e7a5b097dc815c4cd490eb289400d1155d",
+        "bytes": 7544,
+        "sha256": "49b661f12552383e1e30b7e5c6a7b4e7a5b097dc815c4cd490eb289400d1155d"
       },
       "title": "A confirmation can be waived — by the person who is owed it"
     },
@@ -139,17 +147,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Make in-flight work trackable by others in real time — open a PR from the first commit, push small coherent increments continuously (never hoard uncommitted work), keep a live status checklist in the PR body, and post brief intent on the PR + any overlapping sibling PRs. Use on any multi-step or long-running task, especially when siblings/agents or the author may need to follow, cherry-pick, or take over mid-flight.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 354,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 356,
       "instructionsPath": "skills/conduct/conduct-core/continual-progress.md",
       "name": "continual-progress",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5f8ebdc26ea41a4d08c51b7f3f5658bf3e2b9c5d8d6162f0ce4482bc687b996f",
-        "bytes": 18845,
-        "sha256": "5f8ebdc26ea41a4d08c51b7f3f5658bf3e2b9c5d8d6162f0ce4482bc687b996f"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a5be244baf669b1596b95fb319fcaa5075f7db771f04b1f6103d919ed19af9f1",
+        "bytes": 19024,
+        "sha256": "a5be244baf669b1596b95fb319fcaa5075f7db771f04b1f6103d919ed19af9f1"
       },
       "title": "/continual-progress — trackable, always-PR'd, continually-committed work"
     },
@@ -158,17 +168,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Lay a decision out as a comparison before you ask it — what each option does, its pro, its con, what it changes downstream, and how reversible it is — in the prose that precedes the question, never inside the option labels. Required whenever a choice is handed to a person.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 93,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 101,
       "instructionsPath": "skills/conduct/conduct-core/decision-comparison.md",
       "name": "decision-comparison",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/599361aca76485cd093a7e8ba4c64f30be55012f0600e81dfc6d3cd431f1743c",
-        "bytes": 4032,
-        "sha256": "599361aca76485cd093a7e8ba4c64f30be55012f0600e81dfc6d3cd431f1743c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1dd738d85e9f7cd28dbc0b34239969b944e29fda681dddc673a9e31434615e3c",
+        "bytes": 4474,
+        "sha256": "1dd738d85e9f7cd28dbc0b34239969b944e29fda681dddc673a9e31434615e3c"
       },
       "title": "The comparison goes BEFORE the question, not inside the options"
     },
@@ -177,17 +189,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "An agent never removes a durable artefact on its own initiative. Report what would go, with sizes and ages, and wait for the user to say so. Covers what counts as durable, the non-destructive move for each kind, and the rule that a workflow whose shape deletes something counts as a deletion nobody decided.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 192,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 194,
       "instructionsPath": "skills/conduct/conduct-core/deletion-requires-confirmation.md",
       "name": "deletion-requires-confirmation",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b925cd36bab8468d3c64f25f1d959aacc408390249303ad07419ba0232e53652",
-        "bytes": 11084,
-        "sha256": "b925cd36bab8468d3c64f25f1d959aacc408390249303ad07419ba0232e53652"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/679dd5c5a5457426cbac692b82c9a3453041f86d93b76d545381a21e8545144c",
+        "bytes": 11263,
+        "sha256": "679dd5c5a5457426cbac692b82c9a3453041f86d93b76d545381a21e8545144c"
       },
       "title": "Deletion requires explicit confirmation"
     },
@@ -196,17 +210,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Triage what a person means when they ask to create a folio, and route them. Five requests share one sentence — a folio in a new repo, folio-assistant overlaid on an existing repo, a second folio in a layer that already has one, a content object they called a folio, or something the filesystem cannot tell apart. Reads the repository facts, runs them through the folio-intent decision table, asks a selectable question for what facts cannot settle, scaffolds, and reports the published URL. Use whenever a user asks to create, start, set up, or initialise a folio, a paper, a DAK, an IG, or \"folio-assistant\" itself.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 286,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 288,
       "instructionsPath": "skills/conduct/conduct-core/getting-started.md",
       "name": "getting-started",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/aac2e0273d6f9f0ceac1339375c8871c883bf8d5129ab3add65236b460c90ebb",
-        "bytes": 16641,
-        "sha256": "aac2e0273d6f9f0ceac1339375c8871c883bf8d5129ab3add65236b460c90ebb"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bebbf3649103a11d56ea56fb065ca463a36b3b1cee7881a21d3a477b65298cf6",
+        "bytes": 16820,
+        "sha256": "bebbf3649103a11d56ea56fb065ca463a36b3b1cee7881a21d3a477b65298cf6"
       },
       "title": "/getting-started — what did they actually ask for?"
     },
@@ -236,17 +252,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Who may write under `.claude/`, and when. The generated projections of the knowledge graph (`.claude/commands/*.md` from `skill:commands`, the assembled agent memory under `.claude/agents/` and `.claude/agent-memory/`) are written by CI, which commits them to the PR branch, and never by an agent. A hand-edited `.claude/` file (`settings.json`, its hooks, a hand-written command or agent definition) changes only with the owner's explicit consent to that change: the agent shows the exact diff and the reason, asks first, and records the consent. Read before staging any path under `.claude/`.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 113,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 115,
       "instructionsPath": "skills/conduct/conduct-core/harness-projections.md",
       "name": "harness-projections",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e98b09cd5470a48b15bff7701492c6809776232d43cd90a2bcaa52c677ead0dc",
-        "bytes": 6285,
-        "sha256": "e98b09cd5470a48b15bff7701492c6809776232d43cd90a2bcaa52c677ead0dc"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/063f51a1d654651398da5ee977535e032a7fb8f18430cc62275809a43d920f60",
+        "bytes": 6464,
+        "sha256": "063f51a1d654651398da5ee977535e032a7fb8f18430cc62275809a43d920f60"
       },
       "title": "Harness projections: CI writes them, the owner consents to every hand edit"
     },
@@ -255,17 +273,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Establish how to talk to the person in front of you before deciding what to say — audio, ordinary chat, selectable options for limited hand function, large-type for low vision, plain language — and hold that choice durably so every later session and sibling agent honours it. Covers the accessibility rules a conversational agent can actually keep, the settings surface in the published site, and how to drive a question set from DMN so the SAME logic serves every modality. Use at first contact with a new user, when a user reports difficulty answering, whenever a question is about to be asked, and before any long free-text prompt.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 603,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 607,
       "instructionsPath": "skills/conduct/conduct-core/interaction-modality.md",
       "name": "interaction-modality",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e226443b0c86b2c6b42ddaac9db84f0c38b7a5719af4cd70e2833c742967c502",
-        "bytes": 33000,
-        "sha256": "e226443b0c86b2c6b42ddaac9db84f0c38b7a5719af4cd70e2833c742967c502"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4478269cca5b11ee4faa60bac65ee104d7f82580c52a4c08dd45bae02a532a83",
+        "bytes": 33318,
+        "sha256": "4478269cca5b11ee4faa60bac65ee104d7f82580c52a4c08dd45bae02a532a83"
       },
       "title": "/interaction-modality — ask in a form the person can answer"
     },
@@ -274,17 +294,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Brief a work item or a topic BEFORE touching anything: what you are doing and why it is worth doing, what you already know and with what provenance, how you plan to do it and what would falsify the approach. Scales with irreversibility, not line count.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 226,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 228,
       "instructionsPath": "skills/conduct/conduct-core/opening-brief.md",
       "name": "opening-brief",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/64770f2f0d3dc75c5e7d4e38a1972c10eef1bfbd43a6e4ab32e0c6252808ab54",
-        "bytes": 11742,
-        "sha256": "64770f2f0d3dc75c5e7d4e38a1972c10eef1bfbd43a6e4ab32e0c6252808ab54"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/37d8ebe161307d8c084b1123c32e6d3d895edf0ee0e75a104da8a7481b3d2758",
+        "bytes": 11880,
+        "sha256": "37d8ebe161307d8c084b1123c32e6d3d895edf0ee0e75a104da8a7481b3d2758"
       },
       "title": "Opening brief — brief the topic before you touch anything"
     },
@@ -293,17 +315,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Lay folio-assistant over a repository that already exists, without losing or silently moving what is in it. Scans the tree read-only, classifies candidate files into library (external source) and content (authored here) with an explicit third bucket for what it cannot classify, scans outside the content tree for mathematical evidence and refutations, lists the content markers (an IG, a DAK, processes, work items, library, Lean, folio manifests) the harness could declare and declares only the ones the person picks, puts the three questions the scan cannot answer to the author as selections, and hands ingestion to one agent or a small swarm. Use when a user wants an existing repo converted to a folio, asks to import what is already there, asks whether their PDFs/notes/drafts can come along, or asks what else in a repository an existing harness could declare.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 268,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 270,
       "instructionsPath": "skills/conduct/conduct-core/repo-conversion.md",
       "name": "repo-conversion",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b4129c8f635d40abb79c670480a6a8e9d6ad5e710f3b96c54af58af17e6280ed",
-        "bytes": 14711,
-        "sha256": "b4129c8f635d40abb79c670480a6a8e9d6ad5e710f3b96c54af58af17e6280ed"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ef96f577ee2870b9c65d99d2f5d04c5c566e1a913d74a537127906239e7b9a23",
+        "bytes": 14812,
+        "sha256": "ef96f577ee2870b9c65d99d2f5d04c5c566e1a913d74a537127906239e7b9a23"
       },
       "title": "/repo-conversion — folio-assistant over a repo that already has a life"
     },
@@ -312,17 +336,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. When terseness is a defect: correcting your own claim, and absence-of-evidence results. Raising a decision anywhere is asking a question. And how to link the files you changed so the links survive.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 91,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 93,
       "instructionsPath": "skills/conduct/conduct-core/report-substance.md",
       "name": "report-substance",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/04b5aeffa6738d39fda5172b1a166db6aff6957b972683d9516cf0da4364147c",
-        "bytes": 4519,
-        "sha256": "04b5aeffa6738d39fda5172b1a166db6aff6957b972683d9516cf0da4364147c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/28ea712189601647a863b9306d698a4f569c098d5fc5a42b7dab82ae846f8fa1",
+        "bytes": 4698,
+        "sha256": "28ea712189601647a863b9306d698a4f569c098d5fc5a42b7dab82ae846f8fa1"
       },
       "title": "A short report cuts ceremony, never content"
     },
@@ -331,17 +357,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Every error gets a falling-off retry rate — each wait doubles, with jitter. Read before writing any call that can fail transiently, and before deciding that a failure is worth retrying at all. Exhausting the retries does not change the verdict.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 103,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 105,
       "instructionsPath": "skills/conduct/conduct-core/retry-backoff.md",
       "name": "retry-backoff",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16aaffde047aa8355020f5ce8941218979474cc839c5b6d3d1203320b3a8b6aa",
-        "bytes": 4445,
-        "sha256": "16aaffde047aa8355020f5ce8941218979474cc839c5b6d3d1203320b3a8b6aa"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4cf030ccf4af63fb1021037977e390efa307acd1107f7c5de78c260ab0ad6c63",
+        "bytes": 4624,
+        "sha256": "4cf030ccf4af63fb1021037977e390efa307acd1107f7c5de78c260ab0ad6c63"
       },
       "title": "consulted: reference material nobody performs — a PRINCIPLE, not a procedure: every heading is an argument (\"Retrying a definitive answer is not caution\", \"Jitter is not decoration here\"), and it names no actor and no trigger. It is read when writing retry code, never performed as a step."
     },
@@ -350,17 +378,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Recognize and respond to the three epistemic registers of author input — Socratic steer (known-answer correction), honest gap (flagged unknown), and intuition seed (tenuous cross-domain identification) — with the coactive-learning measurement spec (per-arc correction quality and turns-to-convergence) and the prompt-lexicon convention. Carries the STRICT rule that a steer correcting a RULE is written into the skill that governs it, in the same turn, quoted and dated — use whenever the author corrects, settles or overrules anything. Generic platform skill.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 172,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 174,
       "instructionsPath": "skills/conduct/conduct-core/symbiotic-interaction.md",
       "name": "symbiotic-interaction",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3cb6e8d3c01ec6f28174034bfa9af163f4e10d2b70b2a8e69ccd49bc4da406ca",
-        "bytes": 10103,
-        "sha256": "3cb6e8d3c01ec6f28174034bfa9af163f4e10d2b70b2a8e69ccd49bc4da406ca"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/102424fbf758f75fbfa99a9b95aa1279ad8c9b92d73ddb2226da88b03452cf43",
+        "bytes": 10282,
+        "sha256": "102424fbf758f75fbfa99a9b95aa1279ad8c9b92d73ddb2226da88b03452cf43"
       },
       "title": "symbiotic-interaction — the three registers of author input"
     },
@@ -369,17 +399,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Keep attacker-controlled values out of program text — in GitHub Actions, in command lines, in anything that is parsed before it runs. Read before interpolating any value into a script, and before giving a Tool a command-line input.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 157,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 159,
       "instructionsPath": "skills/conduct/conduct-core/untrusted-input.md",
       "name": "untrusted-input",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2e7631f614f01dbdc6dd2c31264416eddcbd6c179afb24035796ea2005434f80",
-        "bytes": 7413,
-        "sha256": "2e7631f614f01dbdc6dd2c31264416eddcbd6c179afb24035796ea2005434f80"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c9f493b9f5c0f1d6e62d35772143b4b37c11a8f18954adef08d43e9226e783b2",
+        "bytes": 7592,
+        "sha256": "c9f493b9f5c0f1d6e62d35772143b4b37c11a8f18954adef08d43e9226e783b2"
       },
       "title": "Untrusted input — the value must never become program text"
     },
@@ -388,17 +420,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Never encode a constraint you have not verified — a rule that refuses a working setup is worse than no rule. Read before adding a check to a schema, a validator, a gate or an incompatibility table, and whenever you are about to write down that something \"is not supported\".",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 72,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 74,
       "instructionsPath": "skills/conduct/conduct-core/unverified-constraints.md",
       "name": "unverified-constraints",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/43d917160a1e7630fad465749a7dbf464251f3f83714b3fb6a51d051d1ff100f",
-        "bytes": 3037,
-        "sha256": "43d917160a1e7630fad465749a7dbf464251f3f83714b3fb6a51d051d1ff100f"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f25062d77a25747c15b087a20d962f1a34132abb1bb1ab2976f61497bac7986",
+        "bytes": 3216,
+        "sha256": "0f25062d77a25747c15b087a20d962f1a34132abb1bb1ab2976f61497bac7986"
       },
       "title": "consulted: reference material nobody performs — a DISCIPLINE. \"Never encode a constraint you have not verified\" is a rule that governs other work; its headings are the argument and the worked case. Nobody performs it as a task."
     },
@@ -407,17 +441,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The router for filing decisions. This repository answers \"where does this go?\" ten separate times; this says WHICH question you are asking, so an agent who does not know a rule exists can find it. One discriminating question per row, and the skill that owns the answer.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 84,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 86,
       "instructionsPath": "skills/conduct/conduct-core/where-does-this-go.md",
       "name": "where-does-this-go",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a86f7f74207211003e328ba8734b4317d727c83f6e3b4d40e6de1562c53ce11f",
-        "bytes": 5040,
-        "sha256": "a86f7f74207211003e328ba8734b4317d727c83f6e3b4d40e6de1562c53ce11f"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e1462f547e47c65cee8b9833e6cfac3ddc3ffdb0adc57676c0b01c8084930d98",
+        "bytes": 5219,
+        "sha256": "e1462f547e47c65cee8b9833e6cfac3ddc3ffdb0adc57676c0b01c8084930d98"
       },
       "title": "Where does this go? — the question, then the skill that answers it"
     },
@@ -426,17 +462,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Keep a short note on the work you are doing — what you did, what you decided and why, what is left open — with the memory tools, so the next person or agent to pick the work up starts where you stopped. Read when you are handed a piece of work, and before you stop working on it.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/conduct-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 38,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 40,
       "instructionsPath": "skills/conduct/conduct-core/work-context.md",
       "name": "work-context",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5730063e5796a966a04ddd12a6f49801aebcf4f63cb79719c01e5e73ec27a8be",
-        "bytes": 1572,
-        "sha256": "5730063e5796a966a04ddd12a6f49801aebcf4f63cb79719c01e5e73ec27a8be"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bd79715cdfbb6229e0f0d3522e96344a2c3b5f01d1b9c28c84707b964a26d281",
+        "bytes": 1673,
+        "sha256": "bd79715cdfbb6229e0f0d3522e96344a2c3b5f01d1b9c28c84707b964a26d281"
       },
       "title": "Keep the context of your work"
     }

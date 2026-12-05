@@ -3,6 +3,8 @@ name: discussion
 description: >
   Settle which harness, and which repositories, when no file says: the output
   is a document conforming to `discussion.output.schema.json`.
+input: schemas/discussion.input.schema.json
+output: schemas/discussion.output.schema.json
 ---
 
 # discussion — settling what an agent cannot read off disk

@@ -28,17 +28,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "A visual fact — a colour, a glyph, a theme — lives in a graph node, and the stylesheet the site serves is a rendering of it. Read before adding a colour, an icon or a theme, before hand-editing any generated stylesheet, and before referencing a generated asset from a page.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 90,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 92,
           "instructionsPath": "skills/ui/theming/site-presentation-assets.md",
           "name": "site-presentation-assets",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7080cee21a19d40d5078fae827fab430ab9c5665d4bcfb214de035a9b5a4027c",
-            "bytes": 4290,
-            "sha256": "7080cee21a19d40d5078fae827fab430ab9c5665d4bcfb214de035a9b5a4027c"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/557c83b3f7348816dea165bd69ad2e781478804ba93a8a9e34b4b405d6ad205d",
+            "bytes": 4469,
+            "sha256": "557c83b3f7348816dea165bd69ad2e781478804ba93a8a9e34b4b405d6ad205d"
           },
           "title": "Site presentation assets — the node is the source, the stylesheet is a rendering"
         },
@@ -47,17 +49,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Accept or refuse a set of three theme/avatar layouts arriving through document ingestion, with a named reason for every refusal.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 117,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 119,
           "instructionsPath": "skills/ui/theming/theme-art-intake.md",
           "name": "theme-art-intake",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e96b1075868ae79df781a3c76034701a744939295a890a4f01e7a51bd772dd2a",
-            "bytes": 6008,
-            "sha256": "e96b1075868ae79df781a3c76034701a744939295a890a4f01e7a51bd772dd2a"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c0200294372e73f096c63915219c4469e7ac72a17fdd93362ea516ec6dfb1bee",
+            "bytes": 6107,
+            "sha256": "c0200294372e73f096c63915219c4469e7ac72a17fdd93362ea516ec6dfb1bee"
           },
           "title": "Theme art intake"
         },
@@ -66,17 +70,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "The map of this subgraph: theming is split on PIPELINE STAGE first — intake, declaration, generation, contrast — with producer/consumer as the direction each stage faces, and per-artefact specialisation last. Read this to find which stage owns the fact you need; read the stage for the fact.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/theming",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 83,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 85,
           "instructionsPath": "skills/ui/theming/theming.md",
           "name": "theming",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7c4e4ace00cc0a1376749c10746a9e30f81c5dc90d82d487238a23a9f13f2a2b",
-            "bytes": 4529,
-            "sha256": "7c4e4ace00cc0a1376749c10746a9e30f81c5dc90d82d487238a23a9f13f2a2b"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16956b41326a4b4117e60e47a38df22e6eda97f92e0386a9034f401d47a6628b",
+            "bytes": 4708,
+            "sha256": "16956b41326a4b4117e60e47a38df22e6eda97f92e0386a9034f401d47a6628b"
           },
           "title": "Theming, split on the stage it fails at"
         }
@@ -99,6 +105,7 @@
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/auto-docs",
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/board-diagram-interchange",
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/board-windows",
+            "https://litlfred.github.io/folio-assistant/cat-harness/skill/chunk-capacity",
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/docs-generation",
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/feature-staging",
             "https://litlfred.github.io/folio-assistant/cat-harness/skill/harness-tiles",
@@ -130,17 +137,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "ArchiMate models as knowledge-graph content: how a layer declares the Archi models it holds, what the `archimate` subgraph gives every model, view, element and relationship (an IRI, a thin page, and every view drawn as SVG from the model's own diagram, and its metamodel derived and checked), how to version the models, how to wire them into a folio's staging build and navbar, how to count and lower the crossed lines in a view before committing it, why every view carries a plain-language key, why names are the source's own terms linked to their SKOS concepts, and why no Java, no Archi CLI and no Archi HTML report is ever part of the pipeline. Read before adding, authoring, publishing or rendering an `.archimate` file, before citing an ArchiMate element from prose, and before reaching for Archi's own tooling in CI.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 334,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 336,
           "instructionsPath": "skills/ui/ui-core/archimate-models.md",
           "name": "archimate-models",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/18fc5dd15e223675be879088f687895dbafa9f36a71d6e29a361c27df6dfa36f",
-            "bytes": 18082,
-            "sha256": "18fc5dd15e223675be879088f687895dbafa9f36a71d6e29a361c27df6dfa36f"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/25cbc1736d786162ff55d06f07446e2cbb143456245f4905a9c517e7b67f4790",
+            "bytes": 18261,
+            "sha256": "25cbc1736d786162ff55d06f07446e2cbb143456245f4905a9c517e7b67f4790"
           },
           "title": "ArchiMate models — every view, element and relationship a node"
         },
@@ -149,17 +158,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Derived documentation for a sub-graph — what the handler emits, what it deliberately does not, and the obligation on whoever authors a harness's docs: summarise what the index lists, by reusing it rather than restating it.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 109,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 111,
           "instructionsPath": "skills/ui/ui-core/auto-docs.md",
           "name": "auto-docs",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9b9f26bb2d298c2663147252d16d28d17cc3265305421c1d60dfbbd9f5c7d56c",
-            "bytes": 4930,
-            "sha256": "9b9f26bb2d298c2663147252d16d28d17cc3265305421c1d60dfbbd9f5c7d56c"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/096afad19ded932b8906cf32a9e70f9bd984edafbad2129a1c7b66cae14236c9",
+            "bytes": 5109,
+            "sha256": "096afad19ded932b8906cf32a9e70f9bd984edafbad2129a1c7b66cae14236c9"
           },
           "title": "auto-docs — the index is generated, the meaning is authored"
         },
@@ -168,17 +179,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "A board is a DIAGRAM OF a folio, not a container of one. The OMG split between the semantic model and its layout, why the arrow runs one way, and what a note may never carry.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 106,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 108,
           "instructionsPath": "skills/ui/ui-core/board-diagram-interchange.md",
           "name": "board-diagram-interchange",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/85c7c99a4f9efc372ff5bbe2bc7dcdddb6756dffe3dd62e87db62288c8cc3b45",
-            "bytes": 4549,
-            "sha256": "85c7c99a4f9efc372ff5bbe2bc7dcdddb6756dffe3dd62e87db62288c8cc3b45"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e69191f2d2f7293603f882d32a5ffe142ea09f3f3818618bcf78b4b51ceb4101",
+            "bytes": 4728,
+            "sha256": "e69191f2d2f7293603f882d32a5ffe142ea09f3f3818618bcf78b4b51ceb4101"
           },
           "title": "Relationship first, visualisation later"
         },
@@ -187,36 +200,61 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Everything starts as its avatar; opening projects a window onto the board. The two mechanisms that must not be conflated, z-order, and the fixed chrome a content kind fills in.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 286,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 288,
           "instructionsPath": "skills/ui/ui-core/board-windows.md",
           "name": "board-windows",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f121fb1b6d1312d62d9b36bcb1aee0f0c18ab67c4f6c9a294e4331d60b5e34d3",
-            "bytes": 14990,
-            "sha256": "f121fb1b6d1312d62d9b36bcb1aee0f0c18ab67c4f6c9a294e4331d60b5e34d3"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/df20be1f74cf4f3067f9449a547fe7fbfae6567775439043b7f5f6f36e0be85f",
+            "bytes": 15169,
+            "sha256": "df20be1f74cf4f3067f9449a547fe7fbfae6567775439043b7f5f6f36e0be85f"
           },
           "title": "Start in the avatar, open into a window"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/chunk-capacity",
+          "@type": "bootstrap:Skill",
+          "ambiguous": false,
+          "description": "Keep what a reader must compare at once to a few groups: 3 to 5 for simultaneous comparison (Cowan), with 7±2 only as the older warning line, and the limit counted in chunks, which grouping raises (Miller). Applies to any classification or category scheme, menus and navigation, tables of contents and chapter outlines, overviews and syntheses of notes or discussion for a paper, chapter or section, API and library reference documentation, decision-card options, QA and status reports, and charts. Says how to group rather than cut, when a long list is fine, how to exempt one, and how to run the check (check:chunk-capacity). The evidence and what it does NOT support: methodology chunk-capacity.",
+          "hasIOContract": true,
+          "hasInstructions": true,
+          "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/chunk-capacity/input.schema.json",
+          "instructionLines": 171,
+          "instructionsPath": "skills/ui/ui-core/chunk-capacity.md",
+          "name": "chunk-capacity",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/chunk-capacity/output.schema.json",
+          "payload": {
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/13651e714a3e81a3bfbcb4140c0db860f9af0b09d7369885dc3cbc947528e96e",
+            "bytes": 8041,
+            "sha256": "13651e714a3e81a3bfbcb4140c0db860f9af0b09d7369885dc3cbc947528e96e"
+          },
+          "title": "Chunk capacity"
         },
         {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/docs-generation",
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How a checkout of this harness generates and publishes its docs site: regenerating derived references, composing the docs layers and each layer's site into one Jekyll source, building it with just-the-docs, the post-build passes, the TypeDoc API reference, the knowledge-graph export, and the full-replace publish to gh-pages and its branches/ previews.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 110,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 116,
           "instructionsPath": "skills/ui/ui-core/docs-generation.md",
           "name": "docs-generation",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2877fb5a9e59110f85dbeab37d4c5acdbd3ea5872357bbe24fbf44c06db2092c",
-            "bytes": 4782,
-            "sha256": "2877fb5a9e59110f85dbeab37d4c5acdbd3ea5872357bbe24fbf44c06db2092c"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9bf9a4052ccd6150e1f6333b53a4bd0a0aa1d4e94d238466eeeb0f60a78d6033",
+            "bytes": 5108,
+            "sha256": "9bf9a4052ccd6150e1f6333b53a4bd0a0aa1d4e94d238466eeeb0f60a78d6033"
           },
           "title": "Docs generation"
         },
@@ -225,17 +263,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Manages feature-branch staging deployments under gh-pages/branches/<branch-slug>/ for before/after publication review comparison. Handles branch creation, staging deployment, commit SHA stamping, and cleanup.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 585,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 587,
           "instructionsPath": "skills/ui/ui-core/feature-staging.md",
           "name": "feature-staging",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/12827029f03a18db1ff587081b1935af3b06eaa2c8d87d9715f21d0e9ad662ea",
-            "bytes": 32274,
-            "sha256": "12827029f03a18db1ff587081b1935af3b06eaa2c8d87d9715f21d0e9ad662ea"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f1baf8481a481a85175a31ae0c7042ad05e2698ce4afcbc1bd249c96436dfb2f",
+            "bytes": 32375,
+            "sha256": "f1baf8481a481a85175a31ae0c7042ad05e2698ce4afcbc1bd249c96436dfb2f"
           },
           "title": "Feature-branch staging"
         },
@@ -244,17 +284,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "A tile is a function of the harness watching a directory, not of nodes. Where the tile set comes from, what a tile opens, and the two gaps it reports rather than hides.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 494,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 496,
           "instructionsPath": "skills/ui/ui-core/harness-tiles.md",
           "name": "harness-tiles",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1ad64d5f7b480b919efbd7c49f3af94e99422b3c3c55d8784e10835bca8132f7",
-            "bytes": 27310,
-            "sha256": "1ad64d5f7b480b919efbd7c49f3af94e99422b3c3c55d8784e10835bca8132f7"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c2d3764cf02e35ed146028e3bc698bd8984f34a92e283ca1f036ab6d13611b63",
+            "bytes": 27489,
+            "sha256": "c2d3764cf02e35ed146028e3bc698bd8984f34a92e283ca1f036ab6d13611b63"
           },
           "title": "A tile is the harness's, not the node's"
         },
@@ -263,17 +305,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Journeys and workshops as knowledge-graph content: a DAK user scenario told as a journey map (`user-scenario` kind: ordered steps, per person what they do and feel, pain points, enablers, the record's trust state, and edges to stories, BPMN tasks, requirements, FHIR examples, building blocks and the DAK's data sets, decision tables and indicators), the `building-blocks` catalogue its steps use, a workshop that teaches from it (`workshop` kind: modules, objectives, questions for the room on each step, reference tables, sheets, job aids), the `journeys-viewer` visualiser that draws them for a layer and the layers it mounts, and the `check:journey-refs` gate that every reference they name resolves. Read before writing a journey or a workshop, before declaring the viewer, and before building a journey walkthrough app of your own.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 338,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 340,
           "instructionsPath": "skills/ui/ui-core/journey-maps.md",
           "name": "journey-maps",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4331926e77d9d03863d58142166f38acb9acd6820959f580399aa1c83b784ef5",
-            "bytes": 20476,
-            "sha256": "4331926e77d9d03863d58142166f38acb9acd6820959f580399aa1c83b784ef5"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a62f2fffa56918931f5ea0ecac6b49f4e327af2742cfb70da4e74d31d19a4ea0",
+            "bytes": 20655,
+            "sha256": "a62f2fffa56918931f5ea0ecac6b49f4e327af2742cfb70da4e74d31d19a4ea0"
           },
           "title": "Journey maps — journeys and workshops as nodes"
         },
@@ -282,17 +326,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Render a published knowledge-graph document so a person can read it — faceted index, node detail, followable edges, and an honest account of what the document is missing. Host-agnostic; the publishing is a separate Tool.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 257,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 259,
           "instructionsPath": "skills/ui/ui-core/kg-viewer.md",
           "name": "kg-viewer",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ead1bdb6b44b32ad6d62d67f50301ccedceec33ebcd5e828d2e004fe337f47af",
-            "bytes": 13823,
-            "sha256": "ead1bdb6b44b32ad6d62d67f50301ccedceec33ebcd5e828d2e004fe337f47af"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5d014db4be20a16cb501ce1ecec2b86138847b1b887b5610bdf3e492bf6d014c",
+            "bytes": 13924,
+            "sha256": "5d014db4be20a16cb501ce1ecec2b86138847b1b887b5610bdf3e492bf6d014c"
           },
           "title": "Rendering the knowledge graph"
         },
@@ -301,17 +347,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Authoring a Liquid template in this repository — a README template the `subgraph-readmes` Tool renders with liquidjs, or a Jekyll include on the just-the-docs site. Where templates live (inside a declared directory, reached through its id), what a template may read (only what the Knowledge Graph hands it), the leading comment the generator reads as the file's description, includes, whitespace control, escaping, and regenerate-then-commit with the `--check` gate. Read it before adding or changing any `.liquid` file or anything under `docs/_includes/`.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 176,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 178,
           "instructionsPath": "skills/ui/ui-core/liquid-templates.md",
           "name": "liquid-templates",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/66455853aa38fa216ba21455e3b23275433326c0913eb586d64c06772c841115",
-            "bytes": 10280,
-            "sha256": "66455853aa38fa216ba21455e3b23275433326c0913eb586d64c06772c841115"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d73371806ac319fe9660041c7b445744ba719cf41c3bcb96c1d52b0a30eea38",
+            "bytes": 10381,
+            "sha256": "7d73371806ac319fe9660041c7b445744ba719cf41c3bcb96c1d52b0a30eea38"
           },
           "title": "Liquid templates — layout only, every fact from the graph"
         },
@@ -319,17 +367,19 @@
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/markdown-render-check",
           "@type": "bootstrap:Skill",
           "ambiguous": false,
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 79,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 81,
           "instructionsPath": "skills/ui/ui-core/markdown-render-check.md",
           "name": "markdown-render-check",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd6ec1fef1ac6a2f43af67228ad04e91ab36a1ed3ee9b15248df47dbe9b52e4a",
-            "bytes": 2554,
-            "sha256": "dd6ec1fef1ac6a2f43af67228ad04e91ab36a1ed3ee9b15248df47dbe9b52e4a"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a83ea6c7dfc44675238e54c4021c7fe4002529b49fcb2ece7622ba46aaed580d",
+            "bytes": 2653,
+            "sha256": "a83ea6c7dfc44675238e54c4021c7fe4002529b49fcb2ece7622ba46aaed580d"
           },
           "title": "Markdown Render Check"
         },
@@ -338,17 +388,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "A folio's README is the author's file; the platform owns only the marked regions it generates. How the sync/audit split works, why the platform never generates a folio's prose, and the third state both tools must report.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 272,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 274,
           "instructionsPath": "skills/ui/ui-core/readme-sections.md",
           "name": "readme-sections",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5dec1b7bc18268b594b8e0b9d3527704719fc8870e923352397f7c7da734aaca",
-            "bytes": 14375,
-            "sha256": "5dec1b7bc18268b594b8e0b9d3527704719fc8870e923352397f7c7da734aaca"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/45b3edc4b28de4667323b693c256cc4a419270ee0c6f5ddeb6c724fb641fc388",
+            "bytes": 14554,
+            "sha256": "45b3edc4b28de4667323b693c256cc4a419270ee0c6f5ddeb6c724fb641fc388"
           },
           "title": "A folio's README — the folio owns the file, the platform owns the markers"
         },
@@ -357,17 +409,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Log every render to the publish branch — what was published, removed, restored or deliberately retained — to an append-only log that lives beside what it describes. Use when adding or removing anything on `gh-pages`, when asking \"what happened to this preview\", or before writing a workflow step that deletes a published artefact.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 185,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 187,
           "instructionsPath": "skills/ui/ui-core/render-logging.md",
           "name": "render-logging",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5fa39289d83b7741ceed2054653fe9d2fc697c98d89984beaacf058cec84559c",
-            "bytes": 9214,
-            "sha256": "5fa39289d83b7741ceed2054653fe9d2fc697c98d89984beaacf058cec84559c"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/07990b5fb36aed3db0171d04aeb2ae78c2c46bbe086d2a12f828acc4991e97d9",
+            "bytes": 9315,
+            "sha256": "07990b5fb36aed3db0171d04aeb2ae78c2c46bbe086d2a12f828acc4991e97d9"
           },
           "title": "Render logging — the publish branch keeps its own history"
         },
@@ -375,17 +429,19 @@
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/render-order",
           "@type": "bootstrap:Skill",
           "ambiguous": false,
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 109,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 111,
           "instructionsPath": "skills/ui/ui-core/render-order.md",
           "name": "render-order",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/620ad70f1f3d503dc48eb85a895ccbde30d35922c0025f32f26692e6125deed7",
-            "bytes": 5719,
-            "sha256": "620ad70f1f3d503dc48eb85a895ccbde30d35922c0025f32f26692e6125deed7"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/abfb4e53827ade93ec7c693102dc93ec22f106deeb1f81c8b07212f88c8ab854",
+            "bytes": 5898,
+            "sha256": "abfb4e53827ade93ec7c693102dc93ec22f106deeb1f81c8b07212f88c8ab854"
           },
           "title": "Render order — flattening a dependency hierarchy, and the three stages"
         },
@@ -394,17 +450,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Confirm a UI change by LOOKING at it in a browser and sending the screenshots to the author, rather than describing it. Use whenever a change touches CSS, a Liquid/HTML template, a generated page, the navbar, a board, a sticky or any rendered surface — before claiming it works, and before asking the author to review it. Covers building the site locally, taking the REAL CI build off `gh-pages` when the question is theme chrome or layout, driving it with Playwright in this environment, measuring computed style rather than reading the stylesheet, hit-testing a control's centre because visible is not usable, asserting the conditions so a check cannot pass over an unstyled page, and the defect classes that are invisible to a green gate set.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 316,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 318,
           "instructionsPath": "skills/ui/ui-core/rendered-verification.md",
           "name": "rendered-verification",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3cdc17fd593fd203ca23b3b01d04fd953125b16255d046a27640f1c91e6db4d8",
-            "bytes": 16052,
-            "sha256": "3cdc17fd593fd203ca23b3b01d04fd953125b16255d046a27640f1c91e6db4d8"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/696b84218513f039ea1ea8a233bec4624b09f590a5920f7ca3f959299a6f56cb",
+            "bytes": 16151,
+            "sha256": "696b84218513f039ea1ea8a233bec4624b09f590a5920f7ca3f959299a6f56cb"
           },
           "title": "/rendered-verification — look at it, then send the picture"
         },
@@ -412,17 +470,19 @@
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/serving-renderings",
           "@type": "bootstrap:Skill",
           "ambiguous": false,
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 193,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 195,
           "instructionsPath": "skills/ui/ui-core/serving-renderings.md",
           "name": "serving-renderings",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/34f33349aca90868ea5ba012d6aec702f6105782076b8e79cd3d2065c5150167",
-            "bytes": 9503,
-            "sha256": "34f33349aca90868ea5ba012d6aec702f6105782076b8e79cd3d2065c5150167"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7e5e2b2794d99d327835b95311e86f22fe8450df0f5f4d70a09db77dfe587b4f",
+            "bytes": 9682,
+            "sha256": "7e5e2b2794d99d327835b95311e86f22fe8450df0f5f4d70a09db77dfe587b4f"
           },
           "title": "Serving a rendering — endpoints, MIME types, and what each host can enforce"
         },
@@ -452,17 +512,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Review graphical assets AS THEY ARE INGESTED, in the context of the website or app design they are for — accessibility, branding, languages — to determine what the assets and the UI will be. At ingestion only; called from ingest-theme. Measures rather than asserts, and raises findings rather than fixing them.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 113,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 115,
           "instructionsPath": "skills/ui/ui-core/theme-ui-review.md",
           "name": "theme-ui-review",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5a7560e2ff66138bfcd0779ad5860c09124e1b0b76350d28c3b53ddb60b206c5",
-            "bytes": 5502,
-            "sha256": "5a7560e2ff66138bfcd0779ad5860c09124e1b0b76350d28c3b53ddb60b206c5"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a9e586bb5b6b4fe7a8805057336929d0562d5be3b61e90994acfc37eeafe5dd4",
+            "bytes": 5601,
+            "sha256": "a9e586bb5b6b4fe7a8805057336929d0562d5be3b61e90994acfc37eeafe5dd4"
           },
           "title": "At ingestion, and only at ingestion"
         },
@@ -471,17 +533,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Every user interface this project produces must be operable by keyboard, legible at measured contrast, and comfortable to hit. How to build to that, how to check it, why an automated pass is not the standard, and what a rendering built client-side owes a reader — there is no no-JavaScript floor here, and the two gates that look like one are narrower than their names.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 158,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 166,
           "instructionsPath": "skills/ui/ui-core/ui-accessibility.md",
           "name": "ui-accessibility",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d8e915dfe9db1e517f05f6c2f108acf9e53286e9ea78c310926a9c2f3245e4db",
-            "bytes": 7920,
-            "sha256": "d8e915dfe9db1e517f05f6c2f108acf9e53286e9ea78c310926a9c2f3245e4db"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f00bcc2ff84c10f0f2bf32654b6ae78e6a83197cd4b0cb7961bcfdd980ca575c",
+            "bytes": 8357,
+            "sha256": "f00bcc2ff84c10f0f2bf32654b6ae78e6a83197cd4b0cb7961bcfdd980ca575c"
           },
           "title": "All UI must follow accessibility guidelines"
         },
@@ -490,17 +554,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Interactive web apps as knowledge-graph content: a layer holds an app's source in a directory of kind `web-app` (one `web-app.json`), its UI strings go through the harness's translation process like any template, and the harness's `apps` visualiser (Tool `web-app-build`) builds it at publish and writes it to its own route with no site chrome, loaded only when a reader opens it. Read before adding an app to any layer, before writing a publish script for one (do not), and when an app's build or translations fail.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-          "instructionLines": 136,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 138,
           "instructionsPath": "skills/ui/ui-core/web-apps.md",
           "name": "web-apps",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d3b77dded649b98ef4095855c5f09f040dc36851672675967f99e6ff8650a1dd",
-            "bytes": 6977,
-            "sha256": "d3b77dded649b98ef4095855c5f09f040dc36851672675967f99e6ff8650a1dd"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/10b5a66370727b311c37ad5b9e3cc7f6d93fe069311f98e71f961d3e21a0cba2",
+            "bytes": 7156,
+            "sha256": "10b5a66370727b311c37ad5b9e3cc7f6d93fe069311f98e71f961d3e21a0cba2"
           },
           "title": "Web apps — an app is content, the harness publishes it"
         },
@@ -514,14 +580,14 @@
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/ui-core",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
           "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/wireframe-design-review/input.schema.json",
-          "instructionLines": 117,
+          "instructionLines": 120,
           "instructionsPath": "skills/ui/ui-core/wireframe-design-review.md",
           "name": "wireframe-design-review",
           "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/wireframe-design-review/output.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/eb13328505db4a2665b4a86541b176dde0e86d7f1ae13e27c034d235efbeb09e",
-            "bytes": 9199,
-            "sha256": "eb13328505db4a2665b4a86541b176dde0e86d7f1ae13e27c034d235efbeb09e"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/08bcde052d96b609885b622b0ddd2ca5ba138c9278bf52adbfa31c889a9ade92",
+            "bytes": 10283,
+            "sha256": "08bcde052d96b609885b622b0ddd2ca5ba138c9278bf52adbfa31c889a9ade92"
           },
           "title": "Wireframe design review"
         },

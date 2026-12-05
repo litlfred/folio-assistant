@@ -232,6 +232,289 @@
       "touchesWorkPlan": false
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "@type": "bootstrap:Process",
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/content-overlay.svg",
+      "description": "Adds knowledge-graph information to content the harness did not author (a repository, a formal library, a dataset) without editing it: the source stays as its owners wrote it, the overlay lives beside it and points in, and the overlay's records reuse an existing schema, generalised if needed, before any new schema is written (owner, 2026-12-03).",
+      "enforcement": "strict",
+      "flowCount": 11,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Overlay existing content",
+      "nodeCount": 10,
+      "sourcePath": "processes/kg/content-overlay.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/kg/content-overlay.bpmn",
+      "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Start_Overlay",
+      "summary": "Adds knowledge-graph information to content the harness did not author (a repository, a formal library, a dataset) without editing it: the source stays as its owners wrote it, the overlay lives beside it and points in, and the overlay's records reuse an exist…"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F1",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Start_Overlay",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_PinSource"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F10",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Revert",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F11",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/End_Overlaid"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_PinSource",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_FindSchema"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F3",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_FindSchema",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Fits"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F4",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F5",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Generalise"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F6",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Generalise",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F7",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_CheckSource"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F8",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_CheckSource",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F9",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Revert"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Authoring agent",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/End_Overlaid",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F11",
+      "name": "Overlaid",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F3",
+      "name": "Fits as is?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F4",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F5"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F8",
+      "name": "Unchanged?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F9",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F11"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Start_Overlay",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:StartEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "New content to harness",
+      "nodeKind": "start",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F1",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_CheckSource",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F7",
+      "name": "Check the source is unchanged",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F8",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_FindSchema",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F2",
+      "name": "Find an existing schema to reuse",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F3",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/data-modelling",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Generalise",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F5",
+      "name": "Generalise the nearest schema",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F6",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/schema-management",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_PinSource",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F1",
+      "name": "Pin the source read-only",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_Revert",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F9",
+      "name": "Revert the source edit, move it over",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F10",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F4",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F6",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F10"
+      ],
+      "name": "Write the overlay beside the source",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F7",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CopyIntoFolio",
       "@type": "bootstrap:Process",
       "conformsTo": [

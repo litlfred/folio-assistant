@@ -2965,6 +2965,14 @@
           "ig-build-pipeline",
           "docs-generation"
         ],
+        "x-skill-contracts": {
+          "docs-generation.change-set": {
+            "$ref": "#/components/schemas/skill.docs-generation.change-set"
+          },
+          "docs-generation.target": {
+            "$ref": "#/components/schemas/skill.docs-generation.target"
+          }
+        },
         "x-selection": {
           "when": "Building the docs site or a staging preview: every IG with a recorded source is staged, and with `--compose-into` composed into the host site.",
           "limits": "Needs network to clone each IG at its pinned commit, and to ask its default branch for edit links (absent, pages carry none and the run says so).",
@@ -3341,6 +3349,64 @@
         "pattern": "^[A-Za-z0-9._][A-Za-z0-9._/-]*$",
         "description": "A path relative to the repository root. No `..` segments.",
         "x-iri": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+      },
+      "skill.docs-generation.change-set": {
+        "title": "Change set",
+        "description": "The message, enriched with what the skill changed. The output of a skill that writes: files, nodes, branches, pull requests or work items. The message says why; the fields say where, so a reviewer can open every change.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "changed"
+        ],
+        "properties": {
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every path, node id or work item created, edited or removed. Empty when the skill decided nothing needed changing, which the message says."
+          },
+          "branch": {
+            "type": "string"
+          },
+          "pullRequest": {
+            "type": "string",
+            "description": "The pull request the change is in, as a URL."
+          },
+          "commits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "skill.docs-generation.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
       },
       "skill.fhir-questionnaire-wireframe.input": {
         "title": "FHIR Questionnaire Wireframe Input",

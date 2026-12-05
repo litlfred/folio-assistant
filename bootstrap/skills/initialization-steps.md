@@ -5,6 +5,8 @@ description: >
   and each one it needs), check each before doing anything, do what can be
   done, ask for what only a person can do, and report every step as done,
   not done, could not determine, or stated.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Every initialization step, as the declarations name them

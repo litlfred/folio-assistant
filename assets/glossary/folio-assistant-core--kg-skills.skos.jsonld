@@ -1052,6 +1052,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/repository-pages",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "repository-pages",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A folio site's landing page and README.md come from one source, INDEX.md, through one pipeline (HTML for the landing, Markdown for README.md); every standard repository file (CONTRIBUTING, LICENSE, CODE_OF_CONDUCT, SECURITY, CHANGELOG, GOVERNANCE, CITATION.cff, …) present in the repository is rendered as a site page with edit, source and feedback links and listed on the landing. Use when editing the landing or README, adding a standard file, or when the check reports a stale README or a missing page.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "repository-pages",
+      "dcterms:source": "folio-assistant-core/skills/content/folio-document-adapter/repository-pages.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/requirement-definition",
       "@type": "skos:Concept",
       "skos:inScheme": {

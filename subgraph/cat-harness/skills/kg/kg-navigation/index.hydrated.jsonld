@@ -20,17 +20,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "How a cold agent finds and loads the skill that governs its task. The two Tools that serve the knowledge graph — the MCP pair and the filesystem fallback — what counts as a skill, and the three ways the search goes wrong.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-navigation",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 125,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 127,
       "instructionsPath": "skills/kg/kg-navigation/kg-navigation.md",
       "name": "kg-navigation",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/222eaf6c844839aac05b4ab2807dd526136a4b0b5d7c56b9c483868ebfbd0694",
-        "bytes": 5943,
-        "sha256": "222eaf6c844839aac05b4ab2807dd526136a4b0b5d7c56b9c483868ebfbd0694"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d4ae3506fb96f676d2b5f3aba924cfda51fcfbb89d65633ce2e70b44b37fc4f7",
+        "bytes": 6122,
+        "sha256": "d4ae3506fb96f676d2b5f3aba924cfda51fcfbb89d65633ce2e70b44b37fc4f7"
       },
       "title": "Reading the knowledge graph — how to find the skill you need"
     }

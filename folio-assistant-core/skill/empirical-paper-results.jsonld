@@ -10,9 +10,11 @@
       "title": "Empirical Results from Papers — Extraction & Consistent Referencing",
       "description": "Extract and consistently reference empirical measurements, clinical endpoints, and benchmark table entries from ingested papers (`folio-empirical-results/v1`), overlaid as KG node kind `empirical-results` onto `library/<bib-slug>/` beside Qualified Dublin Core and `references/<bib-slug>`.",
       "instructionsPath": "skills/library/ingestion/empirical-paper-results.md",
-      "instructionLines": 38,
+      "instructionLines": 40,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills"
     }

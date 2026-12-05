@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Call_Translation.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Call_Translation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Translation round trip",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:CallActivity",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_TranslationRoundTrip",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Translation"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_2"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    }
+  ]
+}

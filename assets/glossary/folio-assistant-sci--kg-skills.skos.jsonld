@@ -106,6 +106,50 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/cited-result-escalation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "cited-result-escalation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "When a paper folio cites a specific result from a library source, take that result further than ingestion did: resolve it to its claim node, state it in Lean as a named hypothesis linked to the node, then prove it, following the external results it builds on to their own nodes. Covers the ladder of rungs, the Lean link convention, how an ingested paper's external dependency points at the external node, and what an ingest agent does when its request names a cited result. Tool `cited-result-audit` reports the rung of every citation.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "cited-result-escalation",
+      "dcterms:source": "folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/claim-status-discipline",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "claim-status-discipline",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. Covers the corpus-search checklist that must come back empty before \"open\", the (a)/(b) scope split a \"refuted\" needs, why a defined residual is not a derived decomposition, why a conditional lemma never establishes its premise, and checking a claim's arity, not only its topic.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "claim-status-discipline",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/compute-audit",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -172,6 +216,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/conjecture-propagation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "conjecture-propagation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds; primary versus dependent conjectures derived from instance binders; carriers must assert content; and every remark needs formal backing.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "conjecture-propagation",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/conjecture-propagation.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/content-block-review",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -207,6 +273,28 @@
       ],
       "skos:notation": "content-validation",
       "dcterms:source": "folio-assistant-sci/skills/content/folio-paper-adapter/content-validation.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/critical-distance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "critical-distance",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in chat without first running the corpus checklist. Also: independent parallel attacks on an open problem are a feature, not waste.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "critical-distance",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/critical-distance.md",
       "skos:note": "candidate"
     },
     {
@@ -298,6 +386,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/exact-arithmetic",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "exact-arithmetic",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Compute that feeds a mathematical claim carries exact or arbitrary-precision values end to end: never float64 arithmetic or float aggregation, a float64 input poisons the result, a float agreement is never \"exact\", probes are not exempt, and a red precision gate is fixed at the producer and never by widening a baseline.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "exact-arithmetic",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/exact-arithmetic.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/ffi-roundtrip-audit",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -317,6 +427,28 @@
       ],
       "skos:notation": "ffi-roundtrip-audit",
       "dcterms:source": "folio-assistant-sci/skills/content/folio-paper-adapter/ffi-roundtrip-audit.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/fitting-discipline",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "fitting-discipline",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration, the kinds of fitting agents miss, why a less accurate derived route outranks a more accurate fitted one, what to do instead, and writing ≈ for derived values.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "fitting-discipline",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/fitting-discipline.md",
       "skos:note": "candidate"
     },
     {
@@ -361,6 +493,28 @@
       ],
       "skos:notation": "formal-layer-editing",
       "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/formal-layer-editing.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/formalize-first",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "formalize-first",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. Covers the four-step probe discipline, the caveat for cheap decisive probes, and why scaffolding alone unlocks nothing downstream.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "formalize-first",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/formalize-first.md",
       "skos:note": "candidate"
     },
     {
@@ -594,6 +748,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/lean-discipline",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "lean-discipline",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological statements, no audit-dodging, derive-then-check, and filing the gap as a work item when you cannot close it. Also covers the generic-R versus ℝ base-ring rule, universe pinning, the tactic order and preferring Lean MCP tools over shell builds.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lean-discipline",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/lean-discipline.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/lean-environment-setup",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -717,6 +893,28 @@
       ],
       "skos:notation": "lean-html-docs",
       "dcterms:source": "folio-assistant-sci/skills/lean/lean-html-docs.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/lean-library-ingestion",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "lean-library-ingestion",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters and sections in an order the import graph allows, each section citing the module it narrates. Each library becomes a volume whose structure is chosen from author and editor guidance, Bourbaki and open-access textbooks, and whose results are drafted from their docstrings and cited literature. Use when a folio is given Lean content rather than prose, when asked to \"harness\" a Lean repository as a KG, or to write the narrative of a formal library.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lean-library-ingestion",
+      "dcterms:source": "folio-assistant-sci/skills/lean/lean-library-ingestion.md",
       "skos:note": "candidate"
     },
     {
@@ -852,6 +1050,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/lp-sdp-duals",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "lp-sdp-duals",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every LP or SDP a folio's compute solves records the dual as well as the primal in its witness: shadow prices, the active set, both objectives and the duality gap. Solving only the primal throws away which constraints bind, which is often the structural answer.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lp-sdp-duals",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/lp-sdp-duals.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/math-md-authoring",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -918,6 +1138,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/mathematical-illustration",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "mathematical-illustration",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative parameter values that are labelled as such, and design rules after Tufte, taken from open-access sources.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "mathematical-illustration",
+      "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/milnor-exposition-standard",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -937,6 +1179,28 @@
       ],
       "skos:notation": "milnor-exposition-standard",
       "dcterms:source": "folio-assistant-sci/skills/content/authoring-math/milnor-exposition-standard.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills/model-estimates-with-error",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "model-estimates-with-error",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare, and give the estimate a status on two axes (how it was made, how well it agrees) computed by estimate-status.dmn. Use for an accuracy table, a scorecard, a \"the model gives X against a measured Y\" sentence, or any prediction a science folio quotes.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "model-estimates-with-error",
+      "dcterms:source": "folio-assistant-sci/skills/data/model-estimates-with-error.md",
       "skos:note": "candidate"
     },
     {
@@ -997,7 +1261,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Import external papers from PDF, LaTeX, or arXiv into the content object system. Scans for theorems, definitions, propositions, lemmas, and other formal environments. Generates .ts manifests and .md content files, optionally creates .lean stubs with sorry-bridged proofs citing the original source. Integrates with proof-writer skills so imported theorems can inform and accelerate formalization of the main paper.",
+          "@value": "Import external papers from PDF, LaTeX, or arXiv into the content object system. Scans for theorems, definitions, propositions, lemmas, and other formal environments. Generates .ts manifests and .md content files, and records where each result's proof lives. A result a folio cites is escalated to a Lean named hypothesis and then a proof (cited-result-escalation). Integrates with proof-writer skills so imported theorems can inform and accelerate formalization of the main paper.",
           "@language": "en"
         }
       ],

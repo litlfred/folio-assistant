@@ -10,9 +10,11 @@
       "title": "`MathlibExt` Curator Skill",
       "description": "Curate `<Paper>/MathlibExt.lean` — the staging area for upstream- candidate lemmas (List/sort plumbing, Foldl/foldr at Monoid level, Real-function bridges).  Decide what lives in `MathlibExt` vs inline, and tag candidates with `-- TODO upstream: …`.",
       "instructionsPath": "skills/content/folio-paper-adapter/lean-mathlibext-curator.md",
-      "instructionLines": 143,
+      "instructionLines": 145,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

@@ -16,6 +16,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/git-friendly-churn",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/methodology-adoption",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/role-model",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/swimlane-glossary",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/swot-analysis",
@@ -35,17 +36,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Settle a review that reached no mechanical or consensus agreement. What makes a disagreement adjudicable, the shape its implementations share, why the adjudication LEADS the criterion while the checker's entry is kept beneath it, and the dispensation that records the reason — scoped to a version, never precedent.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 239,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/adjudication/input.schema.json",
+      "instructionLines": 255,
       "instructionsPath": "skills/process/process-core/adjudication.md",
       "name": "adjudication",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/adjudication/output.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/771067b11646f23eaa4103293f1bdac07ae4019ca732f0fe7211f6b9071064ec",
-        "bytes": 13453,
-        "sha256": "771067b11646f23eaa4103293f1bdac07ae4019ca732f0fe7211f6b9071064ec"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4f23fc4b56956741c1da4d6978e6e1f9ed13801891eca545bb10a42184131702",
+        "bytes": 14329,
+        "sha256": "4f23fc4b56956741c1da4d6978e6e1f9ed13801891eca545bb10a42184131702"
       },
       "title": "Adjudication — judgement, when the mechanism ran out of facts"
     },
@@ -54,17 +57,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "A red workflow looks exactly like a green one from inside a checkout. How to read a default-branch health report, the three verdicts that keep it honest, why a watchdog needs both a session-start print and an unattended run, and the separate external question the Pages deployments need.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 338,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 340,
       "instructionsPath": "skills/process/process-core/ci-health.md",
       "name": "ci-health",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b801c62c7b4dada484cb9869c9703fe23387f65affce8cf8369c5d245727f266",
-        "bytes": 18392,
-        "sha256": "b801c62c7b4dada484cb9869c9703fe23387f65affce8cf8369c5d245727f266"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0e054ad7d95dfa3d817a9e315b091441f3ab5521b10b0bfaaa00c5e6b7df7be9",
+        "bytes": 18491,
+        "sha256": "0e054ad7d95dfa3d817a9e315b091441f3ab5521b10b0bfaaa00c5e6b7df7be9"
       },
       "title": "CI health — a red workflow looks exactly like a green one from in here"
     },
@@ -73,17 +78,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The general pattern for caching expensive compiled artefacts (Lean .oleans, FHIR ASTs) across builds. Defines branch-based storage, validity checking, exit code protocol, safety guards, and the restore→build→contribute loop.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 99,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 101,
       "instructionsPath": "skills/process/process-core/compiled-artefact-cache.md",
       "name": "compiled-artefact-cache",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3dc4d1be8d98db83e6ef5d8336dddb57ac84698376e48f8a2eb1e7b5732d7a75",
-        "bytes": 6282,
-        "sha256": "3dc4d1be8d98db83e6ef5d8336dddb57ac84698376e48f8a2eb1e7b5732d7a75"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5b2911fc8703b79610bace03e01e0fef9d6aa326830c02759893c892d34320c1",
+        "bytes": 6461,
+        "sha256": "5b2911fc8703b79610bace03e01e0fef9d6aa326830c02759893c892d34320c1"
       },
       "title": "Compiled Artefact Cache"
     },
@@ -92,17 +99,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Record why a decision was made, or why a finding in it was left. Required of whoever adjudicates a gate, and of the agent that assembles the citations for them. Every overrule of a mechanical finding carries a note, and every note cites corpus evidence.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 92,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 94,
       "instructionsPath": "skills/process/process-core/decision-audit.md",
       "name": "decision-audit",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4928f4de5d8bad86a34da13755011a549d7ac9d457dd04a4d87f87b608aed0e5",
-        "bytes": 4543,
-        "sha256": "4928f4de5d8bad86a34da13755011a549d7ac9d457dd04a4d87f87b608aed0e5"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39da3e771014cdecdb97cf7130ad6f52c75088ac820c4d9d09b286a837bc2e12",
+        "bytes": 4644,
+        "sha256": "39da3e771014cdecdb97cf7130ad6f52c75088ac820c4d9d09b286a837bc2e12"
       },
       "title": "A decision is not a finding, and neither is a substitute for the other"
     },
@@ -111,17 +120,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Given a decision context, select the applicable methodology from the methodology graph. Reads the graph's applies-when declarations, matches them against the context, and returns the ranked applicable methods with rationale. Extends methodology-adoption's four-question protocol with quantitative method-selection criteria from the MCDM literature.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 229,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 231,
       "instructionsPath": "skills/process/process-core/decision-methodology-selector.md",
       "name": "decision-methodology-selector",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b2d5d135907493726735a202edce6e759e9921c32ff7baced40f489d575da851",
-        "bytes": 11720,
-        "sha256": "b2d5d135907493726735a202edce6e759e9921c32ff7baced40f489d575da851"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f54adcb7183f21384ee9b5bb620b029cd0c4b3f75ac254c86d59ea12d4aafb97",
+        "bytes": 11899,
+        "sha256": "f54adcb7183f21384ee9b5bb620b029cd0c4b3f75ac254c86d59ea12d4aafb97"
       },
       "title": "Decision methodology selector"
     },
@@ -130,17 +141,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Write files that git keeps many versions of (caches, published sites, generated indexes) so each new version costs a small delta, not a whole copy. The rules: the same bytes when nothing changed, stable paths, per-build facts kept apart, no compressed blobs, and how to measure it.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 136,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 138,
       "instructionsPath": "skills/process/process-core/git-friendly-churn.md",
       "name": "git-friendly-churn",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b9833c013354811e173944b0071b95027ff22e8c0eb383039a2027de2a187d51",
-        "bytes": 6595,
-        "sha256": "b9833c013354811e173944b0071b95027ff22e8c0eb383039a2027de2a187d51"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/63ec422b20ff29b63a60cf4ea68d1675ca05c3544e2fbf216732075fb3323d98",
+        "bytes": 6774,
+        "sha256": "63ec422b20ff29b63a60cf4ea68d1675ca05c3544e2fbf216732075fb3323d98"
       },
       "title": "Files git keeps many versions of"
     },
@@ -149,17 +162,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "How a named external methodology enters the knowledge graph, and how an agent picks which one applies. Read before following a judgement method, before adopting a new one, and before writing a house method instead of adopting one.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 221,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 223,
       "instructionsPath": "skills/process/process-core/methodology-adoption.md",
       "name": "methodology-adoption",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7fad86c0d8ae5fdb39dafb6b5a2f954b5d8fb36ca8fe3936346201db865a9263",
-        "bytes": 11693,
-        "sha256": "7fad86c0d8ae5fdb39dafb6b5a2f954b5d8fb36ca8fe3936346201db865a9263"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd78ee43c5947eba1538c24a51d8b74e7111c38b247e594943145fb52df018d0",
+        "bytes": 11872,
+        "sha256": "dd78ee43c5947eba1538c24a51d8b74e7111c38b247e594943145fb52df018d0"
       },
       "title": "Adopting a methodology, and choosing between them"
     },
@@ -168,36 +183,61 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "`bun test` passing is not the gates passing. What to run before you push, why the list is derived from the CI workflow rather than written down, and what a `*:check` failure is actually telling you to do.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 255,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 257,
       "instructionsPath": "skills/process/process-core/platform-gates.md",
       "name": "platform-gates",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4d2a7316b7e11410d64d228423c5668739b4e8549cf80461c288dd1fdcecbd31",
-        "bytes": 11330,
-        "sha256": "4d2a7316b7e11410d64d228423c5668739b4e8549cf80461c288dd1fdcecbd31"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3094b1eefab1fcccfb34886c2bd6d800abb4c1f8961b32300c883b1a5a1bc83a",
+        "bytes": 11429,
+        "sha256": "3094b1eefab1fcccfb34886c2bd6d800abb4c1f8961b32300c883b1a5a1bc83a"
       },
       "title": "The platform's own gates — run what CI will run"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Run one step as propose-then-cull: declare the skill and the culls before proposing, propose in the skill's output shape, record one verdict per cull from someone other than the producer, and let the cull-outcome decision table say accept, repair, adjudicate or ask the person. Also how a skill is chosen for a step, and what checks that choice. Process: processes/process/propose-and-cull.bpmn.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/propose-and-cull/input.schema.json",
+      "instructionLines": 131,
+      "instructionsPath": "skills/process/process-core/propose-and-cull.md",
+      "name": "propose-and-cull",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/propose-and-cull/output.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/746bb225d33625caaddbcf9c89db1134280c83a0f9c136378a07b694fbef1753",
+        "bytes": 6718,
+        "sha256": "746bb225d33625caaddbcf9c89db1134280c83a0f9c136378a07b694fbef1753"
+      },
+      "title": "Propose and cull"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/role-model",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Actors, roles and skills — who performs a BPMN task, under which swimlane, with which skills. How a role's skill set is resolved through `inherits` and through a subprocess call chain, how a lane binds to a declared role, and how `kg:audit` finds a dangling skill, lane, role or decision.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 606,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 608,
       "instructionsPath": "skills/process/process-core/role-model.md",
       "name": "role-model",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fb1a74ce884f999fcfbde667fce705605b01fb90e17513a0ae9f4ea7519dccfa",
-        "bytes": 32618,
-        "sha256": "fb1a74ce884f999fcfbde667fce705605b01fb90e17513a0ae9f4ea7519dccfa"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/06fb0b073620e06b2a0087e3ffa7e08091e8cebc33044f52af86989785b62e37",
+        "bytes": 32797,
+        "sha256": "06fb0b073620e06b2a0087e3ffa7e08091e8cebc33044f52af86989785b62e37"
       },
       "title": "Roles are swimlanes"
     },
@@ -205,17 +245,19 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/swimlane-glossary",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 149,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 151,
       "instructionsPath": "skills/process/process-core/swimlane-glossary.md",
       "name": "swimlane-glossary",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bf7528803b60ee6de5490a1ee24ded4aa419d0d27002ed859e9a3df7cfcfdab8",
-        "bytes": 6769,
-        "sha256": "bf7528803b60ee6de5490a1ee24ded4aa419d0d27002ed859e9a3df7cfcfdab8"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/62b7c472dbb9e4a8f1b0ba3671b1d4d7a548d4c41295148e5efd3b88a8c6709c",
+        "bytes": 6948,
+        "sha256": "62b7c472dbb9e4a8f1b0ba3671b1d4d7a548d4c41295148e5efd3b88a8c6709c"
       },
       "title": "Swimlane Glossary Skill"
     },
@@ -224,17 +266,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Running a SWOT situation analysis — the activities of `swot-analysis.bpmn`, what each step must produce, and the one thing the technique must never be used for. The method itself lives in the `methodology` graph and is not repeated here.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 77,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 79,
       "instructionsPath": "skills/process/process-core/swot-analysis.md",
       "name": "swot-analysis",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/13fe062ee096746413b9f5f671a27856f2c071758891bccc9e980fe62fecf87d",
-        "bytes": 4036,
-        "sha256": "13fe062ee096746413b9f5f671a27856f2c071758891bccc9e980fe62fecf87d"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39c1a8b8b55e83b5aa8033e525c5591d3d7a462ab38d4cde0bd21987083a9cfb",
+        "bytes": 4215,
+        "sha256": "39c1a8b8b55e83b5aa8033e525c5591d3d7a462ab38d4cde0bd21987083a9cfb"
       },
       "title": "Running a SWOT scan"
     },
@@ -243,17 +287,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The check every BPMN task execution runs before anything is recorded: is the actor authenticated, assigned to the role the lane binds, authorized by an ODRL policy to perform the task, and allowed access to the content it acts on? One generic check in the engine rather than a step drawn in some diagrams; strict, with GitHub as the authenticator. Also how the HTTP routes ask the same policies. Triggers on: may this actor, who may perform, authorization, authentication, access rights, permission check, RBAC, rbac.ts, workflow_complete refused, not eligible for role.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 323,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 325,
       "instructionsPath": "skills/process/process-core/task-authorization.md",
       "name": "task-authorization",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/850bc15d43b5a348c4d8094f2576baaf98fa9a4874d01b0a5793d81294264cf5",
-        "bytes": 16884,
-        "sha256": "850bc15d43b5a348c4d8094f2576baaf98fa9a4874d01b0a5793d81294264cf5"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/db479dc48bea242b7d3fb105e10ff38f3326c23962c5bcee132d23d70fe59d3e",
+        "bytes": 16983,
+        "sha256": "db479dc48bea242b7d3fb105e10ff38f3326c23962c5bcee132d23d70fe59d3e"
       },
       "title": "Task authorization — four questions before every task"
     },
@@ -262,17 +308,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The party that produced an artefact does not write the verdict on it. How a checker and an adjudicator are dispatched with controlled context, the three rules that make it a measurement rather than a ritual, and the third state that lets it gate at all.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 167,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 169,
       "instructionsPath": "skills/process/process-core/untainted-verification.md",
       "name": "untainted-verification",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1ba07a95a4d24ba7e92b700ec631e734f9c28b6ea6523059b99e90fce2dec42e",
-        "bytes": 8583,
-        "sha256": "1ba07a95a4d24ba7e92b700ec631e734f9c28b6ea6523059b99e90fce2dec42e"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4d91bd8bd64b6d301741a55b2117cd0f79e93d16a31857a841cb306f03a01291",
+        "bytes": 8762,
+        "sha256": "4d91bd8bd64b6d301741a55b2117cd0f79e93d16a31857a841cb306f03a01291"
       },
       "title": "Untainted verification — the producer never writes the verdict"
     },
@@ -281,17 +329,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Watch a pinned upstream dependency for a new release, and take a candidate version through impact analysis, an MVP build, review and a person's adopt/hold/decline decision. Reusable per pin — the theme is the first tenant, not the only one.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/process-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 198,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 200,
       "instructionsPath": "skills/process/process-core/upstream-version-adoption.md",
       "name": "upstream-version-adoption",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b87a38e18ceef04604323a00e48820e6c0d759017b17745dd7c8d6fe6f99336c",
-        "bytes": 9745,
-        "sha256": "b87a38e18ceef04604323a00e48820e6c0d759017b17745dd7c8d6fe6f99336c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7fe1f9fe6cd80ac7e6cc17b1e8958292afea819b4580c5a358138deeff1453ab",
+        "bytes": 9846,
+        "sha256": "7fe1f9fe6cd80ac7e6cc17b1e8958292afea819b4580c5a358138deeff1453ab"
       },
       "title": "Adopting an upstream version bump"
     }

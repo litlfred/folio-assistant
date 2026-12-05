@@ -13,7 +13,11 @@
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "inLane": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_FormalizedPublicationAuthoring/lane/Lane_Agent",
       "requires": [
-        "https://litlfred.github.io/folio-assistant/cat-harness/skill/deep-document-research"
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/deep-document-research",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/literature-search",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/library-ingestion",
+        "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/reference-dataset-ingestion",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/evidence-gathering-and-provenance"
       ],
       "touchesWorkPlan": false,
       "relaxable": true,

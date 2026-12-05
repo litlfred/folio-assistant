@@ -1,0 +1,90 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/lean-axioms/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-axioms.jsonld",
+      "@type": "cat-harness:Tool",
+      "description": "Writes one `.lean` file that imports the modules of a published Lean KG's paged declarations (`data/d/*.jsonld`) and runs `#print axioms` for each, runs it with `lake env lean` under the package's Lake root, and writes Lean's answers as `folio-lean-axioms/v1`, the file `lean-kg-publish --axioms` records into each declaration node (and the ∀ panel shows). A declaration Lean cannot find is left out, so its node keeps saying \"not recorded\" rather than \"none\".",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-axioms.ts"
+      },
+      "io": {
+        "inputs": [
+          {
+            "arg": {
+              "flag": "--lake-root"
+            },
+            "description": "The Lake package root, built (`lean-cache-restore`).",
+            "name": "lakeRoot",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--kg"
+            },
+            "description": "A published Lean KG viewer directory, or its `data/`.",
+            "name": "kg",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--out"
+            },
+            "description": "Where to write `axioms.json`.",
+            "name": "out",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--ref"
+            },
+            "description": "The commit the answers were computed at.",
+            "name": "ref",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Branch"
+          },
+          {
+            "arg": {
+              "flag": "--dry-run"
+            },
+            "description": "Print the first batch's `.lean` source and the command; run nothing.",
+            "name": "dryRun",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          }
+        ],
+        "outputs": [
+          {
+            "description": "`folio-lean-axioms/v1`: `{ axioms: { <decl>: [<axiom>, …] } }`.",
+            "name": "axioms",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          }
+        ]
+      },
+      "name": "lean-axioms",
+      "requirements": {
+        "network": false,
+        "runtime": [
+          "bun",
+          "lake"
+        ]
+      },
+      "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-html-docs",
+      "title": "Record the axioms each paged Lean declaration depends on"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/tools"
+  ],
+  "name": "tools/lean-axioms",
+  "path": "tools/lean-axioms/"
+}

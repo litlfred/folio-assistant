@@ -16,8 +16,8 @@
       "startNode": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Start_Disagreement"
       ],
-      "nodeCount": 7,
-      "flowCount": 6,
+      "nodeCount": 10,
+      "flowCount": 10,
       "conformsTo": [
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
         "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
@@ -33,10 +33,18 @@
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_1b",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_StateFinding",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Adjudicable",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
     },
@@ -71,7 +79,33 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_Adjudicate",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clear",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/End_Adjudicated",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Ask",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clarified",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_Adjudicate",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
     }
   ]

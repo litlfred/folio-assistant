@@ -7,7 +7,7 @@
     {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-kg-publish.jsonld",
       "@type": "cat-harness:Tool",
-      "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site with a single viewer page that loads modules, signature chunks and the search list on demand. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
+      "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site as thin pages (one per module, one per paged declaration, each naming its JSON-LD node; `lean-kg-pages.ts`) that load modules, signature chunks, declaration nodes and the search list on demand. Each paged declaration's node (`data/d/<stem>.jsonld`) is the rendered declaration with its build status, axioms, formalized blocks and cited results: what the document site's ∀ panel loads. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
       "install": {
         "none": true
       },
@@ -20,10 +20,28 @@
             "arg": {
               "flag": "--doc-data"
             },
-            "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`.",
+            "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`. This or `--from-kg`.",
             "name": "docData",
-            "required": true,
+            "required": false,
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--from-kg"
+            },
+            "description": "An already-published combined KG (a viewer directory holding `data/`, e.g. the mounted Lean store, or its `data/`): cut this sub-KG out of it with no Lean build. Needs `--modules`.",
+            "name": "fromKg",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--sibling"
+            },
+            "description": "`<package>/<Root>[,…]`: a link into module root `<Root>` goes to package `<package>`'s sub-KG, published beside this one (`../<package>/`). Repeat for several.",
+            "name": "sibling",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/IdList"
           },
           {
             "arg": {
@@ -90,6 +108,33 @@
           },
           {
             "arg": {
+              "flag": "--decl-pages"
+            },
+            "description": "Which declarations get a page and a node: `paper` (default: a block formalizes it or it cites a result), `all`, or `none`.",
+            "name": "declPages",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Slug"
+          },
+          {
+            "arg": {
+              "flag": "--library-base"
+            },
+            "description": "The library entry pages, relative to the viewer root (`../../cat-harness/library/qou/`): a cited result links to `<doc-id>/#real-<claim>` there.",
+            "name": "libraryBase",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--axioms"
+            },
+            "description": "A `folio-lean-axioms/v1` file from `lean-axioms`; with `--from-kg` the store's own `data/axioms.json` is used.",
+            "name": "axioms",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
               "flag": "--base"
             },
             "description": "Published `data/` of the base graph; enables the STAGING overlay.",
@@ -145,7 +190,7 @@
         ],
         "outputs": [
           {
-            "description": "`<site>/<route>/`: index.html, viewer.js/css, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, overlay.json).",
+            "description": "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json).",
             "name": "viewer",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
           }

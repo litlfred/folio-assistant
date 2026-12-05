@@ -17,17 +17,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Default to non-blocking when updating a work item's status. Mark blocked only when the work genuinely cannot proceed, and then always with what it waits on, when the wait expires, and what the next agent should do.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 104,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 106,
       "instructionsPath": "work-plan/skills/work-plan/bean-blocking.md",
       "name": "bean-blocking",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/12fe21217ea12ba4a89489db55c5452d761989fee13fc142153723d8709eaf43",
-        "bytes": 4566,
-        "sha256": "12fe21217ea12ba4a89489db55c5452d761989fee13fc142153723d8709eaf43"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b25076543cefbb286673479e5b3b3d4048c08f8a432faadfec74a9c3b845cde7",
+        "bytes": 4745,
+        "sha256": "b25076543cefbb286673479e5b3b3d4048c08f8a432faadfec74a9c3b845cde7"
       },
       "title": "Blocking is a claim about the work, not a mood"
     },
@@ -36,17 +38,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Pointer to the bean-based session work-plan system (the `beans` CLI flat-file issue tracker, data under `beans/`). Operational usage lives in todo-manager.md / session-intent.md; this file is the canonical copy of the coordinator logic that downstream repositories sync from.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 697,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 699,
       "instructionsPath": "work-plan/skills/work-plan/bean-coordination.md",
       "name": "bean-coordination",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8087264930ada99562b6f5ba381a08d0b1c671e0f1e618e1f62cc3543b6f0555",
-        "bytes": 36535,
-        "sha256": "8087264930ada99562b6f5ba381a08d0b1c671e0f1e618e1f62cc3543b6f0555"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/935fad72a89926959be69e4443daec1f81bda7049d3dbf40bf73864862692e41",
+        "bytes": 36714,
+        "sha256": "935fad72a89926959be69e4443daec1f81bda7049d3dbf40bf73864862692e41"
       },
       "title": "Bean Coordination"
     },
@@ -76,17 +80,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "While idle or waiting on a long-running async task (a build, a long compute script, a CI run, a background agent), pull the applicable backlog in priority order and work non-conflicting items instead of stalling. Use whenever blocked on an async wait with no substantive output to produce.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 57,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 59,
       "instructionsPath": "work-plan/skills/work-plan/idle-backlog.md",
       "name": "idle-backlog",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1d3bab74adf9007ab3e06d844121a3aec63ff136ebb41b23f602ea96b7fde052",
-        "bytes": 2741,
-        "sha256": "1d3bab74adf9007ab3e06d844121a3aec63ff136ebb41b23f602ea96b7fde052"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/16872cdc79364e3101166466d1ab2ca8d41946023e71cbaf3b307bcf379b25d7",
+        "bytes": 2920,
+        "sha256": "16872cdc79364e3101166466d1ab2ca8d41946023e71cbaf3b307bcf379b25d7"
       },
       "title": "idle-backlog"
     },
@@ -95,17 +101,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Maintain and display work-in-progress task lists using the `beans` CLI issue tracker. Track implementation progress, open tasks, missing artifacts, and blocked items across a session.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 700,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 702,
       "instructionsPath": "work-plan/skills/work-plan/todo-manager.md",
       "name": "todo-manager",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f00faa6229dad0d3383fc7a39df46f5a9eb6c48c4aca842c4110a2bede318d73",
-        "bytes": 37679,
-        "sha256": "f00faa6229dad0d3383fc7a39df46f5a9eb6c48c4aca842c4110a2bede318d73"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3192c0913d2a96a78698f15403fb0f93b85a6df0be2c3c7085f54d7835205d52",
+        "bytes": 37780,
+        "sha256": "3192c0913d2a96a78698f15403fb0f93b85a6df0be2c3c7085f54d7835205d52"
       },
       "title": "Session Task Manager (`beans`)"
     },
@@ -114,17 +122,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Reorganise a work plan that has outgrown one-bean-at-a-time repair — session logs typed as epics, duplicate families, generated template work items, stale claims, unparented work — through a reviewed PLAN rather than in bulk. The taxonomy is stated as data, a dry-run plan lists one row per work item (action, new parent, new status, evidence, note) with its before-state so the plan is its own inverse, the owner approves it by class or by row, and the apply is batched and reversible. Scrap, never delete. Read before changing the parent, type or status of more than a handful of work items at once.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 160,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 162,
       "instructionsPath": "work-plan/skills/work-plan/work-plan-restructure.md",
       "name": "work-plan-restructure",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8aaa19f029ae3bd444eb256d89bea048163bd4200594764634e8bd62ceaae7ee",
-        "bytes": 8688,
-        "sha256": "8aaa19f029ae3bd444eb256d89bea048163bd4200594764634e8bd62ceaae7ee"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d09b63a28f908f5640831013d3ed8ebb4e5600f6b908d48ebc6a8dcddefc35eb",
+        "bytes": 8789,
+        "sha256": "d09b63a28f908f5640831013d3ed8ebb4e5600f6b908d48ebc6a8dcddefc35eb"
       },
       "title": "Restructuring a work plan — a reviewed plan, not a bulk edit"
     },
@@ -133,17 +143,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The contract the work plan (work items) keeps as a data store, as operations any Tool must provide: get, list, create, update with ifMatch, note, history, and where a work item is in its processes. Give back a work item exactly as written, keep ids unique and links whole, keep status and type to their closed lists, lose nothing to concurrent writers, and answer a work item's history. A mechanical Actor plays this Role through whichever Tool the deployment names.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 109,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 111,
       "instructionsPath": "work-plan/skills/work-plan/work-plan-store.md",
       "name": "work-plan-store",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f80a10bd076a17dd04def1913bb83f4028988318cee9be007c12a8a2b7e7b501",
-        "bytes": 5875,
-        "sha256": "f80a10bd076a17dd04def1913bb83f4028988318cee9be007c12a8a2b7e7b501"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/31a247dc4a7578d212a86b26b7e61daf17769592637e61ef3d7eedd828896d2a",
+        "bytes": 6054,
+        "sha256": "31a247dc4a7578d212a86b26b7e61daf17769592637e61ef3d7eedd828896d2a"
       },
       "title": "The work plan's contract"
     },
@@ -152,17 +164,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "How the git state branch Tool performs the work-plan store's operations: the branch per graph, the mount at beans/, which command does get, list, create, update, note, history and positions, and how it keeps the race guarantee by fetching, rebuilding on the tip and pushing, never forcing. Read this only when the deployment's work-plan Tool is the git branch.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/work-plan",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/work-plan",
-      "instructionLines": 79,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 81,
       "instructionsPath": "work-plan/skills/work-plan/work-plan-store-git-branch.md",
       "name": "work-plan-store-git-branch",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6e75f88f48fa0250a08b5ea851f8bbd6389b457fe4501f11d406deee887a7ca7",
-        "bytes": 4063,
-        "sha256": "6e75f88f48fa0250a08b5ea851f8bbd6389b457fe4501f11d406deee887a7ca7"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/89ddee346f505bf223576c439c6c2fdb2277f40a4593611d012da8be092d3573",
+        "bytes": 4242,
+        "sha256": "89ddee346f505bf223576c439c6c2fdb2277f40a4593611d012da8be092d3573"
       },
       "title": "The work plan on a git state branch"
     }

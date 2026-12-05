@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/fitting-discipline.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/fitting-discipline",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "fitting-discipline",
+      "title": "Fitting discipline for a model compared with measurement",
+      "description": "For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration, the kinds of fitting agents miss, why a less accurate derived route outranks a more accurate fitted one, what to do instead, and writing ≈ for derived values.",
+      "instructionsPath": "skills/content/authoring-math/fitting-discipline.md",
+      "instructionLines": 114,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/folio-assistant-sci/tools/erratum-pairs/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/erratum-pairs.jsonld",
+      "@type": "cat-harness:Tool",
+      "description": "Reads the erratum markers in a paper's Lean doc comments (`Erratum: <id> (as printed)`, `(corrected)`, `(refutes printed)`) and, with `--folio`, the erratum remark blocks tagged `erratum` and `lean`. Fails, naming the erratum, the rule and the declaration, when an erratum lacks its as-printed or its corrected declaration, when the as-printed one is not closed by `sorry` with `-- Ref:` and `-- Erratum:` lines, or when a corrected or refuting one uses `sorry`. The mechanical check of Process_PaperErratumFormalisation, run before the author adjudicates and again at merge.",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "bun run folio-assistant-sci/adapters/paper/lean/erratum-pairs.ts"
+      },
+      "io": {
+        "inputs": [
+          {
+            "arg": {
+              "flag": "--lean"
+            },
+            "description": "The paper's Lake package directory.",
+            "name": "lean",
+            "required": true,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--folio"
+            },
+            "description": "The paper's content directory, whose erratum remarks tagged `lean` must each have a pair.",
+            "name": "folio",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--json"
+            },
+            "description": "Print the declarations found and the findings as JSON.",
+            "name": "json",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          }
+        ],
+        "outputs": [
+          {
+            "description": "One line per finding (erratum, rule, file:line declaration, how to clear it), or one summary line; exit 1 on any finding.",
+            "name": "report",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Text"
+          }
+        ]
+      },
+      "name": "erratum-pairs",
+      "requirements": {
+        "network": false,
+        "runtime": [
+          "bun"
+        ]
+      },
+      "satisfies": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/paper-importer",
+      "title": "Every formalised erratum is a pair: the printed statement kept with a cited sorry, the correction proved"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/tools"
+  ],
+  "name": "tools/erratum-pairs",
+  "path": "tools/erratum-pairs/"
+}

@@ -4,6 +4,8 @@ description: >
   What bootstrap's own Knowledge Graph must be when it is written out as a data
   file, `.jsonld` with a `.json` copy.
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Writing out bootstrap's own Knowledge Graph

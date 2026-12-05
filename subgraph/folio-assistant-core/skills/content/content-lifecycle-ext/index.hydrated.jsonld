@@ -9,16 +9,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Post-delivery content block change summary for a folio edit-set: extract changed block labels across `.md`, `.ts` and content-type sibling files, present a per-chapter table with `.md`-first GitHub blob links, modified sibling links, local viewer anchors, and change categories. Refines `delivery-summary` for content folios.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 104,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 106,
       "instructionsPath": "skills/content/content-lifecycle-ext/block-change-summary.md",
       "name": "block-change-summary",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/37dfa18a8d48eec08c09c312a35585fb492b2de34362d34a689752ead75e1634",
-        "bytes": 4334,
-        "sha256": "37dfa18a8d48eec08c09c312a35585fb492b2de34362d34a689752ead75e1634"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/736db29002bc14ae42d7105a62c0851b4483b6b59ba5649ce1926d94b909bdef",
+        "bytes": 4529,
+        "sha256": "736db29002bc14ae42d7105a62c0851b4483b6b59ba5649ce1926d94b909bdef"
       },
       "title": "Block Change Summary"
     },
@@ -46,16 +48,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Field-level conventions every content block follows and agents keep getting wrong: formalization status is derived, never stored; uses[] lists immediate neighbours only, in three reference scopes; author-tracking notes go in authorNotes, never in the prose; and content to-dos live outside the content, where only a human closes them.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 83,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 85,
       "instructionsPath": "skills/content/content-lifecycle-ext/content-block-conventions.md",
       "name": "content-block-conventions",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7",
-        "bytes": 3096,
-        "sha256": "de214d6a1b9b96d3a7fb96a97d623b270b3337901520dcd75cce1fc52544cda7"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e1d52e598d9f959489f98823d9a5a72978e6bf2be7535ed5603134a335e0530d",
+        "bytes": 3281,
+        "sha256": "e1d52e598d9f959489f98823d9a5a72978e6bf2be7535ed5603134a335e0530d"
       },
       "title": "Content-block conventions"
     },
@@ -101,16 +105,18 @@
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/content-retire",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 28,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 32,
       "instructionsPath": "skills/content/content-lifecycle-ext/content-retire.md",
       "name": "content-retire",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0461e4044e3d917944a15d9b3f1f565fb0c5ae8e6a41a2bd1f939435f8165609",
-        "bytes": 649,
-        "sha256": "0461e4044e3d917944a15d9b3f1f565fb0c5ae8e6a41a2bd1f939435f8165609"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd311da8f372b9b78670b6b7708e07267340c6c0e805f3ae652f3a252a5ba940",
+        "bytes": 852,
+        "sha256": "dd311da8f372b9b78670b6b7708e07267340c6c0e805f3ae652f3a252a5ba940"
       },
       "title": "Content Retirement"
     },
@@ -119,16 +125,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The contract the `corpus` role is held to when an accepted edit is committed into it: take the write only on the editor's acceptance, as one change with its QA sidecars, under the commit-hygiene requirement and with no relaxing of that policy. The narrowest contract the editing diagram requires. A mechanical role's skill is a contract to test against, not instructions to read.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 56,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 58,
       "instructionsPath": "skills/content/content-lifecycle-ext/corpus-commit-contract.md",
       "name": "corpus-commit-contract",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/dd1bd39e0c68ba5aa4dc6bf1dfea70942b2da17f6405ce5d7f3b5a4eb553cfe2",
-        "bytes": 2571,
-        "sha256": "dd1bd39e0c68ba5aa4dc6bf1dfea70942b2da17f6405ce5d7f3b5a4eb553cfe2"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/56334f7bfddafd978e16aed4a7c8d00167a94ebc8fd2b0fda5e1c39c13e0de6d",
+        "bytes": 2750,
+        "sha256": "56334f7bfddafd978e16aed4a7c8d00167a94ebc8fd2b0fda5e1c39c13e0de6d"
       },
       "title": "Corpus — committing an accepted edit"
     },
@@ -137,16 +145,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Show per-block content changes with viewer links, changelog, and undo impact analysis",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 164,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 166,
       "instructionsPath": "skills/content/content-lifecycle-ext/diff.md",
       "name": "diff",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9941234f1c135b245ea7ce2849f0ff88c19caaa068076c5e5d2da4a24ed897fa",
-        "bytes": 6363,
-        "sha256": "9941234f1c135b245ea7ce2849f0ff88c19caaa068076c5e5d2da4a24ed897fa"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c4f0b16b56429850d7cd7701c7507dcdee1a4fa263f9d11e0dd73fa081777ec4",
+        "bytes": 6548,
+        "sha256": "c4f0b16b56429850d7cd7701c7507dcdee1a4fa263f9d11e0dd73fa081777ec4"
       },
       "title": "Diff — Content Block Change Report"
     },
@@ -174,16 +184,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The contract the `external-registry` role is held to when a candidate source is checked against the body that publishes it: resolve the identifier through its own API and return the record, so authority is a resolved fact. When the answer is uncertain or absent the verdict is not invented here; the work plan records the citation as unverified. A role played by an external party is held to a contract, not handed instructions.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 54,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 56,
       "instructionsPath": "skills/content/content-lifecycle-ext/registry-authority-contract.md",
       "name": "registry-authority-contract",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b8272711ca7619c6f76f87174df700c3d0df25ad4127a622d3f7a2a478558159",
-        "bytes": 2546,
-        "sha256": "b8272711ca7619c6f76f87174df700c3d0df25ad4127a622d3f7a2a478558159"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/58cb7b9ca064396df9a36891b60f41fc9aca57847b2ab142b3bb46e04a9c6641",
+        "bytes": 2733,
+        "sha256": "58cb7b9ca064396df9a36891b60f41fc9aca57847b2ab142b3bb46e04a9c6641"
       },
       "title": "External registry — confirming a source's authority"
     },
@@ -192,16 +204,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Reviewer comments on a folio's edit-set, from a tagged pull-request comment to a structured todo on the review page. Covers the tag a reviewer types, how the comments are ingested into `review-comment/1.0.0` todos, where the published `review-comments.json` comes from and when it refreshes, how a comment follows a renamed block and survives a removed one, who may change a comment's status, and how to change this process. Use when a reviewer asks how to comment on a block, when the review page shows no comments or a wrong one, when editing the ingestion, or when a folio's staging workflow is set up.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 376,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 378,
       "instructionsPath": "skills/content/content-lifecycle-ext/review-comments.md",
       "name": "review-comments",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2f03149ee410f5b2f4edf345e920dc0654033f6056c95de7d522a320e93449dc",
-        "bytes": 19060,
-        "sha256": "2f03149ee410f5b2f4edf345e920dc0654033f6056c95de7d522a320e93449dc"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2201c7196e10c89b66bbb69b2ec546da133f18c48b0bd4da0ae7002285f31701",
+        "bytes": 19253,
+        "sha256": "2201c7196e10c89b66bbb69b2ec546da133f18c48b0bd4da0ae7002285f31701"
       },
       "title": "Review comments — from a PR comment to a structured todo"
     },
@@ -210,16 +224,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Make any visual in a folio (a mathematical figure, a sketch, a business diagram, a BPMN process) through one process: state the business need, write the spec, generate two or more candidates, run the generic and kind-specific checks, put them to a blind panel of reviewer agents, send each finding back to the stage that owns it, write the caption last and have a cold reader check it, then let the author choose. Read before drawing, redrawing or reviewing any figure.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 213,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 224,
       "instructionsPath": "skills/content/content-lifecycle-ext/visual-development.md",
       "name": "visual-development",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a",
-        "bytes": 10270,
-        "sha256": "84c56ea8af14449c2447e2afc1064234c01e5ad72859057b0759f1a088c6df4a"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9335e9c5a7e9487adadd10db48ba453da69f3b8bb2272e1512a400a2053ee039",
+        "bytes": 11102,
+        "sha256": "9335e9c5a7e9487adadd10db48ba453da69f3b8bb2272e1512a400a2053ee039"
       },
       "title": "Visual development"
     }

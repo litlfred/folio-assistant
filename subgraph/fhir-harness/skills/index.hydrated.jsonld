@@ -93,16 +93,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "The contract the `ig-publisher-service` role is held to: what the JVM services an IG build shells out to must produce, and how a caller tells a pass from a run that never happened. A mechanical role's skill is a contract to test against, not instructions to read.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-              "instructionLines": 47,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 49,
               "instructionsPath": "skills/content/fhir-ig-authoring/ig-publisher-service-contract.md",
               "name": "ig-publisher-service-contract",
+              "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/38dc46508df5e10893245d29fc3fb4f84ee4ecbca2c5947b47d782983f775461",
-                "bytes": 2257,
-                "sha256": "38dc46508df5e10893245d29fc3fb4f84ee4ecbca2c5947b47d782983f775461"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e8c034a1df33e53d45703e82ecbc9bdcfc565882fdd0beda6be9daa1a31ca5d7",
+                "bytes": 2436,
+                "sha256": "e8c034a1df33e53d45703e82ecbc9bdcfc565882fdd0beda6be9daa1a31ca5d7"
               },
               "title": "IG publisher + validator — the role's contract"
             },
@@ -130,16 +132,18 @@
               "@type": "bootstrap:Skill",
               "ambiguous": false,
               "description": "Model IHE Privacy Consent on FHIR (PCF 1.1.0, Trial Implementation) and HL7 FHIR R4 `Consent` (Trial Use) resources referenced by canonical URL only, translate PCF Basic and Additional `PurposeOfUse` Consents plus the four IHE PCF Volume 1 §1:53.2.1 implicit-policy `Set`s into W3C ODRL 2.2 `Set` policies (`consentToOdrl()`), and evaluate three-valued access-control decisions (`permit` | `deny` | `unknown`) across `decide()` / `permits()`, `odrl:obtainConsent` duties, IHE ITI-108 Consent Registry reads, and PROV-O decision records citing `Consent.id` and `Consent.meta.versionId`.",
-              "hasIOContract": false,
+              "hasIOContract": true,
               "hasInstructions": true,
               "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-              "instructionLines": 323,
+              "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+              "instructionLines": 325,
               "instructionsPath": "skills/content/fhir-ig-authoring/pcf-consent.md",
               "name": "pcf-consent",
+              "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
               "payload": {
-                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/beab2a010a0a84256a891a0c3531e275509646a6ec296e03d7fb022894babeaf",
-                "bytes": 21253,
-                "sha256": "beab2a010a0a84256a891a0c3531e275509646a6ec296e03d7fb022894babeaf"
+                "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4103424cc4c69cd385efb21d5e765f75a8f926de51d0e01559b7d4fcbf3a00e9",
+                "bytes": 21442,
+                "sha256": "4103424cc4c69cd385efb21d5e765f75a8f926de51d0e01559b7d4fcbf3a00e9"
               },
               "title": "pcf-consent"
             },
@@ -185,16 +189,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Reading, searching and writing FHIR R4 resources through the SMARTerFHIR client (`BaseClient` and its vendor subclasses): the launch-context reads, `requestResource`, `create` with its automatic subject/encounter/context hydration, the per-vendor differences, how errors surface, and the operations the library does not have. Written against a pinned upstream commit; read before calling a FHIR server from a SMART app built on it.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 150,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 152,
           "instructionsPath": "skills/fhir-client/fhir-client-operations.md",
           "name": "fhir-client-operations",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/53caab7f6056148402fd3d9eaf6136d6658d9c7ffcd2620b6a46f30cdb953063",
-            "bytes": 7419,
-            "sha256": "53caab7f6056148402fd3d9eaf6136d6658d9c7ffcd2620b6a46f30cdb953063"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/58d3c853738102bebb1355e0b30cc86494d2e07e56845a74d12de1bd864f539d",
+            "bytes": 7608,
+            "sha256": "58d3c853738102bebb1355e0b30cc86494d2e07e56845a74d12de1bd864f539d"
           },
           "title": "fhir-client-operations"
         },
@@ -203,16 +209,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How a browser app performs a SMART on FHIR launch — EHR launch and standalone launch — with the SMARTerFHIR library: `SmartLaunchHandler`, the `LAUNCH` and `EMR` enums, the scopes it requests per EHR vendor, how the redirect URI is computed, and where the token ends up. Written against a pinned upstream commit; read before wiring a launch page or a redirect page.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 175,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 177,
           "instructionsPath": "skills/fhir-client/smart-launch.md",
           "name": "smart-launch",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/07bdd3b1f51319b31be99afd1b5180f52f1b5b507ac0e47f0e65eca334421d1f",
-            "bytes": 8866,
-            "sha256": "07bdd3b1f51319b31be99afd1b5180f52f1b5b507ac0e47f0e65eca334421d1f"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/40b22de8eab40d5179dadeea0b17d91b2c5538b3e2cc34f35e836674886e98a1",
+            "bytes": 9045,
+            "sha256": "40b22de8eab40d5179dadeea0b17d91b2c5538b3e2cc34f35e836674886e98a1"
           },
           "title": "smart-launch"
         }
@@ -232,16 +240,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Somebody asked for a new FHIR Implementation Guide. Decide where it lives, in a new repository of its own or as a staged sub-KG inside the harnessed repository the session is already in, by reading three facts and, when they do not settle it, asking ONE numbered question with a default. Then route: a new repository goes to init-folio; an in-repository IG is declared as a staged instance and follows sub-kg-lifecycle, so it can move to its own repository later. FHIR-generic only; a harness built on this one may specialise it. Also holds the two build questions asked whenever an IG repository is adopted: whether its automatic gh-pages builds keep running, and whether to render it as a just-the-docs site. Use whenever a user asks to create, start, set up or stand up an IG, an implementation guide, or a FHIR guide, or an agent adopts an IG repository.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 336,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 338,
           "instructionsPath": "skills/fhir-ig-base/fhir-ig-create.md",
           "name": "fhir-ig-create",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3b121785cd686cc5de831a412e168c4a9585de63854c2846f5ec20bb46f4b833",
-            "bytes": 17840,
-            "sha256": "3b121785cd686cc5de831a412e168c4a9585de63854c2846f5ec20bb46f4b833"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2b51acad4fdd7b7242b0800f7e8935a6d4f6f2ed1ebb2e129a09ba5ba12da264",
+            "bytes": 18029,
+            "sha256": "2b51acad4fdd7b7242b0800f7e8935a6d4f6f2ed1ebb2e129a09ba5ba12da264"
           },
           "title": "fhir-ig-create"
         },
@@ -250,16 +260,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "List and view what changed between two IG ASTs, check whether an AST is still valid for the IG's current inputs, and render the delta as just-the-docs pages that carry the provisional mark. Read before trusting a cached AST, before reviewing an incremental IG build, and before rendering anything from a cache.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 217,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 219,
           "instructionsPath": "skills/fhir-ig-base/ig-ast-delta.md",
           "name": "ig-ast-delta",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/61c5c1311727a88ad4de1eebabf6ced3f8fe62d51c5a53d6693cdd4fd9029e47",
-            "bytes": 11391,
-            "sha256": "61c5c1311727a88ad4de1eebabf6ced3f8fe62d51c5a53d6693cdd4fd9029e47"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a08d573d0f51549c79fa1232d0e38d2b6a68888f43f1da65c3a30d979cff309d",
+            "bytes": 11584,
+            "sha256": "a08d573d0f51549c79fa1232d0e38d2b6a68888f43f1da65c3a30d979cff309d"
           },
           "title": "ig-ast-delta"
         },
@@ -268,16 +280,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Where the IG Publisher's binary outputs go — full-ig.zip, package.tgz and its R4/R4B variants, package.db, validator packs, and the definitions, examples and expansions zips — and why a pages branch is the wrong place for them. Measure a branch with ig-binary-audit before deciding anything. Read before configuring an IG's deploy or release step, before linking a download from a page, and before a pages branch grows past its size limit.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 170,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 172,
           "instructionsPath": "skills/fhir-ig-base/ig-binary-artefacts.md",
           "name": "ig-binary-artefacts",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/27661a07dbf2c7ee292123650afb251cf39ae57f402e83048897d1b2738d65b9",
-            "bytes": 8682,
-            "sha256": "27661a07dbf2c7ee292123650afb251cf39ae57f402e83048897d1b2738d65b9"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0fa3c2f4b7ce14dc3567b646136e0e5d60e2a9f1580bc6b515d3e56797f12eff",
+            "bytes": 8875,
+            "sha256": "0fa3c2f4b7ce14dc3567b646136e0e5d60e2a9f1580bc6b515d3e56797f12eff"
           },
           "title": "ig-binary-artefacts"
         },
@@ -286,16 +300,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "The bare FHIR IG pipeline — FSH to SUSHI to the IG Publisher to a pages branch, with no pre-processing and no post-processing. What this layer runs, what it emits, and the list of things it deliberately refuses to know about. Owns the AST cache lifecycle: an IG site is built from the AST on its cache branch, the publish refuses a stale one, and the reusable `ig-ast-refresh.yml` is the one writer. Owns what an IG reader may read: `contentTypes.ig.include` in the repository's `index.config.json`, and the legacy warning for a repository that declares none. Read before adding anything to fhir-harness, before onboarding, converting or changing the workflows of an IG repository, and before publishing an IG site.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 572,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 574,
           "instructionsPath": "skills/fhir-ig-base/ig-build-pipeline.md",
           "name": "ig-build-pipeline",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/98bd3836db311a4f6928cda6c8213fb6e1cc238f37dc95d64d299410133bb348",
-            "bytes": 37203,
-            "sha256": "98bd3836db311a4f6928cda6c8213fb6e1cc238f37dc95d64d299410133bb348"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/af78a7bb5836db60d5e554fb1eba1f19a71285b5430fcebd61e65bada8a03974",
+            "bytes": 37398,
+            "sha256": "af78a7bb5836db60d5e554fb1eba1f19a71285b5430fcebd61e65bada8a03974"
           },
           "title": "ig-build-pipeline"
         },
@@ -304,16 +320,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Review an IG's resource narratives, markdown fields and pages for injection attempts before its site is published, and record the review as the QA sidecar the publish gate reads (qa/ig-content-qa.json, keyed to the digest of the texts). Read when an IG site build refuses with \"injection QA\", when asked to review an IG's content for injection, or before changing the gate, its pattern rules or the browser's check in ast-resource.js.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 161,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 163,
           "instructionsPath": "skills/fhir-ig-base/ig-content-qa.md",
           "name": "ig-content-qa",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4b59d9fa456536d8d04995b78793e04850dff31c215036ae23dc5f7b17b35473",
-            "bytes": 8931,
-            "sha256": "4b59d9fa456536d8d04995b78793e04850dff31c215036ae23dc5f7b17b35473"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d4deccbae4881425529ba186e8466a7bf52244ebdaa987b89553d822e3c02fdb",
+            "bytes": 9124,
+            "sha256": "d4deccbae4881425529ba186e8466a7bf52244ebdaa987b89553d822e3c02fdb"
           },
           "title": "ig-content-qa"
         },
@@ -322,16 +340,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Requirements for an agent working a local experimental fork of the IG Publisher — which repositories, what the AST must carry, what must not change, and the acceptance criteria. Read before forking, and before reporting a fork's work complete.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 265,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 267,
           "instructionsPath": "skills/fhir-ig-base/ig-publisher-fork.md",
           "name": "ig-publisher-fork",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/47833974c59049e10e54c55b3e8d8134525ffeeef68fb5dc67ddadf2e5ada154",
-            "bytes": 13973,
-            "sha256": "47833974c59049e10e54c55b3e8d8134525ffeeef68fb5dc67ddadf2e5ada154"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3f0cacb23bf26a05ef275502e5db889a5ac25aae878a73d97b802f95ef32cdf3",
+            "bytes": 14152,
+            "sha256": "3f0cacb23bf26a05ef275502e5db889a5ac25aae878a73d97b802f95ef32cdf3"
           },
           "title": "ig-publisher-fork"
         },
@@ -340,16 +360,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "The phased transition that reduces the IG Publisher to AST + QA — five phases, each with an exit criterion that is measured rather than asserted, and the staleness contract that makes an AST-backed staging build honest. Read before starting any phase, and before claiming one is done.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 195,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 197,
           "instructionsPath": "skills/fhir-ig-base/ig-publisher-reduction.md",
           "name": "ig-publisher-reduction",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7bf99bda5c990f08bed16413297f15951610077964b411425b5474670f95cce7",
-            "bytes": 11120,
-            "sha256": "7bf99bda5c990f08bed16413297f15951610077964b411425b5474670f95cce7"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/8766e4af66d3dedd8be281c4ab807ac5daf68446533355af63d822ba4d3514da",
+            "bytes": 11299,
+            "sha256": "8766e4af66d3dedd8be281c4ab807ac5daf68446533355af63d822ba4d3514da"
           },
           "title": "ig-publisher-reduction"
         },
@@ -358,16 +380,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "Rendering a FHIR IG's content through the just-the-docs pipeline instead of mounting the IG Publisher's finished HTML — the JSON-only representation contract, navigation derived from sushi-config.yaml, and the LHS rail. Read before adding a representation, a menu entry, or a page kind.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 283,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 285,
           "instructionsPath": "skills/fhir-ig-base/ig-render-jekyll.md",
           "name": "ig-render-jekyll",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9f355cb919f7831684d37b0796e872ac5479b1421c9dc8a92571421cbf7d4494",
-            "bytes": 15229,
-            "sha256": "9f355cb919f7831684d37b0796e872ac5479b1421c9dc8a92571421cbf7d4494"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/36821f01b6116e882b47490f40ff41599df5df85c5108595a492be006593f218",
+            "bytes": 15418,
+            "sha256": "36821f01b6116e882b47490f40ff41599df5df85c5108595a492be006593f218"
           },
           "title": "ig-render-jekyll"
         },
@@ -376,16 +400,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "What happens to an IG's links when its pages are rendered on our site rather than by the IG Publisher: which are rewritten (artefact pages, a case-only mismatch, the Publisher's downloads and pages, files of the IG's repository, the OpenAPI index), which are reported as the IG's own dead links, and the gate that keeps a generator from linking a page it does not write. Read before changing build-ig-site's relinking, gen-ig-pages' links, or before concluding an IG page's broken link is ours.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 103,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 105,
           "instructionsPath": "skills/fhir-ig-base/ig-site-links.md",
           "name": "ig-site-links",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/e3b4d6346f9521841f601afc643eb9258fb49b831982927cb35b3f183d629ba7",
-            "bytes": 6119,
-            "sha256": "e3b4d6346f9521841f601afc643eb9258fb49b831982927cb35b3f183d629ba7"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/506bfc0a4621381b25e5d2d2a161cb7c382fc949d945fa1d80ef0e4f49cf1a74",
+            "bytes": 6314,
+            "sha256": "506bfc0a4621381b25e5d2d2a161cb7c382fc949d945fa1d80ef0e4f49cf1a74"
           },
           "title": "ig-site-links"
         },
@@ -394,16 +420,18 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How an IG rendered through just-the-docs wears the theme its instance ALREADY declares: the one `webpage` theme becomes the IG site's colour scheme. Says which of the three theme paths applies to which surface, what is refused, and how to verify on the built CSS rather than on a log line. Read before theming an IG site, adding a theme to an IG instance, or concluding that a staged IG is unthemed.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-ig-skills",
-          "instructionLines": 83,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 85,
           "instructionsPath": "skills/fhir-ig-base/ig-site-theme.md",
           "name": "ig-site-theme",
+          "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d426d960080c1ead4a251fa78d7782c7ae4c0259c158fcfea00f3eaad64f54f",
-            "bytes": 4215,
-            "sha256": "7d426d960080c1ead4a251fa78d7782c7ae4c0259c158fcfea00f3eaad64f54f"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1a98985d7e016305d8d0403ed6f44102296995721eb02260d9e244f192d423f1",
+            "bytes": 4410,
+            "sha256": "1a98985d7e016305d8d0403ed6f44102296995721eb02260d9e244f192d423f1"
           },
           "title": "ig-site-theme"
         }

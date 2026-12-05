@@ -6,6 +6,8 @@ description: >
   the file is not kept in the repository. Also what each subject in it is
   named: a path under the Harness's address, never a `#fragment` of the file.
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Publishing bootstrap's Knowledge Graph

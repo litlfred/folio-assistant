@@ -4,6 +4,8 @@ description: >
   Narrow the harnesses and locations this could be, then have the Requestor
   settle it. Takes a list; returns at most ONE harness. It needs a person:
   the Requestor settles it, never the agent.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Which harness, and where

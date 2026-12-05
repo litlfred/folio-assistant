@@ -31,8 +31,30 @@
     },
     "open-bean-linked-inferred": {
       "summary": "Not a finding: an open bean tied to a task only because its file NAMES a diagram id (inferred — a mention is not a run). Listed so the inference can be checked.",
-      "count": 2,
+      "count": 4,
       "entries": [
+        {
+          "severity": "info",
+          "bean": "folio-assistant-gwm4",
+          "title": "wireframe-design-review BPMN: explicit 'Show candidates in the conversation' task before Call_Choose",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "named-id",
+          "named": [
+            "Call_Choose"
+          ]
+        },
+        {
+          "severity": "info",
+          "bean": "folio-assistant-mp93",
+          "title": "Wireframe review: show the candidates before choosing; link to before-after-preview",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "named-id",
+          "named": [
+            "Call_Choose"
+          ]
+        },
         {
           "severity": "info",
           "bean": "folio-assistant-n6ny",
@@ -65,7 +87,7 @@
     },
     "open-bean-unlinked": {
       "summary": "WARNING, never a failure. An open bean (todo, in-progress, draft) that no workflow instance names and whose file names no process or activity id of a declared diagram. It may belong to a process not yet in the graph; the groups say which ones cluster.",
-      "count": 39,
+      "count": 65,
       "entries": [
         {
           "severity": "warning",
@@ -74,8 +96,8 @@
           "status": "todo",
           "parent": "folio-assistant-rwmf",
           "basis": "none",
-          "group": "folio-assistant-dthl",
-          "cosine": 0.435
+          "group": "folio-assistant-v8bg",
+          "cosine": 0.428
         },
         {
           "severity": "warning",
@@ -85,7 +107,47 @@
           "parent": "folio-assistant-n6ny",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.845
+          "cosine": 0.847
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-2bs2",
+          "title": "Audit every process against req:propose-and-cull",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.612
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-2cyi",
+          "title": "Triage the 208 existing check:chunk-capacity findings in cat-harness skills and docs",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.807
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-5bz5",
+          "title": "Literature follow-ups: process vs outcome verification, SPC limits, assurance cases",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.43
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-5xly",
+          "title": "Sparkline / word-sized trend component for status tables and tiles",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.805
         },
         {
           "severity": "warning",
@@ -95,7 +157,7 @@
           "parent": "folio-assistant-dthl",
           "basis": "none",
           "group": "folio-assistant-dthl",
-          "cosine": 0.468
+          "cosine": 0.451
         },
         {
           "severity": "warning",
@@ -105,7 +167,47 @@
           "parent": "folio-assistant-95e7",
           "basis": "none",
           "group": "folio-assistant-95e7",
-          "cosine": 0.679
+          "cosine": 0.703
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-6ldt",
+          "title": "Extend check:chunk-capacity to rendered HTML: navbars, menus, TOCs and QA tables",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.838
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-8hsl",
+          "title": "Icon familiarity and colour-coding rules in theme-ui-review",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.639
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-8wo5",
+          "title": "Propose, then cull: make every harness process conform to req:propose-and-cull",
+          "status": "todo",
+          "parent": "",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.609
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-8y8k",
+          "title": "Blind round trip: criteria and dispatch for code and narrative",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.385
         },
         {
           "severity": "warning",
@@ -115,7 +217,7 @@
           "parent": "",
           "basis": "none",
           "group": "folio-assistant-95e7",
-          "cosine": 0.897
+          "cosine": 0.887
         },
         {
           "severity": "warning",
@@ -125,7 +227,7 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.653
+          "cosine": 0.649
         },
         {
           "severity": "warning",
@@ -135,7 +237,17 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-yj32",
-          "cosine": 0.568
+          "cosine": 0.577
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-akz1",
+          "title": "Licence follow-up: confirm Rougier (PLOS), Trapp (CC BY 4.0) and the UW curriculum, and hold the full text if open",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.71
         },
         {
           "severity": "warning",
@@ -144,8 +256,18 @@
           "status": "todo",
           "parent": "folio-assistant-rwmf",
           "basis": "none",
-          "group": "folio-assistant-yj32",
-          "cosine": 0.556
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.592
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-bf5a",
+          "title": "Skill routing: record the skill chosen outside a process",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.687
         },
         {
           "severity": "warning",
@@ -154,8 +276,8 @@
           "status": "in-progress",
           "parent": "folio-assistant-yj32",
           "basis": "none",
-          "group": "folio-assistant-v8bg",
-          "cosine": 0.543
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.573
         },
         {
           "severity": "warning",
@@ -165,7 +287,7 @@
           "parent": "folio-assistant-dthl",
           "basis": "none",
           "group": "folio-assistant-dthl",
-          "cosine": 0.759
+          "cosine": 0.762
         },
         {
           "severity": "warning",
@@ -174,8 +296,8 @@
           "status": "todo",
           "parent": "folio-assistant-v8bg",
           "basis": "none",
-          "group": "folio-assistant-dthl",
-          "cosine": 0.502
+          "group": "folio-assistant-95e7",
+          "cosine": 0.505
         },
         {
           "severity": "warning",
@@ -185,7 +307,7 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.497
+          "cosine": 0.495
         },
         {
           "severity": "warning",
@@ -205,7 +327,7 @@
           "parent": "folio-assistant-n6ny",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.807
+          "cosine": 0.8
         },
         {
           "severity": "warning",
@@ -215,7 +337,7 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-yj32",
-          "cosine": 0.376
+          "cosine": 0.369
         },
         {
           "severity": "warning",
@@ -225,7 +347,7 @@
           "parent": "folio-assistant-1xhc",
           "basis": "none",
           "group": "folio-assistant-k3vv",
-          "cosine": 0.447
+          "cosine": 0.443
         },
         {
           "severity": "warning",
@@ -235,7 +357,27 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.828
+          "cosine": 0.842
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-gg1j",
+          "title": "Navbar stability gate: never reorder persistent navigation by frequency",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.83
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-gux6",
+          "title": "Library: ingest the propose-then-cull sources",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.385
         },
         {
           "severity": "warning",
@@ -245,7 +387,17 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.699
+          "cosine": 0.704
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-igt9",
+          "title": "Chart lint: flag >5 categorical series, detached legends, stacked areas used for comparison",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.732
         },
         {
           "severity": "warning",
@@ -255,7 +407,17 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-k3vv",
-          "cosine": 0.843
+          "cosine": 0.841
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-k7rq",
+          "title": "Wire chunk-capacity into the BPMN tasks that group, compare or report",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.63
         },
         {
           "severity": "warning",
@@ -265,7 +427,7 @@
           "parent": "folio-assistant-dthl",
           "basis": "none",
           "group": "folio-assistant-dthl",
-          "cosine": 0.517
+          "cosine": 0.492
         },
         {
           "severity": "warning",
@@ -275,7 +437,27 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.855
+          "cosine": 0.847
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-mpi3",
+          "title": "Chunk capacity: follow-up skills, tools and gates from the Miller / Cowan / graphical-perception sources",
+          "status": "todo",
+          "parent": "",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.875
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-n1zq",
+          "title": "Clutter metric (feature congestion) for rendered pages: research spike",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.708
         },
         {
           "severity": "warning",
@@ -285,7 +467,27 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-k3vv",
-          "cosine": 0.47
+          "cosine": 0.484
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-ner6",
+          "title": "Skill routing: a \"which skill applies?\" lookup tool",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.627
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-njpy",
+          "title": "Gate: a CRDM proposal with wireframes must record chosen.shown before Phase 6",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.845
         },
         {
           "severity": "warning",
@@ -295,7 +497,7 @@
           "parent": "folio-assistant-n6ny",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.788
+          "cosine": 0.778
         },
         {
           "severity": "warning",
@@ -305,7 +507,17 @@
           "parent": "folio-assistant-npuo",
           "basis": "none",
           "group": "folio-assistant-95e7",
-          "cosine": 0.509
+          "cosine": 0.51
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-o2dj",
+          "title": "Skill routing: routingPatterns is declared and read by nothing",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-yj32",
+          "cosine": 0.403
         },
         {
           "severity": "warning",
@@ -315,7 +527,7 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.839
+          "cosine": 0.821
         },
         {
           "severity": "warning",
@@ -324,8 +536,8 @@
           "status": "todo",
           "parent": "folio-assistant-rwmf",
           "basis": "none",
-          "group": "folio-assistant-yj32",
-          "cosine": 0.469
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.595
         },
         {
           "severity": "warning",
@@ -335,7 +547,7 @@
           "parent": "folio-assistant-vuip",
           "basis": "none",
           "group": "folio-assistant-n6ny",
-          "cosine": 0.379
+          "cosine": 0.406
         },
         {
           "severity": "warning",
@@ -345,7 +557,17 @@
           "parent": "folio-assistant-n6ny",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.597
+          "cosine": 0.602
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-pw6c",
+          "title": "QA-report page pattern: grouped checks, common-scale summary rows, delta since last run",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.791
         },
         {
           "severity": "warning",
@@ -355,7 +577,7 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-n6ny",
-          "cosine": 0.578
+          "cosine": 0.576
         },
         {
           "severity": "warning",
@@ -365,7 +587,7 @@
           "parent": "folio-assistant-yj32",
           "basis": "none",
           "group": "folio-assistant-yj32",
-          "cosine": 0.419
+          "cosine": 0.418
         },
         {
           "severity": "warning",
@@ -375,7 +597,17 @@
           "parent": "",
           "basis": "none",
           "group": "folio-assistant-yj32",
-          "cosine": 0.357
+          "cosine": 0.363
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-sou2",
+          "title": "Group the ui-core skill list (23) into 3–5 named groups with when-to-use triggers",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.836
         },
         {
           "severity": "warning",
@@ -385,7 +617,7 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-wm26",
-          "cosine": 0.751
+          "cosine": 0.729
         },
         {
           "severity": "warning",
@@ -395,7 +627,7 @@
           "parent": "folio-assistant-wm26",
           "basis": "none",
           "group": "folio-assistant-wm26",
-          "cosine": 0.788
+          "cosine": 0.804
         },
         {
           "severity": "warning",
@@ -404,8 +636,18 @@
           "status": "todo",
           "parent": "folio-assistant-v8bg",
           "basis": "none",
-          "group": "folio-assistant-dthl",
-          "cosine": 0.512
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.534
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-uxdc",
+          "title": "Skill routing: check every request class reaches a process or a skill",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.639
         },
         {
           "severity": "warning",
@@ -415,7 +657,7 @@
           "parent": "",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.822
+          "cosine": 0.838
         },
         {
           "severity": "warning",
@@ -425,7 +667,7 @@
           "parent": "folio-assistant-n6ny",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.821
+          "cosine": 0.819
         },
         {
           "severity": "warning",
@@ -435,7 +677,17 @@
           "parent": "folio-assistant-v8bg",
           "basis": "none",
           "group": "folio-assistant-v8bg",
-          "cosine": 0.734
+          "cosine": 0.707
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-x9fo",
+          "title": "Skill routing: check that no two skills claim the same trigger",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-8wo5",
+          "cosine": 0.675
         },
         {
           "severity": "warning",
@@ -445,7 +697,17 @@
           "parent": "folio-assistant-k3vv",
           "basis": "none",
           "group": "folio-assistant-k3vv",
-          "cosine": 0.638
+          "cosine": 0.637
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-xcgp",
+          "title": "Gate: same mechanical QA at every boundary (agent, human, merge, publish)",
+          "status": "todo",
+          "parent": "folio-assistant-8wo5",
+          "basis": "none",
+          "group": "folio-assistant-k3vv",
+          "cosine": 0.591
         },
         {
           "severity": "warning",
@@ -455,14 +717,87 @@
           "parent": "folio-assistant-rwmf",
           "basis": "none",
           "group": "folio-assistant-yj32",
-          "cosine": 0.473
+          "cosine": 0.463
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-yu7c",
+          "title": "Classification breadth gate for KG and JSON: skill manifests, concern groups, library groups",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.844
+        },
+        {
+          "severity": "warning",
+          "bean": "folio-assistant-zoxb",
+          "title": "referenced.json: add a web-publication source variant",
+          "status": "todo",
+          "parent": "folio-assistant-mpi3",
+          "basis": "none",
+          "group": "folio-assistant-mpi3",
+          "cosine": 0.727
         }
       ]
     },
     "unlinked-group": {
       "summary": "The unlinked open beans grouped by the epic each is nearest to in the store's LSI space (lsi-epics' ranking). A group of 5 or more is a CANDIDATE undocumented process; smaller groups, singletons, and the beans that fit no epic (cosine < 0.3) are listed as such.",
-      "count": 7,
+      "count": 9,
       "entries": [
+        {
+          "severity": "warning",
+          "group": "folio-assistant-mpi3",
+          "size": 16,
+          "size_class": "candidate",
+          "nearest_epic": "folio-assistant-mpi3",
+          "nearest_epic_title": "Chunk capacity: follow-up skills, tools and gates from the Miller / Cowan / graphical-perception sources",
+          "mean_cosine": 0.75,
+          "terms": [
+            "miller law",
+            "methodologies papers",
+            "papers find",
+            "process methodologies",
+            "skills tools",
+            "classification",
+            "interesting",
+            "extends ui-core"
+          ],
+          "beans": [
+            "folio-assistant-2cyi",
+            "folio-assistant-5xly",
+            "folio-assistant-6ldt",
+            "folio-assistant-8hsl",
+            "folio-assistant-akz1",
+            "folio-assistant-gg1j",
+            "folio-assistant-gux6",
+            "folio-assistant-igt9",
+            "folio-assistant-k7rq",
+            "folio-assistant-mpi3",
+            "folio-assistant-n1zq",
+            "folio-assistant-njpy",
+            "folio-assistant-pw6c",
+            "folio-assistant-sou2",
+            "folio-assistant-yu7c",
+            "folio-assistant-zoxb"
+          ],
+          "filed_under": [
+            {
+              "epic": "folio-assistant-mpi3",
+              "beans": 14
+            },
+            {
+              "epic": "folio-assistant-8wo5",
+              "beans": 1
+            }
+          ],
+          "known_processes": [
+            {
+              "process": "Process_WireframeDesignReview",
+              "beans": 1
+            }
+          ]
+        },
         {
           "severity": "warning",
           "group": "folio-assistant-v8bg",
@@ -470,21 +805,21 @@
           "size_class": "candidate",
           "nearest_epic": "folio-assistant-v8bg",
           "nearest_epic_title": "Handover 2026-11-12 09:32Z: open workstreams",
-          "mean_cosine": 0.738,
+          "mean_cosine": 0.727,
           "terms": [
-            "manager handover",
             "merge manager",
+            "manager handover",
             "manager thread",
             "merge smart-ra",
             "merge smart-trust",
-            "tools merged",
             "coordinator handover",
-            "ready merge"
+            "tools merged",
+            "re-pin train"
           ],
           "beans": [
+            "folio-assistant-17iw",
             "folio-assistant-1b7t",
             "folio-assistant-98p4",
-            "folio-assistant-bsd1",
             "folio-assistant-drnh",
             "folio-assistant-f7ph",
             "folio-assistant-g4rf",
@@ -505,81 +840,94 @@
             {
               "epic": "folio-assistant-n6ny",
               "beans": 5
+            }
+          ],
+          "known_processes": []
+        },
+        {
+          "severity": "warning",
+          "group": "folio-assistant-8wo5",
+          "size": 12,
+          "size_class": "candidate",
+          "nearest_epic": "folio-assistant-8wo5",
+          "nearest_epic_title": "Propose, then cull: make every harness process conform to req:propose-and-cull",
+          "mean_cosine": 0.58,
+          "terms": [
+            "arg-designer comparability",
+            "independent queues",
+            "arg-designer mapping",
+            "task bank",
+            "test process",
+            "spec-kit split",
+            "round trip",
+            "machine findings"
+          ],
+          "beans": [
+            "folio-assistant-2bs2",
+            "folio-assistant-5bz5",
+            "folio-assistant-8wo5",
+            "folio-assistant-8y8k",
+            "folio-assistant-amom",
+            "folio-assistant-bf5a",
+            "folio-assistant-bsd1",
+            "folio-assistant-ner6",
+            "folio-assistant-oz9e",
+            "folio-assistant-untm",
+            "folio-assistant-uxdc",
+            "folio-assistant-x9fo"
+          ],
+          "filed_under": [
+            {
+              "epic": "folio-assistant-8wo5",
+              "beans": 7
+            },
+            {
+              "epic": "folio-assistant-v8bg",
+              "beans": 1
             },
             {
               "epic": "folio-assistant-yj32",
               "beans": 1
             }
           ],
-          "known_processes": []
-        },
-        {
-          "severity": "warning",
-          "group": "folio-assistant-dthl",
-          "size": 7,
-          "size_class": "candidate",
-          "nearest_epic": "folio-assistant-dthl",
-          "nearest_epic_title": "DTH handbooks as L2 documents on smart-ra (HRH pilot, PHC, SC, PC, SFP)",
-          "mean_cosine": 0.538,
-          "terms": [
-            "shared dth",
-            "pass dth",
-            "dth handbooks",
-            "litlfred dth-hrh",
-            "dth-hrh log",
-            "glossary terms",
-            "glossary archimate",
-            "google sheets"
-          ],
-          "beans": [
-            "folio-assistant-17iw",
-            "folio-assistant-65aj",
-            "folio-assistant-cysv",
-            "folio-assistant-dkin",
-            "folio-assistant-dthl",
-            "folio-assistant-lgwt",
-            "folio-assistant-untm"
-          ],
-          "filed_under": [
+          "known_processes": [
             {
-              "epic": "folio-assistant-dthl",
-              "beans": 3
-            },
-            {
-              "epic": "folio-assistant-v8bg",
-              "beans": 2
+              "process": "Process_WireframeDesignReview",
+              "beans": 1
             }
-          ],
-          "known_processes": []
+          ]
         },
         {
           "severity": "warning",
           "group": "folio-assistant-yj32",
-          "size": 7,
+          "size": 6,
           "size_class": "candidate",
           "nearest_epic": "folio-assistant-yj32",
           "nearest_epic_title": "HARNESS AS INTERFACE: a harness instance's default rendering is LHS + docs/ + a themed folio board, and it is a KG-DS management system",
-          "mean_cosine": 0.46,
+          "mean_cosine": 0.432,
           "terms": [
-            "arg-designer comparability",
-            "epic open",
             "folio board",
-            "epic closes",
-            "independent queues",
-            "old epic",
             "todo stickies",
-            "open children"
+            "epic open",
+            "miro board",
+            "pipeline todos",
+            "milestone ancestor",
+            "todo sticky",
+            "writable datastore"
           ],
           "beans": [
             "folio-assistant-9hxd",
-            "folio-assistant-amom",
             "folio-assistant-fvec",
-            "folio-assistant-oz9e",
+            "folio-assistant-o2dj",
             "folio-assistant-r29x",
             "folio-assistant-rwmf",
             "folio-assistant-yj32"
           ],
           "filed_under": [
+            {
+              "epic": "folio-assistant-8wo5",
+              "beans": 1
+            },
             {
               "epic": "folio-assistant-yj32",
               "beans": 1
@@ -595,28 +943,33 @@
         {
           "severity": "warning",
           "group": "folio-assistant-k3vv",
-          "size": 4,
-          "size_class": "small",
+          "size": 5,
+          "size_class": "candidate",
           "nearest_epic": "folio-assistant-k3vv",
           "nearest_epic_title": "CI speed II (2026-11-05): restarts on main moves, red-main cycle, setup duplication",
-          "mean_cosine": 0.6,
+          "mean_cosine": 0.599,
           "terms": [
             "cone deploy",
             "cone update",
             "deploy stamps",
             "main deploy",
             "github organization",
+            "merge queue",
             "repository secrets",
-            "bean-branch trigger",
             "full deploy"
           ],
           "beans": [
             "folio-assistant-fwtz",
             "folio-assistant-k3vv",
             "folio-assistant-nbp9",
-            "folio-assistant-xaa8"
+            "folio-assistant-xaa8",
+            "folio-assistant-xcgp"
           ],
           "filed_under": [
+            {
+              "epic": "folio-assistant-8wo5",
+              "beans": 1
+            },
             {
               "epic": "folio-assistant-k3vv",
               "beans": 1
@@ -632,30 +985,67 @@
         {
           "severity": "warning",
           "group": "folio-assistant-95e7",
-          "size": 3,
+          "size": 4,
           "size_class": "small",
           "nearest_epic": "folio-assistant-95e7",
           "nearest_epic_title": "smart-base: move skill/tool source out of .github/ and the root dirs into the KG subgraphs; .github/ keeps only generated links",
-          "mean_cosine": 0.695,
+          "mean_cosine": 0.651,
           "terms": [
-            "validators glob",
             "worldhealthorganization smart-base",
+            "litlfred smart-base",
+            "validators glob",
+            "dak",
             "downstream daks",
-            "contracts",
-            "codesystems",
-            "either target",
-            "subgraph",
-            "leg"
+            "immz entries",
+            "annotations",
+            "litlfred who-iris"
           ],
           "beans": [
             "folio-assistant-6gnn",
             "folio-assistant-95e7",
+            "folio-assistant-dkin",
             "folio-assistant-nvhg"
           ],
           "filed_under": [
             {
               "epic": "folio-assistant-95e7",
               "beans": 1
+            },
+            {
+              "epic": "folio-assistant-v8bg",
+              "beans": 1
+            }
+          ],
+          "known_processes": []
+        },
+        {
+          "severity": "warning",
+          "group": "folio-assistant-dthl",
+          "size": 4,
+          "size_class": "small",
+          "nearest_epic": "folio-assistant-dthl",
+          "nearest_epic_title": "DTH handbooks as L2 documents on smart-ra (HRH pilot, PHC, SC, PC, SFP)",
+          "mean_cosine": 0.569,
+          "terms": [
+            "shared dth",
+            "pass dth",
+            "dth-hrh log",
+            "dth handbooks",
+            "google sheets",
+            "litlfred dth-hrh",
+            "dth-hrh bxuk15iukem2u-h6rpukfac6754arwtejfe",
+            "google drive"
+          ],
+          "beans": [
+            "folio-assistant-65aj",
+            "folio-assistant-cysv",
+            "folio-assistant-dthl",
+            "folio-assistant-lgwt"
+          ],
+          "filed_under": [
+            {
+              "epic": "folio-assistant-dthl",
+              "beans": 3
             }
           ],
           "known_processes": []
@@ -667,7 +1057,7 @@
           "size_class": "small",
           "nearest_epic": "folio-assistant-n6ny",
           "nearest_epic_title": "Project memory: owner rules, facts, to-dos, cards and threads (read first)",
-          "mean_cosine": 0.478,
+          "mean_cosine": 0.491,
           "terms": [
             "phase iii",
             "iii proposal",
@@ -766,7 +1156,7 @@
           "size_class": "small",
           "nearest_epic": "folio-assistant-wm26",
           "nearest_epic_title": "WHO migration: smart-*, dth-*, who-iris to WorldHealthOrganization",
-          "mean_cosine": 0.77,
+          "mean_cosine": 0.766,
           "terms": [
             "fork branches",
             "state unverified",
@@ -801,5 +1191,5 @@
       ]
     }
   },
-  "total": 50
+  "total": 80
 }

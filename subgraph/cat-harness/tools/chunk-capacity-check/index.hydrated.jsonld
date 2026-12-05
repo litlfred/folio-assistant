@@ -1,0 +1,71 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/ns/subgraph/v1.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/subgraph/cat-harness/tools/chunk-capacity-check/",
+  "@type": "bootstrap:Subgraph",
+  "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
+  "hasMember": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/tools/chunk-capacity-check.jsonld",
+      "@type": "cat-harness:Tool",
+      "description": "Read Markdown and report what asks a reader to compare too many siblings at once: a list with more than 7 items at one level, more than 7 sibling headings under one parent, and an exemption marker with no reason. Suggests regrouping toward 3 to 5. Reports by default; `--strict` exits 1 on any finding. The rule and its evidence: skill `chunk-capacity`, methodology `chunk-capacity`.",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "bun run cat check:chunk-capacity"
+      },
+      "io": {
+        "inputs": [
+          {
+            "arg": {
+              "positional": 0
+            },
+            "description": "Markdown files or directories to read. Default: the skills, methodologies and docs of the declared layers.",
+            "name": "paths",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath"
+          },
+          {
+            "arg": {
+              "flag": "--strict"
+            },
+            "description": "Exit 1 on any finding instead of reporting.",
+            "name": "strict",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          },
+          {
+            "arg": {
+              "flag": "--json"
+            },
+            "description": "Print the findings as JSON.",
+            "name": "json",
+            "required": false,
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
+          }
+        ],
+        "outputs": [
+          {
+            "description": "One line per finding: file, line, kind (list, headings, exemption), count, and the suggestion.",
+            "name": "findings",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Text"
+          }
+        ]
+      },
+      "name": "chunk-capacity-check",
+      "requirements": {
+        "network": false,
+        "runtime": [
+          "bun"
+        ]
+      },
+      "satisfies": "https://litlfred.github.io/folio-assistant/cat-harness/skill/chunk-capacity",
+      "title": "Chunk-capacity check"
+    }
+  ],
+  "holdsGraph": [
+    "cat-harness:graphTypology/tools"
+  ],
+  "name": "tools/chunk-capacity-check",
+  "path": "tools/chunk-capacity-check/"
+}

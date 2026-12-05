@@ -6,6 +6,8 @@ description: >
   publishes it, the gh-pages branch exists, Pages serves that branch, the
   address answers. How the rendering is staged and pushed is the toolset's
   own process, not this skill's.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The site: a layer rendered for publication, and its address answering

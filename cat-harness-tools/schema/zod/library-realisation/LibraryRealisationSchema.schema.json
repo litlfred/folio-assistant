@@ -15,6 +15,37 @@
         "generatedBy": {
           "type": "string"
         },
+        "source": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "issued": {
+              "type": "string"
+            },
+            "container": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "reference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": {}
+        },
         "statements": {
           "type": "array",
           "items": {
@@ -40,6 +71,9 @@
                 "type": "string"
               },
               "sectionFile": {
+                "type": "string"
+              },
+              "rung": {
                 "type": "string"
               },
               "block": {

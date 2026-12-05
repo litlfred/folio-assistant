@@ -2,11 +2,14 @@
   "$schema": "folio-harness-state/v1",
   "harness": "folio-assistant-sci",
   "initialization": {
-    "position": "complete",
-    "next": null,
+    "position": "directory:attestations",
+    "next": {
+      "step": "directory:attestations",
+      "action": "create test/attestations/ with its first attestations file (an empty directory is not tracked by git), or remove the entry from folio-assistant-sci.json"
+    },
     "counts": {
-      "done": 33,
-      "not-done": 0,
+      "done": 32,
+      "not-done": 1,
       "could-not-determine": 3,
       "stated": 0
     },
@@ -197,8 +200,9 @@
         "id": "directory:attestations",
         "namedBy": "folio-assistant-sci",
         "what": "declared directory test/attestations/ exists",
-        "state": "done",
-        "detail": "holds attestations"
+        "state": "not-done",
+        "detail": "test/attestations/ is declared and absent — a consumer would scan nothing and call it clean",
+        "action": "create test/attestations/ with its first attestations file (an empty directory is not tracked by git), or remove the entry from folio-assistant-sci.json"
       },
       {
         "id": "directory:glossary",
@@ -272,8 +276,8 @@
     "badges": [
       {
         "id": "initialization",
-        "state": "unknown",
-        "label": "3 setup step(s) could not be checked from here"
+        "state": "finding",
+        "label": "1 setup step(s) not done"
       },
       {
         "id": "repository",

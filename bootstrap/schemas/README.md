@@ -19,6 +19,7 @@ Part of [Bootstrap](../README.md) 0.1.1, declared as `schemas`, holding `schemas
 | [`model-registry.schema.json`](model-registry.schema.json) | Model Registry |  |
 | [`requirement-set.schema.json`](requirement-set.schema.json) | Requirement Set |  |
 | [`requirement.schema.json`](requirement.schema.json) | Requirement |  |
+| [`skills/`](skills/) | _holds `.json` files_ | |
 
 <!-- kg:subgraph:end -->
 
@@ -328,3 +329,25 @@ Rules the drawing cannot show:
 - If `stage` is "accepted", `signOffs` must be present — `signOffs` including one item with `stage` "accepted", `outcome` one of "approve", `kind` "human".
 - If `stage` is "rejected", `signOffs` must be present — `signOffs` including one item with `stage` "rejected", `outcome` one of "reject".
 - If `stage` is "cancelled", `signOffs` must be present — `signOffs` including one item with `stage` "cancelled", `outcome` one of "cancel", a `reason`.
+
+### Message
+
+[src](skills/shared/message.schema.json)
+
+The root I/O contract of a skill a person or an agent talks with: a markdown message, nearly schema-free. Richer contracts extend it by $ref; a system-to-system contract does not use it.
+
+```text
++-------------------------------+
+| Message                       |
++-------------------------------+
+| * markdown  [1]     string    |
+|   links     [0..*]  Link list |
++-------------------------------+
+  |
+  +-- links (each item) --> +-------------------------+
+                            | Link                    |
+                            +-------------------------+
+                            | * href   [1]     string |
+                            |   label  [0..1]  string |
+                            +-------------------------+
+```

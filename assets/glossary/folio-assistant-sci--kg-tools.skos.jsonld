@@ -40,6 +40,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools/cited-result-audit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Cited-result escalation audit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "cited-result-audit",
+      "dcterms:source": "folio-assistant-sci/tools/cited-result-audit/cited-result-audit.ts#cited-result-audit",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools/content-manifest-validate",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -59,6 +81,28 @@
       ],
       "skos:notation": "content-manifest-validate",
       "dcterms:source": "folio-assistant-sci/tools/content-manifest-validate/content-manifest-validate.ts#content-manifest-validate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools/erratum-pairs",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Every formalised erratum is a pair: the printed statement kept with a cited sorry, the correction proved",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reads the erratum markers in a paper's Lean doc comments (`Erratum: <id> (as printed)`, `(corrected)`, `(refutes printed)`) and, with `--folio`, the erratum remark blocks tagged `erratum` and `lean`. Fails, naming the erratum, the rule and the declaration, when an erratum lacks its as-printed or its corrected declaration, when the as-printed one is not closed by `sorry` with `-- Ref:` and `-- Erratum:` lines, or when a corrected or refuting one uses `sorry`. The mechanical check of Process_PaperErratumFormalisation, run before the author adjudicates and again at merge.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "erratum-pairs",
+      "dcterms:source": "folio-assistant-sci/tools/erratum-pairs/erratum-pairs.ts#erratum-pairs",
       "skos:note": "candidate"
     },
     {
@@ -169,6 +213,28 @@
       ],
       "skos:notation": "lean-audit",
       "dcterms:source": "folio-assistant-sci/tools/lean-audit/lean-audit.ts#lean-audit",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools/lean-axioms",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record the axioms each paged Lean declaration depends on",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Writes one `.lean` file that imports the modules of a published Lean KG's paged declarations (`data/d/*.jsonld`) and runs `#print axioms` for each, runs it with `lake env lean` under the package's Lake root, and writes Lean's answers as `folio-lean-axioms/v1`, the file `lean-kg-publish --axioms` records into each declaration node (and the ∀ panel shows). A declaration Lean cannot find is left out, so its node keeps saying \"not recorded\" rather than \"none\".",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lean-axioms",
+      "dcterms:source": "folio-assistant-sci/tools/lean-axioms/lean-axioms.ts#lean-axioms",
       "skos:note": "candidate"
     },
     {
@@ -295,7 +361,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site with a single viewer page that loads modules, signature chunks and the search list on demand. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
+          "@value": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site as thin pages (one per module, one per paged declaration, each naming its JSON-LD node; `lean-kg-pages.ts`) that load modules, signature chunks, declaration nodes and the search list on demand. Each paged declaration's node (`data/d/<stem>.jsonld`) is the rendered declaration with its build status, axioms, formalized blocks and cited results: what the document site's ∀ panel loads. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
           "@language": "en"
         }
       ],
@@ -323,6 +389,28 @@
       ],
       "skos:notation": "lean-render-publish",
       "dcterms:source": "folio-assistant-sci/tools/lean-render-publish/lean-render-publish.ts#lean-render-publish",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools/lean-subkgs",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-tools"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "One Lean sub-KG viewer per Lake package, derived from the folio's declarations",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reads the folio's Lake packages from its root lakefile (each `[[require]]` with a local `path`) and joins them to the directories its instance declaration marks with graph typology `lean`, whose `coverage.visualiser` names the route (`en/lean/<package>/index.html`). `--check` fails, naming what to declare, when a package has no viewer; `--list` prints package, directory, route and title; otherwise it cuts each package's sub-KG out of the mounted Lean store with `lean-kg-publish --from-kg`, with `--sibling` for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with `--strict`). Replaces a hand-kept package list in a folio's site step, so a paper that gains Lean gains its viewer.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lean-subkgs",
+      "dcterms:source": "folio-assistant-sci/tools/lean-subkgs/lean-subkgs.ts#lean-subkgs",
       "skos:note": "candidate"
     },
     {

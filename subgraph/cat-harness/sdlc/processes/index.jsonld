@@ -600,6 +600,129 @@
       "name": "Durable work identified"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview",
+      "@type": "bootstrap:Process",
+      "name": "Before/after preview"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_1",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_2",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_3",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_4",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_5",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_6",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_7",
+      "@type": "bootstrap:SequenceFlow"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_Measure",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "measure"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_No",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "no"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_Publish",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "publish"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_Recapture",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "recapture"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview#flow/SF_BAP_Yes",
+      "@type": "bootstrap:SequenceFlow",
+      "name": "yes"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "name": "Authoring agent"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/lane/Lane_Reviewer",
+      "@type": "cat-harness:Lane",
+      "name": "Reviewer"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/A_Build",
+      "@type": "bootstrap:ProcessNode",
+      "name": "One build, one variable"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/A_Capture",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Capture both shots, settled"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/A_Measure",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Count k of n, with the method"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/A_Publish",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Publish clean pairs, words outside"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/A_Work",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Turn comments into work items"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/End_Accepted",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Accepted as shown"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/End_Changes",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Changes queued"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/GW_Feedback",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Changes asked for?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/GW_Ready",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Ready to show?"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/R_Look",
+      "@type": "bootstrap:ProcessNode",
+      "name": "Look and comment"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BeforeAfterPreview/node/Start_BAP",
+      "@type": "bootstrap:ProcessNode",
+      "name": "A rendered change to show"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Cache",
       "@type": "bootstrap:Process",
       "name": "The cache process: restore and save every cache a run can use"

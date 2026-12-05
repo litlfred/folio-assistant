@@ -7,6 +7,8 @@ description: >
   it can be tested against.
 tested-by:
   - https://github.com/litlfred/bootstrap-tools/blob/main/scripts/logger.test.ts
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The Logger's contract

@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/C_Reconstruct.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/C_Reconstruct",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Reconstruct from the content alone",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:Task",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Yes"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_4"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes"
+    }
+  ]
+}

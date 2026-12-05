@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 41,
+      "count": 84,
       "unit": "open beans"
     }
   },
@@ -81,6 +81,34 @@
       "file": "beans/defs/folio-assistant-1b7t--decision-cards-open-and-answered.md"
     },
     {
+      "id": "folio-assistant-1ec8",
+      "title": "Superseded branch claude/brave-hawking-511rrx awaits an owner decision: delete or keep",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:16:23Z",
+      "updatedAt": "2026-12-05T09:16:23Z",
+      "preview": "Handover from session session_012Sv8r52fNnnNWrL421HCJf (cmsl steps 2–3), re-evaluated 2026-12-05.\n\n**State, measured 2026-12-05.** Everything that session owned has landed or been closed elsewhere:\n- bean `cmsl` completed 2026-10-02 (step 2 via #1704, step 3's data via #1769; design question settled by the owner's Q-A ruling — placement rule (a) plus file-level overlay (b));\n- `2j2r`, `3pqn`, `6pf",
+      "file": "beans/defs/folio-assistant-1ec8--superseded-branch-claudebrave-hawking-511rrx-await.md"
+    },
+    {
+      "id": "folio-assistant-1s1i",
+      "title": "Foreign instances' skill I/O contracts: store their publication $id in source (--write-ids / --check beyond the host)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:18:12Z",
+      "updatedAt": "2026-12-05T09:18:12Z",
+      "preview": "Follow-up of `folio-assistant-4ak5` (archived) and litlfred/folio-assistant#2204 / #2224. Filed at handover by session_01BccmnVFbtRpKxM39kyVw9q, 2026-12-05.\n\n## What is missing\nSince #2204, every published instance writes its skill I/O contracts under `<stub>/schema/skills/…`, with `$id` minted at publish time under the instance's publication identity.\n\nBut the **source** contract files in foreign",
+      "file": "beans/defs/folio-assistant-1s1i--foreign-instances-skill-io-contracts-store-their-p.md"
+    },
+    {
       "id": "folio-assistant-2akf",
       "title": "document-export: pin the Word styling with a reference.docx so the pandoc version cannot change the PDF's pages and lines",
       "status": "completed",
@@ -93,6 +121,34 @@
       "updatedAt": "2026-11-06T07:55:31Z",
       "preview": "Found 2026-11-06 (dth-hrh#104 previews). The same commit exported on the GitHub runner (pandoc 3.7.0.2, LibreOffice 26.2) gives a 169-page, 2514-line PDF; in a Claude container (pandoc 3.1.3, LibreOffice 24.2) 143 pages, 2162 lines. Cause: pandoc 3.7's default reference docx uses the Aptos theme font; 3.1.3's uses Cambria/Calibri. Laying out the CI .docx locally gives 166 pages in Inter (the local",
       "file": "beans/defs/folio-assistant-2akf--document-export-pin-the-word-styling-with-a-refere.md"
+    },
+    {
+      "id": "folio-assistant-2bs2",
+      "title": "Audit every process against req:propose-and-cull",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "A name-match pass on 2026-12-04 (a heuristic, NOT a verified count): cat-harness 98 processes, 25 name no checking step, 241 gateways, 28 declared; bootstrap 5 processes, 4 with no check, 0 declared; folio-assistant-core 35 processes, 7 with no check, 88 gateways, 8 declared.\n\nReplace the heuristic with a real check: for each process, list its proposal steps, the culls it declares on them, whether",
+      "file": "beans/defs/folio-assistant-2bs2--audit-every-process-against-req-propose-and-cull.md"
+    },
+    {
+      "id": "folio-assistant-2cyi",
+      "title": "Triage the 208 existing check:chunk-capacity findings in cat-harness skills and docs",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Owner decision first. Measured on 2026-12-04: 146 heading groups and 53 lists over 7. For each, decide whether to regroup, exempt it with a reason (scanned rather than compared), or leave it. No sweep without the owner's sign-off (fsh-guts / ask-owner rules).\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJ",
+      "file": "beans/defs/folio-assistant-2cyi--triage-the-208-existing-check-chunk-capacity-findings-in-cat.md"
     },
     {
       "id": "folio-assistant-2lfx",
@@ -165,6 +221,20 @@
       "file": "beans/defs/folio-assistant-3v2t--cross-layer-derived-files-are-built-at-publish-no.md"
     },
     {
+      "id": "folio-assistant-4gmb",
+      "title": "ORPHAN QUEUE BRANCH: cat/cat-harness/merge-queue still says authoritative:true with 0 entries; the queue lives on cat/cat-harness/beans — retire or relabel it (owner decides)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:17:21Z",
+      "updatedAt": "2026-12-05T09:17:21Z",
+      "preview": "Found 2026-12-05 by session_01D9WgMBa3a2xcyfXEye327J while handing over (epic hfag, work items najo / ugxd in cat-harness-tools).\n\n## What is true now (measured 2026-12-05)\n- The merge queue is OFF main, but by the work-plan cutover (arc fs43), not by ugxd's plan: the 42 entries live at beans/queue/ on cat/cat-harness/beans (tip 4ca224c0), mounted at beans/ and gitignored on main. No checkout trac",
+      "file": "beans/defs/folio-assistant-4gmb--orphan-queue-branch-catcat-harnessmerge-queue-stil.md"
+    },
+    {
       "id": "folio-assistant-4j43",
       "title": "Harness drain 2026-11-02: cat-harness, cat-harness-tools, fhir-harness",
       "status": "completed",
@@ -179,6 +249,20 @@
       "file": "beans/defs/folio-assistant-4j43--harness-drain-2026-11-02-cat-harness-tools-fhir-harness.md"
     },
     {
+      "id": "folio-assistant-4xh5",
+      "title": "PROV-O held text vs W3C Document License: owner ruling on per-section split and derived summaries",
+      "status": "draft",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:21:03Z",
+      "updatedAt": "2026-12-05T09:21:03Z",
+      "preview": "## Why\n(Follows work item `folio-assistant-scfh` in the folio-assistant-core store, which is completed.)\n\nOpen question from issue litlfred/folio-assistant#1614 (PR #1744), never answered. `cat-harness/library/corpus/kg/w3c-2013-prov-o` holds the PROV-O Recommendation text in full. Its licence is the older W3C Document License (`LicenseRef-W3C-Document-License`), which permits verbatim copies of t",
+      "file": "beans/defs/folio-assistant-4xh5--prov-o-held-text-vs-w3c-document-license-owner-rul.md"
+    },
+    {
       "id": "folio-assistant-55ka",
       "title": "Siblings asked the owner in prose without cards on 2026-11-05; make interaction-modality part of every sibling brief, and check that it's followed",
       "status": "completed",
@@ -191,6 +275,34 @@
       "updatedAt": "2026-11-06T08:38:30Z",
       "preview": "The owner, litlfred, has low dexterity. On 2026-11-05 they asked: *\"did you and your siblings forget I am disabled? why has it not been heeded lately?\"* (relayed by the CI-speed parent session).\n\nSome sibling sessions asked the owner in prose only, without numbered options and without a tappable card. The rule is the cat-harness skill `interaction-modality`:\n- the full question in chat first, with",
       "file": "beans/defs/folio-assistant-55ka--siblings-asked-the-owner-in-prose-without-cards-on.md"
+    },
+    {
+      "id": "folio-assistant-5bz5",
+      "title": "Literature follow-ups: process vs outcome verification, SPC limits, assurance cases",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "Ideas the literature suggests, each to be decided before building:\n- Uesato et al. 2022 / Lightman et al. 2023: an outcome-only gate can pass wrong reasoning. Where should a step-level cull be declared?\n- Shewhart / NIST control charts: track each gate's pass rate over time and flag drift, not just pass/fail.\n- GSN assurance cases: render a QA report as the argument from evidence to claim.\n- CEGIS",
+      "file": "beans/defs/folio-assistant-5bz5--literature-follow-ups-process-vs-outcome-verification-spc-li.md"
+    },
+    {
+      "id": "folio-assistant-5xly",
+      "title": "Sparkline / word-sized trend component for status tables and tiles",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Tool/component. Tufte's sparklines are 'data-intense, design-simple, word-sized graphics', embedded in tables, in one colour or a judicious two, near 45° banking (Cleveland). Add an inline trend for QA counts and bean burn-down in harness tiles and status tables. Extends ui-core `harness-tiles`.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https://claude.ai/c",
+      "file": "beans/defs/folio-assistant-5xly--sparkline-word-sized-trend-component-for-status-tables-and-t.md"
     },
     {
       "id": "folio-assistant-65aj",
@@ -277,6 +389,20 @@
       "file": "beans/defs/folio-assistant-6h4p--ci-speed-ii-a-merge-main-restarts-full-ci-on-every.md"
     },
     {
+      "id": "folio-assistant-6ldt",
+      "title": "Extend check:chunk-capacity to rendered HTML: navbars, menus, TOCs and QA tables",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Tool. Extends cat-harness-tools `check:chunk-capacity`, which reads Markdown only. Read the built site's nav, `<details>` menus, TOC and status tables, and report more than 7 ungrouped siblings. Sources: Todi 2021, Russ 2014. First test case: the Lean volume QA page (folio-assistant-sci#264).\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https://claude.ai/code",
+      "file": "beans/defs/folio-assistant-6ldt--extend-check-chunk-capacity-to-rendered-html-navbars-menus-t.md"
+    },
+    {
       "id": "folio-assistant-70hd",
       "title": "cat-harness-file checks run only in the repo that commits the files (owner ruling 2026-11-05)",
       "status": "completed",
@@ -345,6 +471,62 @@
       "updatedAt": "2026-11-02T11:02:00Z",
       "preview": "No Harness PR checks run on fhir-harness main has finished since 2026-11-01 21:34Z: every later run ends cancelled. Findings so far (06:50Z):\n- Main's gates and tests PASS in those runs (run 41395643928: 4 shards and \"No new failures\" green). The run ends cancelled because the job \"Record main's page-build scripts (bean fwtz)\" runs 20+ min and is cancelled with \"Canceling since a higher priority w",
       "file": "beans/defs/folio-assistant-8bm7--fhir-harness-main-finish-one-green-run.md"
+    },
+    {
+      "id": "folio-assistant-8hsl",
+      "title": "Icon familiarity and colour-coding rules in theme-ui-review",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Skill change. Shen 2020: unfamiliar icons load working memory. Trapp & Wienrich 2018: colour similarity slows search. Light 2019: cluster by internal colour and use background colour with caution. Add review criteria for tile and navbar icons to `theme-ui-review`, marking any 'pair with a label' rule as an extrapolation.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification an",
+      "file": "beans/defs/folio-assistant-8hsl--icon-familiarity-and-colour-coding-rules-in-theme-ui-review.md"
+    },
+    {
+      "id": "folio-assistant-8k0z",
+      "title": "QA_REF DRIFT: gen-uml-overview draws qa families from qa-reports@main, so a committed overview can go stale with no commit on main",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:17:21Z",
+      "updatedAt": "2026-12-05T09:17:21Z",
+      "preview": "Found 2026-10-05 on #2080 by session_01D9WgMBa3a2xcyfXEye327J; still present 2026-12-05 in cat-harness-tools/scripts/gen-uml-overview.ts (QA_REF defaults to \"main\", line ~317).\n\n## The defect\nWhen an instance's qa directory is not on disk (the normal state since #2080 / work item 5hox), tagsForSection reads the qa-reports branch at QA_REF, which defaults to the LATEST main/<sha> entry in whatever ",
+      "file": "beans/defs/folio-assistant-8k0z--qa-ref-drift-gen-uml-overview-draws-qa-families-fr.md"
+    },
+    {
+      "id": "folio-assistant-8wo5",
+      "title": "Propose, then cull: make every harness process conform to req:propose-and-cull",
+      "status": "todo",
+      "type": "epic",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "Owner, 2026-12-04: \"cat-harness, bootstrap etc should be developed using these processes in mind, as part of authoring/code development, review, QA reports etc.\" and \"any agentic developed content (translation, code, narrative) always needs blind round trip QAs\".\n\nThe model, process, skill, outcome table and requirement landed in litlfred/cat-harness#1466: `methodologies/propose-then-cull.md`, `pr",
+      "file": "beans/defs/folio-assistant-8wo5--propose-then-cull-make-every-harness-process-conform-to-req.md"
+    },
+    {
+      "id": "folio-assistant-8y8k",
+      "title": "Blind round trip: criteria and dispatch for code and narrative",
+      "status": "todo",
+      "type": "feature",
+      "priority": "high",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "`blind-round-trip.bpmn` routes translation to the existing translation round trip, and code and narrative to \"reconstruct, then compare\". The reconstruct path needs QA criteria with `checker_sees` / `checker_withheld` / `adjudicator_sees` / `drift` declared (`UntaintedDispatch` in block-qa), one for code (behaviour from code vs the requirement) and one for narrative (claims from prose vs the outli",
+      "file": "beans/defs/folio-assistant-8y8k--blind-round-trip-criteria-and-dispatch-for-code-and-narrativ.md"
     },
     {
       "id": "folio-assistant-95e7",
@@ -445,6 +627,20 @@
       "file": "beans/defs/folio-assistant-akiq--derive-builtatpublish-entries-for-foreign-bpmn-dra.md"
     },
     {
+      "id": "folio-assistant-akz1",
+      "title": "Licence follow-up: confirm Rougier (PLOS), Trapp (CC BY 4.0) and the UW curriculum, and hold the full text if open",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Library. Rougier 2014 (PLoS CB) and Trapp & Wienrich 2018 (CRPI) are probably CC BY, but the licence line was not read verbatim. The UW curriculum licence may be in the GitHub repo. If confirmed open, ingest the full text (held) and update licence.json and the methodology. Also look for an open copy of Gobet 2001; nothing from it is relied on yet.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller'",
+      "file": "beans/defs/folio-assistant-akz1--licence-follow-up-confirm-rougier-plos-trapp-cc-by-4-0-and-t.md"
+    },
+    {
       "id": "folio-assistant-amom",
       "title": "MODE: test/swarm — a stack of models over shared or independent work queues",
       "status": "todo",
@@ -513,6 +709,20 @@
       "updatedAt": "2026-11-08T07:17:00Z",
       "preview": "Sibling 'CI speed: prepared image' (launched by session_01VQDpPffYARDQ8juksAZScf). Build ghcr.io/litlfred/folio-assistant-ci once per hash of index.lock.json + bun.lock + tool versions, holding mounted layers, node_modules, Chromium + deps, Java/PlantUML, Ruby/Jekyll. Jobs restore via .github/actions/ci-setup and only verify mounts (mount:lock:check); fall back to today's steps when no image exist",
       "file": "beans/defs/folio-assistant-ay33--ci-image-prepared-container-image-replaces-per-job.md"
+    },
+    {
+      "id": "folio-assistant-bf5a",
+      "title": "Skill routing: record the skill chosen outside a process",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "From `propose-then-cull` §3 gap 5. When an agent picks a skill for a request with no process, the choice is stated in chat (`process-state`) but recorded nowhere a later check can read. Record it (skill id, chosenBy, reason) in the activity log or the work item.\n\n## Done when\nThe choice is recorded and a check can list unrecorded choices.",
+      "file": "beans/defs/folio-assistant-bf5a--skill-routing-record-the-skill-chosen-outside-a-process.md"
     },
     {
       "id": "folio-assistant-bmat",
@@ -599,6 +809,20 @@
       "file": "beans/defs/folio-assistant-cysv--one-dth-scaffold-and-seed-tool-in-the-platform-dth.md"
     },
     {
+      "id": "folio-assistant-d2jo",
+      "title": "Owner hand-off: send the RA \"actor\" public comment to WHO and file the SMART Base persona issue upstream",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:16:25Z",
+      "updatedAt": "2026-12-05T09:16:25Z",
+      "preview": "Carried over from folio-assistant-5blc (completed, archived), whose last done-when item was never ticked: \"owner sends the RA comment and files the SMART Base issue\". Issue #1984 was closed 2026-10-26.\n\nOwner ruling 2026-10-03 (relayed from session_015Q15h1fg2Hh9MJXfAqr4h7): \"1. F-A mapping, 2. Draft RA comment, 3. SMART Base proposal\". (1) was applied in PR #1985. (2) and (3) are drafted and were",
+      "file": "beans/defs/folio-assistant-d2jo--owner-hand-off-send-the-ra-actor-public-comment-to.md"
+    },
+    {
       "id": "folio-assistant-djj5",
       "title": "IG bibliographies derived from library/, not a hand-kept references/ directory",
       "status": "completed",
@@ -683,6 +907,34 @@
       "file": "beans/defs/folio-assistant-dthl--dth-handbooks-as-l2-documents-on-smart-ra-hrh-phc-sc-pc.md"
     },
     {
+      "id": "folio-assistant-e59x",
+      "title": "FHIR-HARNESS: a generic process for generating JSON Schema / JSON-LD from logical models and value sets (owner ruling 2026-10-04, never built)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:16:36Z",
+      "updatedAt": "2026-12-05T09:16:36Z",
+      "preview": "Found while handing over session https://claude.ai/code/session_01PpaL9j6AhiTfvqnkF7BiaG (work item veiu stream, issue #1963).\n\n## What is missing\nOn 2026-10-04 the owner refined the hit-4 ruling. Relayed verbatim by the wm63 session https://claude.ai/code/session_015Q15h1fg2Hh9MJXfAqr4h7; this session did not see the original:\n> \"although, there should be a processes/ in fhir-harness to describe ",
+      "file": "beans/defs/folio-assistant-e59x--fhir-harness-a-generic-process-for-generating-json.md"
+    },
+    {
+      "id": "folio-assistant-e9hh",
+      "title": "Verify bootstrap / bootstrap-tools Pages: README.html landing, index.html redirect, non-edit footer",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "folio-assistant-vuip",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:17:03Z",
+      "updatedAt": "2026-12-05T09:17:03Z",
+      "preview": "Handover from session https://claude.ai/code/session_01HKLz1MMDtbjUndhakWAtiT (owner, 2026-12-05: \"any open questions / next steps go on beans\").\n\nThe separation epic `iirv` is completed. One item from that session's 2026-10-01 handover was never verified on the live site, because the session's network cannot reach github.io.\n\nOwner requests (2026-10-01):\n- \"I would rather the README.md rendered l",
+      "file": "beans/defs/folio-assistant-e9hh--verify-bootstrap-pages-landing-readme-html-redirect-and-footer.md"
+    },
+    {
       "id": "folio-assistant-eaa6",
       "title": "Phase 2: harness close-outs (tools#962, #1299, #400, #1259)",
       "status": "completed",
@@ -695,6 +947,20 @@
       "updatedAt": "2026-11-02T07:15:00Z",
       "preview": "- tools#962 (remove IRI tombstones): the slash-IRI clean break (Q-GLO-6 A, tools#1378) covers it; close into #1378.\n- tools#1299 (42 red gates on core main): recount on core main now; close or narrow.\n- tools#400 (cache publish writers): boxes 1-3 done; check what is left; close or narrow.\n- tools#1259 (typed data store results): groups 1-2 done; check with the data-stores thread; close or narrow.",
       "file": "beans/defs/folio-assistant-eaa6--harness-drain-close-outs.md"
+    },
+    {
+      "id": "folio-assistant-ekvw",
+      "title": "Public-Zod rule: keep the literal *Schema suffix, or require PascalCase? (owner decision)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:18:12Z",
+      "updatedAt": "2026-12-05T09:18:12Z",
+      "preview": "Follow-up of `folio-assistant-4ak5` (archived) and litlfred/folio-assistant#2204. Filed at handover by session_01BccmnVFbtRpKxM39kyVw9q, 2026-12-05.\n\n## Context\nThe owner ruled on 2026-10-05, option C: an instance's public schemas are every exported Zod const whose name ends in `Schema`. That is implemented as `PUBLIC_SCHEMA_EXPORT = /Schema$/` in `cat-harness-tools/scripts/harness-schema-export.t",
+      "file": "beans/defs/folio-assistant-ekvw--public-zod-rule-keep-the-literal-schema-suffix-or.md"
     },
     {
       "id": "folio-assistant-evtx",
@@ -865,6 +1131,20 @@
       "file": "beans/defs/folio-assistant-g4rf--g4-red-fix-single-code-prs-2026-11-15.md"
     },
     {
+      "id": "folio-assistant-gg1j",
+      "title": "Navbar stability gate: never reorder persistent navigation by frequency",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Gate in the landing/navbar generator (cat-harness-tools `scripts/gen-landing-sections.ts`, `scripts/lib/navbar.ts`). Todi 2021 found that frequency reordering hurts recall and that semantic groups should be kept. Check that the group count stays at 3–5 (Documents, Folders and Processes are already 3) and that order is stable across builds.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law fo",
+      "file": "beans/defs/folio-assistant-gg1j--navbar-stability-gate-never-reorder-persistent-navigation-by.md"
+    },
+    {
       "id": "folio-assistant-gm5f",
       "title": "Fix gate failures on platform mains (2026-11-14): five new gates on smart-immunizations#145",
       "status": "completed",
@@ -877,6 +1157,34 @@
       "updatedAt": "2026-11-16T08:45:00Z",
       "preview": "Thread \"Fix gate failures on platform mains\" (https://claude.ai/code/project/chan_017WNUkNK8kdDziPK58Pv6G9?thread=cmsg_017WNUkNK8kdDziPK58Pv6G9BNSixgF4DaasKpgTGfx9vA), dispatched by the merge manager on red-main duty. Triage: smart-immunizations#145. Rule: fix causes, never waive a gate. Green PRs go to the merge manager; it merges once the owner reopens the merge window.\n\nRoot cause of three of t",
       "file": "beans/defs/folio-assistant-gm5f--fix-gate-failures-on-platform-mains-2026-11-14.md"
+    },
+    {
+      "id": "folio-assistant-gux6",
+      "title": "Library: ingest the propose-then-cull sources",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "The sources in `docs/research-and-analysis/propose-then-cull-literature.md` are cited by landing page only. Ingest the open ones into the library with sha256 and licence (Church UAI 2008, Alur et al. SyGuS author copy, NIST e-Handbook pages, SCSC GSN standard, the CC BY arXiv papers). Unresolved: the von Neumann 1951 series number (3 vs 12).\n\n## Done when\nEach open source is a library entry, or re",
+      "file": "beans/defs/folio-assistant-gux6--library-ingest-the-propose-then-cull-sources.md"
+    },
+    {
+      "id": "folio-assistant-gwm4",
+      "title": "wireframe-design-review BPMN: explicit 'Show candidates in the conversation' task before Call_Choose",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Process change. cat-harness#1462 made showing the mockup required in the skill text and the output schema (`chosen.shown`), but `processes/ui/wireframe-design-review.bpmn` still goes straight to Call_Choose. Add the task with diagram-quality layout, and regenerate the checklist (`bpmn:checklist`).\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https://claude.ai",
+      "file": "beans/defs/folio-assistant-gwm4--wireframe-design-review-bpmn-explicit-show-candidates-in-the.md"
     },
     {
       "id": "folio-assistant-gzgh",
@@ -949,6 +1257,20 @@
       "file": "beans/defs/folio-assistant-hrfr--dpi-h-public-comment-log-watcher-state.md"
     },
     {
+      "id": "folio-assistant-htoe",
+      "title": "CWA 16408 (GITB): obtain or drop — the one #1614 source never ingested",
+      "status": "draft",
+      "type": "task",
+      "priority": "low",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:21:03Z",
+      "updatedAt": "2026-12-05T09:21:03Z",
+      "preview": "## Why\n(Follows work item `folio-assistant-scfh` in the folio-assistant-core store, which is completed.)\n\nLeft over from issue litlfred/folio-assistant#1614 item 4 (deck methodology sources), source 7. Work item `y4uj` closed without it: CEN CWA 16408:2012 (GITB, Global eBusiness Interoperability Test Beds) was never obtained. ftp.cen.eu, standards.cencenelec.eu and web.archive.org are refused by ",
+      "file": "beans/defs/folio-assistant-htoe--cwa-16408-gitb-obtain-or-drop-the-one-1614-source.md"
+    },
+    {
       "id": "folio-assistant-i15r",
       "title": "merge-main ran the PR branch's scripts while holding the bot token (held B-H1)",
       "status": "completed",
@@ -961,6 +1283,20 @@
       "updatedAt": "2026-11-01T21:00:00Z",
       "preview": "Held finding of the 2026-10-31 security review, filed after its fix merged (owner Q-SEC-1 A, 2026-11-01 20:57Z: held findings are filed as completed beans once fixed). Method: cat-harness `skills/conduct/security/`, the 16 rules of `voices/secure-code-authoring`, RED FLAG categories of cat-harness-tools `schemas/sdlc/red-flag.ts`.\n\n**Category:** security · **Severity:** major\n\nfolio-assistant `.gi",
       "file": "beans/defs/folio-assistant-i15r--merge-main-ran-pr-branch-scripts-while-holding-the-bot-token.md"
+    },
+    {
+      "id": "folio-assistant-igt9",
+      "title": "Chart lint: flag >5 categorical series, detached legends, stacked areas used for comparison",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Tool. Extends core `visual-development` (data-viz perspective) and the `chunk-capacity` skill §Charts. Reads Vega-Lite / Plotly / matplotlib specs, or rendered SVG where they exist, and reports:\n- more than 5 colour-coded categorical series, with a suggestion to use small multiples. The threshold is an extrapolation from Cowan and is marked as such.\n- a legend where direct labels would fit (Wilke;",
+      "file": "beans/defs/folio-assistant-igt9--chart-lint-flag-5-categorical-series-detached-legends-stacke.md"
     },
     {
       "id": "folio-assistant-iirv",
@@ -1059,6 +1395,20 @@
       "updatedAt": "2026-11-12T09:58:00Z",
       "preview": "Follow-up to litlfred/cat-harness#990 (`bb3a42b1`, owner card 2026-11-06, \"1. Merge on green\"). After #990 none of the 57 harness diagrams had an overlap finding, while 23 still failed `bpmn:detangle --check` on `diagram-too-wide`, `diagram-too-tall` or `lane-order`. These are size budgets, not overlaps. The widest are `kg-separation` (5798 px), `sub-kg-lifecycle` (4329), `human-translation-workfl",
       "file": "beans/defs/folio-assistant-k6dz--split-oversized-bpmn-diagrams.md"
+    },
+    {
+      "id": "folio-assistant-k7rq",
+      "title": "Wire chunk-capacity into the BPMN tasks that group, compare or report",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:30:00Z",
+      "updatedAt": "2026-12-04T08:15:00Z",
+      "preview": "Survey of all 178 BPMN processes (2026-12-04). These tasks ask a person to read, compare or choose among groups, so they should name the `chunk-capacity` skill (documentation link on the task, no new task). Each process is owned by its own layer; land per layer.\n\n1. **Decisions and options**: bootstrap `human-agent-discussion` (Lay out the options); cat-harness `options-analysis`, `swot-analysis` ",
+      "file": "beans/defs/folio-assistant-k7rq--wire-chunk-capacity-into-the-bpmn-tasks-that-group-compare-or-report.md"
     },
     {
       "id": "folio-assistant-kjea",
@@ -1205,6 +1555,48 @@
       "file": "beans/defs/folio-assistant-mm15--merge-manager-handover-2026-11-15.md"
     },
     {
+      "id": "folio-assistant-mp93",
+      "title": "Wireframe review: show the candidates before choosing; link to before-after-preview",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "`processes/ui/wireframe-design-review.bpmn` goes from review straight to `Call_Choose`. Add a step that shows the candidates to the person in the conversation before the choice (see bean folio-assistant-2cyi), and call `sdlc/processes/before-after-preview.bpmn` where a candidate changes an existing screen. Pictures carry no explanation; words go beside them (owner, 2026-12-04).\n\n## Done when\nThe d",
+      "file": "beans/defs/folio-assistant-mp93--wireframe-review-show-the-candidates-before-choosing-link-to.md"
+    },
+    {
+      "id": "folio-assistant-mpi3",
+      "title": "Chunk capacity: follow-up skills, tools and gates from the Miller / Cowan / graphical-perception sources",
+      "status": "todo",
+      "type": "epic",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Follow-ups found while ingesting the chunk-capacity sources (cat-harness#1462, cat-harness-tools#2616). The rule is the cat-harness skill `ui-core/chunk-capacity`; the evidence and its limits are in methodology `chunk-capacity`. Each child is one separable skill, tool, process change or gate, naming its source and what it extends. Do not add new skills with overlapping triggers: extend the existin",
+      "file": "beans/defs/folio-assistant-mpi3--chunk-capacity-follow-up-skills-tools-and-gates-from-the-mil.md"
+    },
+    {
+      "id": "folio-assistant-n1zq",
+      "title": "Clutter metric (feature congestion) for rendered pages: research spike",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Research. Rosenholtz 2005 measures clutter from local colour and luminance (co)variance, validated against human clutter rankings rather than task performance. Spike: is a cheap approximation useful as an advisory on rendered pages? The paper says 'zero clutter' is not the goal, so this would only ever be advisory.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" ",
+      "file": "beans/defs/folio-assistant-n1zq--clutter-metric-feature-congestion-for-rendered-pages-researc.md"
+    },
+    {
       "id": "folio-assistant-n6ny",
       "title": "Project memory: owner rules, facts, to-dos, cards and threads (read first)",
       "status": "in-progress",
@@ -1233,6 +1625,20 @@
       "file": "beans/defs/folio-assistant-nbp9--move-deploy-folio-secrets-into-the-production-environment.md"
     },
     {
+      "id": "folio-assistant-ner6",
+      "title": "Skill routing: a \"which skill applies?\" lookup tool",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "From `propose-then-cull` §3 gap 3. Agents match skill descriptions from memory. Provide a tool an agent can ask with the request text, returning ranked skills with the reason, so the choice is recorded rather than recalled.\n\n## Done when\nThe tool exists and `propose-and-cull`'s skill input records `chosenBy: agent-classification` with the tool's answer.",
+      "file": "beans/defs/folio-assistant-ner6--skill-routing-a-which-skill-applies-lookup-tool.md"
+    },
+    {
       "id": "folio-assistant-nikw",
       "title": "regen-writers.test.ts reads cat-harness/docs/assets/img/workflows, which cat-harness main no longer commits",
       "status": "completed",
@@ -1245,6 +1651,20 @@
       "updatedAt": "2026-11-05T18:33:16Z",
       "preview": "Every cat-harness-tools PR tested against cat-harness main now fails `test/coordinator/regen-writers.test.ts > render:bpmn:check: red on a staled artefact…` with ENOENT at firstCommittedIn (line 69): litlfred/cat-harness@8cc73584 (2026-11-05, 'Build the whole workflows folder at publish; commit own drawings beside each .bpmn') removed docs/assets/img/workflows/. The case must find an own committed",
       "file": "beans/defs/folio-assistant-nikw--regen-writerstestts-reads-cat-harnessdocsassetsimg.md"
+    },
+    {
+      "id": "folio-assistant-njpy",
+      "title": "Gate: a CRDM proposal with wireframes must record chosen.shown before Phase 6",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "QA gate. Fail a proposal under `docs/proposals/<slug>/wireframes/` whose recorded wireframe output lacks `chosen.shown.inConversation`, once implementation commits land. This answers the owner's report that mockups 'are not always getting shown to me'. Extends crdm-requirements-workflow §Grouping and mockups.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https",
+      "file": "beans/defs/folio-assistant-njpy--gate-a-crdm-proposal-with-wireframes-must-record-chosen-show.md"
     },
     {
       "id": "folio-assistant-no51",
@@ -1275,6 +1695,20 @@
       "file": "beans/defs/folio-assistant-npx2--layer-mains-out-of-step-cat-harness-process-pages.md"
     },
     {
+      "id": "folio-assistant-nt0b",
+      "title": "GITATTRIBUTES: the two refusals lost their guard in the split — state correct, test gone",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:26:20Z",
+      "updatedAt": "2026-12-05T09:26:20Z",
+      "preview": "Subject lives in **`cat-harness-tools`** (`test/coordinator/gitattributes.test.ts`),\nnot in this repository — filed in the root store because that is where the\n`beans` CLI writes; move it if the convention is one store per instance.\n\n## What is true now, measured 2026-12-05\n\n`.gitattributes` at the index root still carries the rationale from work item `eqxp`\n(2 matches: the two refused paths and t",
+      "file": "beans/defs/folio-assistant-nt0b--gitattributes-the-two-refusals-lost-their-guard-in.md"
+    },
+    {
       "id": "folio-assistant-nvhg",
       "title": "TERMINOLOGY / adjudication leg 2: two judges disagree about a mapping (from 2i5f)",
       "status": "todo",
@@ -1301,6 +1735,20 @@
       "updatedAt": "2026-11-02T07:55:00Z",
       "preview": "Owner rule: no work for 2 h means a drain may take over. Comment on each PR that the drain took it over.\n- tools#1129 (draft, bean fwtz stamps): idle since 2026-10-31 17:49Z. Mark ready first, then merge main in, merge on green; update bean fwtz.\n- tools#1359 (draft, drop core's figure-rebuild PENDING entry): idle since 00:43Z. Ready, merge on green.\n- cat-harness#932 (processes viewer covers busi",
       "file": "beans/defs/folio-assistant-o161--harness-drain-take-over-stalled-prs.md"
+    },
+    {
+      "id": "folio-assistant-o2dj",
+      "title": "Skill routing: routingPatterns is declared and read by nothing",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "From `propose-then-cull` §3 gap 4, measured 2026-12-04: skill definitions may declare `routingPatterns` (`schemas/kg/skill-package.ts`) but no code under `cat-harness-tools/src` reads it. Either write a consumer (the lookup tool) or move the field to the recycle bin with the owner's consent.\n\n## Done when\nThe field has a reader, or is retired with consent recorded.",
+      "file": "beans/defs/folio-assistant-o2dj--skill-routing-routingpatterns-is-declared-and-read-by-nothin.md"
     },
     {
       "id": "folio-assistant-ohpz",
@@ -1443,6 +1891,34 @@
       "file": "beans/defs/folio-assistant-pqlh--re-pin-trains-keep-bootstrap-checklists-in-step-wi.md"
     },
     {
+      "id": "folio-assistant-pw6c",
+      "title": "QA-report page pattern: grouped checks, common-scale summary rows, delta since last run",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Skill section plus template. Turn the rules sent to the Lean-volume QA redesign into a reusable pattern for every QA or status page: checks in 3–5 groups, one summary row per group on a shared scale with direct labels, findings grouped and severity-ordered, and the delta since the last run (Franconeri 2021, 'plot the delta'). Extends ui-core `chunk-capacity` §QA reports and the QA page generator.\n",
+      "file": "beans/defs/folio-assistant-pw6c--qa-report-page-pattern-grouped-checks-common-scale-summary-r.md"
+    },
+    {
+      "id": "folio-assistant-q7sk",
+      "title": "skill_fetch: the tool description names a `folio-assistant` package that does not exist",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T12:00:00Z",
+      "updatedAt": "2026-12-05T12:00:00Z",
+      "preview": "## What\n\n`cat-harness-tools/src/tools/skill-fetch.ts` (line 159 at 2f17e8f, the pin in\nfolio-assistant's `index.lock.json`) describes the tool to every MCP client as\nserving `package_name 'folio-assistant' = agent skills`. No package has that\nname. `LOCAL_PACKAGES` is built by discovery, and it held none when this was\nfound on 2026-10-01 (session_019Zha4Wg8QG3TZTWMSmHqgU, w2gr step 2, #1738). An\na",
+      "file": "beans/defs/folio-assistant-q7sk--skill-fetch-description-names-a-package-that-does.md"
+    },
+    {
       "id": "folio-assistant-qc15",
       "title": "qou coordinator handover 2026-11-15 (tracker qou#7735)",
       "status": "in-progress",
@@ -1583,6 +2059,20 @@
       "file": "beans/defs/folio-assistant-sdd0--check-the-onboarding-game-page-loads-after-the-sma.md"
     },
     {
+      "id": "folio-assistant-sou2",
+      "title": "Group the ui-core skill list (23) into 3–5 named groups with when-to-use triggers",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Process change, the first use of the gate above. Group ui-core's skills by what the person wants to do (site rendering, review, design, accessibility) and give each group a one-line trigger. Do not split or merge skills without the owner's say. Source: methodology chunk-capacity, Todi 2021 (stable semantic groups).\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" ",
+      "file": "beans/defs/folio-assistant-sou2--group-the-ui-core-skill-list-23-into-3-5-named-groups-with-w.md"
+    },
+    {
       "id": "folio-assistant-sp4k",
       "title": "Content sites: shared site build presets and a link check that refuses the publish",
       "status": "completed",
@@ -1651,6 +2141,20 @@
       "updatedAt": "2026-11-08T07:07:30Z",
       "preview": "## Evidence\n- main red about 250 commits (#2781).\n- cat-harness moved `skills/sdlc` to `sdlc/skills`. That move needed fhir-harness#287, folio-assistant-sci#176 and smart-base#303, which were red only because main still pinned the old cat-harness. A dependency cycle across pins.\n- 14 re-pin trains in a row failed on the same 7 new failures, each about 110 to 130 runner-minutes: about 17 % of runne",
       "file": "beans/defs/folio-assistant-tsh9--ci-speed-ii-b-red-main-cycle-from-a-layer-rename-t.md"
+    },
+    {
+      "id": "folio-assistant-tuig",
+      "title": "Delete leftover branch fix/standalone-rail-folio-icon-row (PR #2190, closed as superseded)?",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:16:55Z",
+      "updatedAt": "2026-12-05T09:16:55Z",
+      "preview": "## Context\nSession https://claude.ai/code/session_01U5xDwjkdAfweSkaBwrrqAu was sent on 2026-10-05 to fix a red main: standalone-rail.test.ts > 'a FOLIO's site (folio-staging.yml) … the icon row is drawn'.\n\nRoot cause: df6adb34f3 (#2182) added data-fa-root to the #fa-navbar-row script tag. It updated one test's regex but not this case's. The page itself was correct.\n\nThe fix was opened as PR #2190 ",
+      "file": "beans/defs/folio-assistant-tuig--delete-leftover-branch-fixstandalone-rail-folio-ic.md"
     },
     {
       "id": "folio-assistant-tv20",
@@ -1735,6 +2239,20 @@
       "updatedAt": "2026-11-21T16:30:00Z",
       "preview": "**Repository:** `litlfred/cat-harness-tools`. Work it there; the adapter lives in `scripts/lib/translation-sources/`.\n\n**Who can work it:** an agent that can reach `https://unterm.un.org`. Cloud Claude sessions can't, because the environment's network policy refuses that host (proxy 403, checked 2026-11-18 06:31Z). A local agent (Antigravity, Claude Code on the owner's machine) can.\n\n**Owner reque",
       "file": "beans/defs/folio-assistant-untm--unterm-official-un-terminology-as-translation-candid.md"
+    },
+    {
+      "id": "folio-assistant-uxdc",
+      "title": "Skill routing: check every request class reaches a process or a skill",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "From `propose-then-cull` §3 gap 2. The request-classification table names request classes; nothing checks each class has a process or skill to go to.\n\n## Done when\nA coverage check exists and its gaps are filed.",
+      "file": "beans/defs/folio-assistant-uxdc--skill-routing-check-every-request-class-reaches-a-process-or.md"
     },
     {
       "id": "folio-assistant-v29t",
@@ -1919,6 +2437,20 @@
       "file": "beans/defs/folio-assistant-x38u--statemount-rewrites-the-gitignore-block-from-stale.md"
     },
     {
+      "id": "folio-assistant-x9fo",
+      "title": "Skill routing: check that no two skills claim the same trigger",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "From `propose-then-cull` §3 gap 1. Skill descriptions decide which skill an agent picks for a new request, and nothing checks that two descriptions do not claim the same request. Write an overlap check over skill descriptions.\n\n## Done when\nThe check reports overlapping pairs; each pair is resolved or recorded as intended.",
+      "file": "beans/defs/folio-assistant-x9fo--skill-routing-check-that-no-two-skills-claim-the-same-trigge.md"
+    },
+    {
       "id": "folio-assistant-xaa8",
       "title": "CI speed II (g): owner decision: move the repo under a free GitHub organization for the real merge queue",
       "status": "todo",
@@ -1931,6 +2463,20 @@
       "updatedAt": "2026-11-05T11:30:23Z",
       "preview": "**An owner decision, not agent work.**\n\nGitHub's real merge queue is not offered on a personal-account repository (cat-harness `skills/sdlc/sdlc-core/merge-queue.md`, bean `1hjm`). `code-quality-gates.yml` already has a `merge_group` trigger, so the queue would work as soon as it is offered. Moving the repository under a free GitHub organization would offer it.\n\nWhat a move changes:\n- **Pages URLs",
       "file": "beans/defs/folio-assistant-xaa8--ci-speed-ii-g-owner-decision-move-the-repo-under-a.md"
+    },
+    {
+      "id": "folio-assistant-xcgp",
+      "title": "Gate: same mechanical QA at every boundary (agent, human, merge, publish)",
+      "status": "todo",
+      "type": "feature",
+      "priority": "high",
+      "parent": "folio-assistant-8wo5",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:30:00Z",
+      "updatedAt": "2026-12-04T08:30:00Z",
+      "preview": "`req:propose-and-cull#mechanical-qa-everywhere`: the mechanical checks an agent author runs are the ones a human author's pre-push hook runs, the ones CI runs at merge, and the ones the publish job runs. Today `bun run cat gates`, the pre-push precheck and the CI workflows are separate lists.\n\nWrite a check that derives the list once (from the declared gates) and fails when any boundary runs a dif",
+      "file": "beans/defs/folio-assistant-xcgp--gate-same-mechanical-qa-at-every-boundary-agent-human-merge.md"
     },
     {
       "id": "folio-assistant-xxow",
@@ -1959,6 +2505,20 @@
       "updatedAt": "2026-11-11T14:33:00Z",
       "preview": "Filed from folio-assistant-rpc6. Owner card (2026-11-05, Q4 \"1. Work items, known\"): each of these is a content decision, so it is recorded here and treated as a KNOWN red on the site re-pins until it is done. Found by the freeze-set survey (cat-harness a2da2ed, cat-harness-tools 78a982e, folio-assistant-core 4f18e66, who-iris 90bb3f5, smart-base 1e111a6, fhir-harness 299de78, bootstrap-tools 9f47",
       "file": "beans/defs/folio-assistant-y4pw--freeze-set-content-calls.md"
+    },
+    {
+      "id": "folio-assistant-yd7v",
+      "title": "Handover (session_01Ga3HjmX3ag9vTgZWDSmsFi): 4 loose ends from the Oct 5-6 merge/docs/who-iris round",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:20:30Z",
+      "updatedAt": "2026-12-05T09:20:30Z",
+      "preview": "Handover from session https://claude.ai/code/session_01Ga3HjmX3ag9vTgZWDSmsFi, written 2026-12-05.\n\n## Done and landed (no action)\n\n- #2163 (eqly): validate flags a block on disk that no section lists.\n- #2071: audit:reachability:check wired into CI.\n- #2065: merge queue on its own branch store.\n- #2152: LHS navbar.\n- #2197: folio-assistant-core instantiated, titled 'Folio Assistant Core' in the H",
+      "file": "beans/defs/folio-assistant-yd7v--handover-session-01ga3hjmx3ag9vtgzwdsmsfi-4-loose.md"
     },
     {
       "id": "folio-assistant-yeg4",
@@ -2015,6 +2575,48 @@
       "updatedAt": "2026-11-01T21:00:00Z",
       "preview": "Held finding of the 2026-10-31 security review, filed after its fix merged (owner Q-SEC-1 A, 2026-11-01 20:57Z: held findings are filed as completed beans once fixed). Method: cat-harness `skills/conduct/security/`, the 16 rules of `voices/secure-code-authoring`, RED FLAG categories of cat-harness-tools `schemas/sdlc/red-flag.ts`.\n\n**Category:** security · **Severity:** major\n\nlitlfred/fhir-harnes",
       "file": "beans/defs/folio-assistant-ytsf--build-ig-indexes-instance-name-into-shell-and-rm-rf.md"
+    },
+    {
+      "id": "folio-assistant-yu7c",
+      "title": "Classification breadth gate for KG and JSON: skill manifests, concern groups, library groups",
+      "status": "todo",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Tool/gate. Extends `check:chunk-capacity` to JSON arrays that define a classification: `package-manifest.json` skills, concern groups, library corpus groups and tag vocabularies. Example: ui-core lists 23 skills with no grouping. This supports the owner's 'decide when to use what skills'. Coordinate with the harness-formalisation thread on skill-selection rules.\n\n_2026-12-04T08:10:00Z_ — Filed by ",
+      "file": "beans/defs/folio-assistant-yu7c--classification-breadth-gate-for-kg-and-json-skill-manifests-.md"
+    },
+    {
+      "id": "folio-assistant-yul0",
+      "title": "Handover, session zealous-gates (2026-10-05/06): 18 old remote branches can be deleted, on the owner's word",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T09:30:00Z",
+      "updatedAt": "2026-12-05T09:30:00Z",
+      "preview": "Session https://claude.ai/code/session_01VfkKocGaQW7Msro2t5S66U (branch `claude/zealous-gates-3o9ma2`) is archiving itself. All of its work has landed:\n\n- 17 PRs merged on 2026-10-05/06: #2139, #2141, #2142, #2144, #2145, #2152, #2154, #2157, #2168, #2178, #2179, #2210, #2211, #2218, #2220, #2226, #2246.\n- #2160 was closed without merging. Its issue #2159 was fixed another way and is closed as com",
+      "file": "beans/defs/folio-assistant-yul0--handover-session-zealous-gates-delete-18-merged-branches.md"
+    },
+    {
+      "id": "folio-assistant-zoxb",
+      "title": "referenced.json: add a web-publication source variant",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "folio-assistant-mpi3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:10:00Z",
+      "updatedAt": "2026-12-04T08:10:00Z",
+      "preview": "Schema change. `folio-referenced-source/v1` supports a file source (needs sha256) or a published package. The 25 chunk-capacity sources (web pages and DOIs read without bytes) used `published` and put the slug in `package_id`. Add a `web` variant (url, doi?, read_at, read_via) and migrate those 25.\n\n_2026-12-04T08:10:00Z_ — Filed by thread \"Miller's law for classification and UI\" (https://claude.a",
+      "file": "beans/defs/folio-assistant-zoxb--referenced-json-add-a-web-publication-source-variant.md"
     }
   ],
   "edges": [
@@ -2046,8 +2648,8 @@
         "share": 0.8095238095238095
       }
     ],
-    "orphanOpen": 28,
-    "openTotal": 41,
+    "orphanOpen": 71,
+    "openTotal": 84,
     "coveredOpen": 12,
     "duplicateIds": 0
   }

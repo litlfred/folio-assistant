@@ -9,16 +9,18 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Where to start when a person or an agent reviews a document folio larger than one chapter, such as a DAK or an L1 digital transformation handbook. A pointer, not a method: it names the review skills that already exist, says which question each one answers, and gives the order to read them in. Use when someone asks \"how do I review this\", when a review session starts on a large folio, or before writing a new review skill, so it is not written twice.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-core/directory/core-skills",
-      "instructionLines": 54,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 56,
       "instructionsPath": "skills/review/review.md",
       "name": "review",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/83638ac7d69b16e4ea80c664c0b7ea956fd0c19e99cea85beea1df90267bd15c",
-        "bytes": 3630,
-        "sha256": "83638ac7d69b16e4ea80c664c0b7ea956fd0c19e99cea85beea1df90267bd15c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e",
+        "bytes": 3823,
+        "sha256": "efc1f36e1da7af73d03ff9cada18e46cbebb8f022d01e8669d82aee37cf1817e"
       },
       "title": "Review: a pointer to the review skills"
     }

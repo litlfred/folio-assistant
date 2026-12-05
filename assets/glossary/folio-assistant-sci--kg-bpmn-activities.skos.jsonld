@@ -40,6 +40,182 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.call_adjudication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Adjudicate the dispute",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_Adjudication (cat-harness): the finding and the record's facts go to an adjudicator who sees the basis and the computation, not the prose. A ruling changes the record's facts (a selection, a hypothesis, a basis), and the status is computed again.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Adjudication",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Call_Adjudication",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.call_visual",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Draw the table from the records",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualComputed (folio-assistant-core), with the estimate records as the bound inputs: every row shows both axes, and the page links the estimate-status SKOS scheme.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Visual",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Call_Visual",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_compare",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Compare with the observation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Residual, relative residual, combined uncertainty (observation, propagated and model uncertainty in quadrature, with correlations) and pull, all as exact decimal strings.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Compare",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Compare",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_compute",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Compute and propagate",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Compute f(x) in a witnessed computation and propagate the inputs' uncertainty: linear (u_f^2 = J Sigma J^T, correlations included), monte-carlo, interval or exact-inputs. Record any model (truncation) uncertainty apart, with the bound that gives it, never sized from the residual. No measured value enters a formal proof.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Compute",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Compute",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_inputs",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Declare the inputs",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "List every measured value the model takes as an input, with its role. Only the folio's declared calibration inputs may be fixed from data; anything else so fixed is a fit (req:math-sci-discipline#no-fitting-beyond-declared-calibration).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Inputs",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Inputs",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_observation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record the observation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Ingest the measured value once, with its exact decimal value, unit, standard uncertainty (or null when exact by definition), correlations when published, and provenance (edition or locator, where obtained, sha256). Reference tables go through reference-dataset-ingestion, observatory datasets through trusted-data-observatory, a value from one paper through empirical-paper-results. Address it; never type it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Observation",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Observation",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Review status against its basis",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Read each record's basis, hypotheses, selection and witness. Ask the devil's-advocate question for every close agreement: was anything chosen because it lands near the measurement?",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Review",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Review",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_estimatewitherror.task_status",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Compute the two-axis status",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write the folio-model-estimate/v1 record with its basis (file and verbatim excerpt), its named hypotheses and any selection. estimate-status.dmn computes derivation status (Decision_DerivationStatus) and agreement (Decision_Agreement); the schema refuses a stored status the facts do not give. Open is read off the axes as agreement = discrepant.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Status",
+      "dcterms:source": "folio-assistant-sci/processes/content/estimate-with-error.bpmn#Task_Status",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_formalizedpublicationauthoring.task_adversarial",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -119,7 +295,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Write the narrative statement and narrative proof in the block's `.md` and the formal statement and proof in its `.lean`. Write the Lean statement first and ask whether it could be false. An unproved step is `sorry` with a citation; a dependence on a conjecture is an explicit class hypothesis. A number in prose is read from its witness.",
+          "@value": "Write the narrative statement and narrative proof in the block's `.md` and the formal statement and proof in its `.lean`. Write the Lean statement first and ask whether it could be false. Record source retrieval and verification provenance (database/API, DOI/arXiv/PMID, date, exact theorem/equation/dataset locator, and relevancy boundary) in authoring notes and attestations, and link formal citations (`\\cite{...}` / `cites`) and Liquid dataset or witness values (`{{ ... }}`). An unproved step is `sorry` with a citation; a dependence on a conjecture is an explicit class hypothesis.",
           "@language": "en"
         }
       ],
@@ -229,7 +405,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Search the folio's blocks, its compute and its ingested library (section text and extracted candidates of every held source) before drafting. A result settled in a held paper is cited, not re-derived.",
+          "@value": "Decompose topic areas, check the folio's blocks, compute, and ingested library, shortlist needed external papers and reference datasets (CODATA, PDG, AME), query accessible scholarly and mathematical databases (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic Scholar, Google Scholar, plus OEIS across unit-rescaled / logged / unlogged / factorial-cleared forms, KnotInfo / LinkInfo / SnapPy / Regina censuses, LMFDB, and >= 80 dps PSLQ constant recognition whenever integer sequences, series coefficients, constants, or knot/number-theoretic invariants appear), ingest retrieved references, texts, and datasets into the Knowledge Graph, and assess relevancy and claim boundaries before drafting. A result settled in a held paper is cited, not re-derived.",
           "@language": "en"
         }
       ],
@@ -251,7 +427,7 @@
       ],
       "skos:definition": [
         {
-          "@value": "Demote the block to a conjecture, or state the open step with `sorry` and a citation, and record the gap in the work plan. Never weaken the statement until it passes.",
+          "@value": "Demote the block to a conjecture, or state the open step with `sorry` and a citation, and write-ahead checkpoint the parent epic (`checkpoint:` / `handover:` / `reentry:` notes on `cat/cat-harness/beans`, active vs excluded proof/compute routes, and the Worktree / `/tmp`-Overlay / `.lake`-Donor Lease Table — never mutating a claimed child executor bean's `.md` file). Whenever an authoring session stalls or returns on a subsequent turn after another session advanced the repository, reconcile non-destructively via `stalled-agent-triage` before resuming. Never weaken the statement until it passes.",
           "@language": "en"
         }
       ],
@@ -370,6 +546,270 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_extract",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Extract the import graph",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Tool `lean-library-ingest` (`scripts/lean-library-ingest.ts --root <lake-root> --lib <Lib> --libraries --exclude <internal libraries>`). Deterministic, no build. Writes `kg.json` per library: modules, imports, module and declaration docstrings, declaration headers, `[Key2020]` citations, authors, revision.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Extract",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Extract",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_glossary",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Seed the glossary",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Each mathematical term a section of the approved structure introduces becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it. The curriculum maps may suggest candidate terms; they decide nothing.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Glossary",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Glossary",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_linearise",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Linearise by imports",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The same tool writes `outline.md` and `libraries.md`: libraries by median prerequisite closure, chapters and sections in a topological order of the import DAG. This order is a constraint and a fallback, not the book's structure.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Linearise",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Linearise",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_narrate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Narrate each result in its section",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Draft each result from its declaration and module docstrings and its formal statement; cite Bourbaki first, as a fair-use excerpt of the specific result in French and English (owner, 2026-12-03), then the module's `[Key2020]` references and other published statements of the same result (`evidence-gathering-and-provenance`); then weave it into its thread: a paragraph before each definition or theorem saying why it is needed, one after saying what it gives and where it leads, and the modules described in connected sentences, never a bullet list; no section is titled by block kind (owner, 2026-12-04). Voices `lean-textbook` and `milnor`. Blocks point `lean.ref` at the library's declarations; nothing is re-formalised.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Narrate",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Narrate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_qa",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Round-trip and glossary checks",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Verdicts go to each block's `.qa.json` sidecar.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_QA",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_QA",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Review the volume structure",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The editor reads `structure.md`: its headings, the source named for each, and the Unplaced list. They approve it, or say what to change (a different textbook, a regrouping, a ruling on how the subject is organised). When the owner has waived this review for the folio (recorded verbatim in structure.md), the agent records the waiver as the approval and the gateway reads it as approved.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Review",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Review",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_structure",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Choose the volume's semantic structure",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Take parts, chapters and sections from, in order of authority: author and editor guidance; Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access); best-practice principles. Assign every module to one section; inside a section, modules keep the import order. Write `folio/<Library>/structure.md`, each heading with the source it came from. On a return from review, apply the editor's changes and record the ruling.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Structure",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Structure",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_leanlibraryingestion.task_unplaced",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "List the unplaced modules",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Modules no source places go under **Unplaced** in `structure.md`, grouped by the import graph and flagged, so the editor sees a fallback as a fallback and can rule on it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Unplaced",
+      "dcterms:source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Unplaced",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_mathematicalillustration.call_visualdevelopment",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Develop each figure",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualDevelopment, once per chosen placement, with `need.kind` = math: the need (seeded from the proposal), the spec, Process_VisualComputed (method: mathematical-illustration), generic checks, the blind panel (math correctness, math visualization, graphic design, cold reader), caption, and the author's choice.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualDevelopment",
+      "dcterms:source": "folio-assistant-sci/processes/content/mathematical-illustration.bpmn#Call_VisualDevelopment",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_mathematicalillustration.task_choose",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Choose placements",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The author picks which proposed placements to illustrate, or none, from lettered options.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Choose",
+      "dcterms:source": "folio-assistant-sci/processes/content/mathematical-illustration.bpmn#Task_Choose",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_mathematicalillustration.task_propose",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Propose placements",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write the placement list: block path, criteria met, the point each figure would make (the seed of its `need.point`), which generator makes it, and a recommendation.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Propose",
+      "dcterms:source": "folio-assistant-sci/processes/content/mathematical-illustration.bpmn#Task_Propose",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_mathematicalillustration.task_survey",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Survey blocks for placement",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "List the blocks that meet the placement criteria of the skill (geometry is the claim, a parameter deforms a classical object, a recurring object, a comparison of more than three numbers, a degeneration, a likely wrong picture). Use corpus search and a grep for shape words.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Survey",
+      "dcterms:source": "folio-assistant-sci/processes/content/mathematical-illustration.bpmn#Task_Survey",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_paperauthoring.call_beanclose",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -455,6 +895,28 @@
       ],
       "skos:notation": "Call_ReviewPublish",
       "dcterms:source": "folio-assistant-sci/collab/processes/content/authoring-a-paper.bpmn#Call_ReviewPublish",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_paperauthoring.call_visualdevelopment",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Develop the visual",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the same checks, validation and review as any other block.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_VisualDevelopment",
+      "dcterms:source": "folio-assistant-sci/collab/processes/content/authoring-a-paper.bpmn#Call_VisualDevelopment",
       "skos:note": "candidate"
     },
     {
@@ -609,6 +1071,182 @@
       ],
       "skos:notation": "Task_Validate",
       "dcterms:source": "folio-assistant-sci/collab/processes/content/authoring-a-paper.bpmn#Task_Validate",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.call_ruling",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Author rules on the erratum",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Process_Adjudication (cat-harness): the author sees the printed text, both declarations, the counterexample and the check report, and rules: false as stated, which statement is right, or no erratum.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Call_Ruling",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Call_Ruling",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_checks",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Run the mechanical checks",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Before adjudication, and again at merge: erratum-pairs (every erratum a pair; the printed one sorry with Ref and Erratum lines; the corrected one sorry-free), lean-direct on every changed file with -DautoImplicit=false, `#print axioms` on the corrected and refuting declarations (no sorryAx), and the folio validator. The report goes to the reviewer and the author with the pair.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Checks",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Checks",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_correct",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "State and prove the correction",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "State what this edition asserts instead, the least change that holds (a sign, a constant, a hypothesis, or the negation when the statement is withdrawn), and prove it with no sorry. Its doc comment carries `Erratum: <id> (corrected)`; name it `<name>_corrected` or by what it states.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Correct",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Correct",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_paper",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record the erratum in the paper",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "In the block: the printed text stays, then an `Erratum <id>` blockquote, then a `Corrected ... (this edition, erratum <id>)` section. In the errata chapter: an entry in the list (marked proposed), and a remark `Erratum <id>, formalised` tagged erratum and lean, interpreting the block, whose lean ref is the corrected declaration and whose text names both.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Paper",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Paper",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_printed",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "State it as printed, with sorry",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write the paper's statement in Lean unchanged in meaning, in the paper's setting, and close it with sorry, a `-- Ref:` line citing where the paper states it and an `-- Erratum: <id>` line. Its doc comment carries `Erratum: <id> (as printed)`. Name it `<name>_as_printed`. It is never deleted and never silently corrected: it is the record of what the paper claims.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Printed",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Printed",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_record",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Record the ruling",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Mark the errata entry settled with the date and the ruling; put the ruling in the as-printed doc comment and in the owner rulings; close or answer the issue. A ruling that changes the correction goes back to it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Record",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Record",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Review the pair against the source",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Read the as-printed statement against the source page and the correction against the paper's intent, with the mechanical report in hand. A reading the paper does not support goes back to the agent.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Review",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Review",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities/process_papererratumformalisation.task_test",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/kg-bpmn-activities"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Test the printed statement",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Try to prove it; then try to refute it. A counterexample is a sorry-free Lean proof that the printed statement fails, marked `Erratum: <id> (refutes printed)`. A disagreement between two printed statements is a proof that they cannot both hold. No measured value enters either proof.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "Task_Test",
+      "dcterms:source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Test",
       "skos:note": "candidate"
     }
   ]

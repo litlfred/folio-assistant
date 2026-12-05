@@ -10,9 +10,11 @@
       "title": "Lean File Generation",
       "description": "Extract theorem-like objects from LaTeX source and generate corresponding Lean 4 stub files with `sorry` placeholders.  Maintains the proof-objects.json manifest linking LaTeX labels to Lean declarations by doc-gen4 URL.",
       "instructionsPath": "skills/content/folio-paper-adapter/lean-generation.md",
-      "instructionLines": 375,
+      "instructionLines": 377,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

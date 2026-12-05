@@ -13,6 +13,7 @@
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/audit-coverage",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/code-node-review",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-context-and-state-graphs",
+        "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/corpus-grep",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/data-modelling",
         "https://litlfred.github.io/folio-assistant/cat-harness/skill/directory-conventions",
@@ -49,17 +50,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Which declared executable artefacts can be reached — decision tables, BPMN diagrams, self-declared entry points. Read before trusting that a .dmn works because it loads, before concluding a script has a caller, and before building any reachability report: load is not evaluability, a test is not a caller, and where a grep fails in both directions the subject has to be narrowed rather than the signals.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 269,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 271,
       "instructionsPath": "skills/kg/kg-core/artefact-reachability.md",
       "name": "artefact-reachability",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/24bd23931e341a8ea66671403764ad2c19e1ddb57ea4c39e67be1b95d473540c",
-        "bytes": 13092,
-        "sha256": "24bd23931e341a8ea66671403764ad2c19e1ddb57ea4c39e67be1b95d473540c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/48701aca9dc3bf5a6da77c83a7b1d9d0fd1da0a7e0a8449c8c3080aa55d1f0c6",
+        "bytes": 13191,
+        "sha256": "48701aca9dc3bf5a6da77c83a7b1d9d0fd1da0a7e0a8449c8c3080aa55d1f0c6"
       },
       "title": "Artefact reachability — load is not evaluability, and a test is not a caller"
     },
@@ -68,17 +71,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Declare a harness this one knows about and does not hold (`associatedHarnesses`): a folio in another repository, published at its own site. Referenced, never loaded, never materialized.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 86,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 88,
       "instructionsPath": "skills/kg/kg-core/associate-harness.md",
       "name": "associate-harness",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9fde20062bac6721183a485296fcc483469e5826b61fc5827db5fbcc6d445bd7",
-        "bytes": 3452,
-        "sha256": "9fde20062bac6721183a485296fcc483469e5826b61fc5827db5fbcc6d445bd7"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c80c9fa7f1636a0cb3d113d3437905bd96973680ad90ab3415e6dfb91ba90c35",
+        "bytes": 3553,
+        "sha256": "c80c9fa7f1636a0cb3d113d3437905bd96973680ad90ab3415e6dfb91ba90c35"
       },
       "title": "Associate a harness"
     },
@@ -87,17 +92,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Which audits reach which KIND of node, measured rather than inferred. Read before concluding that a corpus is unaudited, before writing a criterion for one, and before building any coverage report — the gate half must be declared, an undeclared declarer is counted, and the stored record holds the relation rather than the census.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 225,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 227,
       "instructionsPath": "skills/kg/kg-core/audit-coverage.md",
       "name": "audit-coverage",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/39c319064efc5029118797d667e44cf77aeb04753050a1c3b9c15c7bf159dbbe",
-        "bytes": 10898,
-        "sha256": "39c319064efc5029118797d667e44cf77aeb04753050a1c3b9c15c7bf159dbbe"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a6de0aaf71a9c2fdd79a6398bcfa2cbcd2dce20d4cbf9ace10892cee16e8e125",
+        "bytes": 10997,
+        "sha256": "a6de0aaf71a9c2fdd79a6398bcfa2cbcd2dce20d4cbf9ace10892cee16e8e125"
       },
       "title": "Audit coverage — measured, with denominators"
     },
@@ -106,17 +113,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Review the knowledge graph's CODE nodes — Tool definitions in the `tools` graph and schema definition nodes under `schemas/` — for the joins a reader cannot see: that a node declares what it is, that what it names resolves, and that the mechanism it describes is the one that actually runs.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 110,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 112,
       "instructionsPath": "skills/kg/kg-core/code-node-review.md",
       "name": "code-node-review",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/826d75b4bd82e9d20aed313f19bee97b0ed8146039d57edad7d50376069444d5",
-        "bytes": 5611,
-        "sha256": "826d75b4bd82e9d20aed313f19bee97b0ed8146039d57edad7d50376069444d5"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/47ce3fa42d379c667ea3dd474cdef5a3b4e1a8da3b220693fb3e0f94fb5fc72a",
+        "bytes": 5710,
+        "sha256": "47ce3fa42d379c667ea3dd474cdef5a3b4e1a8da3b220693fb3e0f94fb5fc72a"
       },
       "title": "Code node review"
     },
@@ -125,36 +134,61 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Every declared graph is the subject a process produces, static context it reads, or live state it writes. The one question that settles it, the classification of every kind with its reason, what a consumer may assume of each layer, and why agent memory is context rather than state.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 339,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 341,
       "instructionsPath": "skills/kg/kg-core/content-context-and-state-graphs.md",
       "name": "content-context-and-state-graphs",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ffcf4b46854976e3c2a111588e7cbdff9671f055817d89c2dec601463bc33317",
-        "bytes": 18837,
-        "sha256": "ffcf4b46854976e3c2a111588e7cbdff9671f055817d89c2dec601463bc33317"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a855124ec5a63c57ec24d75bd0f1d7e4043f8b3e625c2ed9729dcc7b3470ebad",
+        "bytes": 19016,
+        "sha256": "a855124ec5a63c57ec24d75bd0f1d7e4043f8b3e625c2ed9729dcc7b3470ebad"
       },
       "title": "Content, context and state graphs"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-overlay",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Harness or ingest content that already exists — a repository, a formal library, a dataset, a standard — by OVERLAYING knowledge-graph information on it, never by editing it. The source stays byte-for-byte as its owners wrote it; the graph lives beside it and points in. The overlay reuses an existing schema, or generalises one, before it invents a new one. Read before ingesting a new content type, adding KG fields to someone else's files, or writing a schema for overlay data.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 95,
+      "instructionsPath": "skills/kg/kg-core/content-overlay.md",
+      "name": "content-overlay",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b82f2c218c2338c38aa4187e9dede19f76744f7e0ef116c91c0ed765aeeb3b89",
+        "bytes": 4840,
+        "sha256": "b82f2c218c2338c38aa4187e9dede19f76744f7e0ef116c91c0ed765aeeb3b89"
+      },
+      "title": "Overlay, never modify — and reuse the schema you already have"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/corpus-grep",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Pre-declaration corpus check. Before declaring any item \"open\", \"gap\", \"TODO\", \"open problem\", \"pending derivation\" — or asserting in chat that something is unresolved in the corpus — run the four-path grep checklist. A source file's `## Status` note lags the corpus by weeks; the corpus is the source of truth. An item is open only after all four paths come back empty (modulo the originating file itself).",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 132,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 134,
       "instructionsPath": "skills/kg/kg-core/corpus-grep.md",
       "name": "corpus-grep",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/47f2c3a08c93f18e450a488599fee70bf5e6a0a1329186dd3276f35a7818e217",
-        "bytes": 5981,
-        "sha256": "47f2c3a08c93f18e450a488599fee70bf5e6a0a1329186dd3276f35a7818e217"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/372e1c127e5c71ce732c71209b90e5710493363bcaa742aa5da5397ee327e4f6",
+        "bytes": 6080,
+        "sha256": "372e1c127e5c71ce732c71209b90e5710493363bcaa742aa5da5397ee327e4f6"
       },
       "title": "Corpus-Grep Skill"
     },
@@ -163,17 +197,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Build a data model: identify the entities a body of work is actually about, the relations between them, and the cardinalities — then declare it where the tools can read it. Process-agnostic technique; the CRDM phase that invokes it is `crdm-data-model`.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 245,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 266,
       "instructionsPath": "skills/kg/kg-core/data-modelling.md",
       "name": "data-modelling",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4ced435bb8348d5aeb188ee3a1bf09ecc50c8f9028bc6c1198544d64e111adf1",
-        "bytes": 13763,
-        "sha256": "4ced435bb8348d5aeb188ee3a1bf09ecc50c8f9028bc6c1198544d64e111adf1"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6518948d513f5e623dbae54e004e098b6aa0ac435fb94e4baf4a61267476bf08",
+        "bytes": 14897,
+        "sha256": "6518948d513f5e623dbae54e004e098b6aa0ac435fb94e4baf4a61267476bf08"
       },
       "title": "Data modelling — the entities, before the fields"
     },
@@ -181,17 +217,19 @@
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/skill/directory-conventions",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 1497,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 1499,
       "instructionsPath": "skills/kg/kg-core/directory-conventions.md",
       "name": "directory-conventions",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/0f87ede0e37e79804bb861a29b3ff1973d2c6441bef8d11daed90d3e201dbb69",
-        "bytes": 82337,
-        "sha256": "0f87ede0e37e79804bb861a29b3ff1973d2c6441bef8d11daed90d3e201dbb69"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/49e84ea812c9d9206f93d65bef801fb85fa25c18216c1c6007ad86edd258de17",
+        "bytes": 82516,
+        "sha256": "49e84ea812c9d9206f93d65bef801fb85fa25c18216c1c6007ad86edd258de17"
       },
       "title": "Directory conventions — what a layer declares it scans"
     },
@@ -200,17 +238,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The contract the `external-registry` role is held to: what a trusted registry outside this layer must provide for a portal to verify what it received, and what the verifier does when it cannot. The narrowest contract the diagrams require. A mechanical role's skill is a contract to test against, not instructions to read.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 53,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 55,
       "instructionsPath": "skills/kg/kg-core/external-registry-contract.md",
       "name": "external-registry-contract",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3fd89e097d44c08527b87e30fa424bb3011de4173af7b6247901c6acbe76d402",
-        "bytes": 2422,
-        "sha256": "3fd89e097d44c08527b87e30fa424bb3011de4173af7b6247901c6acbe76d402"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/eeb15b198e8ae7aad3fa110ffb69052bb5cf8404d9a450277e7c1bb857d41404",
+        "bytes": 2601,
+        "sha256": "eeb15b198e8ae7aad3fa110ffb69052bb5cf8404d9a450277e7c1bb857d41404"
       },
       "title": "External registry — the role's contract"
     },
@@ -219,17 +259,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "A flushable container is a named store that accumulates by design — a trash you can recover from, a review preview, a console log. It declares a buffer limit, badges when over it, and offers three flush actions: flush all, trim to limit, and select to prune. What \"flush\" means, and which end of the order is expendable, are declared per container and differ.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 149,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 151,
       "instructionsPath": "skills/kg/kg-core/flushable-containers.md",
       "name": "flushable-containers",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/655453c25d4134cd04cff8baecfb171cbed8a31ee9cd142f79b7bd602625c433",
-        "bytes": 7698,
-        "sha256": "655453c25d4134cd04cff8baecfb171cbed8a31ee9cd142f79b7bd602625c433"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/568dff63845ff441ee1bdb59d0818248b3627c0fcbde30e0f960742ec7240003",
+        "bytes": 7877,
+        "sha256": "568dff63845ff441ee1bdb59d0818248b3627c0fcbde30e0f960742ec7240003"
       },
       "title": "Flushable containers"
     },
@@ -238,17 +280,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Scaffold a new folio layer from the harness — the instantiate affordance of the knowledge graph. Covers when to run folio-init vs remote-mount, what the scaffold writes, the builder shim, state branch seeding, write capability requirements, and --dry-run degradation.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 117,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 119,
       "instructionsPath": "skills/kg/kg-core/folio-init.md",
       "name": "folio-init",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7ac62c9d05d91503cf528a16b73499ec902cd01cd6e7979e7c64136aee64cb41",
-        "bytes": 6115,
-        "sha256": "7ac62c9d05d91503cf528a16b73499ec902cd01cd6e7979e7c64136aee64cb41"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b871ae8fd31cb7d7e33f82447a81120aad87227b295c2d42077320a54d9da7f4",
+        "bytes": 6216,
+        "sha256": "b871ae8fd31cb7d7e33f82447a81120aad87227b295c2d42077320a54d9da7f4"
       },
       "title": "Instantiate a folio — `folio-init`"
     },
@@ -257,17 +301,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "What a layer OWES for every directory it declares — a visualiser, a documentation entry, a governing skill, json/jsonld/schema.json serialisations at the directory's URL and at every node beneath it, and a starting README of its own. Read before declaring a directory, before adding a graph typology, and when reading `check:subgraph-coverage`. Carries which obligations are ranked as unmet promises rather than unanswered questions, why the discriminator is \"is this the static knowledge graph\", and which single obligation a harness may never waive.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 201,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 203,
       "instructionsPath": "skills/kg/kg-core/harness-requirements.md",
       "name": "harness-requirements",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6591f71e20f91af07f25acbc825e677b24e063358880bbcff3aa906e8491a920",
-        "bytes": 10616,
-        "sha256": "6591f71e20f91af07f25acbc825e677b24e063358880bbcff3aa906e8491a920"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7ff09fba5b494ad1bd7b6680b0ddf3c5a6bf1035eef879d39b4e98d0d1b771d4",
+        "bytes": 10795,
+        "sha256": "7ff09fba5b494ad1bd7b6680b0ddf3c5a6bf1035eef879d39b4e98d0d1b771d4"
       },
       "title": "Harness requirements — what a layer owes for what it declares"
     },
@@ -276,17 +322,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "`index.config.json` at an instantiation root says which harnesses the checkout instantiates, where each one comes from (local, or a remote mount pinned to a SHA), each layer's config INLINE in its entry (a legacy `<name>.config.json` is only imported until `--inline` retires it), and which harness `/` is. Covers instantiated against declared, landing resolution and its error case, `index.lock.json` and its legacy fallback, the reserved `index` stem, the generated `.gitignore` block and its gate, and `index-config:migrate` (with `--inline`) for separated repositories.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 308,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 310,
       "instructionsPath": "skills/kg/kg-core/index-config.md",
       "name": "index-config",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/96fdbd4093428db6b128f51bbd2d63b1b4d8c340ee3331339dde2a276b79c27e",
-        "bytes": 14930,
-        "sha256": "96fdbd4093428db6b128f51bbd2d63b1b4d8c340ee3331339dde2a276b79c27e"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/a7da2ad22c76f4d415ab571db87cc53e3c6e78f04ad7a658768c6c8c4aabf263",
+        "bytes": 15109,
+        "sha256": "a7da2ad22c76f4d415ab571db87cc53e3c6e78f04ad7a658768c6c8c4aabf263"
       },
       "title": "`index.config.json`: what this checkout instantiates"
     },
@@ -295,17 +343,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "How to make a new KIND of harness layer — choosing the prefix family, the keep-the-kind's-name default and the owner's right to decline it, which inherited files the new owner may repoint, and what a new GRAPH typology must declare. Read before naming a new layer, before adding a value to the graph-typology registry, and before building a visualiser. Carries the test that usually says \"this is not a new kind\".",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 234,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 236,
       "instructionsPath": "skills/kg/kg-core/instance-kinds.md",
       "name": "instance-kinds",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3ad1f803bd561caa8a94ff66ab2f3af50cac64542ae33ea2c0f39eb192f6efeb",
-        "bytes": 10716,
-        "sha256": "3ad1f803bd561caa8a94ff66ab2f3af50cac64542ae33ea2c0f39eb192f6efeb"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/b2d4976ce2cd974b7da1d7b636bf389f901bb6d7fb060daa0a40304475040956",
+        "bytes": 10817,
+        "sha256": "b2d4976ce2cd974b7da1d7b636bf389f901bb6d7fb060daa0a40304475040956"
       },
       "title": "Layer kinds — naming one, and what a new kind must declare"
     },
@@ -314,17 +364,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Every asset carries an id and a version and sits in DRAFT. Publication is a state, not a boolean, and `published` is refused by the schema because the formal process does not exist yet. Carries the id namespace rule, why a mirror never takes its subject's identity, and what a consumer may assume of a draft. Also the one home for which graph each layer publishes, where, under which IRI and schema, and what is stripped from it.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 547,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 549,
       "instructionsPath": "skills/kg/kg-core/instance-publication.md",
       "name": "instance-publication",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9c512955575abfd4399838e4a4d08851838d1528842512eba00e0eb0e3077269",
-        "bytes": 32146,
-        "sha256": "9c512955575abfd4399838e4a4d08851838d1528842512eba00e0eb0e3077269"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bf536ab1f7494080bc92be3c7dc048cb6b7b1841b94f03288346146d017371d0",
+        "bytes": 32325,
+        "sha256": "bf536ab1f7494080bc92be3c7dc048cb6b7b1841b94f03288346146d017371d0"
       },
       "title": "instance-publication — draft is a state, not an absence of one"
     },
@@ -333,17 +385,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "The four affordances of a conformant knowledge graph — browse, materialise, instantiate and copy-into-folio — which capabilities each requires, how each writing verb degrades cleanly when no write capability is available, and how copying an asset stamps KgAsset.source provenance.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 136,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 138,
       "instructionsPath": "skills/kg/kg-core/kg-affordances.md",
       "name": "kg-affordances",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1f7fd28ac1cc907c3333fd3b8c82fb0c37c7f253cdab91b49f693c1dccf39768",
-        "bytes": 8683,
-        "sha256": "1f7fd28ac1cc907c3333fd3b8c82fb0c37c7f253cdab91b49f693c1dccf39768"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1ade3d4642db7e271706174d5c99dd1060b891e67edd01c483e88c625d18b132",
+        "bytes": 8862,
+        "sha256": "1ade3d4642db7e271706174d5c99dd1060b891e67edd01c483e88c625d18b132"
       },
       "title": "Knowledge graph affordances — browse, materialise, instantiate, copy-into-folio"
     },
@@ -352,17 +406,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Ask whether agreed requirements should become knowledge-graph content, and as what — in a form the person can answer by selecting. Use at the end of CRDM sign-off, or whenever a body of agreed work could become a skill, a process, a schema or a work item and nobody has been asked. Offers \"none\" as a first-class answer.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 174,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 176,
       "instructionsPath": "skills/kg/kg-core/kg-contribution-offer.md",
       "name": "kg-contribution-offer",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/3c693392b4c79676a920d7ae95c0a9b71f2a6264d5fdf98a2b3ea26b273fa149",
-        "bytes": 8141,
-        "sha256": "3c693392b4c79676a920d7ae95c0a9b71f2a6264d5fdf98a2b3ea26b273fa149"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d7d9016448d82725ffb08226e25ab9346ce23175ef08fe8c833cc6ffa05d9c8f",
+        "bytes": 8320,
+        "sha256": "d7d9016448d82725ffb08226e25ab9346ce23175ef08fe8c833cc6ffa05d9c8f"
       },
       "title": "Offering the knowledge graph"
     },
@@ -371,17 +427,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Serialize a layer's knowledge graph to one JSON document, for publication and inspection. Read when asked to visualize, audit or share the KG, before adding a node type to the export, and before minting or authoring any subject IRI — subjects are `<doc dir>/<kind>/<id>`, never `#fragments`.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 1056,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 1058,
       "instructionsPath": "skills/kg/kg-core/kg-export.md",
       "name": "kg-export",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bec48c1dfcc6dd7b6768bad90c2543eb67341dca13a6bbbdf71410a0784ee8e8",
-        "bytes": 55152,
-        "sha256": "bec48c1dfcc6dd7b6768bad90c2543eb67341dca13a6bbbdf71410a0784ee8e8"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bc425496787daae8a4608541167f5ec4c9d2553c8b26dda8c63553bf34d03c20",
+        "bytes": 55253,
+        "sha256": "bc425496787daae8a4608541167f5ec4c9d2553c8b26dda8c63553bf34d03c20"
       },
       "title": "KG export — publishing the graph as linked data, not as a page"
     },
@@ -390,17 +448,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Getting a knowledge graph out to a public portal — the six stages between \"the graph is in the repository\" and \"a reader's browser has the bytes\", why a CDN is a layer rather than a publication host, and which decisions are the deployment's to make rather than the pipeline's.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 183,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 185,
       "instructionsPath": "skills/kg/kg-core/kg-to-portal.md",
       "name": "kg-to-portal",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f66bf1fd3682b365af28f4d13a3c74964b570a8bbea0e4d8d9a3fce295ff924c",
-        "bytes": 10066,
-        "sha256": "f66bf1fd3682b365af28f4d13a3c74964b570a8bbea0e4d8d9a3fce295ff924c"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2b3c03179b5c7da6f9b6bc88912bc398708a8c8f18de0952493ae511c62c4713",
+        "bytes": 10245,
+        "sha256": "2b3c03179b5c7da6f9b6bc88912bc398708a8c8f18de0952493ae511c62c4713"
       },
       "title": "KG → package → distribution → portal"
     },
@@ -409,17 +469,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Package, release, distribute, and retrieve Knowledge Graphs using npm tooling and tarballs: declare `package.json` as an authored pre-packaging asset in the Knowledge Graph, build `.tgz` packages via `bun pm pack`, record publications as `folio-binary-release/v1` state documents hosted on GitHub binary releases, and retrieve remote Knowledge Graphs using `npm install` for both unhydrated source graph and hydrated materialized graph views.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 209,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 211,
       "instructionsPath": "skills/kg/kg-core/npm-kg-distribution.md",
       "name": "npm-kg-distribution",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/870dd5503d934c7831448b098e2421fa8a61d423fb4500b58c4de118a5d59e34",
-        "bytes": 9356,
-        "sha256": "870dd5503d934c7831448b098e2421fa8a61d423fb4500b58c4de118a5d59e34"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/2b7d111970a00832b1bd0ac6c0957cbc41b206f0b244f3747502a31b32b1e8e2",
+        "bytes": 9457,
+        "sha256": "2b7d111970a00832b1bd0ac6c0957cbc41b206f0b244f3747502a31b32b1e8e2"
       },
       "title": "NPM Knowledge Graph Distribution"
     },
@@ -428,17 +490,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Establish where a new node belongs BEFORE you create it — which layer, which declared graph, which kind of node, and which of the two \"stub\" conventions applies. Read before adding a skill, role, actor, workflow, decision table, schema, tool or content object, and before writing any literal that names one folio.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 310,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 312,
       "instructionsPath": "skills/kg/kg-core/placement.md",
       "name": "placement",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4832fd688bafa1f9d81b31e00ea3e3e04257ce6bb9450bb9e036723ad1b958f4",
-        "bytes": 15674,
-        "sha256": "4832fd688bafa1f9d81b31e00ea3e3e04257ce6bb9450bb9e036723ad1b958f4"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/875edd8b0647e00d58ad197a6c029e732718f38ff8ef6c275dd015167106595a",
+        "bytes": 15853,
+        "sha256": "875edd8b0647e00d58ad197a6c029e732718f38ff8ef6c275dd015167106595a"
       },
       "title": "Placement — decide where it goes before you write it"
     },
@@ -447,17 +511,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Bring a harness, and every layer it depends on, into a checkout that does not hold it, from another repository at a pinned commit, as declared directories with a lock: a `source.remote` entry in the downstream's root `index.config.json` (legacy: `remoteMounts` on its declaration) and `mountDefaults` on the harness. Covers when to mount and when to subscribe instead, why there are no submodules and no `.deps/`, the transitive closure through `needs` and gitlinks, overrides by id, the lock, and the three states.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 616,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 618,
       "instructionsPath": "skills/kg/kg-core/remote-mount.md",
       "name": "remote-mount",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/4b08bba74db65a121cc5a3516608672941352f9dd10488f6c5f0f01e261758fe",
-        "bytes": 35070,
-        "sha256": "4b08bba74db65a121cc5a3516608672941352f9dd10488f6c5f0f01e261758fe"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/db59384cbf637d994328fde3f66012e2f149bda36016691d7120212d20cdb931",
+        "bytes": 35171,
+        "sha256": "db59384cbf637d994328fde3f66012e2f149bda36016691d7120212d20cdb931"
       },
       "title": "Remote-mount a harness"
     },
@@ -466,17 +532,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Manage a schema over its life — add one, change one, read the schema graph and its viewer, and act on what the reader could not determine. The layout rule lives in `directory-conventions`; the entity question lives in `data-modelling`; this is the work in between.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 401,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 406,
       "instructionsPath": "skills/kg/kg-core/schema-management.md",
       "name": "schema-management",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/ecf0fc6bb8a8fbb0eb9db7a51e5b9a5badfc7e47d131d659c201352e26b29ac7",
-        "bytes": 20105,
-        "sha256": "ecf0fc6bb8a8fbb0eb9db7a51e5b9a5badfc7e47d131d659c201352e26b29ac7"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/775219263c3912eeaf0e7dd9cdc63c2653f2bf9cf1d0c00da68d26c15d70042c",
+        "bytes": 20436,
+        "sha256": "775219263c3912eeaf0e7dd9cdc63c2653f2bf9cf1d0c00da68d26c15d70042c"
       },
       "title": "Managing a schema — the graph, the viewer, and the three answers that are not \"fine\""
     },
@@ -485,17 +553,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Adding a skill is never a one-file change. What a new skill file owes, the one command that performs the derived half, the one declaration it deliberately leaves to you, why running it once is not enough, and the two orphan directions it reports rather than fixes. Read this before adding, renaming or removing a skill.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 179,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 195,
       "instructionsPath": "skills/kg/kg-core/skill-registration.md",
       "name": "skill-registration",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fc1c5b5ec3d1412e123f5359b26da3d5ea2573f362c64ee4a7f2fa09cb1601b9",
-        "bytes": 9116,
-        "sha256": "fc1c5b5ec3d1412e123f5359b26da3d5ea2573f362c64ee4a7f2fa09cb1601b9"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/17e41d8fe4d341e8ae9008a7c7de042abea0fb32f2a213a73abb90f7d3385189",
+        "bytes": 10037,
+        "sha256": "17e41d8fe4d341e8ae9008a7c7de042abea0fb32f2a213a73abb90f7d3385189"
       },
       "title": "Adding a skill"
     },
@@ -504,17 +574,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Reviews a skill against a voice that judges skills — the base `agent-skill-authoring` voice or a vendor override such as Claude's, Gemini CLI's or OpenAI's — rule by rule, with each rule's citation open, and records the verdicts with `voice:review`. Use when `skill-voice-review-current` reports a skill never reviewed or reviewed before the skill or the voice changed, or when asked whether a skill follows a vendor's authoring guidance. The agent half of that axis; the mechanical half, in `scripts/skill-voice-review.ts`, only says whether a current review exists.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 102,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 104,
       "instructionsPath": "skills/kg/kg-core/skill-voice-review.md",
       "name": "skill-voice-review",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6a05e5366ac820cec270586cdaf1c6152df0a2936349d04b6206169d9085161d",
-        "bytes": 4701,
-        "sha256": "6a05e5366ac820cec270586cdaf1c6152df0a2936349d04b6206169d9085161d"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/6152890797995f3f46b240644272d770ad89f4913f95a9c512d5cddf3fcc9745",
+        "bytes": 4800,
+        "sha256": "6152890797995f3f46b240644272d770ad89f4913f95a9c512d5cddf3fcc9745"
       },
       "title": "Skill voice review"
     },
@@ -523,17 +595,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "What was unexpected in that task, and does it belong in the corpus? Logical surprise is the detectable kind, recurrence is the filter that stops this generating noise every turn, and the agent PROMPTS — it never writes corpus guidance unasked.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 142,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 144,
       "instructionsPath": "skills/kg/kg-core/surprise-to-corpus.md",
       "name": "surprise-to-corpus",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/37a8fb0926f3e904e47447d5d9f96f5422f7a8a4bdf2c26f88880f9c171f5275",
-        "bytes": 6875,
-        "sha256": "37a8fb0926f3e904e47447d5d9f96f5422f7a8a4bdf2c26f88880f9c171f5275"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/bdda4ba894635466175d11cfcd4d57d42be4183981a4281915fe5ef3d4ca6e6a",
+        "bytes": 7054,
+        "sha256": "bdda4ba894635466175d11cfcd4d57d42be4183981a4281915fe5ef3d4ca6e6a"
       },
       "title": "Surprise to corpus — notice it, filter it, then ask"
     },
@@ -542,17 +616,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Read, regenerate or extend the UML class diagrams of a harness: one per harness and one per named sub-graph it declares, plus the harness object model. Every box is generated from a declaration and a schema, never drawn by hand, so a wrong diagram is fixed at the declaration or the schema, and a dashed \"could not determine\" box is a finding about the registry.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 195,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 197,
       "instructionsPath": "skills/kg/kg-core/uml-overview.md",
       "name": "uml-overview",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/403d03bc04ab0625a529a4b05e84947604fa491913e8dea7791b3745213ddbc4",
-        "bytes": 11004,
-        "sha256": "403d03bc04ab0625a529a4b05e84947604fa491913e8dea7791b3745213ddbc4"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/516749183fa0107652cf91ff3fdc87bcda4e694b3a46f6f4d0b30ea32bbd6dcb",
+        "bytes": 11105,
+        "sha256": "516749183fa0107652cf91ff3fdc87bcda4e694b3a46f6f4d0b30ea32bbd6dcb"
       },
       "title": "UML overview: generated from declarations and schemas, never drawn"
     },
@@ -561,17 +637,19 @@
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "One vocabulary is authoritative for one kind of fact, and every other is a derived rendering reached by a declared mapping. Which vocabulary owns what here, the pros and cons behind each ruling, how DC and SKOS overlap and what stops them drifting, and the normalisation-first rule for any modelling or mapping exercise.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-core",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/skills",
-      "instructionLines": 154,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 156,
       "instructionsPath": "skills/kg/kg-core/vocabulary-authority.md",
       "name": "vocabulary-authority",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/7d3c1ca52d042efd3be99cc148c1d17c53e8bb09038fad047aef4743dd0ecca4",
-        "bytes": 7176,
-        "sha256": "7d3c1ca52d042efd3be99cc148c1d17c53e8bb09038fad047aef4743dd0ecca4"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/d5c65272a19ce9fe0b3513944f0699205cc2665a0073a2b3a47af09dd80f22a1",
+        "bytes": 7355,
+        "sha256": "d5c65272a19ce9fe0b3513944f0699205cc2665a0073a2b3a47af09dd80f22a1"
       },
       "title": "Vocabulary authority — one fact, one home, N renderings"
     }

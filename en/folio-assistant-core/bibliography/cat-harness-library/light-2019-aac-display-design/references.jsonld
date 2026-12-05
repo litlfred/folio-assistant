@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/references/light-2019-aac-display-design",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Designing effective AAC displays for individuals with developmental or acquired disabilities",
+      "dcterms:issued": "2019",
+      "dcterms:source": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/light-2019-aac-display-design/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/cat-harness/v0/cat-harness/library/corpus/ui/light-2019-aac-display-design"
+    }
+  ]
+}

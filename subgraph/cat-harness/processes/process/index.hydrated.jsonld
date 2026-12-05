@@ -378,10 +378,10 @@
       "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/adjudication.svg",
       "description": "A criterion's reviewer entries disagree and no mechanism can settle them: this is the judgement that does, and the record it must leave.\n\nYou are in this process when a sidecar holds two entries for ONE criterion that do not agree — a script failing what a reviewer passed, an agent and a person reading the same block differently. That is the entry condition and it is computable, which is why the first gateway leaves rather than guessing: one reviewer and no checker is a review, one checker and no reviewer is a gate, and neither is adjudicable. Nobody enters this process by declaring that they have entered it.\n\nThree things the diagram holds that prose kept losing. The adjudicator is DISPATCHED rather than briefed — given the findings and the checker's output and, deliberately, never the artefact, because an adjudicator shown the artefact can talk itself into any reading of the finding and that failure raises no error. The adjudication LEADS the criterion and the checker's entry is KEPT beneath it, because a disagreement between a checker and a reviewer is information and a sidecar showing only the winner has lost it. And the dispensation is scoped to the version it was granted against by its `field_hash`, so it lapses when the source moves and never becomes precedent.\n\nThis process ENDS at the judgement. What the answer means, and what is done about it, belongs to whoever asked — `criterion-adjudication.bpmn` is the QA-criterion specialisation, where the finding stands, the criterion is scoped, or a dispensation is granted with its reason. Until 2026-09-23 those three lived here and every caller ran them: six diagrams called this process and only two asked a question they answer. Bean `bvuk`.\n\nWhat stays shared is what must not vary: the entry condition nobody may declare their way past, the untainted dispatch, and the restriction to a person or an agent. What a legitimate outcome IS does vary, and it now varies where it is asked.",
       "enforcement": "advisory",
-      "flowCount": 6,
+      "flowCount": 10,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
       "name": "Adjudication",
-      "nodeCount": 7,
+      "nodeCount": 10,
       "sourcePath": "processes/process/adjudication.bpmn",
       "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/process/adjudication.bpmn",
       "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Start_Disagreement",
@@ -396,9 +396,17 @@
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_StateFinding"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_1b",
       "@type": "bootstrap:SequenceFlow",
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_StateFinding",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Adjudicable"
@@ -417,7 +425,7 @@
       "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_Adjudicate",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
-      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/End_Adjudicated"
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Adjudicable",
@@ -427,6 +435,32 @@
       "name": "both sides present",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_Dispatch"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Ask",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clarified",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_Adjudicate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clear",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/End_Adjudicated"
     },
     {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_NotAdjudicable",
@@ -459,7 +493,10 @@
       "bpmnType": "bpmn:Task",
       "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_Adjudicator",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
-      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_3",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_3",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clarified"
+      ],
       "name": "Adjudicate the disagreement",
       "nodeKind": "activity",
       "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_4",
@@ -486,6 +523,22 @@
       "touchesWorkPlan": false
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_RunChecks",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_FeedbackProvider",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_1b",
+      "name": "Run every mechanical check; record each verdict",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/feedback-provider",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/A_StateFinding",
       "@type": "bootstrap:ProcessNode",
       "bpmnType": "bpmn:Task",
@@ -494,11 +547,28 @@
       "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_1",
       "name": "State the finding and what it read",
       "nodeKind": "activity",
-      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_2",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_1b",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/feedback-provider",
       "relaxable": true,
       "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/content-feedback",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/Call_Clarify",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:CallActivity",
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Ask",
+      "name": "Ask the author or editor",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clarified",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
       "touchesWorkPlan": false
     },
     {
@@ -507,7 +577,7 @@
       "bpmnType": "bpmn:EndEvent",
       "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_Adjudicator",
       "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
-      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_4",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clear",
       "name": "Adjudicated, with the reason recorded",
       "nodeKind": "end",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
@@ -541,6 +611,24 @@
       "outgoing": [
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Adjudicable",
         "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_NotAdjudicable"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/node/GW_Clear",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_4",
+      "name": "Decidable without asking?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Clear",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication#flow/F_Ask"
       ],
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
@@ -750,6 +838,321 @@
       "nodeKind": "start",
       "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_AskThePerson#flow/f1",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_AskThePerson",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "@type": "bootstrap:Process",
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/blind-round-trip.svg",
+      "description": "The cull every piece of agent-written content gets (req:propose-and-cull#blind-round-trip): a second party that did not write it reconstructs what it says from the content alone, and a third compares that reconstruction with what the content was meant to say. The process is general; the content kind overlays it (decisions/round-trip-method.dmn): translation is back-translated, code is restated as behaviour, narrative is restated as claims. Owner, 2026-12-04: 'any agentic developed content (translation, code, narrative) always needs blind round trip QAs. Heavily context dependent what QA is, but general processes that overlay context based on content being developed, processes being run.' Rules: untainted-verification.",
+      "enforcement": "strict",
+      "flowCount": 11,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Blind round trip",
+      "nodeCount": 11,
+      "sourcePath": "processes/process/blind-round-trip.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/process/blind-round-trip.bpmn",
+      "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Start_BRT",
+      "summary": "The cull every piece of agent-written content gets (req:propose-and-cull#blind-round-trip): a second party that did not write it reconstructs what it says from the content alone, and a third compares that reconstruction with what the content was meant to say."
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_1",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Start_BRT",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Method"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Call_Translation",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_Translation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_3",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_RecordNA",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_NotVerified"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_4",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/C_Reconstruct",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/J_Compare"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_5",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/J_Compare",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_Record"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_6",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_Record",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_Verified"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_No",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Dispatch",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_RecordNA"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_None",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Method",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "none",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_RecordNA"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Reconstruct",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Method",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "reconstruct",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Dispatch"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Translation",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Method",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "translation",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Call_Translation"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Yes",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Dispatch",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/C_Reconstruct"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Adjudicator",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Adjudicator",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Producer",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Blind checker",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_Record",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_5",
+      "name": "Record both witnesses",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_6",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/A_RecordNA",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_None",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_No"
+      ],
+      "name": "Record could not decide",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_3",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/C_Reconstruct",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Yes",
+      "name": "Reconstruct from the content alone",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_4",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Call_Translation",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:CallActivity",
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_TranslationRoundTrip",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Translation",
+      "name": "Translation round trip",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_NotVerified",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_3",
+      "name": "Not verified",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_Translation",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Checker",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_2",
+      "name": "Translation verdicts recorded",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/blind-checker",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/End_Verified",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_6",
+      "name": "Verdicts recorded",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Dispatch",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Reconstruct",
+      "name": "Two parties available?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_No",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Yes"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/GW_Method",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "decidedBy": "https://litlfred.github.io/folio-assistant/cat-harness/decision/round-trip-method/Decision_RoundTripMethod",
+      "decisionRef": "decisions/round-trip-method.dmn#Decision_RoundTripMethod",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_1",
+      "name": "Which round trip?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Translation",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_Reconstruct",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_None"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/J_Compare",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_4",
+      "name": "Compare with the intent, name each drift",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_5",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/node/Start_BRT",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:StartEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Agent-written content to check",
+      "nodeKind": "start",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip#flow/SF_BRT_1",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_BlindRoundTrip",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "relaxable": true,
       "touchesWorkPlan": false
@@ -3073,6 +3476,270 @@
       "touchesWorkPlan": false
     },
     {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "@type": "bootstrap:Process",
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/clarification.svg",
+      "description": "An adjudicator who cannot judge without knowing what was meant asks the author or editor, rather than guessing; and when the answer is a rule that will hold beyond this case, the person is asked whether to keep it, and it is kept in the place its scope says. Called from adjudication, and from any judging step that may need it. Owner, 2026-12-04: 'if adjudicator has questions, needs to go back to author/editor for clarification. If clarification is general rule, ask if user want to add to memory (if it can) in appropriate place.' Rule: req:propose-and-cull#clarify-not-guess.",
+      "enforcement": "strict",
+      "flowCount": 9,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Clarification",
+      "nodeCount": 9,
+      "sourcePath": "processes/process/clarification.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/process/clarification.bpmn",
+      "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Start_Q",
+      "summary": "An adjudicator who cannot judge without knowing what was meant asks the author or editor, rather than guessing; and when the answer is a rule that will hold beyond this case, the person is asked whether to keep it, and it is kept in the place its scope says."
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_1",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Start_Q",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Ask"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Ask",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/R_Answer"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_3",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/R_Answer",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_General"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_4",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Call_AskKeep",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_Keep"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_5",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Save",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/End_Saved"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepNo",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_Keep",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/End_Answered"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepYes",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_Keep",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Save"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_No",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_General",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/End_Answered"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_Yes",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_General",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Call_AskKeep"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Adjudicator",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Adjudicator",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Author",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Author or editor",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Person",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Ask",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_1",
+      "name": "Ask the author or editor",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/untainted-verification",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Save",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepYes",
+      "name": "Save it where its scope says",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_5",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/placement",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Call_AskKeep",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:CallActivity",
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_AskThePerson",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_Yes",
+      "name": "Ask whether to keep it as a rule",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_4",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/interaction-modality",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/End_Answered",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_No",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepNo"
+      ],
+      "name": "Answered; back to adjudication",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/End_Saved",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_5",
+      "name": "Kept as a rule",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_General",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_3",
+      "name": "A general rule?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_No",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_Yes"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/GW_Keep",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_4",
+      "name": "Keep it?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepNo",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_KeepYes"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/R_Answer",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Author",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_2",
+      "name": "Answer about intent",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_3",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/Start_Q",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:StartEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/lane/Lane_Adjudicator",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "The adjudicator has a question",
+      "nodeKind": "start",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification#flow/SF_CL_1",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/adjudicator",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CriterionAdjudication",
       "@type": "bootstrap:Process",
       "conformsTo": [
@@ -3898,6 +4565,309 @@
       "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_OptionsAnalysis#flow/SF_Process_OptionsAnalysis_1",
       "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_OptionsAnalysis",
       "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/business-analyst",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "@type": "bootstrap:Process",
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "depiction": "https://litlfred.github.io/folio-assistant/assets/img/workflows/propose-and-cull.svg",
+      "description": "The loop every harness process instantiates. An agent proposes; declared culls (deterministic checks, plus judgements where no check exists) decide what is kept. It names no domain: a concrete process is this loop with its own skill, criteria and gates filled in. What the loop does and does not guarantee is methodologies/propose-then-cull.md; how to run it is the skill propose-and-cull, whose output schema carries the facts the outcome gateway reads.",
+      "enforcement": "strict",
+      "flowCount": 11,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Propose, then cull",
+      "nodeCount": 10,
+      "sourcePath": "processes/process/propose-and-cull.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/process/propose-and-cull.bpmn",
+      "startNode": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Start_PC",
+      "summary": "The loop every harness process instantiates."
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_1",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Start_PC",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_ChooseSkill"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_2",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_ChooseSkill",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Propose"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_3",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Propose",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_4",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_5",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Repair",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Propose"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_6",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_Adjudicate",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_7",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_AskPerson",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/End_Handed"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Accept",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "accept",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/End_Accepted"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Adjudicate",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "adjudicate",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_Adjudicate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Person",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "person",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_AskPerson"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Repair",
+      "@type": "bootstrap:SequenceFlow",
+      "from": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "repair",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "to": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Repair"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Agent",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Agent",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Gates",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/validation-pipeline",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Gates",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Person",
+      "@type": "cat-harness:Lane",
+      "bindsRole": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "Person",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_ChooseSkill",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_1",
+      "name": "Choose the skill and its culls",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_2",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Propose",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_2",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_5"
+      ],
+      "name": "Propose",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_3",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/A_Repair",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Repair",
+      "name": "Read the findings and revise",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_5",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_Adjudicate",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:CallActivity",
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CriterionAdjudication",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Adjudicate",
+      "name": "Adjudicate the undecided cull",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_6",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/adjudication",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Call_AskPerson",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:CallActivity",
+      "calledElement": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_AskThePerson",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Person",
+      "name": "Ask the person",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_7",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/interaction-modality",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/End_Accepted",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Gates",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Accept",
+      "name": "Accepted",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/validation-pipeline",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/End_Handed",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:EndEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Person",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_7",
+      "name": "Decided by the person",
+      "nodeKind": "end",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/user",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "decidedBy": "https://litlfred.github.io/folio-assistant/cat-harness/decision/cull-outcome/Decision_CullOutcome",
+      "decisionRef": "decisions/cull-outcome.dmn#Decision_CullOutcome",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Gates",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_4",
+      "name": "Accept, repair, adjudicate or ask?",
+      "nodeKind": "exclusive",
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Repair",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Accept",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Adjudicate",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Person"
+      ],
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/validation-pipeline",
+      "relaxable": true,
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:Task",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Gates",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_3",
+        "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_6"
+      ],
+      "name": "Run the declared culls",
+      "nodeKind": "activity",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_4",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/validation-pipeline",
+      "relaxable": true,
+      "requires": "https://litlfred.github.io/folio-assistant/cat-harness/skill/platform-gates",
+      "touchesWorkPlan": false
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/node/Start_PC",
+      "@type": "bootstrap:ProcessNode",
+      "bpmnType": "bpmn:StartEvent",
+      "inLane": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull/lane/Lane_Agent",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+      "name": "A step needs an output",
+      "nodeKind": "start",
+      "outgoing": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_1",
+      "partOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull",
+      "performedBy": "https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent",
       "relaxable": true,
       "touchesWorkPlan": false
     },
@@ -5312,6 +6282,15 @@
       "@type": "bootstrap:Subgraph",
       "hasMember": [
         {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/cull-outcome/Decision_CullOutcome",
+          "@type": "cat-harness:Decision",
+          "conformsTo": "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dmn-1.3",
+          "hitPolicy": "FIRST",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+          "name": "Is the proposal accepted, repaired, adjudicated or handed to the person?",
+          "sourcePath": "processes/process/decisions/cull-outcome.dmn"
+        },
+        {
           "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/requirement-signoff-recorded/Decision_RequirementSignoffRecorded",
           "@type": "cat-harness:Decision",
           "conformsTo": "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dmn-1.3",
@@ -5319,6 +6298,15 @@
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
           "name": "Is the sign-off recorded, and does it let the work proceed?",
           "sourcePath": "processes/process/decisions/requirement-signoff-recorded.dmn"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/cat-harness/decision/round-trip-method/Decision_RoundTripMethod",
+          "@type": "cat-harness:Decision",
+          "conformsTo": "https://litlfred.github.io/folio-assistant/cat-harness/externalSchema/omg-dmn-1.3",
+          "hitPolicy": "FIRST",
+          "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/processes",
+          "name": "Which blind round trip applies to this content?",
+          "sourcePath": "processes/process/decisions/round-trip-method.dmn"
         }
       ],
       "holdsGraph": [

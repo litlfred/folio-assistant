@@ -118,7 +118,8 @@
       "type": "object",
       "required": [
         "candidate",
-        "chosenBy"
+        "chosenBy",
+        "shown"
       ],
       "description": "Design use: the candidate the human reviewer chose. Absent until they choose; an agent never records a choice on a person's behalf.",
       "properties": {
@@ -134,6 +135,45 @@
           "type": "string",
           "format": "uri",
           "description": "Where the choice is recorded: the issue or pull request comment, or, when it was made in the conversation, the proposal section that records it."
+        },
+        "shown": {
+          "type": "object",
+          "required": [
+            "inConversation",
+            "at",
+            "clean"
+          ],
+          "description": "Proof the candidates were put in front of the person before they chose, in the conversation they are working in (not only in an issue or pull request). Required: a choice recorded without it is not a choice the person made on seeing the design.",
+          "properties": {
+            "inConversation": {
+              "type": "boolean",
+              "const": true,
+              "description": "The candidates' screenshots (as images) or rendered preview links were posted in the requester's conversation."
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When they were shown."
+            },
+            "link": {
+              "type": "string",
+              "format": "uri",
+              "description": "A link to the message or comment that showed them, where one exists."
+            },
+            "clean": {
+              "type": "boolean",
+              "const": true,
+              "description": "The images shown are the design only: no explanations, callouts or narrative drawn into them. Explanations were attached beside each image as separate text, after one plain line saying what is mocked up."
+            },
+            "before": {
+              "type": "string",
+              "description": "For a change to an existing surface: repository-relative path of the clean BEFORE image, shown separately from the after image."
+            },
+            "after": {
+              "type": "string",
+              "description": "For a change to an existing surface: repository-relative path of the clean AFTER image."
+            }
+          }
         }
       }
     },

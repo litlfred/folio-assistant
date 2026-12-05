@@ -1,0 +1,358 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_PaperErratumFormalisation",
+ "markers": [
+  {
+   "id": "Task_Printed",
+   "name": "State it as printed, with sorry",
+   "left": 17.65,
+   "top": 10.66,
+   "box": {
+    "left": 13.83,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Test",
+   "name": "Test the printed statement",
+   "left": 25.55,
+   "top": 10.66,
+   "box": {
+    "left": 21.73,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Correct",
+   "name": "State and prove the correction",
+   "left": 43.47,
+   "top": 10.66,
+   "box": {
+    "left": 39.65,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Paper",
+   "name": "Record the erratum in the paper",
+   "left": 51.37,
+   "top": 10.66,
+   "box": {
+    "left": 47.55,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Checks",
+   "name": "Run the mechanical checks",
+   "left": 59.27,
+   "top": 10.66,
+   "box": {
+    "left": 55.45,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Review",
+   "name": "Review the pair against the source",
+   "left": 67.18,
+   "top": 43.44,
+   "box": {
+    "left": 63.36,
+    "top": 52.46,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Call_Ruling",
+   "name": "Author rules on the erratum",
+   "left": 75.08,
+   "top": 76.23,
+   "box": {
+    "left": 71.26,
+    "top": 85.25,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Record",
+   "name": "Record the ruling",
+   "left": 82.98,
+   "top": 10.66,
+   "box": {
+    "left": 79.16,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  }
+ ],
+ "processHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation",
+ "tasks": {
+  "Task_Printed": {
+   "id": "Task_Printed",
+   "name": "State it as printed, with sorry",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Printed",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Printed",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    },
+    {
+     "name": "lean-discipline",
+     "href": "../../../reference/skill-instructions/lean-discipline.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Test": {
+   "id": "Task_Test",
+   "name": "Test the printed statement",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Test",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Test",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    },
+    {
+     "name": "formalize-first",
+     "href": "../../../reference/skill-instructions/formalize-first.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Correct": {
+   "id": "Task_Correct",
+   "name": "State and prove the correction",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Correct",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Correct",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    },
+    {
+     "name": "lean-discipline",
+     "href": "../../../reference/skill-instructions/lean-discipline.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Paper": {
+   "id": "Task_Paper",
+   "name": "Record the erratum in the paper",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Paper",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Paper",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    },
+    {
+     "name": "math-md-authoring",
+     "href": "../../../reference/skill-instructions/math-md-authoring.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Checks": {
+   "id": "Task_Checks",
+   "name": "Run the mechanical checks",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Checks",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Checks",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "lean-discipline",
+     "href": "../../../reference/skill-instructions/lean-discipline.html"
+    },
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Review": {
+   "id": "Task_Review",
+   "name": "Review the pair against the source",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Review",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Review",
+   "lane": "Reviewer",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Reviewer",
+   "skills": [
+    {
+     "name": "proof-narrative-lean-equivalence",
+     "href": "../../../reference/skill-instructions/proof-narrative-lean-equivalence.html"
+    }
+   ],
+   "role": {
+    "name": "reviewer",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/reviewer",
+    "title": "Reviewer / SME",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../reference/skill-instructions/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../reference/skill-instructions/content-feedback.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "href": "../../../reference/skill-instructions/narrative-asserts-code.html"
+     },
+     {
+      "name": "rendered-impact",
+      "href": "../../../reference/skill-instructions/rendered-impact.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../reference/skill-instructions/translation-manager.html"
+     },
+     {
+      "name": "visual-diff",
+      "href": "../../../reference/skill-instructions/visual-diff.html"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../reference/skill-instructions/voice-overlay-review.html"
+     }
+    ]
+   }
+  },
+  "Call_Ruling": {
+   "id": "Call_Ruling",
+   "name": "Author rules on the erratum",
+   "type": "bpmn:CallActivity",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Call_Ruling",
+   "stepHref": "paper-erratum-formalisation.html#step-Call_Ruling",
+   "lane": "Author",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Author",
+   "skills": [
+    {
+     "name": "adjudication",
+     "href": "../../../reference/skill-instructions/adjudication.html"
+    }
+   ],
+   "calls": {
+    "name": "Adjudication",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Adjudication",
+    "diagram": "adjudication.html"
+   },
+   "role": {
+    "name": "author",
+    "href": "https://litlfred.github.io/folio-assistant/cat-harness/role/author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../reference/skill-instructions/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../reference/skill-instructions/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../reference/skill-instructions/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../reference/skill-instructions/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../reference/skill-instructions/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../reference/skill-instructions/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../reference/skill-instructions/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../reference/skill-instructions/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../reference/skill-instructions/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../reference/skill-instructions/staging-review.html"
+     },
+     {
+      "name": "todo-manager",
+      "href": "../../../reference/skill-instructions/todo-manager.html"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "href": "../../../reference/skill-instructions/voice-authoring-guidance.html"
+     }
+    ]
+   }
+  },
+  "Task_Record": {
+   "id": "Task_Record",
+   "name": "Record the ruling",
+   "type": "bpmn:Task",
+   "href": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/Task_Record",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Record",
+   "lane": "Ingesting agent",
+   "laneHref": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../reference/skill-instructions/paper-importer.html"
+    }
+   ],
+   "binding": "dangling"
+  }
+ }
+}

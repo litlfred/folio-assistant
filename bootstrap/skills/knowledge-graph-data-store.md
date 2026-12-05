@@ -8,6 +8,8 @@ description: >
   tested against.
 tested-by:
   - https://github.com/litlfred/bootstrap-tools/blob/main/scripts/knowledge-graph-data-store.test.ts
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The Knowledge Graph Data Store's contract

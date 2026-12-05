@@ -1,0 +1,41 @@
+{
+  "$ref": "#/definitions/Message",
+  "definitions": {
+    "Message": {
+      "type": "object",
+      "properties": {
+        "markdown": {
+          "type": "string",
+          "description": "The message itself, in markdown: the request, the answer, the report, the question."
+        },
+        "links": {
+          "description": "Things the message points at, kept apart from the prose so a reader can open them without parsing it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "href": {
+                "type": "string",
+                "description": "A URL or a path in the repository."
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "href"
+            ],
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "markdown"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/bootstrap-tools/schema/zod/message/MessageSchema.schema.json",
+  "title": "MessageSchema",
+  "description": "Generated from `MessageSchema` in schemas/message.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable."
+}

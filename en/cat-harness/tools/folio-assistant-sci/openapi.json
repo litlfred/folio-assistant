@@ -14,6 +14,9 @@
       "name": "build-pdf"
     },
     {
+      "name": "cited-result-escalation"
+    },
+    {
       "name": "content-validate"
     },
     {
@@ -51,6 +54,9 @@
     },
     {
       "name": "lean-proof-vacuity-audit"
+    },
+    {
+      "name": "paper-importer"
     },
     {
       "name": "proof-status-tracking"
@@ -140,6 +146,79 @@
         ]
       }
     },
+    "/tools/cited-result-audit": {
+      "post": {
+        "operationId": "cited-result-audit",
+        "summary": "Cited-result escalation audit",
+        "description": "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+        "tags": [
+          "cited-result-escalation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "cited-result-audit/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio repository root (default: the working directory)."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the full report as JSON (`cited-result-audit/v1`)."
+                  },
+                  "queue": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Write one action per cited result that is not yet proved."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "Counts by rung, then the cited results with the most citing sites first, each with its next action. A citation it cannot resolve is reported as unknown-reference or not-held, never dropped."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/cited-result-audit.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/cited-result-audit.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "cited-result-escalation"
+        ]
+      }
+    },
     "/tools/content-manifest-validate": {
       "post": {
         "operationId": "content-manifest-validate",
@@ -219,6 +298,92 @@
         }
       }
     },
+    "/tools/erratum-pairs": {
+      "post": {
+        "operationId": "erratum-pairs",
+        "summary": "Every formalised erratum is a pair: the printed statement kept with a cited sorry, the correction proved",
+        "description": "Reads the erratum markers in a paper's Lean doc comments (`Erratum: <id> (as printed)`, `(corrected)`, `(refutes printed)`) and, with `--folio`, the erratum remark blocks tagged `erratum` and `lean`. Fails, naming the erratum, the rule and the declaration, when an erratum lacks its as-printed or its corrected declaration, when the as-printed one is not closed by `sorry` with `-- Ref:` and `-- Erratum:` lines, or when a corrected or refuting one uses `sorry`. The mechanical check of Process_PaperErratumFormalisation, run before the author adjudicates and again at merge.",
+        "tags": [
+          "paper-importer"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "erratum-pairs/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lean": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The paper's Lake package directory."
+                  },
+                  "folio": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The paper's content directory, whose erratum remarks tagged `lean` must each have a pair."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the declarations found and the findings as JSON."
+                  }
+                },
+                "required": [
+                  "lean"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "One line per finding (erratum, rule, file:line declaration, how to clear it), or one summary line; exit 1 on any finding."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/erratum-pairs.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-sci/adapters/paper/lean/erratum-pairs.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "paper-importer"
+        ],
+        "x-skill-contracts": {
+          "paper-importer.output": {
+            "$ref": "#/components/schemas/skill.paper-importer.output"
+          }
+        },
+        "x-selection": {
+          "when": "After a paper's errata are formalised, before the author rules on them, and in the folio's merge QA.",
+          "limits": "Reads text: that a corrected declaration is free of sorryAx transitively is `#print axioms`, run by lean-verify on the names it reports.",
+          "cost": "Milliseconds; no Lean is built."
+        }
+      }
+    },
     "/tools/headless-render-qc": {
       "post": {
         "operationId": "headless-render-qc",
@@ -282,7 +447,15 @@
         },
         "x-satisfies": [
           "rendered-verification"
-        ]
+        ],
+        "x-skill-contracts": {
+          "rendered-verification.findings": {
+            "$ref": "#/components/schemas/skill.rendered-verification.findings"
+          },
+          "rendered-verification.target": {
+            "$ref": "#/components/schemas/skill.rendered-verification.target"
+          }
+        }
       }
     },
     "/tools/latex-image": {
@@ -652,6 +825,98 @@
         "x-satisfies": [
           "lean-proof-vacuity-audit"
         ]
+      }
+    },
+    "/tools/lean-axioms": {
+      "post": {
+        "operationId": "lean-axioms",
+        "summary": "Record the axioms each paged Lean declaration depends on",
+        "description": "Writes one `.lean` file that imports the modules of a published Lean KG's paged declarations (`data/d/*.jsonld`) and runs `#print axioms` for each, runs it with `lake env lean` under the package's Lake root, and writes Lean's answers as `folio-lean-axioms/v1`, the file `lean-kg-publish --axioms` records into each declaration node (and the ∀ panel shows). A declaration Lean cannot find is left out, so its node keeps saying \"not recorded\" rather than \"none\".",
+        "tags": [
+          "lean-html-docs"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "lean-axioms/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lakeRoot": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The Lake package root, built (`lean-cache-restore`)."
+                  },
+                  "kg": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "A published Lean KG viewer directory, or its `data/`."
+                  },
+                  "out": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Where to write `axioms.json`."
+                  },
+                  "ref": {
+                    "$ref": "#/components/schemas/Branch",
+                    "description": "The commit the answers were computed at."
+                  },
+                  "dryRun": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the first batch's `.lean` source and the command; run nothing."
+                  }
+                },
+                "required": [
+                  "lakeRoot",
+                  "kg",
+                  "out"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "axioms": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`folio-lean-axioms/v1`: `{ axioms: { <decl>: [<axiom>, …] } }`."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-axioms.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-axioms.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun",
+            "lake"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-html-docs"
+        ],
+        "x-selection": {
+          "when": "After a Lean KG is published with declaration nodes, on a checkout whose Lake package is built, to fill the nodes' Axioms row.",
+          "limits": "Needs the package built; it starts no build and refuses when `lake` is not on PATH. One `lake env lean` per batch of 200 declarations.",
+          "cost": "One Lean process per batch, each importing the batch's modules from the built cache: roughly the time to load those `.olean`s, plus milliseconds per declaration. Not yet measured on qou."
+        }
       }
     },
     "/tools/lean-build": {
@@ -1070,7 +1335,7 @@
       "post": {
         "operationId": "lean-kg-publish",
         "summary": "Publish the dynamic Lean viewer: doc-gen4 declaration data as knowledge-graph shards",
-        "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site with a single viewer page that loads modules, signature chunks and the search list on demand. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
+        "description": "Ingest doc-gen4's per-module declaration data (`.lake/build/doc-data/declaration-data-<Module>.bmp`) into JSON-LD shards — one per module, with declaration nodes, `imports` edges and `formalizes` edges to the content blocks whose `lean.ref` names each declaration — and publish them under the folio's site as thin pages (one per module, one per paged declaration, each naming its JSON-LD node; `lean-kg-pages.ts`) that load modules, signature chunks, declaration nodes and the search list on demand. Each paged declaration's node (`data/d/<stem>.jsonld`) is the rendered declaration with its build status, axioms, formalized blocks and cited results: what the document site's ∀ panel loads. Signatures are chunked 500 declarations per file so a 12,804-declaration module stays usable. With `--base` it writes a STAGING overlay: only modules whose content hash differs from the published base, plus `overlay.json`; the viewer loads the rest from the base. Rails the viewer page with the same pass as `lean-render-publish`.",
         "tags": [
           "lean-html-docs"
         ],
@@ -1087,7 +1352,15 @@
                 "properties": {
                   "docData": {
                     "$ref": "#/components/schemas/RepoPath",
-                    "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`."
+                    "description": "doc-gen4's `.lake/build/doc-data` from `lean-html-docs`. This or `--from-kg`."
+                  },
+                  "fromKg": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "An already-published combined KG (a viewer directory holding `data/`, e.g. the mounted Lean store, or its `data/`): cut this sub-KG out of it with no Lean build. Needs `--modules`."
+                  },
+                  "sibling": {
+                    "$ref": "#/components/schemas/IdList",
+                    "description": "`<package>/<Root>[,…]`: a link into module root `<Root>` goes to package `<package>`'s sub-KG, published beside this one (`../<package>/`). Repeat for several."
                   },
                   "site": {
                     "$ref": "#/components/schemas/RepoPath",
@@ -1117,6 +1390,18 @@
                     "$ref": "#/components/schemas/RepoPath",
                     "description": "Path of the content root inside the repo, for block links."
                   },
+                  "declPages": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Which declarations get a page and a node: `paper` (default: a block formalizes it or it cites a result), `all`, or `none`."
+                  },
+                  "libraryBase": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The library entry pages, relative to the viewer root (`../../cat-harness/library/qou/`): a cited result links to `<doc-id>/#real-<claim>` there."
+                  },
+                  "axioms": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "A `folio-lean-axioms/v1` file from `lean-axioms`; with `--from-kg` the store's own `data/axioms.json` is used."
+                  },
                   "base": {
                     "$ref": "#/components/schemas/Url",
                     "description": "Published `data/` of the base graph; enables the STAGING overlay."
@@ -1143,7 +1428,6 @@
                   }
                 },
                 "required": [
-                  "docData",
                   "site"
                 ],
                 "additionalProperties": false
@@ -1161,7 +1445,7 @@
                   "properties": {
                     "viewer": {
                       "$ref": "#/components/schemas/RepoPath",
-                      "description": "`<site>/<route>/`: index.html, viewer.js/css, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, overlay.json)."
+                      "description": "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json)."
                     }
                   }
                 }
@@ -1186,9 +1470,9 @@
           "lean-html-docs"
         ],
         "x-selection": {
-          "when": "Instead of `lean-render-publish` when the folio publishes its Lean as a dynamic viewer over graph shards, and for STAGING branches with `--base`.",
-          "limits": "doc-gen4 still has to elaborate: the shards come from its doc-data, so `lean-html-docs` (or a restored doc-gen4 cache) runs first. Links into pruned modules go to the community docs, built from their Mathlib. Docstrings are rendered client-side with marked and MathJax from CDNs.",
-          "cost": "Measured on qou 2026-10-11: 3,011 modules, 53,565 declarations, 651 formalizing a block; 6,005 files / 171 MB / 13 s; a no-change overlay writes 0 module files."
+          "when": "Instead of `lean-render-publish` when the folio publishes its Lean as a dynamic viewer over graph shards, and for STAGING branches with `--base`. Once per Lake package, with `--route lean/<package>` and `--sibling` for the other packages' roots, for one sub-KG per package (owner, 2026-11-24); with `--from-kg` when the site build has the published render but no doc-gen4 run.",
+          "limits": "doc-gen4 still has to elaborate: the shards come from its doc-data, so `lean-html-docs` (or a restored doc-gen4 cache) runs first. Links into pruned modules go to the community docs, built from their Mathlib. Docstrings are rendered client-side with marked and MathJax from CDNs. Axioms appear only when `lean-axioms` has run on a built package; otherwise a declaration says they are not recorded.",
+          "cost": "Measured on qou 2026-10-11: 3,011 modules, 53,565 declarations, 651 formalizing a block; 6,005 files / 171 MB / 13 s; a no-change overlay writes 0 module files. Thin pages, measured on qou's published store 2026-11-28 with `--from-kg`: 4,480 module pages and 463 declaration pages and nodes in 3.5 s; each page is under 6 KB and loads its node from the KG."
         }
       }
     },
@@ -1295,6 +1579,104 @@
           "when": "After the folio's site is built and before it is checked and published (`stage-folio-local.ts` step 2 runs the same rail): put the Lean render into it as the `lean` directory's visualiser.",
           "limits": "Pruned links point at the community docs, built from THEIR Mathlib rather than the folio's pin; doc-gen4's search index still lists pruned declarations, whose hits 404. The rail's assets load from the platform's published site, as on every foreign-site page.",
           "cost": "Measured on qou's July render: pruned to QOU,UGB,Fred2005 34 pages / 29 MB / about 5 s; unpruned 4,193 pages / 533 MB / 347 s."
+        }
+      }
+    },
+    "/tools/lean-subkgs": {
+      "post": {
+        "operationId": "lean-subkgs",
+        "summary": "One Lean sub-KG viewer per Lake package, derived from the folio's declarations",
+        "description": "Reads the folio's Lake packages from its root lakefile (each `[[require]]` with a local `path`) and joins them to the directories its instance declaration marks with graph typology `lean`, whose `coverage.visualiser` names the route (`en/lean/<package>/index.html`). `--check` fails, naming what to declare, when a package has no viewer; `--list` prints package, directory, route and title; otherwise it cuts each package's sub-KG out of the mounted Lean store with `lean-kg-publish --from-kg`, with `--sibling` for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with `--strict`). Replaces a hand-kept package list in a folio's site step, so a paper that gains Lean gains its viewer.",
+        "tags": [
+          "lean-html-docs"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "lean-subkgs/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instance": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's instance declaration (`<instance>.json`)."
+                  },
+                  "lakefile": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's root `lakefile.toml`."
+                  },
+                  "check": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Only check that every package has a declared viewer."
+                  },
+                  "list": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print `<package>\\t<dir>\\t<route>\\t<title>` per package."
+                  },
+                  "store": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The mounted Lean store (a viewer directory holding `data/index.json`)."
+                  },
+                  "site": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Where the sub-KGs are written, each at its declared route."
+                  },
+                  "strict": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "A package missing from the store is an error, not a placeholder."
+                  }
+                },
+                "required": [
+                  "instance",
+                  "lakefile"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subKgs": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`<site>/<route>/` per package: a `lean-kg-publish` viewer, or a placeholder page when the store is behind."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-subkgs.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-html-docs"
+        ],
+        "x-selection": {
+          "when": "In a folio's site build, in place of a loop over a hand-kept package list; `--check` in a folio's QA so a new Lake package without a viewer declaration fails loud.",
+          "limits": "Builds no Lean: a package the store does not hold needs `lean-html-docs` and a store push before its viewer has declarations.",
+          "cost": "As `lean-kg-publish --from-kg`, once per package."
         }
       }
     },
@@ -1768,7 +2150,15 @@
         "x-satisfies": [
           "docs-generation",
           "proof-status-tracking"
-        ]
+        ],
+        "x-skill-contracts": {
+          "docs-generation.change-set": {
+            "$ref": "#/components/schemas/skill.docs-generation.change-set"
+          },
+          "docs-generation.target": {
+            "$ref": "#/components/schemas/skill.docs-generation.target"
+          }
+        }
       }
     },
     "/tools/proof-objects-extract": {
@@ -2127,6 +2517,12 @@
         "description": "A boolean switch — projects to a bare flag, with no value word",
         "x-iri": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/Flag"
       },
+      "IdList": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*(?:,[A-Za-z0-9][A-Za-z0-9._/-]*)*$",
+        "description": "Comma-separated ids, e.g. skills,processes/sdlc or bean-query,agent-memory",
+        "x-iri": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/IdList"
+      },
       "InstanceId": {
         "type": "string",
         "minLength": 1,
@@ -2478,6 +2874,277 @@
           }
         },
         "$comment": "Copy of cat-harness schemas/staging-comparison.schema.json; cat-harness schemas/staging.test.ts fails when a copy drifts."
+      },
+      "skill.docs-generation.change-set": {
+        "title": "Change set",
+        "description": "The message, enriched with what the skill changed. The output of a skill that writes: files, nodes, branches, pull requests or work items. The message says why; the fields say where, so a reviewer can open every change.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "changed"
+        ],
+        "properties": {
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every path, node id or work item created, edited or removed. Empty when the skill decided nothing needed changing, which the message says."
+          },
+          "branch": {
+            "type": "string"
+          },
+          "pullRequest": {
+            "type": "string",
+            "description": "The pull request the change is in, as a URL."
+          },
+          "commits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "skill.docs-generation.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
+      },
+      "skill.paper-importer.output": {
+        "title": "Paper Importer Output",
+        "description": "Output of the paper-importer skill: the change set it proposes, plus one record per erratum the import formalises (process Process_PaperErratumFormalisation, requirement req:math-sci-discipline#erratum-pair). Owner, 2026-12-04.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "errata": {
+                "type": "array",
+                "description": "Each erratum the import formalises, as the pair of Lean declarations that erratum-pairs checks.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "block",
+                    "asPrinted",
+                    "corrected",
+                    "status"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^E[\\w.-]+$",
+                      "description": "The erratum id, as in the paper's errata list (E3.1)."
+                    },
+                    "block": {
+                      "type": "string",
+                      "description": "The label of the content block whose printed text the erratum corrects."
+                    },
+                    "asPrinted": {
+                      "type": "object",
+                      "required": [
+                        "decl",
+                        "source"
+                      ],
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of the as-printed declaration (closed by sorry)."
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "Where the paper states it (the -- Ref: line): statement number, section, page."
+                        }
+                      }
+                    },
+                    "corrected": {
+                      "type": "object",
+                      "required": [
+                        "decl"
+                      ],
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of the corrected declaration (proved, no sorry)."
+                        }
+                      }
+                    },
+                    "refutation": {
+                      "type": "object",
+                      "properties": {
+                        "decl": {
+                          "type": "string",
+                          "description": "Package-qualified ref of a sorry-free proof that the printed statement fails."
+                        },
+                        "counterexample": {
+                          "type": "string",
+                          "description": "The counterexample in one line, when there is one."
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "proposed",
+                        "settled"
+                      ],
+                      "description": "settled only after the author has ruled."
+                    },
+                    "ruling": {
+                      "type": "object",
+                      "required": [
+                        "by",
+                        "date",
+                        "verdict"
+                      ],
+                      "properties": {
+                        "by": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "verdict": {
+                          "type": "string",
+                          "description": "The ruling in the author's words, or a faithful one-line summary."
+                        },
+                        "record": {
+                          "type": "string",
+                          "description": "Where the ruling is recorded: an issue, a decision card, an owner-rulings row."
+                        }
+                      }
+                    },
+                    "checks": {
+                      "type": "object",
+                      "description": "The mechanical checks, RUN before adjudication.",
+                      "properties": {
+                        "erratumPairs": {
+                          "type": "string",
+                          "enum": [
+                            "pass",
+                            "fail"
+                          ]
+                        },
+                        "leanDirect": {
+                          "type": "string",
+                          "enum": [
+                            "pass",
+                            "fail"
+                          ]
+                        },
+                        "axioms": {
+                          "type": "string",
+                          "description": "#print axioms of the corrected and refuting declarations."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "skill.rendered-verification.findings": {
+        "title": "Findings",
+        "description": "The message, enriched with a verdict and findings. The output of a skill that checks, audits, reviews or verifies. A finding has the shape of KgFindingSchema in cat-harness-tools schemas/sdlc/kg-qa.ts (where, detail), plus an optional severity. 'unknown' is a verdict, never a pass: a check over nothing is not a clean run.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "verdict",
+          "findings"
+        ],
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "where",
+                "detail"
+              ],
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "description": "The file, node or place the finding is about."
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "What is wrong there, or what could not be determined."
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "skill.rendered-verification.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
       },
       "skill.staging-review.input": {
         "title": "Staging Review Input",

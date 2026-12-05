@@ -5,20 +5,42 @@
   "_generated": "gen-subgraph-jsonld.ts — do not hand-edit; run `bun run cat subgraph:jsonld`",
   "hasMember": [
     {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/model-estimates-with-error",
+      "@type": "bootstrap:Skill",
+      "ambiguous": false,
+      "description": "Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare, and give the estimate a status on two axes (how it was made, how well it agrees) computed by estimate-status.dmn. Use for an accuracy table, a scorecard, a \"the model gives X against a measured Y\" sentence, or any prediction a science folio quotes.",
+      "hasIOContract": true,
+      "hasInstructions": true,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "instructionLines": 180,
+      "instructionsPath": "skills/data/model-estimates-with-error.md",
+      "name": "model-estimates-with-error",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "payload": {
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5cc298ad495bb9a3471069681db94eb0d83037723fe18bc1f68ba991cbff7569",
+        "bytes": 8362,
+        "sha256": "5cc298ad495bb9a3471069681db94eb0d83037723fe18bc1f68ba991cbff7569"
+      },
+      "title": "Model estimates with error"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/reference-dataset-ingestion",
       "@type": "bootstrap:Skill",
       "ambiguous": false,
       "description": "Ingest a published REFERENCE dataset — a constants table such as CODATA, AME or PDG — into a library entry whose values are addressable in prose as {{ <instance>.library.<entry>.<slug> }}, with edition, source, sha256 and licence recorded. Use when a paper quotes a physical constant, when a value is hard-coded in a script or registry, or before adding a \"vendored snapshot\" of someone else's numbers.",
-      "hasIOContract": false,
+      "hasIOContract": true,
       "hasInstructions": true,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills",
-      "instructionLines": 95,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "instructionLines": 99,
       "instructionsPath": "skills/data/reference-dataset-ingestion.md",
       "name": "reference-dataset-ingestion",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "payload": {
-        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9564f07ee4ee7e8d660f4df370e45f79d8d3b67f116e01e763b5c83ccf1c6c0d",
-        "bytes": 4234,
-        "sha256": "9564f07ee4ee7e8d660f4df370e45f79d8d3b67f116e01e763b5c83ccf1c6c0d"
+        "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/02be48b0117658cd8d19be35a65078d46697bba091af7413f147c646e8a91bbf",
+        "bytes": 5292,
+        "sha256": "02be48b0117658cd8d19be35a65078d46697bba091af7413f147c646e8a91bbf"
       },
       "title": "Reference dataset ingestion"
     }

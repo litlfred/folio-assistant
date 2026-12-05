@@ -9,9 +9,11 @@
       "name": "simulator",
       "title": "Simulator Skill",
       "instructionsPath": "skills/content/folio-paper-adapter/simulator.md",
-      "instructionLines": 159,
+      "instructionLines": 161,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": false,
       "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/skills"
     }

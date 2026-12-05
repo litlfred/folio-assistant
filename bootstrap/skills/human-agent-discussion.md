@@ -6,6 +6,8 @@ description: >
   and task (or that you are idle) — and ask about whichever you cannot
   determine before anything else. Then context, the options, a
   recommendation and what happens with no answer, then ONE question.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Asking a person, in one reusable way

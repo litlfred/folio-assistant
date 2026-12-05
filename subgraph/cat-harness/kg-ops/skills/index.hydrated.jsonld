@@ -21,17 +21,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How a domain-specific rule is kept out of the platform without being lost — the opt-in axis mechanism, why a profile is not a fence, and the test for whether a rule generalizes at all.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-ops",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/kg-ops",
-          "instructionLines": 118,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 120,
           "instructionsPath": "kg-ops/skills/kg-ops/domain-fencing.md",
           "name": "domain-fencing",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/f326cc18fcd8e86907b2c1e22ce2906ac28637d8bf000ac9253229efec0643d1",
-            "bytes": 5717,
-            "sha256": "f326cc18fcd8e86907b2c1e22ce2906ac28637d8bf000ac9253229efec0643d1"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/9403ed0de0657ede5f16dee05b356e1c61ab77a5ac5048657bf142608a601b1a",
+            "bytes": 5896,
+            "sha256": "9403ed0de0657ede5f16dee05b356e1c61ab77a5ac5048657bf142608a601b1a"
           },
           "title": "Domain fencing — keeping one folio's rules out of everybody's platform"
         },
@@ -40,17 +42,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "A graph has more than one kind of edge, and conflating them corrupts both the ordering and the impact answer. Interface edges versus implementation edges, the union rule for blast radius, and the split/merge signals — generalized out of the formal-math skills that first stated them.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-ops",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/kg-ops",
-          "instructionLines": 163,
+          "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+          "instructionLines": 165,
           "instructionsPath": "kg-ops/skills/kg-ops/edge-kinds-and-blast-radius.md",
           "name": "edge-kinds-and-blast-radius",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/c2c99adb63f046b279d1724ccd4e50d4dedabce2c0ffe08b7ec59b537ccbea91",
-            "bytes": 7109,
-            "sha256": "c2c99adb63f046b279d1724ccd4e50d4dedabce2c0ffe08b7ec59b537ccbea91"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/fda2e3446f091fdb48f7a2d24b7922cd6b08cb95622c81811f5c970f20a8d08c",
+            "bytes": 7288,
+            "sha256": "fda2e3446f091fdb48f7a2d24b7922cd6b08cb95622c81811f5c970f20a8d08c"
           },
           "title": "consulted: reference material nobody performs — a PRINCIPLE about graph semantics. Zero imperative markers and every heading is a claim — \"Not every edge is a dependency\", \"Provenance is three-valued\", \"Taint propagates down the dependency graph\". It is read before deciding how to traverse a graph; nobody performs it as a task."
         },
@@ -59,17 +63,19 @@
           "@type": "bootstrap:Skill",
           "ambiguous": false,
           "description": "How to execute audited SPARQL 1.1 named queries over partitioned W3C N-Quads dataset distributions across CLI, MCP tools, and WebAssembly browser clients. Enforces graph availability guards to prevent silent partial results, and typed parameter bindings to eliminate SPARQL injection.",
-          "hasIOContract": false,
+          "hasIOContract": true,
           "hasInstructions": true,
           "inPackage": "https://litlfred.github.io/folio-assistant/cat-harness/package/kg-ops",
           "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/kg-ops",
-          "instructionLines": 114,
+          "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+          "instructionLines": 116,
           "instructionsPath": "kg-ops/skills/kg-ops/named-query-execution.md",
           "name": "named-query-execution",
+          "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
           "payload": {
-            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/1aa2fa14e09fc2edcecc52f14b65aae59ad7246458e9a14d2ef3ccd4470cf6ca",
-            "bytes": 5712,
-            "sha256": "1aa2fa14e09fc2edcecc52f14b65aae59ad7246458e9a14d2ef3ccd4470cf6ca"
+            "@id": "https://litlfred.github.io/folio-assistant/payload/sha256/5905e0487b8c306dc8ede48f0588fc0bdd4f07feca2cbfbe99baf2c2a6464c45",
+            "bytes": 5850,
+            "sha256": "5905e0487b8c306dc8ede48f0588fc0bdd4f07feca2cbfbe99baf2c2a6464c45"
           },
           "title": "Named Query Execution across CLI, MCP, and Web"
         }

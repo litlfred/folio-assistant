@@ -248,6 +248,7 @@
     "Process_VoiceReview": [
       "Process_CriterionAdjudication"
     ],
+    "Process_ContentOverlay": [],
     "Process_CopyIntoFolio": [],
     "Process_GraphDetanglement": [
       "Process_AskThePerson"
@@ -277,9 +278,17 @@
       "Process_KgSeparationMove"
     ],
     "Process_ActorRoleAdministration": [],
-    "Process_Adjudication": [],
+    "Process_Adjudication": [
+      "Process_Clarification"
+    ],
     "Process_AskThePerson": [
       "Process_HumanAgentDiscussion"
+    ],
+    "Process_BlindRoundTrip": [
+      "Process_TranslationRoundTrip"
+    ],
+    "Process_Clarification": [
+      "Process_AskThePerson"
     ],
     "Process_CRDM_Close": [
       "Process_Adjudication"
@@ -318,6 +327,10 @@
       "Process_AskThePerson"
     ],
     "Process_OptionsAnalysis": [],
+    "Process_ProposeAndCull": [
+      "Process_AskThePerson",
+      "Process_CriterionAdjudication"
+    ],
     "Process_RelatedWork": [
       "Process_AskThePerson"
     ],
@@ -353,6 +366,7 @@
       "Process_BeanOpen"
     ],
     "Process_BeanOpen": [],
+    "Process_BeforeAfterPreview": [],
     "Process_Cache": [],
     "Process_CiHealth": [
       "Process_TrackedWatch"
@@ -580,13 +594,25 @@
       "Process_BeanClose",
       "Process_BeanOpen",
       "Process_FolioReviewPublish",
-      "Process_PublishExtractedStatements"
+      "Process_PublishExtractedStatements",
+      "Process_VisualDevelopment"
     ],
     "Process_AtomicMassDrift": [
       "Process_GeneratedFileDrift"
     ],
+    "Process_EstimateWithError": [
+      "Process_Adjudication",
+      "Process_VisualComputed"
+    ],
     "Process_FormalizedPublicationAuthoring": [],
     "Process_LeanDocsPublish": [],
+    "Process_LeanLibraryIngestion": [],
+    "Process_MathematicalIllustration": [
+      "Process_VisualDevelopment"
+    ],
+    "Process_PaperErratumFormalisation": [
+      "Process_Adjudication"
+    ],
     "Process_ClassifyAndCodeContent": [],
     "Process_DthAuthoring": [
       "Process_DakL3Ig",

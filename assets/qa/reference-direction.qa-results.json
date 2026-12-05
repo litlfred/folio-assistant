@@ -16,10 +16,14 @@
     },
     "multi-destination-unlisted": {
       "summary": "A file holding a wrong-direction reference to MORE THAN ONE instance above it, which `PENDING` does not list. `names > 1` is the whole membership rule, so an unlisted one is an unrecorded question rather than a finding somebody can act on: \"move it up\" has no single destination. This is the set the script exits 1 on, and recording it is not resolving it — whether these join `PENDING` or are ruled on is issue #1219's question.",
-      "count": 1,
+      "count": 2,
       "entries": [
         {
           "file": "cat-harness-tools/pipeline/instance-document-context.ts",
+          "names": 2
+        },
+        {
+          "file": "cat-harness-tools/schemas/library/library-realisation.ts",
           "names": 2
         }
       ]
@@ -40,11 +44,11 @@
       "entries": [
         {
           "instances": 12,
-          "occurrences": 6991,
+          "occurrences": 6998,
           "allowed": 0,
-          "wrongDirection": 53,
-          "wrongDirectionFiles": 36,
-          "exempt": 6938,
+          "wrongDirection": 57,
+          "wrongDirectionFiles": 39,
+          "exempt": 6941,
           "namesRepository": 0,
           "undetermined": 0,
           "pendingFiles": 0,
@@ -54,7 +58,7 @@
     },
     "wrong-direction": {
       "summary": "A.10 (owner, Q-B 2026-10-01): every file holding a wrong-direction reference — naming ONE instance above it or several — one entry per file and per instance it names. The backlog, recorded so that `--check` can tell an inherited pair from a NEW one: a file newly naming an instance above it, single destination or not, fails; one that stops is resolved. The fix is to REWORD in place (Q1), not to move the file.",
-      "count": 37,
+      "count": 41,
       "entries": [
         {
           "file": "bootstrap/models/models.json",
@@ -95,6 +99,14 @@
         {
           "file": "cat-harness-tools/schemas/kg/harness-config.ts",
           "target": "folio-assistant-core"
+        },
+        {
+          "file": "cat-harness-tools/schemas/library/library-realisation.ts",
+          "target": "folio-assistant-core"
+        },
+        {
+          "file": "cat-harness-tools/schemas/library/library-realisation.ts",
+          "target": "folio-assistant-sci"
         },
         {
           "file": "cat-harness-tools/schemas/process/role-graph.ts",
@@ -161,6 +173,10 @@
           "target": "who-iris"
         },
         {
+          "file": "cat-harness-tools/scripts/merge-guard.ts",
+          "target": "folio-assistant-sci"
+        },
+        {
           "file": "cat-harness-tools/scripts/staging-banner.ts",
           "target": "fhir-harness"
         },
@@ -193,6 +209,10 @@
           "target": "who-iris"
         },
         {
+          "file": "folio-assistant-core/skills/library/ingestion/realisation-layers.md",
+          "target": "folio-assistant-sci"
+        },
+        {
           "file": "folio-assistant-core/tools/diig-phases-svg/diig-phases-svg.ts",
           "target": "who-iris"
         },
@@ -207,5 +227,5 @@
       ]
     }
   },
-  "total": 39
+  "total": 44
 }

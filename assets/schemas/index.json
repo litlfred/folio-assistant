@@ -109,6 +109,14 @@
       "isTest": false
     },
     {
+      "module": "bootstrap-tools/schemas/message.ts",
+      "instance": "bootstrap-tools",
+      "name": "message",
+      "graphNode": "schema",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "isTest": false
+    },
+    {
       "module": "bootstrap-tools/schemas/model-registry.ts",
       "instance": "bootstrap-tools",
       "name": "model-registry",
@@ -4005,6 +4013,22 @@
       "isTest": false
     },
     {
+      "module": "folio-assistant-sci/schemas/model-estimate.test.ts",
+      "instance": "folio-assistant-sci",
+      "name": "model-estimate.test",
+      "graphNode": "undeclared",
+      "summary": "Model estimates (`folio-model-estimate/v1`, folio-assistant-sci#253):",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "instance": "folio-assistant-sci",
+      "name": "model-estimate",
+      "graphNode": "schema",
+      "summary": "`folio-model-estimate/v1`: one record per value a science folio's model",
+      "isTest": false
+    },
+    {
       "module": "folio-assistant-sci/schemas/precision-scalar.test.ts",
       "instance": "folio-assistant-sci",
       "name": "precision-scalar.test",
@@ -5657,6 +5681,79 @@
       "unresolved": [],
       "external": [
         "RELATIVE_INSIDE",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "name": "MessageLinkSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "href",
+          "type": "z.string().describe(\"A URL or a path in the repository.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "label",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "name": "MessageSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "markdown",
+          "type": "z .string() .describe(\"The message itself, in markdown: the request, the answer, the report, the question.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .string()"
+        },
+        {
+          "name": "links",
+          "type": "z .array(MessageLinkSchema) .optional() .describe(\"Things the message points at, kept apart from the prose so a reader …",
+          "optional": true,
+          "array": true,
+          "card": "0..*"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "bootstrap-tools/schemas/message.ts#MessageLinkSchema"
+      ],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -35387,11 +35484,21 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "The `contentType` this adapter specialises, if any."
+        },
+        {
+          "name": "initDirectories",
+          "type": "ContentAdapterInitDirectory[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "Directories a NEW folio of this content type declares from its first"
         }
       ],
       "extendsNames": [],
       "values": [],
-      "refs": [],
+      "refs": [
+        "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory"
+      ],
       "unresolved": [],
       "external": [],
       "source": "typescript",
@@ -35443,6 +35550,14 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "initDirectories",
+          "type": "z .array( z .object({ id: z.string().min(1), path: z .string() .min(2) .refine( (p) => p.endsWith(\"/\") && !p.startsWith…",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "z .array( z .object({ id: string().min(1), path: z .string() .min(2) .refine( (p) => p.endsWith(\"/\") && !p.startsWith…"
         }
       ],
       "extendsNames": [],
@@ -35453,6 +35568,63 @@
         "z"
       ],
       "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory",
+      "name": "ContentAdapterInitDirectory",
+      "module": "cat-harness-tools/schemas/kg/cat-harness.ts",
+      "kind": "interface",
+      "doc": "One directory a new folio's declaration gets from its adapter: the declaration's own `directories[]` entry shape.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Folio-relative, ending in `/`."
+        },
+        {
+          "name": "graphTypologies",
+          "type": "string[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
       "exported": true
     },
     {
@@ -58675,6 +58847,15 @@
           }
         },
         {
+          "name": "source",
+          "type": "z .object({ title: z.string().min(1), authors: z.array(z.string()).optional(), issued: z.string().optional(), container…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ title: string().min(1), authors: array(string()).optional(), issued: string().optional(), container…",
+          "doc": "Who wrote the source and where to read it (owner, 2026-12-04: \"only fair"
+        },
+        {
           "name": "statements",
           "type": "z.array(RealisedStatementSchema)",
           "optional": false,
@@ -59030,6 +59211,18 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "rung",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The ladder rung of the citation (`cited-result-escalation`): `extracted`, `stated`, `proved`, `defect`."
         },
         {
           "name": "block",
@@ -76900,6 +77093,209 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "What is wrong, in one sentence, naming both ends of the broken join."
+        },
+        {
+          "name": "content",
+          "type": "KgFindingContent",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The content the finding is about: its source file and where it renders."
+        },
+        {
+          "name": "source",
+          "type": "KgFindingSource",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The test that produced it: the tool, the check id and the skill that defines the check."
+        },
+        {
+          "name": "run",
+          "type": "KgFindingRun",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The run that recorded it: the report file, the commit, the time and the log."
+        },
+        {
+          "name": "fix",
+          "type": "KgFindingFix",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Where the fix is made: a one-line hint, the process and the skill to follow."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource"
+      ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+      "name": "KgFindingContent",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "path",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Repository-relative path of the source file."
+        },
+        {
+          "name": "rendered",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the rendered page, anchored to the finding where possible."
+        },
+        {
+          "name": "view",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the source file on its forge."
+        },
+        {
+          "name": "edit",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL that opens the source file in an editor."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+      "name": "KgFindingFix",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "What to change, in one sentence."
+        },
+        {
+          "name": "process",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The process (BPMN id or path) in which the fix is made."
+        },
+        {
+          "name": "skill",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The skill to follow while fixing."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+      "name": "KgFindingRun",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "report",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path or URL of the report file holding this finding."
+        },
+        {
+          "name": "commit",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Commit the run checked."
+        },
+        {
+          "name": "at",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO time of the run."
+        },
+        {
+          "name": "log",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the run log."
         }
       ],
       "extendsNames": [],
@@ -76937,16 +77333,98 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "content",
+          "type": "optionalLinks([\"path\", \"rendered\", \"view\", \"edit\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"path\", \"rendered\", \"view\", \"edit\"] as const)"
+        },
+        {
+          "name": "source",
+          "type": "optionalLinks([\"tool\", \"check\", \"skill\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"tool\", \"check\", \"skill\"] as const)"
+        },
+        {
+          "name": "run",
+          "type": "optionalLinks([\"report\", \"commit\", \"at\", \"log\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"report\", \"commit\", \"at\", \"log\"] as const)"
+        },
+        {
+          "name": "fix",
+          "type": "optionalLinks([\"hint\", \"process\", \"skill\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"hint\", \"process\", \"skill\"] as const)"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource",
+      "name": "KgFindingSource",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "tool",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Repository-relative path or URL of the tool that ran the check."
+        },
+        {
+          "name": "check",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The check (criterion) id, when it differs from the entry it sits in."
+        },
+        {
+          "name": "skill",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The skill that defines what the check means."
         }
       ],
       "extendsNames": [],
       "values": [],
       "refs": [],
       "unresolved": [],
-      "external": [
-        "z"
-      ],
-      "source": "zod",
+      "external": [],
+      "source": "typescript",
       "exported": true
     },
     {
@@ -77313,6 +77791,21 @@
       "external": [],
       "source": "typescript",
       "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "name": "optionalLinks",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "undetermined",
+      "note": "<K extends string>(keys: readonly K[]) => z.object(Object.fromEntries(keys.map((k) => [k, z.string().min(1).optional()])) as Record<K, z.ZodOptional<z.ZodStrin…",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": false
     },
     {
       "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#OrphanSidecar",
@@ -126659,6 +127152,14 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Lean sibling stub content (for the §3b-cond kind check), if the file exists."
+        },
+        {
+          "name": "leanRefDeclared",
+          "type": "(ref: string) => boolean",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "True when some file in the ref's Lake tree declares the ref's declaration."
         }
       ],
       "extendsNames": [
@@ -126696,7 +127197,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "Label of the provable block this proof establishes (reverse link of"
+          "doc": "Label of the provable block this proof establishes (reverse navigation link"
         },
         {
           "name": "lean",
@@ -126915,6 +127416,395 @@
       "external": [
         "ProvableBaseSchema",
         "labelForKind",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#Agreement",
+      "name": "Agreement",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema",
+      "name": "BasisSchema",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "file",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The repository file that decides the status."
+        },
+        {
+          "name": "excerpt",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "A verbatim excerpt that must still occur in `file`."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": false
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "name": "DecimalString",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "zod-scalar",
+      "doc": "A signed decimal string: never a float, so no digit is lost.",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#DerivationStatus",
+      "name": "DerivationStatus",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#EstimateFacts",
+      "name": "EstimateFacts",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "interface",
+      "doc": "The facts both decision tables read.",
+      "fields": [
+        {
+          "name": "isCalibration",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "hasSelection",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "classified",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "openHypotheses",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "observationIsInput",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "compared",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "absPull",
+          "type": "number | null",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema",
+      "name": "InputSchema",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "zod-object",
+      "doc": "A value and where it came from.",
+      "fields": [
+        {
+          "name": "ref",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "A library address (`<instance>.library.<entry>.<slug>`) or another estimate's id."
+        },
+        {
+          "name": "role",
+          "type": "z.enum([\"calibration\", \"observation\", \"estimate\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "value",
+          "type": "DecimalString",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "uncertainty",
+          "type": "DecimalString.nullable()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "DecimalString",
+          "doc": "Standard uncertainty, or null when exact."
+        },
+        {
+          "name": "unit",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-sci/schemas/model-estimate.ts#DecimalString"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": false
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimate",
+      "name": "ModelEstimate",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "name": "ModelEstimateSchema",
+      "module": "folio-assistant-sci/schemas/model-estimate.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(MODEL_ESTIMATE_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "MODEL_ESTIMATE_SCHEMA"
+        },
+        {
+          "name": "id",
+          "type": "z.string().regex(/^[a-z0-9][a-z0-9._-]*$/)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "unit",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "value",
+          "type": "DecimalString",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "inputs",
+          "type": "z.array(InputSchema)",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "InputSchema[]"
+        },
+        {
+          "name": "uncertainty",
+          "type": "z .object({ /** Standard uncertainty propagated from the inputs; null when every input is exact. */ propagated: Decimal…",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "observation",
+          "type": "InputSchema.extend({ role: z.literal(\"observation\") }).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "InputSchema.extend({ role: literal(\"observation\") })",
+          "doc": "The observation compared with, if any."
+        },
+        {
+          "name": "comparison",
+          "type": "z .object({ residual: DecimalString, relative: DecimalString, combinedUncertainty: DecimalString, pull: DecimalString, …",
+          "optional": true,
+          "array": false,
+          "card": "0..1"
+        },
+        {
+          "name": "derivation",
+          "type": "z .object({ status: z.enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** The stated, unproved hypotheses the…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ status: enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** The stated, unproved hypotheses the…"
+        },
+        {
+          "name": "agreement",
+          "type": "z.enum(AGREEMENTS)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "witness",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The computation witness that produced `value`."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema",
+        "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+        "folio-assistant-sci/schemas/model-estimate.ts#InputSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "AGREEMENTS",
+        "DERIVATION_STATUSES",
+        "MODEL_ESTIMATE_SCHEMA",
+        "PROPAGATION_METHODS",
         "z"
       ],
       "source": "zod",
@@ -158826,6 +159716,14 @@
       "array": true
     },
     {
+      "from": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "to": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "via": "links",
+      "kind": "field",
+      "optional": true,
+      "array": true
+    },
+    {
       "from": "bootstrap-tools/schemas/model-registry.ts#ModelEntrySchema",
       "to": "bootstrap-tools/schemas/model-registry.ts#ModelIdSchema",
       "via": "id",
@@ -162712,6 +163610,14 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterDeclaration",
+      "to": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory",
+      "via": "initDirectories",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentDirectory",
@@ -169210,6 +170116,70 @@
       "array": true
     },
     {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+      "via": "content",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+      "via": "fix",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+      "via": "run",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource",
+      "via": "source",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "content",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "fix",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "run",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "source",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
       "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgQaManifest",
       "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgAuditor",
       "via": "auditor",
@@ -175165,6 +176135,78 @@
       "from": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ConjectureSchema",
       "to": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ConjectureClaimKindSchema",
       "via": "formality",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "via": "uncertainty",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "via": "value",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema",
+      "via": "derivation",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#BasisSchema",
+      "via": "uncertainty",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "via": "comparison",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "via": "uncertainty",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#DecimalString",
+      "via": "value",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema",
+      "via": "inputs",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-sci/schemas/model-estimate.ts#ModelEstimateSchema",
+      "to": "folio-assistant-sci/schemas/model-estimate.ts#InputSchema",
+      "via": "observation",
       "kind": "field",
       "optional": true,
       "array": false
