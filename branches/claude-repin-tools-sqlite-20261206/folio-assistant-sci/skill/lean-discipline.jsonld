@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/folio-assistant-sci/skill/lean-discipline.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/folio-assistant-sci/skill/lean-discipline",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "lean-discipline",
+      "title": "Lean discipline",
+      "description": "The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological statements, no audit-dodging, derive-then-check, and filing the gap as a work item when you cannot close it. Also covers the generic-R versus ℝ base-ring rule, universe pinning, the tactic order and preferring Lean MCP tools over shell builds.",
+      "instructionsPath": "skills/content/authoring-math/lean-discipline.md",
+      "instructionLines": 185,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/folio-assistant-sci/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/skill/lean-discipline"
+    }
+  ]
+}

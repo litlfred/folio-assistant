@@ -1,0 +1,138 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Propose, then cull",
+      "summary": "The loop every harness process instantiates.",
+      "description": "The loop every harness process instantiates. An agent proposes; declared culls (deterministic checks, plus judgements where no check exists) decide what is kept. It names no domain: a concrete process is this loop with its own skill, criteria and gates filled in. What the loop does and does not guarantee is methodologies/propose-then-cull.md; how to run it is the skill propose-and-cull, whose output schema carries the facts the outcome gateway reads.",
+      "enforcement": "strict",
+      "sourcePath": "processes/process/propose-and-cull.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/process/propose-and-cull.bpmn",
+      "depiction": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/assets/img/workflows/propose-and-cull.svg",
+      "startNode": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Start_PC"
+      ],
+      "nodeCount": 10,
+      "flowCount": 11,
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_1",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Start_PC",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_ChooseSkill",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_1"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_ChooseSkill",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_Propose",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_2"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_Propose",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_3"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_4",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_4"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Repair",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "repair",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_Repair",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Repair"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_5",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_Repair",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/A_Propose",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_5"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Accept",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "accept",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/End_Accepted",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Accept"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Adjudicate",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "adjudicate",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Call_Adjudicate",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Adjudicate"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_6",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Call_Adjudicate",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/G_RunCulls",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_6"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Person",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "person",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/GW_CullOutcome",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Call_AskPerson",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_Person"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull",
+      "from": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/Call_AskPerson",
+      "to": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_ProposeAndCull/node/End_Handed",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ProposeAndCull#flow/SF_PC_7"
+    }
+  ]
+}

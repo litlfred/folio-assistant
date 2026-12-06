@@ -1,0 +1,23 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/schema/waiver.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/schema/waiver",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "waiver",
+      "title": "waiver",
+      "summary": "A confirmation the owner has given **in advance**, scoped and dated.",
+      "module": "schemas/conduct/waiver.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/schemas",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/schema/waiver"
+    }
+  ]
+}

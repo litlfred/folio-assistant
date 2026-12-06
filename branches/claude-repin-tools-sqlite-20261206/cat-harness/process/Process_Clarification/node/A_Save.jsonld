@@ -1,0 +1,36 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification/node/A_Save.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification/node/A_Save",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Save it where its scope says",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:Task",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification",
+      "performedBy": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/role/user",
+      "inLane": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification/lane/Lane_Person",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/skill/placement"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification#flow/SF_CL_KeepYes"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/process/Process_Clarification#flow/SF_CL_5"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_Clarification/node/A_Save"
+    }
+  ]
+}

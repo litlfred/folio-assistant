@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/tool-types/ChangeSetAction.schema.json",
+  "title": "ChangeSetAction",
+  "type": "string",
+  "enum": [
+    "seed",
+    "propose",
+    "add",
+    "list",
+    "body",
+    "adopt",
+    "check",
+    "reconcile",
+    "github",
+    "install"
+  ],
+  "description": "A change-set verb: check or reconcile the records, or handle one GitHub issue event.",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  }
+}

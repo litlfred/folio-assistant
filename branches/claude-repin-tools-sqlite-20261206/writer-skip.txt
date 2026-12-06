@@ -1,0 +1,117 @@
+  writer skip: ON (records of 32220d8438a5, 17 writer(s))
+  ig-index:build runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran ig-index:build (reuse off) [20.4s]
+  uml:overview runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md) [decided in 0.0s]
+  smart-base:document-kinds runs: not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json) [decided in 0.6s]
+  ran smart-base:document-kinds (reuse off) [1.2s]
+qa:refresh: kg:audit:all runs: bootstrap-tools/schemas changed (+16 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, and 9 others)
+qa:refresh: kg:detangle runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/detangle/bootstrap-tools/skills.detangle.json)
+qa:refresh: translation:block-qa runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-harness/the-dependency-walk.qa.json)
+qa:refresh: qa-sweep:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-harness/the-dependency-walk.qa.json)
+  voice gate: 43 criterion(s) skipped — this folio activates agent-skill-authoring (voice-overlay-address-adjudicator, voice-overlay-address-administrator, voice-overlay-address-author, voice-overlay-address-authoring-agent, voice-overlay-address-business-analyst, voice-overlay-address-clinical-sme, voice-overlay-address-code-reviewer, voice-overlay-address-compute-authoring-agent, voice-overlay-address-deep-researcher, voice-overlay-address-docs-authoring-agent, voice-overlay-address-editor, voice-overlay-address-editorial-authoring-agent, voice-overlay-address-evidence-agent, voice-overlay-address-feedback-provider, voice-overlay-address-ingestion-agent, voice-overlay-address-integration-watcher, voice-overlay-address-lean-authoring-agent, voice-overlay-address-librarian, voice-overlay-address-narrative-reviewer, voice-overlay-address-onboarding-agent, voice-overlay-address-platform-authoring-agent, voice-overlay-address-programme-manager, voice-overlay-address-proof-review-agent, voice-overlay-address-publication-manager, voice-overlay-address-qc-reviewer, voice-overlay-address-review-coordinator, voice-overlay-address-reviewer, voice-overlay-address-session-coordinator, voice-overlay-address-sibling-session, voice-overlay-address-stakeholder, voice-overlay-address-terminologist, voice-overlay-address-translation-adjudicator, voice-overlay-address-translation-coordinator, voice-overlay-address-translator, voice-overlay-address-user, voice-overlay-lean-textbook, voice-overlay-milnor, voice-overlay-technical-writer, voice-overlay-who-digital-health, voice-overlay-who-digital-transformation-handbook, voice-overlay-who-editorial, voice-overlay-who-guideline-development, voice-overlay-who-publication-design)
+  subgraph:jsonld runs: not recorded: the trace is 859400653 bytes, more than 536870912 [decided in 2.9s]
+qa:refresh: check:l1-complete runs: bootstrap-tools/schemas changed (+49 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/schemas, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/schemas/kg/cat-harness.ts, and 42 others)
+qa:refresh: p2:refusals runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)
+qa:refresh: lsi:index:cat-harness:skills runs: bootstrap-tools/schemas changed (+177 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, and 170 others)
+qa:refresh: lsi:index:library runs: bootstrap-tools/schemas changed (+32 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, and 25 others)
+qa:refresh: lsi:audit runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/lsi/cat-harness/docs.lsi.json)
+qa:refresh: docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: viewer:nav:audit runs: bootstrap-tools/schemas changed (+43 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts, and 36 others)
+qa:refresh: eval:crdm-detect runs: not recorded: the run reached a traced input site (test-run: clock)
+qa:refresh: root-scan-census runs: bootstrap-tools/schemas changed (+76 more: bootstrap-tools/scripts/gen-bootstrap-schemas.ts, cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts, and 69 others)
+qa:refresh: skill:register runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: term:mapping runs: not recorded: the run reached a traced input site (check-term-mapping: clock)
+qa:refresh: check:harness-state runs: .claude/commands changed (+692 more: beans/defs, bootstrap-tools/schemas, bootstrap-tools/schemas/README.md, bootstrap-tools/scripts/gen-bootstrap-schemas.ts, bootstrap-tools/skills/bootstrap-contract-semver.md, bootstrap-tools/skills/github-pages.md, bootstrap-tools/skills/render-kg-to-github-pages.md, and 685 others)
+qa:refresh: check:wireframes runs: bootstrap-tools/schemas changed (+26 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, and 19 others)
+qa:refresh: check:source-licence runs: .claude/commands changed (+117 more: .github/workflows/cancel-on-close.yml, .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/feature-staging.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, bootstrap-tools/schemas, and 110 others)
+qa:refresh: check:layout-norms runs: bootstrap-tools/schemas changed (+21 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, and 14 others)
+qa:refresh: check:rendered-labels runs: .claude/commands changed (+136 more: bootstrap-tools/schemas, bootstrap/schemas, cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/pipeline/features, cat-harness-tools/schemas, and 129 others)
+qa:refresh: check:lane-documentation runs: .claude/commands changed (+133 more: .github/workflows/cancel-on-close.yml, .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/feature-staging.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, bootstrap-tools/schemas, and 126 others)
+qa:refresh: check:methodology-evidence runs: bootstrap-tools/schemas changed (+450 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/schemas/library, cat-harness-tools/scripts, and 443 others)
+qa:refresh: check:avatar-coverage runs: bootstrap-tools/schemas changed (+16 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, and 9 others)
+qa:refresh: check:unlinked-beans runs: beans/defs changed (+67 more: bootstrap-tools/schemas, cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/schemas/kg/harness-config.ts, and 60 others)
+qa:refresh: kg:export runs: not recorded: git status is not a read-only command the cone replays
+qa:refresh: check:library-qa runs: bootstrap-tools/schemas changed (+48 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/schemas, cat-harness-tools/schemas/constraints.ts, cat-harness-tools/schemas/kg/cat-harness.ts, and 41 others)
+qa:refresh: check:reference-direction runs: .github/workflows/cancel-on-close.yml changed (+9955 more: .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/feature-staging.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, _kg/cat-harness/actor/admin.jsonld, _kg/cat-harness/actor/attestation-service.jsonld, and 9948 others)
+qa:refresh: audit:coverage runs: .github/workflows/cancel-on-close.yml changed (+476 more: .github/workflows/ci-image.yml, .github/workflows/code-quality-gates.yml, .github/workflows/feature-staging.yml, .github/workflows/main-qa.yml, .github/workflows/merge-guard.yml, beans/defs, beans/notes, and 469 others)
+qa:refresh: readme:subgraphs runs: not recorded: the run reached a traced input site (pages-bootstrap: origin's URL)
+  ran subgraph:jsonld (reuse off) [45.7s]
+  library:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.1s]
+  library:keywords runs: its script, imports, audited environment or tools changed [decided in 0.1s]
+  ran library:keywords (reuse off) [366.1s]
+  voices:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.1s]
+  ran voices:viz (reuse off) [1.1s]
+  theme:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran theme:viz (reuse off) [0.7s]
+  uploads:viz runs: bootstrap-tools/schemas changed (+44 more: bootstrap/schemas, cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/pipeline/instance-document-context.ts, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, and 37 others) [decided in 1.8s]
+  ran uploads:viz (reuse off) [4.7s]
+  document-kinds:viz runs: bootstrap-tools/schemas changed (+30 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, cat-harness-tools/scripts/lib/harness-rail.ts, cat-harness-tools/scripts/lib/jekyll-pages-nav.ts, and 23 others) [decided in 0.0s]
+  ran document-kinds:viz (reuse off) [0.8s]
+  skills:docs runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.2s]
+  ran skills:docs (reuse off) [20.3s]
+  node-kinds runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran node-kinds (reuse off) [1.2s]
+  node-kind:pages runs: main's copy from 32220d8438a5 builds nothing at cat-harness/docs/en/cat-harness/node-kind-index/, cat-harness/docs/en/cat-harness/bean/, cat-harness/docs/en/cat-harness/software-library/, cat-harness/docs/en/cat-harness/sme-case-verdict/, cat-harness/docs/en/cat-harness/test-data-fixed/, cat-harness/docs/en/cat-harness/test-data-generated/, cat-harness/docs/en/cat-harness/cat-harness-declaration/, cat-harness/docs/en/cat-harness/document-kind/, cat-harness/docs/en/cat-harness/document-kind-coverage/, cat-harness/docs/en/cat-harness/work-plan/, cat-harness/docs/en/cat-harness/qa-script/, cat-harness/docs/en/cat-harness-tools/qa-attestations/, cat-harness/docs/en/folio-assistant-core/changeset/, cat-harness/docs/en/folio-assistant-core/public-comment/, declared since [decided in 0.0s]
+  ran node-kind:pages (reuse off) [18.3s]
+  bibliography:page runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran bibliography:page (reuse off) [2.4s]
+  ig-ast:pages runs: not recorded: git ls-remote is not a read-only command the cone replays [decided in 0.0s]
+  ran ig-ast:pages (reuse off) [1.3s]
+  smart:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart:pages (reuse off) [0.8s]
+  jsonld:contexts runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran jsonld:contexts (reuse off) [3.0s]
+  smart-base:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust-phw:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart-trust-phw:pages (reuse off) [0.7s]
+  ran smart-trust:pages (reuse off) [1.0s]
+  ran smart-base:pages (reuse off) [1.0s]
+  smart-base:l1-extraction:pages runs: bootstrap-tools/schemas changed (+27 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, cat-harness-tools/test, and 20 others) [decided in 0.0s]
+  ran smart-base:l1-extraction:pages (reuse off) [0.8s]
+  tools:viz runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.0s]
+  ran tools:viz (reuse off) [36.3s]
+  auto:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran auto:docs (reuse off) [9.7s]
+  web-apps:build runs: bootstrap-tools/schemas changed (+27 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/known-skills.ts, cat-harness-tools/scripts/lib/harness-rail.ts, and 20 others) [decided in 0.0s]
+  ran web-apps:build (reuse off) [0.5s]
+  openapi:viz runs: bootstrap-tools/schemas changed (+19 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/lib/harness-rail.ts, cat-harness-tools/scripts/lib/navbar.ts, folio-assistant-core/folio-assistant-core.json, and 12 others) [decided in 0.0s]
+  ran openapi:viz (reuse off) [0.3s]
+  schema:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran schema:viz (reuse off) [3.4s]
+  methodologies:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.0s]
+  ran methodologies:viz (reuse off) [2.5s]
+  external-schemas:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran external-schemas:viz (reuse off) [9.4s]
+  subscriptions:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran subscriptions:viz (reuse off) [0.2s]
+  docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.3s]
+  ran docs:pages (reuse off) [2.9s]
+  docs:harness runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran docs:harness (reuse off) [3.9s]
+  navbar:include runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran navbar:include (reuse off) [0.2s]
+  kind:table runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran kind:table (reuse off) [0.2s]
+  avatars:css runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran avatars:css (reuse off) [0.2s]
+  themes:css runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css) [decided in 0.0s]
+  ran themes:css (reuse off) [0.6s]
+  folio:viz runs: bootstrap-tools/schemas changed (+30 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/compose-docs.ts, cat-harness-tools/scripts/known-skills.ts, cat-harness-tools/scripts/lib/harness-rail.ts, and 23 others) [decided in 0.0s]
+  ran folio:viz (reuse off) [0.8s]
+  kg:viewer runs: bootstrap-tools/schemas changed (+30 more: cat-harness-tools/cat-harness-tools.json, cat-harness-tools/package.json, cat-harness-tools/pipeline, cat-harness-tools/schemas/kg/cat-harness.ts, cat-harness-tools/scripts, cat-harness-tools/scripts/compose-docs.ts, cat-harness-tools/scripts/known-skills.ts, and 23 others) [decided in 0.1s]
+  ran kg:viewer (reuse off) [0.6s]
+  state:visualizer runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html) [decided in 0.1s]
+  ran state:visualizer (reuse off) [18.6s]
+  site:viz runs: not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git) [decided in 0.0s]
+  ran site:viz (reuse off) [2.4s]
+  slice:sqlite runs: main's copy from 32220d8438a5 builds nothing at cat-harness/docs/assets/slices/, declared since [decided in 0.0s]
+  ran slice:sqlite (reuse off) [17.5s]
+  render:bpmn runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg) [decided in 0.0s]
+  ran render:bpmn (reuse off) [14.4s]
+  processes:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran processes:viz (reuse off) [11.0s]
+  fsh-guts:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran fsh-guts:viz (reuse off) [2.1s]
+  kind:json-schemas runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran kind:json-schemas (reuse off) [1.2s]

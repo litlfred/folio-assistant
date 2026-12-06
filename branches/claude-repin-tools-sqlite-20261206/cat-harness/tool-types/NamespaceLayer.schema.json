@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/tool-types/NamespaceLayer.schema.json",
+  "title": "NamespaceLayer",
+  "type": "string",
+  "enum": [
+    "bootstrap",
+    "harness",
+    "core"
+  ],
+  "description": "A namespace layer: bootstrap resolves before anything else, then harness, then core.",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  }
+}

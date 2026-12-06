@@ -1,0 +1,43 @@
+{
+  "$ref": "#/definitions/PublishingProfile",
+  "definitions": {
+    "PublishingProfile": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "_comment": {
+          "type": "string"
+        },
+        "stagingRoot": {
+          "type": "string",
+          "pattern": "^https?:\\/\\/[^\\s/]+(?:\\/[^\\s]*)?$"
+        },
+        "iriRoot": {
+          "type": "string",
+          "pattern": "^https?:\\/\\/[^\\s/]+(?:\\/[^\\s]*)?$"
+        },
+        "publishedRoot": {
+          "type": "string",
+          "pattern": "^https?:\\/\\/[^\\s/]+(?:\\/[^\\s]*)?$"
+        }
+      },
+      "required": [
+        "stagingRoot",
+        "iriRoot",
+        "publishedRoot"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/schema/zod/publishing-profile/PublishingProfileSchema.schema.json",
+  "title": "PublishingProfileSchema",
+  "description": "Generated from `PublishingProfileSchema` in schemas/kg/publishing-profile.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  }
+}

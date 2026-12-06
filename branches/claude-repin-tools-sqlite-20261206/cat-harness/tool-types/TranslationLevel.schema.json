@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://litlfred.github.io/folio-assistant/branches/claude-repin-tools-sqlite-20261206/cat-harness/tool-types/TranslationLevel.schema.json",
+  "title": "TranslationLevel",
+  "type": "string",
+  "enum": [
+    "block",
+    "section",
+    "chapter",
+    "folio"
+  ],
+  "description": "What a translation sign-off covers.",
+  "staging": {
+    "branch": "claude/repin-tools-sqlite-20261206",
+    "sha": "2c6adeedb6d4b7fa370dbe368447e87c01488b33",
+    "pr": "3237/merge",
+    "run": "47607433196"
+  }
+}
