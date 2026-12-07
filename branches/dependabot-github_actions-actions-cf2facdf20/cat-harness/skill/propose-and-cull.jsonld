@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/skill/propose-and-cull.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/skill/propose-and-cull",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "propose-and-cull",
+      "title": "Propose and cull",
+      "description": "Run one step as propose-then-cull: declare the skill and the culls before proposing, propose in the skill's output shape, record one verdict per cull from someone other than the producer, and let the cull-outcome decision table say accept, repair, adjudicate or ask the person. Also how a skill is chosen for a step, and what checks that choice. Process: processes/process/propose-and-cull.bpmn.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/package/process-core"
+      ],
+      "instructionsPath": "skills/process/process-core/propose-and-cull.md",
+      "instructionLines": 131,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/skills/propose-and-cull/input.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/skills/propose-and-cull/output.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/propose-and-cull"
+    }
+  ]
+}

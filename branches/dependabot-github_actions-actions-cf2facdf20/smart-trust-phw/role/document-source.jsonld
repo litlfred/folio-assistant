@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/smart-trust-phw/smart-trust-phw.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/smart-trust-phw/role/document-source.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/smart-trust-phw/smart-trust-phw.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/smart-trust-phw/role/document-source",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Role",
+      "prefLabel": "Document Source",
+      "title": "Document Source",
+      "notation": "document-source",
+      "description": "The system that assembles a document about the holder before it is signed: the VHL Sharer when a document is shared, the Certificate Issuance Service when a certificate is issued. Adds the consent directives to it (process M).",
+      "sourceKind": "role-registry",
+      "actorKinds": [
+        "system"
+      ],
+      "hasSkill": [],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/smart-trust-phw/role/document-source"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/folio-assistant-sci.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/End_NoErratum.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/folio-assistant-sci.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/End_NoErratum",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "No erratum",
+      "nodeKind": "end",
+      "bpmnType": "bpmn:EndEvent",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/process/Process_PaperErratumFormalisation",
+      "performedBy": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/role/ingesting-agent",
+      "inLane": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/process/Process_PaperErratumFormalisation/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/process/Process_PaperErratumFormalisation#flow/F4"
+      ],
+      "outgoing": [],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-sci/directory/sci-processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/process/Process_PaperErratumFormalisation/node/End_NoErratum"
+    }
+  ]
+}

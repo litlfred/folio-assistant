@@ -1,0 +1,168 @@
+{
+  "$ref": "#/definitions/EmpiricalResultsNode",
+  "definitions": {
+    "EmpiricalResultsNode": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "const": "folio-empirical-results/v1"
+        },
+        "referenceKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+-]*$"
+        },
+        "nodeKind": {
+          "default": "empirical-results",
+          "type": "string",
+          "const": "empirical-results"
+        },
+        "libraryId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dublinCoreRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "results": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "observable": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uncertainty": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "combined": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "statistical": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "systematic": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "conditions": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceLocator": {
+                "type": "object",
+                "properties": {
+                  "sectionId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "page": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "locator"
+                ],
+                "additionalProperties": false
+              },
+              "verbatimQuote": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "slug",
+              "observable",
+              "value",
+              "unit",
+              "sourceLocator"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "$schema",
+        "referenceKey",
+        "libraryId",
+        "results"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/schema/zod/empirical-result/EmpiricalResultsNodeSchema.schema.json",
+  "title": "EmpiricalResultsNodeSchema",
+  "description": "Generated from `EmpiricalResultsNodeSchema` in schemas/empirical-result.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  }
+}

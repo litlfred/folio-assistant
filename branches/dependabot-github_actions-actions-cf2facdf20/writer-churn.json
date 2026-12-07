@@ -1,0 +1,463 @@
+{
+  "against": "3c4d9a7ccd3c1c2cc86076ba063d4e360c100978",
+  "skipped": 12,
+  "ran": 32,
+  "reused": 0,
+  "groups": [
+    {
+      "cause": "its script, imports or tools",
+      "writtenBy": "the commit",
+      "reran": [
+        "library:keywords",
+        "theme:viz",
+        "external-schemas:viz"
+      ],
+      "seconds": 311.3488583860002
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md)",
+      "writtenBy": "-",
+      "reran": [
+        "uml:overview"
+      ],
+      "seconds": 309.853732498
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
+      "writtenBy": "-",
+      "reran": [
+        "skills:docs",
+        "tools:viz",
+        "docs:pages"
+      ],
+      "seconds": 34.774298939999895
+    },
+    {
+      "cause": "not recorded: the trace is 893657448 bytes, more than 536870912",
+      "writtenBy": "-",
+      "reran": [
+        "subgraph:jsonld"
+      ],
+      "seconds": 28.768753255999997
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html)",
+      "writtenBy": "-",
+      "reran": [
+        "state:visualizer"
+      ],
+      "seconds": 26.33016018200014
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
+      "writtenBy": "-",
+      "reran": [
+        "library:viz",
+        "schema:viz",
+        "processes:viz"
+      ],
+      "seconds": 24.028101358999848
+    },
+    {
+      "cause": "",
+      "writtenBy": "-",
+      "reran": [
+        "node-kind:pages",
+        "slice:sqlite"
+      ],
+      "seconds": 20.4887274379998
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
+      "writtenBy": "-",
+      "reran": [
+        "ig-index:build",
+        "smart:pages",
+        "smart-base:pages"
+      ],
+      "seconds": 18.861295072000125
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg)",
+      "writtenBy": "-",
+      "reran": [
+        "render:bpmn"
+      ],
+      "seconds": 10.186965678999899
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
+      "writtenBy": "-",
+      "reran": [
+        "auto:docs",
+        "fsh-guts:viz"
+      ],
+      "seconds": 7.175302508999827
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
+      "writtenBy": "-",
+      "reran": [
+        "docs:harness",
+        "navbar:include"
+      ],
+      "seconds": 2.6695022279999683
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
+      "writtenBy": "-",
+      "reran": [
+        "voices:viz",
+        "methodologies:viz"
+      ],
+      "seconds": 2.364650163000217
+    },
+    {
+      "cause": "bootstrap",
+      "writtenBy": "the commit",
+      "reran": [
+        "jsonld:contexts"
+      ],
+      "seconds": 2.2628660089999904
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git)",
+      "writtenBy": "-",
+      "reran": [
+        "site:viz"
+      ],
+      "seconds": 1.843926291000098
+    },
+    {
+      "cause": "not recorded: git ls-remote is not a read-only command the cone replays",
+      "writtenBy": "-",
+      "reran": [
+        "ig-ast:pages"
+      ],
+      "seconds": 0.9378844699999318
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json)",
+      "writtenBy": "-",
+      "reran": [
+        "smart-base:document-kinds"
+      ],
+      "seconds": 0.8506003329999512
+    },
+    {
+      "cause": "cat-harness/schemas",
+      "writtenBy": "the commit",
+      "reran": [
+        "kind:json-schemas"
+      ],
+      "seconds": 0.8288480480001308
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json)",
+      "writtenBy": "-",
+      "reran": [
+        "smart-trust:pages"
+      ],
+      "seconds": 0.5572929400000721
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json)",
+      "writtenBy": "-",
+      "reran": [
+        "smart-trust-phw:pages"
+      ],
+      "seconds": 0.4828282990001608
+    },
+    {
+      "cause": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css)",
+      "writtenBy": "-",
+      "reran": [
+        "themes:css"
+      ],
+      "seconds": 0.429456414999906
+    }
+  ],
+  "writers": [
+    {
+      "writer": "auto:docs",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
+      "seconds": 5.812706601999933
+    },
+    {
+      "writer": "avatars:css",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (362 paths, 1 outputs)",
+      "seconds": 0.0038967669999692587
+    },
+    {
+      "writer": "bibliography:page",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (10857 paths, 1846 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at folio-assistant-core/scripts/term-passages.ts:158 (computed)",
+      "seconds": 0.26848371799988674
+    },
+    {
+      "writer": "docs:harness",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
+      "seconds": 2.546004307999974
+    },
+    {
+      "writer": "docs:pages",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
+      "seconds": 1.7595996220000087
+    },
+    {
+      "writer": "document-kinds:viz",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (1549 paths, 10 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed)",
+      "seconds": 0.015548055999912321
+    },
+    {
+      "writer": "external-schemas:viz",
+      "did": "ran",
+      "why": "its script, imports, audited environment or tools changed",
+      "cause": {
+        "kind": "script"
+      },
+      "seconds": 7.5150746500000825
+    },
+    {
+      "writer": "folio:viz",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (3529 paths, 12 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed)",
+      "seconds": 0.024159745999844745
+    },
+    {
+      "writer": "fsh-guts:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html)",
+      "seconds": 1.3625959069998934
+    },
+    {
+      "writer": "ig-ast:pages",
+      "did": "ran",
+      "why": "not recorded: git ls-remote is not a read-only command the cone replays",
+      "seconds": 0.9378844699999318
+    },
+    {
+      "writer": "ig-index:build",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
+      "seconds": 17.78201325399999
+    },
+    {
+      "writer": "jsonld:contexts",
+      "did": "ran",
+      "why": "bootstrap changed (+9 more: cat-harness/ns, fhir-harness, folio-assistant-core, folio-assistant-sci, smart-base, smart-immunizations, smart-trust, and 2 others)",
+      "cause": {
+        "kind": "path",
+        "path": "bootstrap"
+      },
+      "seconds": 2.2628660089999904
+    },
+    {
+      "writer": "kg:viewer",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (1393 paths, 3 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/kg-viewer.ts:1251 (env)",
+      "seconds": 0.026895070999860764
+    },
+    {
+      "writer": "kind:json-schemas",
+      "did": "ran",
+      "why": "cat-harness/schemas changed",
+      "cause": {
+        "kind": "path",
+        "path": "cat-harness/schemas"
+      },
+      "seconds": 0.8288480480001308
+    },
+    {
+      "writer": "kind:table",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (552 paths, 1 outputs)",
+      "seconds": 0.00835562100005336
+    },
+    {
+      "writer": "library:keywords",
+      "did": "ran",
+      "why": "its script, imports, audited environment or tools changed",
+      "cause": {
+        "kind": "script"
+      },
+      "seconds": 303.325484496
+    },
+    {
+      "writer": "library:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
+      "seconds": 14.49533575800003
+    },
+    {
+      "writer": "methodologies:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
+      "seconds": 1.6536477030001115
+    },
+    {
+      "writer": "navbar:include",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json)",
+      "seconds": 0.12349791999999434
+    },
+    {
+      "writer": "node-kind:pages",
+      "did": "ran",
+      "why": "",
+      "seconds": 10.115083709999919
+    },
+    {
+      "writer": "node-kinds",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (1750 paths, 1 outputs)",
+      "seconds": 0.02250793599989265
+    },
+    {
+      "writer": "openapi:viz",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (457 paths, 102 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/openapi/scripts/ingest-openapi.ts:207 (spawn)",
+      "seconds": 0.00902188799995929
+    },
+    {
+      "writer": "processes:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
+      "seconds": 7.150132538999896
+    },
+    {
+      "writer": "render:bpmn",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg)",
+      "seconds": 10.186965678999899
+    },
+    {
+      "writer": "schema:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html)",
+      "seconds": 2.382633061999921
+    },
+    {
+      "writer": "site:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git)",
+      "seconds": 1.843926291000098
+    },
+    {
+      "writer": "skills:docs",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
+      "seconds": 11.636272522999905
+    },
+    {
+      "writer": "slice:sqlite",
+      "did": "ran",
+      "why": "",
+      "seconds": 10.373643727999879
+    },
+    {
+      "writer": "smart-base:document-kinds",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json)",
+      "seconds": 0.8506003329999512
+    },
+    {
+      "writer": "smart-base:l1-extraction:pages",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (3470 paths, 7 outputs); evidence only, the audit did not clear it: unannotated input site at smart-base/scripts/gen-l1-extraction-pages.ts:373 (spawn)",
+      "seconds": 0.04907727300003171
+    },
+    {
+      "writer": "smart-base:pages",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
+      "seconds": 0.6037307329999748
+    },
+    {
+      "writer": "smart-trust-phw:pages",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json)",
+      "seconds": 0.4828282990001608
+    },
+    {
+      "writer": "smart-trust:pages",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json)",
+      "seconds": 0.5572929400000721
+    },
+    {
+      "writer": "smart:pages",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)",
+      "seconds": 0.47555108500015925
+    },
+    {
+      "writer": "state:visualizer",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html)",
+      "seconds": 26.33016018200014
+    },
+    {
+      "writer": "subgraph:jsonld",
+      "did": "ran",
+      "why": "not recorded: the trace is 893657448 bytes, more than 536870912",
+      "seconds": 28.768753255999997
+    },
+    {
+      "writer": "subscriptions:viz",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (417 paths, 2 outputs)",
+      "seconds": 0.011314258999889717
+    },
+    {
+      "writer": "theme:viz",
+      "did": "ran",
+      "why": "its script, imports, audited environment or tools changed",
+      "cause": {
+        "kind": "script"
+      },
+      "seconds": 0.5082992400000803
+    },
+    {
+      "writer": "themes:css",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css)",
+      "seconds": 0.429456414999906
+    },
+    {
+      "writer": "tools:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)",
+      "seconds": 21.378426794999978
+    },
+    {
+      "writer": "uml:overview",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md)",
+      "seconds": 309.853732498
+    },
+    {
+      "writer": "uploads:viz",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (66430 paths, 8 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed)",
+      "seconds": 1.098160710999975
+    },
+    {
+      "writer": "voices:viz",
+      "did": "ran",
+      "why": "not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json)",
+      "seconds": 0.7110024600001053
+    },
+    {
+      "writer": "web-apps:build",
+      "did": "skipped",
+      "why": "reads unchanged since 3c4d9a7ccd3c (672 paths, 2 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/gen-web-apps.ts:251 (env, spawn)",
+      "seconds": 0.009357743999920785
+    }
+  ]
+}

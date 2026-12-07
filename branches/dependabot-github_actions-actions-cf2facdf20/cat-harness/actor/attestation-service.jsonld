@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/actor/attestation-service.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/actor/attestation-service",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Actor",
+      "localId": "attestation-service",
+      "actorKind": "system",
+      "title": "Attestation service",
+      "description": "The signing endpoint. Declares `reach: \"internet\"` because an API signer that cannot reach out is not a signer — this is the one actor whose reach is part of what it IS, rather than a fact about where it happens to run.",
+      "reach": "internet",
+      "hasCapability": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/capability/signing-api"
+      ],
+      "mayTakeRole": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/role/attestation-service"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/actor/attestation-service"
+    }
+  ]
+}

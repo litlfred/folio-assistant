@@ -1,0 +1,138 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Overlay existing content",
+      "summary": "Adds knowledge-graph information to content the harness did not author (a repository, a formal library, a dataset) without editing it: the source stays as its owners wrote it, the overlay lives beside it and points in, and the overlay's records reuse an exist…",
+      "description": "Adds knowledge-graph information to content the harness did not author (a repository, a formal library, a dataset) without editing it: the source stays as its owners wrote it, the overlay lives beside it and points in, and the overlay's records reuse an existing schema, generalised if needed, before any new schema is written (owner, 2026-12-03).",
+      "enforcement": "strict",
+      "sourcePath": "processes/kg/content-overlay.bpmn",
+      "sourceUrl": "https://github.com/litlfred/cat-harness/blob/main/processes/kg/content-overlay.bpmn",
+      "depiction": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/assets/img/workflows/content-overlay.svg",
+      "startNode": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Start_Overlay"
+      ],
+      "nodeCount": 10,
+      "flowCount": 11,
+      "conformsTo": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/externalSchema/omg-bpmn-2.0",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/externalSchema/omg-dd-1.0"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F1",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Start_Overlay",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_PinSource",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F1"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_PinSource",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_FindSchema",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F2"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_FindSchema",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F3"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F4",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F4"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F5",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Fits",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_Generalise",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F5"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F6",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_Generalise",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F6"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_CheckSource",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F7"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F8",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_CheckSource",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F8"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F9",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_Revert",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F9"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F10",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_Revert",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/Task_WriteOverlay",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F10"
+    },
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay#flow/F11",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay",
+      "from": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/GW_Unchanged",
+      "to": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/process/Process_ContentOverlay/node/End_Overlaid",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_ContentOverlay#flow/F11"
+    }
+  ]
+}

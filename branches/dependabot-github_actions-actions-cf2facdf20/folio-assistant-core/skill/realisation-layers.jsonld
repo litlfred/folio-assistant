@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/skill/realisation-layers.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/skill/realisation-layers",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "realisation-layers",
+      "title": "Realisation layers: a source's statement beside its L2 and L3 forms",
+      "description": "Take a statement from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and show all three side by side wherever the source is shown: the library entry's page and the bibliography. The same process for every content type: a math paper's theorem to a Lean doc comment and a Lean declaration, a guideline's decision-tree figure to a decision table (DMN) and CQL. Producers write one `library-realisation/v1` file per entry; the viewers read it. Executable form: `processes/library/realise-statements.bpmn`.",
+      "instructionsPath": "skills/library/ingestion/realisation-layers.md",
+      "instructionLines": 135,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-cf2facdf20/folio-assistant-core/directory/core-skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/skill/realisation-layers"
+    }
+  ]
+}

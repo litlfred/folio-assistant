@@ -1,0 +1,105 @@
+  writer skip: ON (records of 3c4d9a7ccd3c, 17 writer(s))
+  ig-index:build runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran ig-index:build (reuse off) [17.8s]
+  uml:overview runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/folio-assistant-core/glossary/index.md) [decided in 0.0s]
+  smart-base:document-kinds runs: not recorded: the run reached a traced input site (layer-output: build/layers/smart-base/fhir-artifact-index/index.json) [decided in 0.4s]
+  ran smart-base:document-kinds (reuse off) [0.9s]
+qa:refresh: skipped kg:audit:all: reads unchanged since 3c4d9a7ccd3c (402 paths, 0 outputs); evidence only, the audit did not clear it: a QA step: keyed on its traced reads, not on an audited closure; put back its outputs from 3c4d9a7ccd3c
+qa:refresh: kg:detangle runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/detangle/bootstrap-tools/skills.detangle.json)
+qa:refresh: translation:block-qa runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-agentic-harness/request-classification.qa.json)
+qa:refresh: qa-sweep:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/block-qa/docs/source/concepts-agentic-harness/request-classification.qa.json)
+  voice gate: 43 criterion(s) skipped — this folio activates agent-skill-authoring (voice-overlay-address-adjudicator, voice-overlay-address-administrator, voice-overlay-address-author, voice-overlay-address-authoring-agent, voice-overlay-address-business-analyst, voice-overlay-address-clinical-sme, voice-overlay-address-code-reviewer, voice-overlay-address-compute-authoring-agent, voice-overlay-address-deep-researcher, voice-overlay-address-docs-authoring-agent, voice-overlay-address-editor, voice-overlay-address-editorial-authoring-agent, voice-overlay-address-evidence-agent, voice-overlay-address-feedback-provider, voice-overlay-address-ingestion-agent, voice-overlay-address-integration-watcher, voice-overlay-address-lean-authoring-agent, voice-overlay-address-librarian, voice-overlay-address-narrative-reviewer, voice-overlay-address-onboarding-agent, voice-overlay-address-platform-authoring-agent, voice-overlay-address-programme-manager, voice-overlay-address-proof-review-agent, voice-overlay-address-publication-manager, voice-overlay-address-qc-reviewer, voice-overlay-address-review-coordinator, voice-overlay-address-reviewer, voice-overlay-address-session-coordinator, voice-overlay-address-sibling-session, voice-overlay-address-stakeholder, voice-overlay-address-terminologist, voice-overlay-address-translation-adjudicator, voice-overlay-address-translation-coordinator, voice-overlay-address-translator, voice-overlay-address-user, voice-overlay-lean-textbook, voice-overlay-milnor, voice-overlay-technical-writer, voice-overlay-who-digital-health, voice-overlay-who-digital-transformation-handbook, voice-overlay-who-editorial, voice-overlay-who-guideline-development, voice-overlay-who-publication-design)
+  subgraph:jsonld runs: not recorded: the trace is 893657448 bytes, more than 536870912 [decided in 1.5s]
+qa:refresh: check:l1-complete runs: cat-harness/docs changed
+qa:refresh: p2:refusals runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json)
+qa:refresh: lsi:index:cat-harness:skills runs: cat-harness/docs changed
+qa:refresh: lsi:index:library runs: cat-harness/docs changed
+qa:refresh: lsi:audit runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/test/results/lsi/cat-harness/docs.lsi.json)
+qa:refresh: docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: viewer:nav:audit runs: cat-harness/docs changed (+2 more: cat-harness/docs/en, cat-harness/docs/en/cat-harness)
+qa:refresh: eval:crdm-detect runs: not recorded: the run reached a traced input site (test-run: clock)
+qa:refresh: skipped root-scan-census: reads unchanged since 3c4d9a7ccd3c (1508 paths, 1 outputs); evidence only, the audit did not clear it: a QA step: keyed on its traced reads, not on an audited closure; put back its outputs from 3c4d9a7ccd3c
+qa:refresh: skill:register runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state)
+qa:refresh: term:mapping runs: not recorded: the run reached a traced input site (check-term-mapping: clock)
+qa:refresh: check:harness-state runs: cat-harness/docs changed (+1 more: test/health/results/repository.health-report.json)
+qa:refresh: skipped check:wireframes: reads unchanged since 3c4d9a7ccd3c (600 paths, 1 outputs); evidence only, the audit did not clear it: a QA step: keyed on its traced reads, not on an audited closure; put back its outputs from 3c4d9a7ccd3c
+qa:refresh: check:source-licence runs: .github/workflows/docs-site.yml changed (+15 more: .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/merge-main.yml, .github/workflows/merge-train.yml, .github/workflows/post-merge-regen.yml, .github/workflows/pyhecke-native-wheels.yml, .github/workflows/release-folio-assistant.yml, and 8 others)
+qa:refresh: check:layout-norms runs: cat-harness/docs changed
+qa:refresh: check:rendered-labels runs: cat-harness/docs changed (+5 more: cat-harness/docs/en, cat-harness/docs/en/cat-harness, smart-base/document-kinds, smart-trust-phw/document-kinds, smart-trust/document-kinds)
+qa:refresh: check:lane-documentation runs: .github/workflows/docs-site.yml changed (+15 more: .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/merge-main.yml, .github/workflows/merge-train.yml, .github/workflows/post-merge-regen.yml, .github/workflows/pyhecke-native-wheels.yml, .github/workflows/release-folio-assistant.yml, and 8 others)
+qa:refresh: check:methodology-evidence runs: cat-harness/docs changed
+qa:refresh: skipped check:avatar-coverage: reads unchanged since 3c4d9a7ccd3c (406 paths, 1 outputs); evidence only, the audit did not clear it: a QA step: keyed on its traced reads, not on an audited closure; put back its outputs from 3c4d9a7ccd3c
+qa:refresh: check:unlinked-beans runs: cat-harness/docs changed
+qa:refresh: kg:export runs: not recorded: git status is not a read-only command the cone replays
+qa:refresh: check:library-qa runs: cat-harness/docs changed
+qa:refresh: check:reference-direction runs: .github/workflows/docs-site.yml changed (+8349 more: .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/merge-main.yml, .github/workflows/merge-train.yml, .github/workflows/post-merge-regen.yml, .github/workflows/pyhecke-native-wheels.yml, .github/workflows/release-folio-assistant.yml, and 8342 others)
+qa:refresh: audit:coverage runs: .github/workflows/docs-site.yml changed (+15 more: .github/workflows/feature-staging.yml, .github/workflows/liquid-undefined.yml, .github/workflows/merge-main.yml, .github/workflows/merge-train.yml, .github/workflows/post-merge-regen.yml, .github/workflows/pyhecke-native-wheels.yml, .github/workflows/release-folio-assistant.yml, and 8 others)
+qa:refresh: readme:subgraphs runs: not recorded: the run reached a traced input site (pages-bootstrap: origin's URL)
+  ran subgraph:jsonld (reuse off) [28.8s]
+  library:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.1s]
+  library:keywords runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran library:keywords (reuse off) [303.3s]
+  voices:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.1s]
+  ran voices:viz (reuse off) [0.7s]
+  theme:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran theme:viz (reuse off) [0.5s]
+  skipped uploads:viz: reads unchanged since 3c4d9a7ccd3c (66430 paths, 8 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [1.1s]
+  skipped document-kinds:viz: reads unchanged since 3c4d9a7ccd3c (1549 paths, 10 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  skills:docs runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.1s]
+  ran skills:docs (reuse off) [11.6s]
+  skipped node-kinds: reads unchanged since 3c4d9a7ccd3c (1750 paths, 1 outputs); put back its outputs from 3c4d9a7ccd3c [0.0s]
+  node-kind:pages runs: main's copy from 3c4d9a7ccd3c builds nothing at cat-harness/docs/en/cat-harness/node-kind-index/, cat-harness/docs/en/cat-harness/bean/, cat-harness/docs/en/cat-harness/software-library/, cat-harness/docs/en/cat-harness/sme-case-verdict/, cat-harness/docs/en/cat-harness/test-data-fixed/, cat-harness/docs/en/cat-harness/test-data-generated/, cat-harness/docs/en/cat-harness/cat-harness-declaration/, cat-harness/docs/en/cat-harness/document-kind/, cat-harness/docs/en/cat-harness/document-kind-coverage/, cat-harness/docs/en/cat-harness/work-plan/, cat-harness/docs/en/cat-harness/qa-script/, cat-harness/docs/en/cat-harness-tools/qa-attestations/, cat-harness/docs/en/folio-assistant-core/changeset/, cat-harness/docs/en/folio-assistant-core/public-comment/, declared since [decided in 0.0s]
+  ran node-kind:pages (reuse off) [10.1s]
+  skipped bibliography:page: reads unchanged since 3c4d9a7ccd3c (10857 paths, 1846 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at folio-assistant-core/scripts/term-passages.ts:158 (computed); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.3s]
+  ig-ast:pages runs: not recorded: git ls-remote is not a read-only command the cone replays [decided in 0.0s]
+  ran ig-ast:pages (reuse off) [0.9s]
+  smart:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart:pages (reuse off) [0.5s]
+  jsonld:contexts runs: bootstrap changed (+9 more: cat-harness/ns, fhir-harness, folio-assistant-core, folio-assistant-sci, smart-base, smart-immunizations, smart-trust, and 2 others) [decided in 0.3s]
+  ran jsonld:contexts (reuse off) [2.3s]
+  smart-base:pages runs: not recorded: the run reached a traced input site (layer-output: smart-base/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust/fhir-artifact-index/index.json) [decided in 0.0s]
+  smart-trust-phw:pages runs: not recorded: the run reached a traced input site (layer-output: smart-trust-phw/fhir-artifact-index/index.json) [decided in 0.0s]
+  ran smart-trust-phw:pages (reuse off) [0.5s]
+  ran smart-trust:pages (reuse off) [0.6s]
+  ran smart-base:pages (reuse off) [0.6s]
+  skipped smart-base:l1-extraction:pages: reads unchanged since 3c4d9a7ccd3c (3470 paths, 7 outputs); evidence only, the audit did not clear it: unannotated input site at smart-base/scripts/gen-l1-extraction-pages.ts:373 (spawn); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  tools:viz runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.0s]
+  ran tools:viz (reuse off) [21.4s]
+  auto:docs runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran auto:docs (reuse off) [5.8s]
+  skipped web-apps:build: reads unchanged since 3c4d9a7ccd3c (672 paths, 2 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/gen-web-apps.ts:251 (env, spawn); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  skipped openapi:viz: reads unchanged since 3c4d9a7ccd3c (457 paths, 102 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/openapi/scripts/ingest-openapi.ts:207 (spawn); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  schema:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran schema:viz (reuse off) [2.4s]
+  methodologies:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/library/index.json) [decided in 0.0s]
+  ran methodologies:viz (reuse off) [1.7s]
+  external-schemas:viz runs: its script, imports, audited environment or tools changed [decided in 0.0s]
+  ran external-schemas:viz (reuse off) [7.5s]
+  skipped subscriptions:viz: reads unchanged since 3c4d9a7ccd3c (417 paths, 2 outputs); put back its outputs from 3c4d9a7ccd3c [0.0s]
+  docs:pages runs: not recorded: the run reached a traced input site (qa-result-link: the site build's fetch state) [decided in 0.2s]
+  ran docs:pages (reuse off) [1.8s]
+  docs:harness runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran docs:harness (reuse off) [2.5s]
+  navbar:include runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/_data/harness.json) [decided in 0.0s]
+  ran navbar:include (reuse off) [0.1s]
+  skipped kind:table: reads unchanged since 3c4d9a7ccd3c (552 paths, 1 outputs); put back its outputs from 3c4d9a7ccd3c [0.0s]
+  skipped avatars:css: reads unchanged since 3c4d9a7ccd3c (362 paths, 1 outputs); put back its outputs from 3c4d9a7ccd3c [0.0s]
+  themes:css runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/site-chrome/assets/css/themes.css) [decided in 0.0s]
+  ran themes:css (reuse off) [0.4s]
+  skipped folio:viz: reads unchanged since 3c4d9a7ccd3c (3529 paths, 12 outputs); evidence only, the audit did not clear it: unannotated non-literal dynamic import or computed load at cat-harness-tools/scripts/class-diagram.ts:319 (computed); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  skipped kg:viewer: reads unchanged since 3c4d9a7ccd3c (1393 paths, 3 outputs); evidence only, the audit did not clear it: unannotated input site at cat-harness-tools/scripts/kg-viewer.ts:1251 (env); put back its outputs from 3c4d9a7ccd3c (evidence, not proof) [0.0s]
+  state:visualizer runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/validators/cat-harness/index.html) [decided in 0.1s]
+  ran state:visualizer (reuse off) [26.3s]
+  site:viz runs: not recorded: the run reached a traced input site (branch-store /home/runner/work/folio-assistant/folio-assistant/.git/branch-store.git) [decided in 0.0s]
+  ran site:viz (reuse off) [1.8s]
+  slice:sqlite runs: main's copy from 3c4d9a7ccd3c builds nothing at cat-harness/docs/assets/slices/, declared since [decided in 0.0s]
+  ran slice:sqlite (reuse off) [10.4s]
+  render:bpmn runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/assets/img/workflows/render-kg-to-github-pages.svg) [decided in 0.0s]
+  ran render:bpmn (reuse off) [10.2s]
+  processes:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/docs/folio-assistant-core-folio-assistant-core-docs/index.html) [decided in 0.0s]
+  ran processes:viz (reuse off) [7.2s]
+  fsh-guts:viz runs: not recorded: the run reached a traced input site (layer-output: build/layers/cat-harness/docs/en/cat-harness/auto-docs/index/skills/bootstrap-skills/index.html) [decided in 0.0s]
+  ran fsh-guts:viz (reuse off) [1.4s]
+  kind:json-schemas runs: cat-harness/schemas changed [decided in 0.0s]
+  ran kind:json-schemas (reuse off) [0.8s]

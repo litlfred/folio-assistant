@@ -1,0 +1,23 @@
+{
+  "$ref": "#/definitions/Uncertainty",
+  "definitions": {
+    "Uncertainty": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "deep"
+      ]
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/schema/zod/decision-methodology-context/UncertaintySchema.schema.json",
+  "title": "UncertaintySchema",
+  "description": "Generated from `UncertaintySchema` in schemas/process/decision-methodology-context.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-cf2facdf20",
+    "sha": "3b561af52fa1072c81ef46f9d77394f4ea49d56d",
+    "pr": "3238/merge",
+    "run": "47833151531"
+  }
+}

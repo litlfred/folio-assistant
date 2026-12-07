@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature builds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<style>body{font-family:system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;line-height:1.5}li{margin:.4rem 0}</style>
+</head>
+<body>
+<p><a href="https://litlfred.github.io/folio-assistant/">← Main site</a></p>
+<h1>Feature builds</h1>
+<p>Each pull request's branch is built and published here for review. The list is read from <a href="index.jsonld">index.jsonld</a>, which every build updates.</p>
+<ul id="fa-feature-builds" data-repo="https://github.com/litlfred/folio-assistant">
+<li data-slug="dependabot-github_actions-actions-cf2facdf20"><a href="dependabot-github_actions-actions-cf2facdf20/">dependabot/github_actions/actions-cf2facdf20</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3238">#3238</a> · <code>3b561af</code> · first built 2026-12-07</li>
+<li data-slug="claude-repin-tools-sqlite-20261206"><a href="claude-repin-tools-sqlite-20261206/">claude/repin-tools-sqlite-20261206</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3237">#3237</a> · <code>2c6adee</code> · first built 2026-12-06</li>
+<li data-slug="claude-repin-cat-harness-1470"><a href="claude-repin-cat-harness-1470/">claude/repin-cat-harness-1470</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3229">#3229</a> · <code>f4aacaa</code> · first built 2026-12-04</li>
+<li data-slug="dependabot-github_actions-actions-6ee2ca5926"><a href="dependabot-github_actions-actions-6ee2ca5926/">dependabot/github_actions/actions-6ee2ca5926</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3222">#3222</a> · <code>a4b04da</code> · first built 2026-11-30</li>
+<li data-slug="claude-repin-mains-1121-2049"><a href="claude-repin-mains-1121-2049/">claude/repin-mains-1121-2049</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3190">#3190</a> · <code>5a50b14</code> · first built 2026-11-21</li>
+<li data-slug="claude-fa-main-own-reds"><a href="claude-fa-main-own-reds/">claude/fa-main-own-reds</a> · <code>cfb30da</code> · first built 2026-11-16</li>
+<li data-slug="claude-repin-cat-harness-1116-0239"><a href="claude-repin-cat-harness-1116-0239/">claude/repin-cat-harness-1116-0239</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3168">#3168</a> · <code>cfd4deb</code> · first built 2026-11-16</li>
+<li data-slug="claude-repin-cat-harness-1359"><a href="claude-repin-cat-harness-1359/">claude/repin-cat-harness-1359</a> · PR <a href="https://github.com/litlfred/folio-assistant/pull/3159">#3159</a> · <code>75b5ca5</code> · first built 2026-11-15</li>
+</ul>
+<p id="fa-feature-builds-note"></p>
+<script>
+(async () => {
+  const list = document.getElementById("fa-feature-builds");
+  const note = document.getElementById("fa-feature-builds-note");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const repo = list.dataset.repo || "";
+  try {
+    const r = await fetch("index.jsonld", { cache: "no-store" });
+    if (!r.ok) return;
+    const doc = await r.json();
+    const live = [];
+    for (const b of doc["@graph"] || []) {
+      const rec = await fetch(b.slug + "/staging-preview.json", { method: "HEAD", cache: "no-store" });
+      if (rec.ok) live.push(b);
+    }
+    list.innerHTML = live.map((b) => {
+      const pr = b.pr ? (repo ? '<a href="' + esc(repo) + '/pull/' + b.pr + '">#' + b.pr + '</a>' : '#' + b.pr) : "";
+      return '<li data-slug="' + esc(b.slug) + '"><a href="' + esc(b.slug) + '/">' + esc(b.branch) + '</a>' +
+        (pr ? ' \u00B7 PR ' + pr : '') + ' \u00B7 <code>' + esc(String(b.commit).slice(0, 7)) + '</code> \u00B7 first built ' +
+        esc(String(b.builtAt).slice(0, 10)) + '</li>';
+    }).join("");
+    note.textContent = live.length === 0 ? "No feature builds are live." : "";
+  } catch (e) {
+    // The list written at deploy time stays as it is.
+  }
+})();
+</script>
+</body>
+</html>
