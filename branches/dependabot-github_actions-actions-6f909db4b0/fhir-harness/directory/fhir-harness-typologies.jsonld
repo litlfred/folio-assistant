@@ -1,0 +1,31 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6f909db4b0/fhir-harness/fhir-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6f909db4b0/fhir-harness/directory/fhir-harness-typologies.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-6f909db4b0/fhir-harness/fhir-harness.jsonld",
+  "sameAs": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-harness-typologies.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-6f909db4b0",
+    "sha": "7b2dfd56cad9214f997b2e40cc5fc79088a66a10",
+    "pr": "3239/merge",
+    "run": "49299481391"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-harness-typologies",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "fhir-harness-typologies",
+      "path": "typologies/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/typologies"
+      ],
+      "description": "The graph typologies fhir-harness owns, one folio-graph-typology/v1 node per file. There is no central registry of subgraph types: a harness declares its own in a typologies graph. The registry loads these on first use, across every instance, and refuses a kind two files declare.",
+      "readmePath": "typologies/README.md",
+      "fileCount": 0,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/fhir-harness/directory/fhir-harness-typologies"
+    }
+  ]
+}
