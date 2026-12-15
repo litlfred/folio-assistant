@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_LeanStrangler" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="authoring-agent" name="Authoring agent"/>
+  <bpmn:resource id="merge-steward" name="Merge steward"/>
+  <bpmn:collaboration id="Collaboration_LeanStrangler">
+    <bpmn:participant id="Participant_LeanStrangler" name="Lean strangler: move a Lean backlog across lines that only drain" processRef="Process_LeanStrangler"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_LeanStrangler" name="Lean strangler: move a Lean backlog across lines that only drain" isExecutable="false">
+    <bpmn:documentation>The Lean specialisation of Process_CodeStrangulation. It draws the loop once and gives each strangler its own sub-process, so a shard names the strangler it advances and the technique skill that fixes a finding. The shard queue is ranked with the graph-detanglement skill over the Lean import graph, not by hand. A folio&#x27;s milestones are instances of this process, recorded in the folio&#x27;s registry; this diagram is generic and names no folio.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_LeanStrangler">
+      <bpmn:lane id="L_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Census</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Rank</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X_Pick</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_TranscendentalBoundary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_DividedPowers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_PreTranscription</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_AxiomStrata</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Diff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X_Done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Agent1" name="Authoring agent (2)" partitionElementRef="authoring-agent">
+        <bpmn:flowNodeRef>SubProcess_TranscendentalPerTheorem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_BaseRing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_MatrixToEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Agent2" name="Authoring agent (3)" partitionElementRef="authoring-agent">
+        <bpmn:flowNodeRef>SubProcess_CoevRouting</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_NamespaceHygiene</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_LocalClassical</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Steward" name="Merge steward" partitionElementRef="merge-steward">
+        <bpmn:flowNodeRef>C_Merge</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="A Lean backlog crosses a line that only drains">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="T_Census" name="Census: run every&#10;strict ratchet on main">
+      <bpmn:documentation>Run the gate runner restricted to its strict rows on main. A red row is a strangler that regrew: find the PR that crossed and tell its thread before anything else.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:incoming>Flow_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_Rank" name="Rank shards with&#10;graph-detanglement">
+      <bpmn:documentation>Downstream count, cut points and import cycles over the Lean import graph. Record the method and the date. A regex-detected blocker is a heuristic, not a compiled fact.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="graph-detanglement"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="X_Pick" name="Which strangler&#10;owns the shard?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="SubProcess_TranscendentalBoundary" name="Transcendental boundary">
+      <bpmn:documentation>Real and complex analysis (real powers, derivatives, integrals, limits, `Real.*`) appears only inside one boundary directory of the Lean package. Technique skill: lean-strangler-transcendental-boundary.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-transcendental-boundary"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_TranscendentalPerTheorem" name="Per-theorem transcendental strangler">
+      <bpmn:documentation>Each module inside the boundary reduces to ONE archimedean statement; everything algebraic in it lives in Core over a commutative ring. Technique skill: lean-strangler-transcendental-per-theorem.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-transcendental-per-theorem"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_CoevRouting" name="Coev routing">
+      <bpmn:documentation>Non-constructive content inside the boundary goes through a rate, a resolution, a located cut or one named conjecture class, never an ad hoc choice. Technique skill: lean-strangler-coev-routing.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-coev-routing"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_DividedPowers" name="Divided powers (no fractions)">
+      <bpmn:documentation>No factorial or rational constant is inverted until the archimedean layer: no `⅟n`, `Invertible n` or `Ring.inverse n` in a ring statement. Technique skill: lean-strangler-divided-powers.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-divided-powers"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_BaseRing" name="Generic base ring">
+      <bpmn:documentation>Algebraic-side Lean is stated over `[CommRing R]` (units where one divided), not over ℝ, ℂ or a field, unless an archimedean or order construct is genuinely used. Technique skill: lean-strangler-base-ring.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-base-ring"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_NamespaceHygiene" name="Mathlib-contrib namespace hygiene">
+      <bpmn:documentation>Files in the Mathlib-contribution extension directory carry no folio namespace, so they can be lifted into Mathlib unchanged. Technique skill: lean-strangler-namespace-hygiene.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-namespace-hygiene"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_PreTranscription" name="Pre-transcription stages T0 to T5">
+      <bpmn:documentation>Lean modules sit in functor-boundary stages (Bruguières–Bressler): the fewer the structures assumed, the lower the stage, and a tracked module never regresses to a higher one. Technique skill: lean-strangler-pre-transcription.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-pre-transcription"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_MatrixToEnd" name="Matrix to End">
+      <bpmn:documentation>Structural statements about matrices are restated about endomorphisms, `Module.End R M`, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it. Technique skill: lean-strangler-matrix-to-end.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-matrix-to-end"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_LocalClassical" name="Local classical use">
+      <bpmn:documentation>Proofs do not use the `classical` tactic, `open Classical`, `Classical.*` constants or `Exists.choose` when a decidability hypothesis or an explicit witness will do. Technique skill: lean-strangler-local-classical.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-local-classical"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubProcess_AxiomStrata" name="Axiom strata (constructive stratification)">
+      <bpmn:documentation>Every declaration is placed in a stratum by the axioms its own term and its dependencies reach (constructive, choice only in proofs, Zorn, noncomputable data, project axioms), and each stratum count only falls. Technique skill: lean-strangler-axiom-strata.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-strangler-axiom-strata"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_Diff" name="Ratchet diff on the PR&#10;head (background)">
+      <bpmn:documentation>One shard per PR, from its own worktree. Run the diff-scoped ratchet runner against the merge base in the background. Exit 1 blocks; exit 3 is unknown.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="code-strangulation"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+      <bpmn:incoming>Flow_21</bpmn:incoming>
+      <bpmn:incoming>Flow_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="C_Merge" name="Merge by the&#10;merge steward" calledElement="Process_MergeBase">
+      <bpmn:incoming>Flow_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_24</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="X_Done" name="Baseline empty?">
+      <bpmn:incoming>Flow_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_25</bpmn:outgoing>
+      <bpmn:outgoing>Flow_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End" name="Strangler closed, guard kept on">
+      <bpmn:incoming>Flow_26</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Start" targetRef="T_Census"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="T_Census" targetRef="T_Rank"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="T_Rank" targetRef="X_Pick"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="X_Pick" targetRef="SubProcess_TranscendentalBoundary" name="transcendental-boundary"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="X_Pick" targetRef="SubProcess_TranscendentalPerTheorem" name="transcendental-per-theorem"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="X_Pick" targetRef="SubProcess_CoevRouting" name="coev-routing"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="X_Pick" targetRef="SubProcess_DividedPowers" name="divided-powers"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="X_Pick" targetRef="SubProcess_BaseRing" name="base-ring"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="X_Pick" targetRef="SubProcess_NamespaceHygiene" name="namespace-hygiene"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="X_Pick" targetRef="SubProcess_PreTranscription" name="pre-transcription"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="X_Pick" targetRef="SubProcess_MatrixToEnd" name="matrix-to-end"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="X_Pick" targetRef="SubProcess_LocalClassical" name="local-classical"/>
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="X_Pick" targetRef="SubProcess_AxiomStrata" name="axiom-strata"/>
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="SubProcess_TranscendentalBoundary" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="SubProcess_TranscendentalPerTheorem" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="SubProcess_CoevRouting" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="SubProcess_DividedPowers" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="SubProcess_BaseRing" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="SubProcess_NamespaceHygiene" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="SubProcess_PreTranscription" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="SubProcess_MatrixToEnd" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="SubProcess_LocalClassical" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="SubProcess_AxiomStrata" targetRef="T_Diff"/>
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="T_Diff" targetRef="C_Merge"/>
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="C_Merge" targetRef="X_Done"/>
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="X_Done" targetRef="T_Census" name="no: re-rank"/>
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="X_Done" targetRef="End" name="yes"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_LeanStrangler">
+    <bpmndi:BPMNPlane id="Plane_LeanStrangler" bpmnElement="Collaboration_LeanStrangler">
+      <bpmndi:BPMNShape id="Shape_Participant_LeanStrangler" bpmnElement="Participant_LeanStrangler" isHorizontal="true"><dc:Bounds x="60" y="60" width="2430" height="800"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_L_Agent" bpmnElement="L_Agent" isHorizontal="true"><dc:Bounds x="90" y="60" width="2400" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_L_Agent1" bpmnElement="L_Agent1" isHorizontal="true"><dc:Bounds x="90" y="260" width="2400" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_L_Agent2" bpmnElement="L_Agent2" isHorizontal="true"><dc:Bounds x="90" y="460" width="2400" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_L_Steward" bpmnElement="L_Steward" isHorizontal="true"><dc:Bounds x="90" y="660" width="2400" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start"><dc:Bounds x="197" y="142" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="155" y="182" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Census" bpmnElement="T_Census"><dc:Bounds x="340" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Rank" bpmnElement="T_Rank"><dc:Bounds x="530" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_X_Pick" bpmnElement="X_Pick"><dc:Bounds x="760" y="135" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="725" y="189" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalBoundary" bpmnElement="SubProcess_TranscendentalBoundary"><dc:Bounds x="910" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalPerTheorem" bpmnElement="SubProcess_TranscendentalPerTheorem"><dc:Bounds x="910" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_CoevRouting" bpmnElement="SubProcess_CoevRouting"><dc:Bounds x="910" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_DividedPowers" bpmnElement="SubProcess_DividedPowers"><dc:Bounds x="1100" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_BaseRing" bpmnElement="SubProcess_BaseRing"><dc:Bounds x="1100" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_NamespaceHygiene" bpmnElement="SubProcess_NamespaceHygiene"><dc:Bounds x="1100" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_PreTranscription" bpmnElement="SubProcess_PreTranscription"><dc:Bounds x="1290" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_MatrixToEnd" bpmnElement="SubProcess_MatrixToEnd"><dc:Bounds x="1290" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_LocalClassical" bpmnElement="SubProcess_LocalClassical"><dc:Bounds x="1290" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_AxiomStrata" bpmnElement="SubProcess_AxiomStrata"><dc:Bounds x="1480" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Diff" bpmnElement="T_Diff"><dc:Bounds x="1670" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_C_Merge" bpmnElement="C_Merge"><dc:Bounds x="1860" y="720" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_X_Done" bpmnElement="X_Done"><dc:Bounds x="2090" y="135" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2055" y="189" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="End"><dc:Bounds x="2287" y="142" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2245" y="182" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_0" bpmnElement="Flow_0"><di:waypoint x="233" y="160"/><di:waypoint x="340" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1"><di:waypoint x="470" y="160"/><di:waypoint x="530" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2"><di:waypoint x="660" y="160"/><di:waypoint x="760" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3"><di:waypoint x="810" y="160"/><di:waypoint x="910" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4"><di:waypoint x="810" y="160"/><di:waypoint x="860" y="160"/><di:waypoint x="860" y="360"/><di:waypoint x="910" y="360"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5"><di:waypoint x="810" y="160"/><di:waypoint x="860" y="160"/><di:waypoint x="860" y="560"/><di:waypoint x="910" y="560"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6"><di:waypoint x="810" y="160"/><di:waypoint x="1100" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7"><di:waypoint x="810" y="160"/><di:waypoint x="955" y="160"/><di:waypoint x="955" y="360"/><di:waypoint x="1100" y="360"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8"><di:waypoint x="810" y="160"/><di:waypoint x="955" y="160"/><di:waypoint x="955" y="560"/><di:waypoint x="1100" y="560"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9"><di:waypoint x="810" y="160"/><di:waypoint x="1290" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10"><di:waypoint x="810" y="160"/><di:waypoint x="1050" y="160"/><di:waypoint x="1050" y="360"/><di:waypoint x="1290" y="360"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11"><di:waypoint x="810" y="160"/><di:waypoint x="1050" y="160"/><di:waypoint x="1050" y="560"/><di:waypoint x="1290" y="560"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_12" bpmnElement="Flow_12"><di:waypoint x="810" y="160"/><di:waypoint x="1480" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_13" bpmnElement="Flow_13"><di:waypoint x="1040" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_14" bpmnElement="Flow_14"><di:waypoint x="1040" y="360"/><di:waypoint x="1355" y="360"/><di:waypoint x="1355" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_15" bpmnElement="Flow_15"><di:waypoint x="1040" y="560"/><di:waypoint x="1355" y="560"/><di:waypoint x="1355" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_16" bpmnElement="Flow_16"><di:waypoint x="1230" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_17" bpmnElement="Flow_17"><di:waypoint x="1230" y="360"/><di:waypoint x="1450" y="360"/><di:waypoint x="1450" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_18" bpmnElement="Flow_18"><di:waypoint x="1230" y="560"/><di:waypoint x="1450" y="560"/><di:waypoint x="1450" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_19" bpmnElement="Flow_19"><di:waypoint x="1420" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_20" bpmnElement="Flow_20"><di:waypoint x="1420" y="360"/><di:waypoint x="1545" y="360"/><di:waypoint x="1545" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_21" bpmnElement="Flow_21"><di:waypoint x="1420" y="560"/><di:waypoint x="1545" y="560"/><di:waypoint x="1545" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_22" bpmnElement="Flow_22"><di:waypoint x="1610" y="160"/><di:waypoint x="1670" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_23" bpmnElement="Flow_23"><di:waypoint x="1800" y="160"/><di:waypoint x="1830" y="160"/><di:waypoint x="1830" y="760"/><di:waypoint x="1860" y="760"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_24" bpmnElement="Flow_24"><di:waypoint x="1990" y="760"/><di:waypoint x="2040" y="760"/><di:waypoint x="2040" y="160"/><di:waypoint x="2090" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_25" bpmnElement="Flow_25"><di:waypoint x="2140" y="160"/><di:waypoint x="2155" y="160"/><di:waypoint x="2155" y="215"/><di:waypoint x="325" y="215"/><di:waypoint x="325" y="160"/><di:waypoint x="340" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_26" bpmnElement="Flow_26"><di:waypoint x="2140" y="160"/><di:waypoint x="2287" y="160"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

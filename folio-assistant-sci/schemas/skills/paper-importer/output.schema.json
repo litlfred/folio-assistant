@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Paper Importer Output",
+  "description": "Output of the paper-importer skill: the change set it proposes, plus one record per erratum the import formalises (process Process_PaperErratumFormalisation, requirement req:math-sci-discipline#erratum-pair). Owner, 2026-12-04.",
+  "allOf": [
+    { "$ref": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "errata": {
+          "type": "array",
+          "description": "Each erratum the import formalises, as the pair of Lean declarations that erratum-pairs checks.",
+          "items": {
+            "type": "object",
+            "required": ["id", "block", "asPrinted", "corrected", "status"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^E[\\w.-]+$", "description": "The erratum id, as in the paper's errata list (E3.1)." },
+              "block": { "type": "string", "description": "The label of the content block whose printed text the erratum corrects." },
+              "asPrinted": {
+                "type": "object",
+                "required": ["decl", "source"],
+                "properties": {
+                  "decl": { "type": "string", "description": "Package-qualified ref of the as-printed declaration (closed by sorry)." },
+                  "source": { "type": "string", "description": "Where the paper states it (the -- Ref: line): statement number, section, page." }
+                }
+              },
+              "corrected": {
+                "type": "object",
+                "required": ["decl"],
+                "properties": { "decl": { "type": "string", "description": "Package-qualified ref of the corrected declaration (proved, no sorry)." } }
+              },
+              "refutation": {
+                "type": "object",
+                "properties": {
+                  "decl": { "type": "string", "description": "Package-qualified ref of a sorry-free proof that the printed statement fails." },
+                  "counterexample": { "type": "string", "description": "The counterexample in one line, when there is one." }
+                }
+              },
+              "status": { "type": "string", "enum": ["proposed", "settled"], "description": "settled only after the author has ruled." },
+              "ruling": {
+                "type": "object",
+                "required": ["by", "date", "verdict"],
+                "properties": {
+                  "by": { "type": "string" },
+                  "date": { "type": "string", "format": "date" },
+                  "verdict": { "type": "string", "description": "The ruling in the author's words, or a faithful one-line summary." },
+                  "record": { "type": "string", "description": "Where the ruling is recorded: an issue, a decision card, an owner-rulings row." }
+                }
+              },
+              "checks": {
+                "type": "object",
+                "description": "The mechanical checks, RUN before adjudication.",
+                "properties": {
+                  "erratumPairs": { "type": "string", "enum": ["pass", "fail"] },
+                  "leanDirect": { "type": "string", "enum": ["pass", "fail"] },
+                  "axioms": { "type": "string", "description": "#print axioms of the corrected and refuting declarations." }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
