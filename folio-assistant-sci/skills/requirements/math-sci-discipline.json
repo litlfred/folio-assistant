@@ -1,0 +1,179 @@
+{
+  "id": "req:math-sci-discipline",
+  "title": "Mathematical and scientific claim discipline",
+  "description": "What a folio that formalises mathematics, or compares a mathematical model with measurement, must check before a durable artifact states a claim's status. Moved out of litlfred/qou AGENTS.md (qou#10342, owner request 2026-11-29); each statement's procedure is the skill it names.",
+  "derivedFrom": [
+    "req:content-lifecycle",
+    "req:lean-verification"
+  ],
+  "actors": [
+    "author",
+    "reviewer"
+  ],
+  "statements": [
+    {
+      "key": "open-after-corpus-search",
+      "label": "Open only after the corpus search",
+      "conformance": "SHALL",
+      "requirement": "An agent SHALL NOT declare an item open in a durable artifact, or assert as fact that it is open in the corpus, until the knowledge-graph search and every corpus path of skill claim-status-discipline §1 return empty.",
+      "successCriteria": [
+        {
+          "key": "open-cites-search",
+          "criterion": "Every durable 'open' declaration names the searches run and states that each came back empty.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "refutation-scoped",
+      "label": "Refutations carry their scope",
+      "conformance": "SHALL",
+      "requirement": "A durable refutation SHALL be classified as (a) scope-limited negative or (b) structural exclusion, and a (b) SHALL cite the proved invariant that forbids the ingredient (skill claim-status-discipline §2).",
+      "successCriteria": [
+        {
+          "key": "structural-exclusion-cites-invariant",
+          "criterion": "No 'ruled out' or 'cannot' in an audit doc, witness verdict, ledger or content block lacks either the (a) phrasing or a cited invariant.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "residual-not-decomposition",
+      "label": "A defined residual is not a decomposition",
+      "conformance": "SHALL",
+      "requirement": "A quantity defined as X − C SHALL NOT be treated as the named part of X unless the split is derived; the three checks of skill claim-status-discipline §3 apply.",
+      "successCriteria": [
+        {
+          "key": "residual-window-reported",
+          "criterion": "Any claim that a residual's feature is evidence for a specific C reports the window of constants that produce the same feature.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "conditional-not-premise",
+      "label": "A conditional result does not establish its premise",
+      "conformance": "SHALL",
+      "requirement": "An agent SHALL NOT restate the hypothesis of a conditional lemma as established; constraint lists SHALL carry a per-row epistemic tier (skill claim-status-discipline §4).",
+      "successCriteria": [
+        {
+          "key": "constraint-rows-tiered",
+          "criterion": "Every row of a constraint registry carries one of proved, symbolic-exact, conditional (with hypothesis named), empirical or gate.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "no-fitting-beyond-declared-calibration",
+      "label": "No fitting beyond the declared calibration",
+      "conformance": "SHALL",
+      "requirement": "A folio that compares a model with measurement SHALL derive every quantity except its declared calibration inputs; selection against the target, accuracy sweeps of a discrete parameter, per-case dispatch, imported empirical terms and tolerances sized to their own miss are fits (skill fitting-discipline §2).",
+      "successCriteria": [
+        {
+          "key": "routes-ranked-by-derivation",
+          "criterion": "A comparison of routes ranks them by what each derives before what each scores.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "derive-then-check",
+      "label": "Derive, then check, in Lean",
+      "conformance": "SHALL",
+      "requirement": "Lean statements SHALL say something falsifiable; trivial-True, tautological and audit-dodging declarations, and axioms or classes standing in for a proof, are review failures (skill lean-discipline §1–§5).",
+      "successCriteria": [
+        {
+          "key": "no-trivial-true",
+          "criterion": "No theorem, lemma, def, abbrev, instance or example concludes True or a tautology outside a documented conjecture placeholder.",
+          "verification": "test"
+        }
+      ]
+    },
+    {
+      "key": "conjecture-propagates",
+      "label": "Conjectures propagate",
+      "conformance": "SHALL",
+      "requirement": "A provable block downstream of a conjecture SHALL be a conjecture unless all five conditions of the conditional-class exception hold (skill conjecture-propagation §2).",
+      "successCriteria": [
+        {
+          "key": "propagation-audit-clean",
+          "criterion": "The conjectural-propagation audit reports no provable block whose cone touches a conjecture without a matching class hypothesis.",
+          "verification": "test"
+        }
+      ]
+    },
+    {
+      "key": "formalize-before-wide-search",
+      "label": "Formalize before a wide search",
+      "conformance": "SHOULD",
+      "requirement": "Before a wide or expensive numerical search over a hypothesis class, an agent SHOULD state the invariant the class must satisfy and use it to prune the search (skill formalize-first).",
+      "successCriteria": [
+        {
+          "key": "search-names-invariant",
+          "criterion": "A wide-search report names the invariant considered and what it pruned, or why none applied.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "exact-arithmetic",
+      "label": "Exact or arbitrary-precision compute",
+      "conformance": "SHALL",
+      "requirement": "Compute that feeds a mathematical claim, probes included, SHALL NOT compute or aggregate in float64, and SHALL NOT report a float64 agreement as exact (skill exact-arithmetic).",
+      "successCriteria": [
+        {
+          "key": "precision-gate-clean",
+          "criterion": "The folio's precision gate reports no float64 arithmetic in changed compute scripts, and no baseline grew.",
+          "verification": "test"
+        }
+      ]
+    },
+    {
+      "key": "erratum-pair",
+      "label": "An erratum is formalised as a pair, the printed statement kept",
+      "conformance": "SHALL",
+      "requirement": "When a paper ingested into Lean states something this edition corrects, the Lean SHALL hold both the statement as printed, closed by sorry with a -- Ref: line and an -- Erratum: <id> line and marked `Erratum: <id> (as printed)`, and the corrected statement, proved with no sorry and marked `Erratum: <id> (corrected)`. The printed statement SHALL NOT be deleted or silently corrected. A counterexample SHALL be a sorry-free declaration marked `Erratum: <id> (refutes printed)`. The mechanical checks SHALL run before the author adjudicates (process Process_PaperErratumFormalisation; skill paper-importer, Phase 4b).",
+      "successCriteria": [
+        {
+          "key": "erratum-pairs-clean",
+          "criterion": "erratum-pairs --lean <package> --folio <paper> exits 0: every erratum id the paper's Lean or its errata chapter names has its as-printed declaration (sorry, Ref and Erratum lines) and its corrected declaration (no sorry).",
+          "verification": "test"
+        },
+        {
+          "key": "corrected-axioms-clean",
+          "criterion": "#print axioms on every corrected and refuting declaration lists no sorryAx.",
+          "verification": "test"
+        },
+        {
+          "key": "ruling-recorded",
+          "criterion": "Each settled erratum names the author's ruling and its date in the errata list and in the as-printed declaration's doc comment.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "conditional-admission",
+      "label": "When a model variant may be shown as Conditional",
+      "conformance": "MAY",
+      "requirement": "A zero-fit model variant MAY be shown as a Conditional row beside the production model when it is more physically faithful to the particle interactions than production and its compute error stays on the same scale as production's; a slight loss in accuracy is allowed. The row SHALL name the paper conjecture it rests on, SHALL say in what way it is more faithful, and SHALL NOT be chosen or kept because of its error alone. Owner (litlfred/qou, 2026-12-04): \"if conditonal, improved compute and more phys accurate in terms of aprticle interaactions.. candidate to make CONDIATIONAl\"; \"slight failure on compute is ok.. if still in same scale of errors\"; \"records rule in KG\".",
+      "successCriteria": [
+        {
+          "key": "conditional-row-states-faithfulness",
+          "criterion": "Every Conditional row added under this statement names its conjecture and states the physical reason it is more faithful in its gloss.",
+          "verification": "inspection"
+        },
+        {
+          "key": "conditional-row-same-scale",
+          "criterion": "The row's headline error is reported beside production's and is of the same order of magnitude.",
+          "verification": "inspection"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "math",
+    "science",
+    "lean",
+    "claims"
+  ]
+}
