@@ -432,7 +432,7 @@ jobs:
       # own:
       # the state branches move with every write, so no image holds them.
       - name: Set up from the prepared CI image (bean ay33)
-        uses: litlfred/cat-harness-tools/.github/actions/ci-setup@233b871294ee6e09d10dcb9038f2ca8dff0d8401 # index.lock.json
+        uses: litlfred/cat-harness-tools/.github/actions/ci-setup@3641e0f0d50c074c921017ab540351c1f36229f0 # index.lock.json
         with:
           chromium: browser
 
@@ -1163,7 +1163,7 @@ jobs:
       # 6 h limit (#2550's sed worked around that). Measured on the composed
       # docs source: the same 554 pages, hrefs, titles and SEO tags, 18 s
       # against 137 s. It runs as the runner user, so `_site/` needs no chown.
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -2512,6 +2512,16 @@ jobs:
             # loop so each attempt decides against the tree it will push onto.
             bun run cat-harness-tools/scripts/staging-rotate.ts --dir pages \
               --current "$STAGING_SLUG" --run "$RUN_URL" --summary-out "$ROTATED"
+            # The feature-builds list main's landing links (cat-harness-tools#2621):
+            # `branches/index.jsonld` and `branches/index.html`, regenerated from
+            # every live preview's record on each attempt, so the last push wins
+            # with a list computed from the tree it pushes onto.
+            if [ -f cat-harness-tools/scripts/staging-index.ts ]; then
+              bun run cat-harness-tools/scripts/staging-index.ts --dir pages \
+                --site-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" \
+                --repo-url "https://github.com/$GITHUB_REPOSITORY"
+              git -C pages add "$PREVIEW_DIR/index.jsonld" "$PREVIEW_DIR/index.html"
+            fi
             git -C pages add -A "$PREVIEW_DIR/$STAGING_SLUG" _render-log
             MSG=(-m "staging($STAGING_SLUG): from $GITHUB_SHA" -m "render-log: rendered $PREVIEW_DIR/$STAGING_SLUG")
             if [ -s "$ROTATED" ]; then
