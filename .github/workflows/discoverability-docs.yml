@@ -1,17 +1,20 @@
-name: Discoverability docs (cargo doc + pdoc + TypeDoc)
+name: Discoverability docs (pdoc + TypeDoc)
 
-# Tier-1 items 1e + 1f + 1g from workplan v2 — bundled:
-#   1e: cargo doc --no-deps for hecke-engine → gh-pages /rust-api/
+# Tier-1 items 1f + 1g from workplan v2 — bundled:
+#   1e: RETIRED 2026-12-03. It ran `cargo doc` in tools/hecke-engine, which is
+#       no longer in this repository: the crates live in litlfred/qou crates/,
+#       and qou's own site renders their API at /en/rust-api/, declared in its
+#       KG (qou.json `crates` -> coverage.visualiser; litlfred/qou#11019).
 #   1f: pdoc for pyhecke + pyhecke-native     → gh-pages /python-api/
 #   1g: TypeDoc for folio-assistant schemas    → gh-pages /schema-docs/
 #
-# All three publish under the SAME gh-pages root using
+# Both publish under the SAME gh-pages root using
 # `peaceiris/actions-gh-pages@v4` with `keep_files: true` so they
 # coexist with the existing publish.yml outputs (papers/, blueprint/,
 # drafts/, etc.).
 #
 # Triggers: any change to the documented surface re-publishes that
-# tile. The 3 jobs run independently — a failure in one (e.g. cargo
+# tile. The jobs run independently — a failure in one (e.g. cargo
 # doc) does not block the others.
 
 on:
@@ -25,79 +28,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ── 1e: Rust API docs ───────────────────────────────────────────
-  rust-api:
-    name: cargo doc → /rust-api/
-    runs-on: ubuntu-latest
-    # NO shared `gh-pages-push` group here, deliberately — see the retry below.
-    #
-    # #300 put all three of this workflow's jobs in that group and that was
-    # WRONG, for a reason its own commit message had already stated about a
-    # different case: GitHub cancels a PENDING job when a newer one queues for
-    # the same group. These three run in parallel with no `needs:`, so all
-    # three enter at once — one runs, one pends, and the third cancels the
-    # pending one. A lost publish EVERY RUN, and a cancelled job reads as
-    # intentional while a rejected push is at least red.
-    #
-    # Raised by a sibling session on PR #300 before it landed (bean `pdxk`,
-    # scrapped in favour of #300 but keeping this disagreement on the record)
-    # and merged without it being seen.
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-
-      - name: Install GMP + MPFR (for rug)
-        run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev libmpfr-dev
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          workspaces: 'tools/hecke-engine -> target'
-
-      # --no-deps so we don't generate ~5 GB of dep docs; --document-private-items
-      # off because the public surface is what consumers care about.
-      - name: cargo doc
-        working-directory: tools/hecke-engine
-        run: cargo doc --no-deps --lib --release
-        # mpfr is on by default; full surface gets documented.
-
-      - name: Stage for gh-pages
-        run: |
-          mkdir -p _site/rust-api
-          cp -r tools/hecke-engine/target/doc/* _site/rust-api/
-          # Add a top-level index.html that redirects to the hecke_engine crate
-          cat > _site/rust-api/index.html << 'EOF'
-          <!DOCTYPE html>
-          <meta http-equiv="refresh" content="0; url=hecke_engine/index.html">
-          <title>QOU Rust API — hecke-engine</title>
-          <a href="hecke_engine/index.html">redirecting to hecke_engine/</a>
-          EOF
-
-      # A retry instead of a queue. Safe HERE specifically because the three
-      # jobs write to DIFFERENT directories under one `gh-pages` root with
-      # `keep_files: true`, so the action's re-clone and re-push loses nothing
-      # — it picks up whichever sibling won and adds its own tile beside it.
-      # That is not true in general and must not be copied without checking it.
-      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
-        id: publish
-        continue-on-error: true
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          keep_files: true
-          commit_message: 'docs(rust-api): cargo doc from ${{ github.sha }}'
-
-      # `continue-on-error` on the first attempt only: if the retry fails too
-      # it fails the job, because a lost publish must stay visible.
-      - name: Retry publish (a sibling job pushed to gh-pages first)
-        if: steps.publish.outcome == 'failure'
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          keep_files: true
-          commit_message: 'docs(rust-api): cargo doc from ${{ github.sha }} (retry)'
-
   # ── 1f: Python API docs ─────────────────────────────────────────
   python-api:
     name: pdoc → /python-api/
