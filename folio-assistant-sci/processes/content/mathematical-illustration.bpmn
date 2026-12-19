@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns/"
+                  id="Definitions_Process_MathematicalIllustration" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="author" name="Author"/>
+  <bpmn:resource id="authoring-agent" name="Authoring agent"/>
+  <bpmn:collaboration id="Collaboration_Process_MathematicalIllustration">
+    <bpmn:participant id="Participant_Process_MathematicalIllustration" name="Mathematical illustration" processRef="Process_MathematicalIllustration"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_MathematicalIllustration" name="Mathematical illustration" isExecutable="false">
+    <bpmn:documentation>Decide where a mathematics paper needs a figure, then make each chosen figure through Process_VisualDevelopment (folio-assistant-core). The agent surveys and proposes; the author chooses the placements. Each chosen placement becomes one run of the meta-process, whose math slot is Process_VisualComputed (folio-assistant-core): need, spec, exact generation with a witness, generic checks, a blind review panel, caption and the author's choice. Nothing enters the paper without that choice. Skill: mathematical-illustration.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_MathematicalIllustration">
+      <bpmn:lane id="Lane_Author" name="Author" partitionElementRef="author">
+        <bpmn:documentation>Chooses which placements to illustrate. Approves each figure inside the meta-process. The only lane that changes the paper.</bpmn:documentation>
+        <bpmn:flowNodeRef>Start_Need</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Any</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_None</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:documentation>Surveys the paper, proposes placements and starts one meta-process run per chosen placement.</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_Survey</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Propose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_VisualDevelopment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Proposed</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Need" name="Paper needs figures">
+      <bpmn:documentation>A survey of a whole paper or chapter for where figures belong; a single figure already asked for goes straight to Process_VisualDevelopment.</bpmn:documentation>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Survey" name="Survey blocks for placement">
+      <bpmn:documentation>List the blocks that meet the placement criteria of the skill (geometry is the claim, a parameter deforms a classical object, a recurring object, a comparison of more than three numbers, a degeneration, a likely wrong picture). Use corpus search and a grep for shape words.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="mathematical-illustration"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Propose" name="Propose placements">
+      <bpmn:documentation>Write the placement list: block path, criteria met, the point each figure would make (the seed of its `need.point`), which generator makes it, and a recommendation.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="mathematical-illustration"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Task_Choose" name="Choose placements">
+      <bpmn:documentation>The author picks which proposed placements to illustrate, or none, from lettered options.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="ask-the-person"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Any" name="Any chosen?">
+      <bpmn:documentation>`no` ends without a figure. `yes` starts one run of the meta-process per chosen placement.</bpmn:documentation>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_None" name="No figure">
+      <bpmn:documentation>The author chose none.</bpmn:documentation>
+      <bpmn:incoming>F5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="Call_VisualDevelopment" name="Develop each figure" calledElement="Process_VisualDevelopment">
+      <bpmn:documentation>Process_VisualDevelopment, once per chosen placement, with `need.kind` = math: the need (seeded from the proposal), the spec, Process_VisualComputed (method: mathematical-illustration), generic checks, the blind panel (math correctness, math visualization, graphic design, cold reader), caption, and the author's choice.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="visual-development"/>
+        <bootstrap.processes:skill ref="mathematical-illustration"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="End_Proposed" name="Figures proposed in PR">
+      <bpmn:documentation>Each approved figure is recorded with need, spec, computation, caption and QA sidecar, in a pull request.</bpmn:documentation>
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_Need" targetRef="Task_Survey"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_Survey" targetRef="Task_Propose"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_Propose" targetRef="Task_Choose"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="Task_Choose" targetRef="GW_Any"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="GW_Any" targetRef="End_None" name="no"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="GW_Any" targetRef="Call_VisualDevelopment" name="yes"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Call_VisualDevelopment" targetRef="End_Proposed"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_MathematicalIllustration">
+    <bpmndi:BPMNPlane id="Plane_Process_MathematicalIllustration" bpmnElement="Collaboration_Process_MathematicalIllustration">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_MathematicalIllustration" bpmnElement="Participant_Process_MathematicalIllustration" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1280" height="360"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Author" bpmnElement="Lane_Author" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1250" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Agent" bpmnElement="Lane_Agent" isHorizontal="true">
+        <dc:Bounds x="90" y="240" width="1250" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Need" bpmnElement="Start_Need">
+        <dc:Bounds x="232" y="132" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Survey" bpmnElement="Task_Survey">
+        <dc:Bounds x="340" y="290" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Propose" bpmnElement="Task_Propose">
+        <dc:Bounds x="490" y="290" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Choose" bpmnElement="Task_Choose">
+        <dc:Bounds x="640" y="110" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Any" bpmnElement="GW_Any" isMarkerVisible="true">
+        <dc:Bounds x="825" y="125" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_None" bpmnElement="End_None">
+        <dc:Bounds x="982" y="132" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_VisualDevelopment" bpmnElement="Call_VisualDevelopment">
+        <dc:Bounds x="940" y="290" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Proposed" bpmnElement="End_Proposed">
+        <dc:Bounds x="1132" y="312" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1">
+        <di:waypoint x="250" y="168"/>
+        <di:waypoint x="250" y="330"/>
+        <di:waypoint x="340" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2">
+        <di:waypoint x="460" y="330"/>
+        <di:waypoint x="490" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3">
+        <di:waypoint x="550" y="290"/>
+        <di:waypoint x="550" y="150"/>
+        <di:waypoint x="640" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4">
+        <di:waypoint x="760" y="150"/>
+        <di:waypoint x="825" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5">
+        <di:waypoint x="875" y="150"/>
+        <di:waypoint x="982" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6">
+        <di:waypoint x="850" y="175"/>
+        <di:waypoint x="850" y="330"/>
+        <di:waypoint x="940" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7">
+        <di:waypoint x="1060" y="330"/>
+        <di:waypoint x="1132" y="330"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

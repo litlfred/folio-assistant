@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/nist-webbook-srd69/tabular",
+  "format": "json-extract",
+  "source": {
+    "file": "extract.json",
+    "sha256": "1853e5ef77482540e97db28e594e91d65d41aa3442ddcd9cb01d2b1171e8f7b3",
+    "bytes": 20216,
+    "mtime": "2026-12-11T00:00:00Z",
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised",
+    "edition": "WebBook SRD 69: vibrational data of Shimanouchi 1972; diatomic constants of Huber-Herzberg 1979",
+    "publisher": "NIST",
+    "database": "NIST Chemistry WebBook (SRD 69)",
+    "citation": "Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160; as served by the NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (P.J. Linstrom and W.G. Mallard, eds.), https://doi.org/10.18434/T4D303 ; Huber, K.P. and Herzberg, G., Molecular Spectra and Molecular Structure. IV. Constants of Diatomic Molecules, Van Nostrand Reinhold, 1979 (data prepared by J.W. Gallagher and R.D. Johnson III), as served by the NIST Chemistry WebBook",
+    "doi": "https://doi.org/10.18434/T4D303",
+    "primaryUrl": "https://webbook.nist.gov/chemistry/",
+    "obtainedFrom": "the WebBook species pages (Mask=800 vibrational levels, Mask=1000 diatomic constants), read through a server-side web fetch tool; see each row's note for the page copy date",
+    "transport": "web-page-read",
+    "retrievedAt": "2026-12-11"
+  },
+  "sheets": [
+    {
+      "name": "NIST Chemistry WebBook: vibrational fundamentals and diatomic constants (extract)",
+      "headers": [
+        "Slug",
+        "Quantity",
+        "Species",
+        "Value",
+        "Uncertainty",
+        "Unit",
+        "Locator"
+      ],
+      "rows": 45,
+      "columns": 7,
+      "shape_source": "counted",
+      "delimiter": null,
+      "delimiter_source": "undetermined"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Slug",
+    "Quantity",
+    "Species",
+    "Value",
+    "Uncertainty",
+    "Unit",
+    "Locator"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

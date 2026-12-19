@@ -1,0 +1,70 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for methodologies/trent-mathematical-writing.md: records owner PDF delivery of Trent_University_How_To_Write.pdf, L1 ingestion into library/trent-university-2003-how-to-write-mathematics, SHA-256 checksum, and Adopted-vs-Refused scope decisions.",
+  "@graph": [
+    {
+      "@id": "methodologies/trent-mathematical-writing.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "methodologies/trent-mathematical-writing.md#provenance-1"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md#provenance-2"
+        }
+      ]
+    },
+    {
+      "@id": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf",
+      "@type": [
+        "prov:Entity",
+        "dcat:Distribution"
+      ],
+      "dcterms:title": "How to write mathematics (Trent University mathematical writing guide, VTeX/L 2003-03-07, 6 pp.)",
+      "dcat:downloadURL": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf",
+      "spdx:checksum": {
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+        "spdx:checksumValue": "b410f1952c2408be24f3a1b4c71577495c87c7d3f2b823d3cd283c87243449d6"
+      }
+    },
+    {
+      "@id": "methodologies/trent-mathematical-writing.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Owner provided `/tmp/Trent_University_How_To_Write.pdf` (95,168 bytes, 6 pp., SHA-256 `b410f1952c2408be24f3a1b4c71577495c87c7d3f2b823d3cd283c87243449d6`) and `/tmp/Knuth-Mathematical-Writing.pdf` (667,991 bytes, 118 pp., SHA-256 `875451f7e19fa38e45fe0567fe3fc6fa999331a6f48f5ec1ceaf720c50b1b9ab`) on 2026-12-09 after `mathstat.tcnj.edu` returned `HTTP 403` to automated clients, enabling full L1 ingestion and verbatim citation.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "@id": "methodologies/trent-mathematical-writing.md#provenance-2",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "6 — Pictures in abstract mathematics, and where this rendering stops",
+      "prov:value": "Kept as its own `folio-methodology/v1` node (`trent-mathematical-writing`) parallel to `knuth-mathematical-writing` per `methodology-adoption` ('Parallel, not composable'), while contributing four verbatim-cited rules (`K17`–`K20`) to the composite `knuth` voice skill (`voices.ts`: 'A voice is a SYNTHESIS') and enriching the `authoring-math` skills.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

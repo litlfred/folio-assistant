@@ -1,0 +1,63 @@
+{
+  "$schema": "folio-benchmark-sources/v1",
+  "description": "Every outside dataset a folio compares a prediction with, in one list for every user of this layer: where it lives in this library (or why it does not yet), its licence position and what may be stored. Values are comparison targets only and never enter a derivation or a formal proof. To add rows: write library/<entry>/extract.json and run `bun run pipeline/reference-extract-ingest.ts --all` (skill reference-dataset-ingestion, section Extracts). Owner request 2026-12-11: one common library used for ingest across all users.",
+  "sources": [
+    {
+      "id": "nist-asd",
+      "name": "NIST Atomic Spectra Database (SRD 78)",
+      "entry": "nist-asd-2024",
+      "edition": "ver. 5.12 (2024)",
+      "licence": "SRD: copyright may be secured under 15 U.S.C. 290e; written product terms not found. Store cited extracts only.",
+      "access": "physics.nist.gov is refused by the container proxy; read through a server-side fetch tool or the built-in browser."
+    },
+    {
+      "id": "nist-webbook",
+      "name": "NIST Chemistry WebBook (SRD 69)",
+      "entry": "nist-webbook-srd69",
+      "edition": "vibrational data: Shimanouchi 1972; diatomic constants: Huber-Herzberg 1979",
+      "licence": "SRD, as above. Store cited extracts only.",
+      "access": "server-side fetch tool. Gas-chromatography retention indices (Kovats RI) are on the same site and go in this entry when a benchmark needs them."
+    },
+    {
+      "id": "nist-cccbdb",
+      "name": "NIST Computational Chemistry Comparison and Benchmark Database (SRD 101)",
+      "entry": "nist-cccbdb-r22",
+      "edition": "Release 22 (May 2022)",
+      "licence": "SRD, as above. Store cited extracts only.",
+      "access": "server-side fetch tool."
+    },
+    {
+      "id": "komasa-2011",
+      "name": "Komasa et al., J. Chem. Theory Comput. 7 (2011) 3105: H2/D2 rovibrational levels (theory)",
+      "entry": "komasa-2011-jctc",
+      "edition": "2011",
+      "licence": "Journal article; a few cited numbers, not the article. Article licence not read.",
+      "access": "transcribed from the paper by a qou thread; not re-read here."
+    },
+    {
+      "id": "hitran",
+      "name": "HITRAN molecular spectroscopic database",
+      "entry": null,
+      "edition": "HITRAN2020 (Gordon et al., JQSRT 277 (2022) 107949)",
+      "licence": "Free to use after registration; the HITRAN citation policy applies; no open licence was found. Not ingested: an agent must not register an account on a user's behalf.",
+      "access": "needs a registered user to export; a user who registers can hand the export to this ingester with obtainedFrom saying so.",
+      "wanted": "13C16O2 nu2 and nu3 band centres (qou bean qou-zf3d, test B3): not in WebBook or CCCBDB; HITRAN or a cited paper. Until then B3 stays unscored."
+    },
+    {
+      "id": "kovats-ri",
+      "name": "Kovats retention indices",
+      "entry": null,
+      "edition": "NIST WebBook gas-chromatography data (SRD 69)",
+      "licence": "SRD, as above.",
+      "access": "not ingested yet; rows go in nist-webbook-srd69 when a benchmark is preregistered."
+    },
+    {
+      "id": "metlin-smrt",
+      "name": "METLIN small-molecule retention time (SMRT) dataset",
+      "entry": null,
+      "edition": "Domingo-Almenara et al., Nat. Commun. 10 (2019) 5811, figshare deposit",
+      "licence": "Free download; the authors ask that the paper be cited. The figshare licence field was not re-read for this registry.",
+      "access": "not ingested yet; about 80,000 rows, so it needs its own file-based parser, like CODATA's, not an extract."
+    }
+  ]
+}

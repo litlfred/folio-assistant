@@ -1,0 +1,67 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/nist-asd-2024/tabular",
+  "format": "json-extract",
+  "source": {
+    "file": "extract.json",
+    "sha256": "3fd447a4df9830f017fab62b37993dfd50768699b4a7f3e5f5b22ddb6d6f00eb",
+    "bytes": 9073,
+    "mtime": "2026-12-11T00:00:00Z",
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised",
+    "edition": "ASD ver. 5.12 (2024)",
+    "publisher": "NIST",
+    "database": "NIST Atomic Spectra Database (SRD 78)",
+    "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12), [Online]. Available: https://physics.nist.gov/asd [2026, December 11]. National Institute of Standards and Technology, Gaithersburg, MD.",
+    "doi": "https://doi.org/10.18434/T4W30F",
+    "primaryUrl": "https://physics.nist.gov/asd",
+    "obtainedFrom": "C I and O I levels: the ASD levels form, read through a server-side web fetch tool (physics.nist.gov is refused by the container proxy); the C I rows were read twice, in two output formats, and agree. H I lines: see each row's note.",
+    "transport": "web-form-read",
+    "retrievedAt": "2026-12-11",
+    "checks": [
+      {
+        "what": "C I ground-term levels read in HTML and CSV output",
+        "result": "identical digits",
+        "on": "2026-12-11"
+      },
+      {
+        "what": "O I ground-term levels read in CSV output, verbatim lines",
+        "result": "recorded as printed",
+        "on": "2026-12-11"
+      }
+    ]
+  },
+  "sheets": [
+    {
+      "name": "NIST Atomic Spectra Database v5.12: benchmark levels and lines (extract)",
+      "headers": [
+        "Slug",
+        "Quantity",
+        "Species",
+        "Value",
+        "Uncertainty",
+        "Unit",
+        "Locator"
+      ],
+      "rows": 18,
+      "columns": 7,
+      "shape_source": "counted",
+      "delimiter": null,
+      "delimiter_source": "undetermined"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Slug",
+    "Quantity",
+    "Species",
+    "Value",
+    "Uncertainty",
+    "Unit",
+    "Locator"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/voices/knuth/SKILL.md and skills/voices/knuth/voice.json.",
+  "@graph": [
+    {
+      "@id": "skills/voices/knuth/SKILL.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/voices/knuth/SKILL.md#provenance-1"
+        },
+        {
+          "@id": "skills/voices/knuth/SKILL.md#provenance-2"
+        }
+      ]
+    },
+    {
+      "@id": "skills/voices/knuth/SKILL.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Created 2026-12-09 per owner directive to ingest Knuth mathematical writing style and the companion Trent University mathematical writing guide as a first-class `folio-voice-skill/v1` authoring voice (`provenance: \"evidence\"`), citing verbatim passages from `library/knuth-larrabee-roberts-1988-mathematical-writing` (rules K1–K16, §1 pp. 1–4 and §20 p. 40) and `library/trent-university-2003-how-to-write-mathematics` (rules K17–K20, pp. 1–5) and designed to overlay orthogonally alongside `milnor`.",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "@id": "skills/voices/knuth/SKILL.md#provenance-2",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "QA",
+      "prov:value": "Rules K3, K11, and K15 are marked `judgementOnly: true` on `voice.json` because naive regexes over raw Markdown cannot separate prose from TeX math regions; their deterministic AST/delimiter-aware counterparts are provided as dedicated `folio-qa-checker/v1` checkers in `pipeline/qa-checkers-knuth.ts`.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

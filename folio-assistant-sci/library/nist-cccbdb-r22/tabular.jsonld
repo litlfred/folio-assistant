@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/nist-cccbdb-r22/tabular",
+  "format": "json-extract",
+  "source": {
+    "file": "extract.json",
+    "sha256": "63723fe6537bf6dbecab2f71fcf1bbaee8410b85b066e05b77eb3bc5ee1f8406",
+    "bytes": 2667,
+    "mtime": "2026-12-11T00:00:00Z",
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised",
+    "edition": "Release 22, May 2022",
+    "publisher": "NIST",
+    "database": "NIST Computational Chemistry Comparison and Benchmark Database (SRD 101)",
+    "citation": "NIST Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database Number 101, Release 22, May 2022, Editor: Russell D. Johnson III, http://cccbdb.nist.gov/ ; frequencies from G. Herzberg, Molecular Spectra and Molecular Structure II, Van Nostrand, 1945",
+    "doi": "https://doi.org/10.18434/T47C7Z",
+    "primaryUrl": "https://cccbdb.nist.gov/",
+    "obtainedFrom": "the CCCBDB experimental vibrations page for CAS 124-38-9, read through a server-side web fetch tool",
+    "transport": "web-page-read",
+    "retrievedAt": "2026-12-11"
+  },
+  "sheets": [
+    {
+      "name": "NIST CCCBDB Release 22: experimental vibrational frequencies (extract)",
+      "headers": [
+        "Slug",
+        "Quantity",
+        "Species",
+        "Value",
+        "Uncertainty",
+        "Unit",
+        "Locator"
+      ],
+      "rows": 6,
+      "columns": 7,
+      "shape_source": "counted",
+      "delimiter": null,
+      "delimiter_source": "undetermined"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Slug",
+    "Quantity",
+    "Species",
+    "Value",
+    "Uncertainty",
+    "Unit",
+    "Locator"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

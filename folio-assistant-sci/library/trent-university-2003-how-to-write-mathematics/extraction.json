@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "trent-university-2003-how-to-write-mathematics",
+  "kinds": {
+    "contents": {
+      "state": "found",
+      "count": 3,
+      "note": "contents from inferred",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-10"
+    },
+    "sections": {
+      "state": "found",
+      "count": 4,
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-10"
+    },
+    "figures": {
+      "state": "partial",
+      "count": 10,
+      "note": "10 kept (10 raster, 0 vector); 1 vector render(s) not yet inspected; 1 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-10"
+    },
+    "tables": {
+      "state": "not-extracted",
+      "note": "no table backend installed",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-10"
+    },
+    "references": {
+      "state": "not-extracted",
+      "note": "no layer in this composition fills the `library-entry-arms` pipeline slot",
+      "tool": "cat ingest",
+      "at": "2026-12-10"
+    },
+    "glossary": {
+      "state": "not-extracted",
+      "note": "no layer in this composition fills the `library-entry-arms` pipeline slot",
+      "tool": "cat ingest",
+      "at": "2026-12-10"
+    },
+    "footnotes": {
+      "state": "partial",
+      "note": "no footnote linked to a mark; 47 mark(s) with no note found, kept for a reader to judge",
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-10"
+    }
+  }
+}

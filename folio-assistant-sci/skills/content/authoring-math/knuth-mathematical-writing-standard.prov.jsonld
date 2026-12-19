@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/content/authoring-math/knuth-mathematical-writing-standard.md.",
+  "@graph": [
+    {
+      "@id": "skills/content/authoring-math/knuth-mathematical-writing-standard.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/content/authoring-math/knuth-mathematical-writing-standard.md#provenance-1"
+        }
+      ]
+    },
+    {
+      "@id": "skills/content/authoring-math/knuth-mathematical-writing-standard.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Added 2026-12-09 per owner directive to integrate concrete authoring skills from Knuth–Larrabee–Roberts (`STAN-CS-88-1193` §1 pp. 1–5 and §43 pp. 112–114) into `folio-assistant-sci` alongside `milnor-exposition-standard`.",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

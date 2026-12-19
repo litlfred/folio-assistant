@@ -1,0 +1,422 @@
+{
+  "$schema": "folio-image-verdicts/v1",
+  "_comment": "Bean d5f1. One agent's INSPECTION of every extracted image, as data rather than code, so the judgement can be reviewed line by line and re-run. `saw` is the REASON for the role, not the description; `draft` is the description. Every entry here was produced by looking at the image. Applied by scripts/apply-image-verdicts.ts, which writes an `inspection` basis naming this agent and leaves every narrative in `draft` — only a human may confirm one (schemas/narrative.ts). SPLIT 2026-09-20 (bean frs5): this file judged documents that now live in TWO libraries, so it became two files, each beside the documents it judges. A single verdict file spanning libraries is how one library's judgement comes to rewrite another's `images.json` -- `apply-image-verdicts` resolves each document against the library its verdict file is IN, and could not do that from one shared file. Nothing was re-judged: every verdict below is byte-identical to the one it was split from, and `inspected_by`/`inspected_at` are carried over unchanged because the inspection they record actually happened, once, before the split. ADDED 2026-09-29: verdicts for arxiv-2601.22554v1, arxiv-2406.01940v2 and arxiv-2602.16554v1, each produced by opening the image. The file-level `inspected_at` still names the milnorlink inspection because the schema carries one date per file; the three arXiv documents were inspected on 2026-09-29, and this sentence is where that is recorded rather than restamping milnorlink's date. ADDED 2026-10-12 (owner ruling 2026-10-12, litlfred/qou#7735): verdicts for arxiv-2003.08005v1, arxiv-2512.09874v3 and arxiv-2604.00554v1, 34 images, all `figure`. Carried byte-for-byte from litlfred/qou library/image-verdicts.json at commit 2bd612e3ef (PR litlfred/qou#7608, bean qou-v9av), where each was produced by an agent (claude-opus-5-5) opening the image on 2026-10-11; nothing was re-judged here. As with the 2026-09-29 additions, the file-level `inspected_by`/`inspected_at` still name the milnorlink inspection, and this sentence is where the later inspection is recorded. ADDED 2026-12-10: verdicts for trent-university-2003-how-to-write-mathematics (10 VTeX 1-bit stipple/hatch fill masks `img-p006-1`..`img-p006-10` on page 6 plus vector render `vfig-p006` showing Figure 1A-D), each produced by opening the rendered PNG; attributed via per-document `attribution`.",
+  "inspected_by": {
+    "kind": "agent",
+    "id": "claude",
+    "model": "claude-opus-5"
+  },
+  "inspected_at": "2026-09-20",
+  "attribution": {
+    "trent-university-2003-how-to-write-mathematics": {
+      "inspected_by": {
+        "kind": "agent",
+        "id": "antigravity",
+        "model": "not-disclosed",
+        "session": "92bff8c9-777d-458a-a380-8dd5bf5cc0f3"
+      },
+      "inspected_at": "2026-12-10"
+    }
+  },
+  "verdicts": {
+    "milnorlink": {
+      "img-p001-1": {
+        "role": "logo",
+        "saw": "the JSTOR publisher mark",
+        "draft": "The JSTOR logo: an ornate decorated capital J in a black square, above the word STOR, with a registered-trademark symbol."
+      }
+    },
+    "arxiv-2406.01940v2": {
+      "img-p002-1": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-2": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-3": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-4": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-5": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-6": {
+        "role": "decorative",
+        "saw": "an empty white rectangle with a soft grey drop shadow and nothing drawn inside it -- the background panel of one of Figure 1's boxes; the figure's text and arrows are vector graphics the image extractor does not capture",
+        "draft": "An empty white rectangular panel with a soft grey drop shadow and no content of its own: the background of one of the boxes in Figure 1, the overview of the Process-Driven Autoformalization loop. The box's text and arrows are drawn as vector graphics on top of it and are not part of this image."
+      },
+      "img-p002-7": {
+        "role": "figure",
+        "saw": "a network glyph placed on the Figure 1 overview beside the verifier box",
+        "draft": "A dark navy line icon of a small layered network: two nodes on the left, three in the middle column and three on the right, joined by straight edges that cross between the columns, two of the left-hand edges drawn with a small gap as if passing under another. In the paper's Figure 1 it stands for the Process-Supervised Verifier, the trained model that scores autoformalization candidates."
+      }
+    },
+    "arxiv-2602.16554v1": {
+      "img-p003-1": {
+        "role": "logo",
+        "saw": "the Lean wordmark with a trademark sign",
+        "draft": "The Lean wordmark: the letters L, E, A and N drawn as a single continuous thin black line of straight strokes, sharing verticals between letters, with a small grey TM at the upper right. In Figure 1 it marks the Lean 4 stage of the pipeline."
+      }
+    },
+    "arxiv-2601.22554v1": {
+      "img-p008-1": {
+        "role": "figure",
+        "saw": "Figure 2(a), the blueprint dependency graph of the multivariate Taylor case study, the initial blueprint drafted by the language model",
+        "draft": "Figure 2(a): the first blueprint produced for multivariate Taylor's theorem in integral form, before any automated proving. Rectangles are definitions and ellipses are theorems; dashed arrows mark a statement-level use and solid arrows a proof-level use. Definition nodes taylorKernel, taylorRemainderKernel, taylorPoly, lineMap and lineCurve sit at the top; the target frechet_taylor_integral is the sink at the bottom. Most theorem nodes are light blue (unproved); only taylor_integral_one_shot, integrationByParts_smul and ftoc_bochner_wrapper are dark green."
+      },
+      "img-p008-2": {
+        "role": "figure",
+        "saw": "Figure 2(b), the same graph after the automated prover's first pass",
+        "draft": "Figure 2(b): the same initial blueprint after the automated prover's sorry-filling pass. Rectangles are definitions and ellipses are theorems; dashed arrows mark a statement-level use and solid arrows a proof-level use. Definition nodes taylorKernel, taylorRemainderKernel, taylorPoly, lineMap and lineCurve sit at the top; the target frechet_taylor_integral is the sink at the bottom. The leaf lemmas taylorKernel_deriv_t, taylorKernel_at_right and taylorRemainder_eq_explicit have turned dark green; taylor_integral_kernel and lineCurve_iteratedDeriv remain light blue, and taylor_integral_explicit and frechet_taylor_integral are filled a lighter green; the caption distinguishes only blue (unproved) from green (proved), so what the two shades of green separate is not stated in the paper."
+      },
+      "img-p008-3": {
+        "role": "figure",
+        "saw": "Figure 2(c), the refined blueprint with extra intermediate lemmas, all unproved",
+        "draft": "Figure 2(c): the refined blueprint after the planner model decomposed the stuck nodes further. Rectangles are definitions and ellipses are theorems; dashed arrows mark a statement-level use and solid arrows a proof-level use. Definition nodes taylorKernel, taylorRemainderKernel, taylorPoly, lineMap and lineCurve sit at the top; the target frechet_taylor_integral is the sink at the bottom. New intermediate nodes appear -- taylor_remainder_by_parts, taylor_integral_kernel_base, taylorPoly_succ, ftoc_bochner_on_uIcc and lineCurve_contDiffOn_onSeg -- and every theorem node is light blue, i.e. nothing is yet proved in this version."
+      },
+      "img-p008-4": {
+        "role": "figure",
+        "saw": "Figure 2(d), the refined graph after the second prover pass with three nodes left",
+        "draft": "Figure 2(d): the refined blueprint after the prover's second pass. Rectangles are definitions and ellipses are theorems; dashed arrows mark a statement-level use and solid arrows a proof-level use. Definition nodes taylorKernel, taylorRemainderKernel, taylorPoly, lineMap and lineCurve sit at the top; the target frechet_taylor_integral is the sink at the bottom. Nearly every lemma is dark green; three remain light blue -- taylor_remainder_by_parts, lineCurve_iteratedDeriv and frechet_taylor_integral -- which are the nodes the text says were left for a human. taylor_integral_kernel, taylor_integral_explicit and taylor_integral_one_shot are a lighter green."
+      },
+      "img-p008-5": {
+        "role": "figure",
+        "saw": "Figure 2(e), the completed graph with every node dark green",
+        "draft": "Figure 2(e): the completed formalization after a human proved the remaining nodes. Rectangles are definitions and ellipses are theorems; dashed arrows mark a statement-level use and solid arrows a proof-level use. Definition nodes taylorKernel, taylorRemainderKernel, taylorPoly, lineMap and lineCurve sit at the top; the target frechet_taylor_integral is the sink at the bottom. Every theorem node is dark green, meaning the whole graph, including the target frechet_taylor_integral, is proved without sorry."
+      },
+      "img-p012-1": {
+        "role": "figure",
+        "saw": "Figure 3(a), the rendered blueprint document of the MyNat example",
+        "draft": "Figure 3(a): the web blueprint generated from the appendix's MyNat example. It lists Definition 1 (Natural numbers) and Definition 2 (Natural number addition), each with a check mark; Theorem 3, for any natural number a, 0 + a = a, where + is definition 2, with a check mark and a collapsed proof; Theorem 4, (a + 1) + b = (a + b) + 1, with no check mark and the proof text 'Proof by induction on b'; and Theorem 5, a + b = b + a, with no check mark and a proof reading 'The base case follows from theorem 3. The inductive case follows from theorem 4.', both references rendered as links."
+      },
+      "img-p012-2": {
+        "role": "figure",
+        "saw": "Figure 3(b), the dependency graph of the MyNat example",
+        "draft": "Figure 3(b): the dependency graph of the MyNat example. Green rectangles MyNat and nat-add at the top, with dashed arrows from nat-add to a blue-bordered rectangle MyNat.mul and to the ellipses MyNat.succ_add (light blue) and MyNat.zero_add (dark green); solid arrows run from both of those into MyNat.add_comm (light blue), and a dashed arrow from MyNat.mul to a white ellipse MyNat.mul_comm, whose outgoing edge is cut off at the bottom of the image."
+      }
+    },
+    "arxiv-2003.08005v1": {
+      "img-p001-1": {
+        "role": "figure",
+        "saw": "Scanned excerpt of a math article (Theorem 1 on a BVP, conditions f0/f-infinity, equation (1.1)* u''+f(t,u)=0); it is the image used in Fig. 1 on page 1, where coloured formula boxes are overlaid in the rendered page.",
+        "draft": "Fig. 1 base image: scanned text containing 'Theorem 1. Assume (A.1)-(A.3) hold...' with cases (i) superlinear and (ii) sublinear, and the displayed equation (1.1)* u'' + f(t,u) = 0. In the paper the embedded formulas are marked blue and the displayed one red; those overlays are not part of this extracted image."
+      },
+      "img-p004-2": {
+        "role": "figure",
+        "saw": "Small square crop of a scanned page (header 'POSITIVE SOLUTIONS OF ORDINARY DIFFERENTIAL...', 'Green's function for the BVP', equations u''=0 and the boundary conditions), plain with no boxes; one of the stacked sliding-window sub-images in Fig. 2.",
+        "draft": "Fig. 2 sliding-window sub-image: an unannotated crop of the scanned page showing the BVP text and equations u'' = 0, alpha u(0) - beta u'(0) = 0, gamma u(1) + delta u'(1) = 0 (window offsets differ between the stacked crops)."
+      },
+      "img-p004-4": {
+        "role": "figure",
+        "saw": "Small square crop of a scanned page (header 'POSITIVE SOLUTIONS OF ORDINARY DIFFERENTIAL...', 'Green's function for the BVP', equations u''=0 and the boundary conditions), plain with no boxes; one of the stacked sliding-window sub-images in Fig. 2.",
+        "draft": "Fig. 2 sliding-window sub-image: an unannotated crop of the scanned page showing the BVP text and equations u'' = 0, alpha u(0) - beta u'(0) = 0, gamma u(1) + delta u'(1) = 0 (window offsets differ between the stacked crops)."
+      },
+      "img-p004-8": {
+        "role": "figure",
+        "saw": "Small square crop of a scanned page (header 'POSITIVE SOLUTIONS OF ORDINARY DIFFERENTIAL...', 'Green's function for the BVP', equations u''=0 and the boundary conditions), plain with no boxes; one of the stacked sliding-window sub-images in Fig. 2.",
+        "draft": "Fig. 2 sliding-window sub-image: an unannotated crop of the scanned page showing the BVP text and equations u'' = 0, alpha u(0) - beta u'(0) = 0, gamma u(1) + delta u'(1) = 0 (window offsets differ between the stacked crops)."
+      },
+      "img-p004-1": {
+        "role": "figure",
+        "saw": "Same kind of window crop but tinted grey-mauve with formulas highlighted by red/yellow tint and green boxes; one of the SSD-output heatmap windows in Fig. 2.",
+        "draft": "Fig. 2 SSD output window: a page crop overlaid with a detection-confidence heatmap (greyish background, reddish/yellowish highlights) and green boxes around formulas such as u'' = 0 and the boundary conditions; in img-p004-5 the box encloses k(t, s)."
+      },
+      "img-p004-5": {
+        "role": "figure",
+        "saw": "Same kind of window crop but tinted grey-mauve with formulas highlighted by red/yellow tint and green boxes; one of the SSD-output heatmap windows in Fig. 2.",
+        "draft": "Fig. 2 SSD output window: a page crop overlaid with a detection-confidence heatmap (greyish background, reddish/yellowish highlights) and green boxes around formulas such as u'' = 0 and the boundary conditions; in img-p004-5 the box encloses k(t, s)."
+      },
+      "img-p004-9": {
+        "role": "figure",
+        "saw": "Same kind of window crop but tinted grey-mauve with formulas highlighted by red/yellow tint and green boxes; one of the SSD-output heatmap windows in Fig. 2.",
+        "draft": "Fig. 2 SSD output window: a page crop overlaid with a detection-confidence heatmap (greyish background, reddish/yellowish highlights) and green boxes around formulas such as u'' = 0 and the boundary conditions; in img-p004-5 the box encloses k(t, s)."
+      },
+      "img-p004-3": {
+        "role": "figure",
+        "saw": "Whole scanned page 745 of the ODE article (Green's function k(t,s), equations (2.1)-(2.8)) without overlays; the 'Input Page' at the left of Fig. 2.",
+        "draft": "Fig. 2 input page: unannotated scan of a journal page headed 'POSITIVE SOLUTIONS OF ORDINARY DIFFERENTIAL EQUATIONS 745', with numbered equations (2.1)-(2.8) defining k(t,s), the cone K and the operator A."
+      },
+      "img-p004-6": {
+        "role": "figure",
+        "saw": "Thumbnail of the same page with a grey background and pink/white/yellow heatmap patches over formulas; the stitched heatmap page in Fig. 2.",
+        "draft": "Fig. 2 stitched-heatmap page: page 745 thumbnail with greyed background and heatmap highlights (white, pink, yellow) over formula regions, after stitching window-level detections."
+      },
+      "img-p004-7": {
+        "role": "figure",
+        "saw": "Thumbnail of the same page with many overlapping magenta/purple boxes over formulas; the 'Stitch Patches' stage of Fig. 2.",
+        "draft": "Fig. 2 stitched-patches page: page 745 thumbnail covered with dense overlapping purple bounding boxes from window-level detections, before pooling."
+      },
+      "img-p004-10": {
+        "role": "figure",
+        "saw": "Page 745 scan with single green bounding boxes around each formula; the 'Detected Formulas' output at the right of Fig. 2.",
+        "draft": "Fig. 2 output: page 745 with one green bounding box per detected formula (inline items such as k(t,s), [0,1] and displayed equations (2.1)-(2.8)) after pooling."
+      },
+      "img-p004-11": {
+        "role": "figure",
+        "saw": "Page crop overlaid with a regular grid of blue star markers and red, green and yellow rectangles around a pink-highlighted u''=0; this is Fig. 3.",
+        "draft": "Fig. 3: default boxes for a 512x512 window. A grid of blue star box centres covers a page crop; six rectangles (red, green, yellow) of different sizes and aspect ratios surround the pink-highlighted formula u'' = 0."
+      },
+      "img-p005-1": {
+        "role": "figure",
+        "saw": "Bar chart, x-axis 'Aspect ratio' 1-38, y-axis 'Count' 0-10000; Fig. 4.",
+        "draft": "Fig. 4: histogram of formula aspect ratios. Y-axis 'Count' with ticks 0, 2500, 5000, 7500, 10000; x-axis 'Aspect ratio' 1 to 38. Bars peak at ratio 2 (about 9000) and 1 (about 8400), then fall steadily (about 5000 at 3, 4500 at 4, 2900 at 5) to near zero beyond about 20."
+      },
+      "img-p005-2": {
+        "role": "figure",
+        "saw": "Scan crop with header, 'Here k(t, s) denotes the Green's function for the BVP' and equations (2.1),(2.2); used as panel (a) 'Initial detection' of Fig. 5, where the blue box is a vector overlay.",
+        "draft": "Fig. 5(a) base image: scanned excerpt with equations (2.1) u'' = 0 and (2.2) the two boundary conditions. In the rendered figure a blue detection box sits on the first boundary condition; that box is not in this extracted image."
+      },
+      "img-p005-3": {
+        "role": "figure",
+        "saw": "Visually identical scan crop to img-p005-2, checked separately; used as panel (b) 'After cropping' of Fig. 5.",
+        "draft": "Fig. 5(b) base image: the same scanned excerpt (equations (2.1), (2.2)) used for the 'After cropping' panel; the cropped blue box shown in the paper is not part of this extracted image."
+      },
+      "img-p006-1": {
+        "role": "figure",
+        "saw": "Scanned page 744 (L. H. Erbe and Haiyan Wang), Theorem 1, Corollary 1, Theorem 2, with blue boxes around formulas; fourth panel of Fig. 6 detection results.",
+        "draft": "Fig. 6 panel 4: detection results on page 744 of Erbe and Wang ('2. Existence results', Theorem 1, Corollary 1, Theorem 2 of Krasnoselskii), with blue bounding boxes around inline and displayed formulas."
+      },
+      "img-p006-2": {
+        "role": "figure",
+        "saw": "Typeset page with sums over partitions, equations (3.3)-(3.5) involving I^V_{0,n,beta}, enclosed in blue boxes; first panel of Fig. 6.",
+        "draft": "Fig. 6 panel 1: detection results on a page about quadratic relations among codimension-zero classes (equations (3.3)-(3.5)), each formula enclosed in a blue bounding box, wide multi-line sums boxed line by line."
+      },
+      "img-p006-3": {
+        "role": "figure",
+        "saw": "Typeset page (5.23), sections 5.2.6, 5.3, 5.4 with a matrix equation, formulas in blue boxes; second panel of Fig. 6.",
+        "draft": "Fig. 6 panel 2: detection results on a page containing (5.23), 'Nonsingular rational curves', 'Quantum multiplication in H*(P^n)', (5.24) and a matrix D-module equation, with blue bounding boxes around formulas."
+      },
+      "img-p006-4": {
+        "role": "figure",
+        "saw": "Scanned page 745 (Green's function, (2.1)-(2.8)) with blue boxes around formulas; third panel of Fig. 6.",
+        "draft": "Fig. 6 panel 3: detection results on page 745 of the ODE article (equations (2.1)-(2.8)), with blue bounding boxes; per the caption, split formulas are highlighted in pink in this panel, which is not clearly visible in the extracted image."
+      },
+      "img-p007-1": {
+        "role": "figure",
+        "saw": "Grouped bar chart, y-axis 'f-score' 0.5-0.9, x-axis 'Filename' with 10 documents, legend IOU >= 0.5 (blue) and IOU >= 0.75 (red); Fig. 7.",
+        "draft": "Fig. 7: document-level f-scores for 10 test documents (Lorentz48, Jones83, Lusztig89, Kontsevich94, Erbe94, Gidas79, Kazhdan79, Li75, Emden76, Katz99). Blue bars IOU >= 0.5 range 0.6816 (Emden76) to 0.8787 (Erbe94); red bars IOU >= 0.75 range 0.5898 (Emden76) to 0.8518 (Erbe94); y-axis 0.5 to 0.9."
+      }
+    },
+    "arxiv-2512.09874v3": {
+      "img-p005-1": {
+        "role": "figure",
+        "saw": "Flowchart panel headed '3. Evaluation Pipeline'; lower part of Figure 1 (continues from img-p005-2).",
+        "draft": "Figure 1, part 3 'Evaluation Pipeline': a PDF-Parser produces Parsed Text (TXT); together with Ground Truth (JSON list of text, inline-formula and display-formula items) it feeds 'LLM-Based Matching (+ Rule-Based Post-Verification)', which outputs Formula Pairs (JSON of gt_formula/parsed_formula, e.g. $a+1$ vs $a+I$) and then 'Evaluation for all formula pairs'."
+      },
+      "img-p005-2": {
+        "role": "figure",
+        "saw": "Flowchart panels '1. Formula Dataset' and '2. Benchmark Dataset'; upper part of Figure 1.",
+        "draft": "Figure 1, parts 1-2: Formula Dataset (Wikipedia → Formula Extraction → Filtering + Deduplication → wikipedia-latex-formulas-319k, with a Hugging Face emoji logo), then Benchmark Dataset: randomized building blocks (Display Formulas, Text Segments, Text + Inline Formulas Mixed) form a Ground Truth JSON, combined with a randomized Layout/Style LaTeX template into an assembled TEX file, compiled by pdflatex into the PDF to be parsed."
+      },
+      "img-p008-1": {
+        "role": "figure",
+        "saw": "Two CDM symbol-matching comparisons with score tables (illustrating rater disagreement).",
+        "draft": "Two formula comparisons rendered by the CDM tool (green boxes = matched symbols, red = errors), each with a score table. Left: 778320/2598960 vs 778120/2598960 (one digit red): LLM-Judge 3, CDM 0.929, human scores 1, 3, 9. Right: (1 + r/n)^n vs (1 + r/a)^n (denominator red): LLM-Judge 2, CDM 0.875, human scores 1, 4, 7."
+      },
+      "img-p010-1": {
+        "role": "figure",
+        "saw": "Four CDM comparison panels with all-green boxes; illustrates CDM false positives (text p.10).",
+        "draft": "Four ground-truth/parsed formula pairs separated by a blue line, all symbols boxed green: 7^2 vs 72, 10^{-1} vs 10 − 1, x_{(i−1)} vs x(i − 1), and blackboard ℕ ⊂ ℝ vs italic N ⊂ R. These are the examples of CDM giving matches despite positional or symbol differences."
+      },
+      "img-p010-2": {
+        "role": "figure",
+        "saw": "Four CDM comparison panels with red-boxed operator symbols; illustrates CDM false negatives.",
+        "draft": "Four formula pairs that look equivalent but where CDM boxes the middle symbol in red: A ∧ B, A \\ B = 0, x → y, and x ≠ y, each shown above and below a blue line with the operands boxed green."
+      }
+    },
+    "arxiv-2604.00554v1": {
+      "img-p002-1": {
+        "role": "figure",
+        "saw": "Scanned review page shown as an illustrative figure with coloured annotation boxes (not page furniture of this paper). Left half of Figure 1.",
+        "draft": "Figure 1 (left): scan of zbMATH review page 120 (German), with a blue box around the end of a preceding review and red boxes around complete reviews (Mordell, Oppenheim, Wenkow). Illustrates where documents start and end on a page."
+      },
+      "img-p002-2": {
+        "role": "figure",
+        "saw": "Scanned review page shown as an illustrative figure with coloured annotation boxes (not page furniture of this paper). Right half of Figure 1.",
+        "draft": "Figure 1 (right): scan of zbMATH review page 121, with a red box around the end of a review and the review of Jones (genus of ternary quadratic forms), and a green box around the start of the Uspensky review that continues past the page."
+      },
+      "img-p005-1": {
+        "role": "figure",
+        "saw": "Scanned review page shown as an illustrative figure with coloured annotation boxes (not page furniture of this paper). Matches Figure 2 caption (red = titles/sources, blue = text to extract).",
+        "draft": "Figure 2: scan of review page 8 with red boxes around the title/source lines of the Artin and Herbrand entries and a blue box around the Artin review body, illustrating the regular-expression extraction approach."
+      },
+      "img-p005-2": {
+        "role": "figure",
+        "saw": "Screenshot of prompt and model-output text boxes; Figure 3.",
+        "draft": "Figure 3: two monospaced text boxes. The upper shows the prompt asking the model to extract the review between a given title and the following title from a LaTeX text chunk; the lower shows the model output, a German review text containing LaTeX-escaped mathematics."
+      },
+      "img-p006-1": {
+        "role": "figure",
+        "saw": "Log-scale line plot with legend; part of Figure 4 (validation losses).",
+        "draft": "Figure 4 panel 'CalmExperiment 7B slerp': validation loss (log scale, ~10^-2 to 10^1) against epoch (0-10) for lr = 0.00005 (blue), 0.005 (green), 0.0005 (red). Green stays near 10; blue decreases from about 0.45 to about 0.019; red decreases from about 0.09 to about 0.01."
+      },
+      "img-p006-2": {
+        "role": "figure",
+        "saw": "Log-scale line plot with legend; part of Figure 4.",
+        "draft": "Figure 4 panel 'Maxine 7B 0401 stock': validation loss (log scale) against epoch (0-10) for three learning rates. lr = 0.005 stays near 8-10; lr = 0.00005 decreases from about 0.45 to about 0.018; lr = 0.0005 decreases from about 0.09 to about 0.011."
+      },
+      "img-p006-3": {
+        "role": "figure",
+        "saw": "Log-scale line plot with legend; part of Figure 4.",
+        "draft": "Figure 4 panel 'Mistral Passthrough 8L 10B': validation loss (log scale) against epoch (0-10). lr = 0.005 stays near 8-10; lr = 0.00005 decreases from about 0.19 to about 0.014; lr = 0.0005 decreases from about 0.065 to about 0.0098."
+      },
+      "img-p007-1": {
+        "role": "figure",
+        "saw": "Log-scale line plot of training losses with legend; Figure 5.",
+        "draft": "Figure 5, 'Logarithmic Plot of Training Losses over Time': training loss (log scale, ~5e-4 to 0.2) against epoch (0-5) for CalmExperiment-7B-slerp (red), Maxine-7B-0401-stock (blue), Mistral-Passthrough-8L-10B (green). All three are noisy and trend downward from about 0.17 (green near 0.04) to about 10^-3."
+      },
+      "img-p007-2": {
+        "role": "figure",
+        "saw": "Scanned review page with a red highlight box and a small 'title' tag; Figure 6 CV model output.",
+        "draft": "Figure 6: scan of review page 35 where the computer-vision model has drawn one red box (labelled 'title') around the Fröhlich and Shepherdson title line; the other two titles on the page (Yoshida, Auslander and Buchsbaum) are not boxed."
+      }
+    },
+    "trent-university-2003-how-to-write-mathematics": {
+      "img-p006-1": {
+        "role": "decorative",
+        "saw": "a narrow horizontal 1-bit bitmap of staggered white stipple dots on black with no borders, text, or arrows -- a VTeX shading mask clipped inside the base bar H of Figure 1(C), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A narrow horizontal 1-bit stipple-dot fill mask used by VTeX to shade the horizontal bar H in Figure 1(C); the figure's borders, points, and labels are drawn as vector graphics on top of it.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت أفقي ضيق يستخدمه VTeX لتظليل الشريط الأفقي H في الشكل 1(C)؛ أما حدود الشكل ونقاطه وتسمياته فهي مرسومة كرسوميات متجهة فوقه.",
+          "zh": "VTeX 用于为图 1(C) 中水平条 H 着色的窄水平 1 位点状填充蒙版；图形的边框、点和标签以矢量图形形式绘制在其上方。",
+          "fr": "Un masque de remplissage horizontal étroit à points tramés 1 bit utilisé par VTeX pour ombrer la barre horizontale H de la Figure 1(C) ; les bordures, les points et les étiquettes sont dessinés en vectoriel par-dessus.",
+          "ru": "Узкая горизонтальная однобитная точечная маска заливки, используемая VTeX для штриховки горизонтальной полосы H на рисунке 1(C); границы, точки и подписи нарисованы поверх неё в виде векторной графики.",
+          "es": "Una máscara de relleno punteada de 1 bit horizontal y estrecha usada por VTeX para sombrear la barra horizontal H en la Figura 1(C); los bordes, puntos y etiquetas están dibujados como gráficos vectoriales encima."
+        }
+      },
+      "img-p006-2": {
+        "role": "decorative",
+        "saw": "a small vertical 1-bit bitmap of widely spaced staggered white stipple dots on black with no borders or labels -- a VTeX shading mask clipped into one region of Figure 1, whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small vertical 1-bit stipple-dot fill mask used by VTeX to shade an interior region of Figure 1; the figure's outlines and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت عمودي صغير يستخدمه VTeX لتظليل منطقة داخلية في الشكل 1؛ أما حدود الشكل وتسمياته فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1 内部区域着色的小型垂直 1 位点状填充蒙版；图形的轮廓和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage vertical à points tramés 1 bit utilisé par VTeX pour ombrer une région intérieure de la Figure 1 ; les contours et étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая вертикальная однобитная точечная маска заливки, используемая VTeX для затенения внутренней области рисунка 1; контуры и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno punteada vertical de 1 bit usada por VTeX para sombrear una región interior de la Figura 1; los contornos y etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-3": {
+        "role": "decorative",
+        "saw": "a rectangular 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside the upper rectangle G of Figure 1(C), whose outlines, fibers, and labels are vector graphics captured in vfig-p006",
+        "draft": "A rectangular 1-bit stipple-dot fill mask used by VTeX to shade the group rectangle G in Figure 1(C); the rectangle border, vertical fibers K and gK, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مستطيل يستخدمه VTeX لتظليل مستطيل الزمرة G في الشكل 1(C)؛ أما إطار المستطيل والألياف العمودية K وgK والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(C) 中群矩形 G 着色的矩形 1 位点状填充蒙版；矩形边框、垂直纤维 K 与 gK 以及标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage rectangulaire à points tramés 1 bit utilisé par VTeX pour ombrer le rectangle du groupe G dans la Figure 1(C) ; la bordure, les fibres verticales K et gK et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Прямоугольная однобитная точечная маска заливки, используемая VTeX для затенения прямоугольника группы G на рисунке 1(C); рамка, вертикальные слои K и gK и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada rectangular de 1 bit usada por VTeX para sombrear el rectángulo del grupo G en la Figura 1(C); el borde, las fibras verticales K y gK y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-4": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of widely spaced staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside domain circle A of Figure 1(B), whose circle outline, points, arrows, and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit stipple-dot fill mask used by VTeX to shade circle A in Figure 1(B); the circle border, points, arrows, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع يستخدمه VTeX لتظليل الدائرة A في الشكل 1(B)؛ أما محيط الدائرة والنقاط والأسهم والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中圆 A 着色的方形 1 位点状填充蒙版；圆边框、点、箭头和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle A de la Figure 1(B) ; le contour du cercle, les points, les flèches et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная точечная маска заливки, используемая VTeX для затенения круга A на рисунке 1(B); контур круга, точки, стрелки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada cuadrada de 1 bit usada por VTeX para sombrear el círculo A en la Figura 1(B); el contorno del círculo, los puntos, las flechas y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-5": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of parallel bottom-left-to-top-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside codomain circle B of Figure 1(B), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit diagonal-hatch fill mask used by VTeX to shade circle B in Figure 1(B); the circle outline, nested image circle C, arrows, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري أحادي البت مربع يستخدمه VTeX لتظليل الدائرة B في الشكل 1(B)؛ أما محيط الدائرة ودائرة الصورة المتداخلة C والأسهم والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中圆 B 着色的方形 1 位斜线填充蒙版；圆轮廓、嵌套像圆 C、箭头和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à hachures diagonales 1 bit utilisé par VTeX pour ombrer le cercle B de la Figure 1(B) ; le contour du cercle, le cercle image imbriqué C, les flèches et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная маска диагональной штриховки, используемая VTeX для затенения круга B на рисунке 1(B); контур круга, вложенный круг образа C, стрелки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno cuadrada de rayado diagonal de 1 bit usada por VTeX para sombrear el círculo B en la Figura 1(B); el contorno del círculo, el círculo imagen anidado C, las flechas y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-6": {
+        "role": "decorative",
+        "saw": "a small square 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside image circle C of Figure 1(B), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small square 1-bit stipple-dot fill mask used by VTeX to shade the image circle C inside B in Figure 1(B); the circle border, points, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع صغير يستخدمه VTeX لتظليل دائرة الصورة C داخل B في الشكل 1(B)؛ أما محيط الدائرة والنقاط والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中位于 B 内的像圆 C 着色的小型方形 1 位点状填充蒙版；圆边框、点和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle image C à l'intérieur de B dans la Figure 1(B) ; le contour, les points et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая квадратная однобитная точечная маска заливки, используемая VTeX для затенения круга образа C внутри B на рисунке 1(B); контур круга, точки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno punteada cuadrada de 1 bit usada por VTeX para sombrear el círculo imagen C dentro de B en la Figura 1(B); el borde del círculo, los puntos y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-7": {
+        "role": "decorative",
+        "saw": "a small square 1-bit bitmap of dense staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside subset circle C of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small square 1-bit dense stipple-dot fill mask used by VTeX to shade subset circle C inside B \\ A in Figure 1(A); the circle outlines and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي كثيف أحادي البت مربع صغير يستخدمه VTeX لتظليل دائرة المجموعة الجزئية C داخل B \\ A في الشكل 1(A)؛ أما محيطات الدوائر والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中位于 B \\ A 内的子集圆 C 着色的小型方形 1 位密集点状填充蒙版；圆轮廓和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage carré à points tramés denses 1 bit utilisé par VTeX pour ombrer le cercle du sous-ensemble C dans B \\ A de la Figure 1(A) ; les contours et étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая квадратная однобитная плотная точечная маска заливки, используемая VTeX для затенения круга подмножества C внутри B \\ A на рисунке 1(A); контуры кругов и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno cuadrada de punteado denso de 1 bit usada por VTeX para sombrear el círculo del subconjunto C dentro de B \\ A en la Figura 1(A); los contornos y etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-8": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of parallel bottom-left-to-top-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside circle B of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit upward-diagonal hatch fill mask used by VTeX to shade circle B in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري صاعد أحادي البت مربع يستخدمه VTeX لتظليل الدائرة B في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中圆 B 着色的方形 1 位右上斜线填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à hachures diagonales montantes 1 bit utilisé par VTeX pour ombrer le cercle B de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная маска восходящей диагональной штриховки, используемая VTeX для затенения круга B на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno cuadrada de rayado diagonal ascendente de 1 bit usada por VTeX para sombrear el círculo B en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-9": {
+        "role": "decorative",
+        "saw": "a rectangular 1-bit bitmap of parallel top-left-to-bottom-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside circle A of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A rectangular 1-bit downward-diagonal hatch fill mask used by VTeX to shade circle A in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري هابط أحادي البت مستطيل يستخدمه VTeX لتظليل الدائرة A في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中圆 A 着色的矩形 1 位右下斜线填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage rectangulaire à hachures diagonales descendantes 1 bit utilisé par VTeX pour ombrer le cercle A de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Прямоугольная однобитная маска нисходящей диагональной штриховки, используемая VTeX для затенения круга A на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno rectangular de rayado diagonal descendente de 1 bit usada por VTeX para sombrear el círculo A en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-10": {
+        "role": "decorative",
+        "saw": "a large square 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside outer ambient circle X of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A large square 1-bit stipple-dot fill mask used by VTeX to shade the ambient circle X in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع كبير يستخدمه VTeX لتظليل الدائرة المحيطة X في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中外围全集圆 X 着色的大型方形 1 位点状填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un grand masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle ambiant X de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Большая квадратная однобитная точечная маска заливки, используемая VTeX для затенения объемлющего круга X на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada cuadrada grande de 1 bit usada por VTeX para sombrear el círculo ambiente X en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "vfig-p006": {
+        "role": "figure",
+        "shows": ["1"],
+        "saw": "Figure 1 on page 6: four framed panels (A), (B), (C), and (D) illustrating set, function, group-homomorphism coset-fiber, and commuting diagrams in abstract mathematics",
+        "draft": "Figure 1: four side-by-side framed panels (A)-(D) illustrating visual diagrams in abstract mathematics. Panel (A) is a Venn diagram inside a stippled outer circle X containing two overlapping diagonally hatched circles A and B with marked point x in their intersection, and a smaller stippled circle C inside B \\ A. Panel (B) depicts a function f from a stippled circle A (with marked points a_1, a_2) into a diagonally hatched circle B, mapping A onto a nested stippled image circle C with f(a_1) = b_1 and f(a_2) = b_2. Panel (C) depicts a group homomorphism phi from a stippled upper rectangle G onto a lower horizontal stippled bar H: two bold vertical fibers in G -- the kernel K through marked identity e_G and the coset gK through marked element g -- project by downward dashed arrows onto marked points e_H and h in H. Panel (D) is a commuting square with diagonal: vertices A_1 (top left), A_2 (top right), B_1 (bottom left), and B_2 (bottom right), top arrow phi : A_1 -> A_2, left arrow psi_1 : A_1 -> B_1, right arrow psi_2 : A_2 -> B_2, bottom arrow tilde-phi : B_1 -> B_2, and diagonal arrow chi : A_1 -> B_2.",
+        "translations": {
+          "ar": "الشكل 1: أربع لوحات متجاورة مؤطرة (A)–(D) توضح المخططات البصرية في الرياضيات المجردة. اللوحة (A) مخطط فن داخل دائرة خارجية منقطة X تحتوي على دائرتين متقاطعتين مظللتين قطرياً A وB مع نقطة x في تقاطعهما ودائرة أصغر C داخل B \\ A. اللوحة (B) تصور دالة f من دائرة منقطة A (تحوي النقطتين a_1 وa_2) إلى دائرة B، ترسل A إلى دائرة الصورة C بحيث f(a_1) = b_1 وf(a_2) = b_2. اللوحة (C) تصور تشاكلاً زمرياً phi من مستطيل علوي G إلى شريط أفقي سفلي H مع ليفين عموديين في G هما النواة K المارة بـ e_G والمجموعة المرافقة gK المارة بـ g يسقطان بأسهم متقطعة على e_H وh. اللوحة (D) مربع تبديلي مع قطر بين الرؤوس A_1 وA_2 وB_1 وB_2 والأسهم phi وpsi_1 وpsi_2 وtilde-phi والقطر chi : A_1 -> B_2.",
+          "zh": "图 1：并排四个带框面板 (A)–(D)，展示抽象数学中的可视化图示。面板 (A) 为点状外圆 X 内的文氏图，包含两个斜线填充的相交圆 A 与 B（交集中标有点 x）以及位于 B \\ A 内的较小点状圆 C。面板 (B) 描绘从点状圆 A（标有点 a_1, a_2）到斜线圆 B 的函数 f，将 A 映到嵌套像圆 C 且 f(a_1) = b_1、f(a_2) = b_2。面板 (C) 描绘从上方点状矩形 G 到下方水平条 H 的群同态 phi：G 中两条粗垂直纤维（过单位元 e_G 的核 K 与过元素 g 的陪集 gK）经向下虚线箭头投射到 H 中的 e_H 与 h。面板 (D) 为带对角线的交换方块：顶点 A_1、A_2、B_1、B_2 由箭头 phi : A_1 -> A_2、psi_1 : A_1 -> B_1、psi_2 : A_2 -> B_2、tilde-phi : B_1 -> B_2 及对角线箭头 chi : A_1 -> B_2 连接。",
+          "fr": "Figure 1 : quatre panneaux encadrés côte à côte (A)-(D) illustrant des diagrammes visuels en mathématiques abstraites. Le panneau (A) est un diagramme de Venn dans un cercle extérieur pointillé X contenant deux cercles hachurés A et B qui se coupent (avec un point x dans leur intersection) et un petit cercle pointillé C dans B \\ A. Le panneau (B) représente une fonction f d'un cercle pointillé A (avec les points a_1, a_2) vers un cercle hachuré B, envoyant A sur un cercle image imbriqué C avec f(a_1) = b_1 et f(a_2) = b_2. Le panneau (C) représente un homomorphisme de groupes phi d'un rectangle supérieur G sur une barre horizontale inférieure H : deux fibres verticales en gras dans G — le noyau K passant par e_G et la classe gK passant par g — se projettent par des flèches pointillées vers e_H et h. Le panneau (D) est un carré commutatif avec diagonale reliant A_1, A_2, B_1 et B_2 par les flèches phi, psi_1, psi_2, tilde-phi et la diagonale chi : A_1 -> B_2.",
+          "ru": "Рисунок 1: четыре расположенные рядом панели в рамках (A)–(D), иллюстрирующие диаграммы в абстрактной математике. Панель (A) — диаграмма Венна внутри внешнего круга X с двумя пересекающимися заштрихованными кругами A и B (с точкой x в пересечении) и меньшим кругом C внутри B \\ A. Панель (B) изображает функцию f из круга A (с точками a_1, a_2) в заштрихованный круг B с вложенным кругом образа C, где f(a_1) = b_1 и f(a_2) = b_2. Панель (C) изображает гомоморфизм групп phi из верхнего прямоугольника G на нижнюю горизонтальную полосу H: два жирных вертикальных слоя в G — ядро K через e_G и смежный класс gK через g — проектируются пунктирными стрелками в точки e_H и h. Панель (D) — коммутативный квадрат с диагональю между вершинами A_1, A_2, B_1 и B_2 со стрелками phi, psi_1, psi_2, tilde-phi и диагональю chi : A_1 -> B_2.",
+          "es": "Figura 1: cuatro paneles enmarcados contiguos (A)-(D) que ilustran diagramas visuales en matemáticas abstractas. El panel (A) es un diagrama de Venn dentro de un círculo exterior punteado X que contiene dos círculos rayados superpuestos A y B (con el punto x en su intersección) y un círculo menor C dentro de B \\ A. El panel (B) representa una función f de un círculo punteado A (con puntos a_1, a_2) hacia un círculo rayado B, enviando A sobre un círculo imagen anidado C con f(a_1) = b_1 y f(a_2) = b_2. El panel (C) representa un homomorfismo de grupos phi desde un rectángulo superior G sobre una barra horizontal inferior H: dos fibras verticales gruesas en G — el núcleo K que pasa por e_G y la clase lateral gK que pasa por g — se proyectan mediante flechas discontinuas sobre e_H y h. El panel (D) es un cuadrado conmutativo con diagonal entre los vértices A_1, A_2, B_1 y B_2 con flechas phi, psi_1, psi_2, tilde-phi y la diagonal chi : A_1 -> B_2."
+        }
+      }
+    }
+  }
+}
