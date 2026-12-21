@@ -1,0 +1,30 @@
+{
+  "$ref": "#/definitions/ActorRef",
+  "definitions": {
+    "ActorRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declared": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "declared"
+      ]
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/schema/zod/session-context/ActorRefSchema.schema.json",
+  "title": "ActorRefSchema",
+  "description": "Generated from `ActorRefSchema` in schemas/sdlc/session-context.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-76429c3f39",
+    "sha": "5870e737bcd34ae02d2fd69baaabc458eaa15644",
+    "pr": "3242/merge",
+    "run": "50813294805"
+  }
+}

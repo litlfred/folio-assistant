@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/skill/code-node-review.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-76429c3f39",
+    "sha": "5870e737bcd34ae02d2fd69baaabc458eaa15644",
+    "pr": "3242/merge",
+    "run": "50813294805"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/skill/code-node-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "code-node-review",
+      "title": "Code node review",
+      "description": "Review the knowledge graph's CODE nodes — Tool definitions in the `tools` graph and schema definition nodes under `schemas/` — for the joins a reader cannot see: that a node declares what it is, that what it names resolves, and that the mechanism it describes is the one that actually runs.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/package/kg-core"
+      ],
+      "instructionsPath": "skills/kg/kg-core/code-node-review.md",
+      "instructionLines": 112,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-76429c3f39/cat-harness/directory/skills",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/code-node-review"
+    }
+  ]
+}

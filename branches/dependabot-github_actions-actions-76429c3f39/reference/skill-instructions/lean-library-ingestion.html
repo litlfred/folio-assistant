@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link rel="stylesheet" href="../../assets/css/just-the-docs-default.css"><link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"><script src="../../assets/js/just-the-docs.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean library ingestion: from a formal library to a textbook | folio-assistant</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Lean library ingestion: from a formal library to a textbook" /><meta property="og:locale" content="en_US" /><meta name="description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:description" content="Content-agnostic agent skills framework — author scientific papers, WHO SMART Guidelines, and FHIR Implementation Guides with an LLM, an MCP server, and a typed content-object model." /><meta property="og:site_name" content="folio-assistant" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Lean library ingestion: from a formal library to a textbook" /><script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin --><script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script><style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style><!-- fa-first-paint:end --><meta name="fa-render-regions" content="1"><script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "reference-skill-instructions-lean-library-ingestion",
+    "src": "../../assets/qa/reference-skill-instructions-lean-library-ingestion/page.translation.json",
+    "index": "../../assets/qa/reference-skill-instructions-lean-library-ingestion/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": null,
+    "run": true,
+    "sweptAt": "2026-10-04T09:01:48.552Z",
+    "totalPages": 689,
+    "pagesWithTranslations": 49,
+    "complete": true
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"../../folio-assistant-core/","jsonld":"../../folio-assistant-core/folio-assistant-core.jsonld","source":"https://github.com/litlfred/folio-assistant"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json"><meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data"><meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;core-processes&quot;,&quot;core-tools&quot;,&quot;core-skills&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content="preview"><meta name="fa-search-index" content="published"><meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><meta name="fa-fsh-guts-src" content="../../fsh-guts.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92"><link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=37c8ab192a5f"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=51703e4b5e83"><script type="application/json" id="fa-declared-kinds">["beans","block-kinds","cat-harness","code","code-list","content-adapters","docs","folio","fsh-guts","glossary","health","issue-marks","memory","merge-reviews","methodology","pipeline-plugins","processes","qa","qa-checkers","scenarios","schemas","skills","software-library","todos","tools","translation-sources","typologies","uploads","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script><script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=5a22322d02a4" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-giobbw31pa.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript></head><body><script type="application/json" id="fa-rail" data-fa-root="../.." data-fa-to-root="../..">{"data":"rail-giobbw31pa","here":"/reference/skill-instructions/lean-library-ingestion.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#what-this-is-for","label":"What this is for"},{"href":"#steps","label":"Steps"},{"href":"#anti-patterns","label":"Anti-patterns"},{"href":"#processes-that-run-this-skill","label":"Processes that run this skill"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Folio Assistant Core</a></nav><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><a class="skip-to-main" href="#main-content">Skip to main content</a> <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="svg-link" viewBox="0 0 24 24"><title>Link</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></symbol><symbol id="svg-menu" viewBox="0 0 24 24"><title>Menu</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></symbol><symbol id="svg-arrow-right" viewBox="0 0 24 24"><title>Expand</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></symbol><!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE --><symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link"><title id="svg-external-link-title">(external link)</title><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></symbol><symbol id="svg-doc" viewBox="0 0 24 24"><title>Document</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg></symbol><symbol id="svg-search" viewBox="0 0 24 24"><title>Search</title><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></symbol><!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md --><symbol id="svg-copy" viewBox="0 0 16 16"><title>Copy</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg></symbol><symbol id="svg-copied" viewBox="0 0 16 16"><title>Copied</title><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16"><path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/></svg></symbol></svg><div class="main" id="top"><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Folio Assistant Core</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant" autocomplete="off"> <label for="search-input" class="search-label"> <span class="sr-only">Search folio-assistant</span> <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg> </label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="main-content-wrap"><nav aria-label="Breadcrumb" class="breadcrumb-nav"><ol class="breadcrumb-nav-list"><li class="breadcrumb-nav-list-item"><a href="../../en/folio-assistant-core/glossary/instance/bootstrap/terms/reference/">Reference</a></li><li class="breadcrumb-nav-list-item"><a href="../../reference/skill-instructions/">Skill instructions</a></li><li class="breadcrumb-nav-list-item"><span>Lean library ingestion: from a formal library to a textbook</span></li></ol></nav><div id="main-content" class="main-content"><main><blockquote class="note"><p>Generated from <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/lean/lean-library-ingestion.md"><code class="language-plaintext highlighter-rouge">folio-assistant-sci/skills/lean/lean-library-ingestion.md</code></a> — do not edit here.</p><p><a href="https://github.com/litlfred/folio-assistant/edit/main/folio-assistant-sci/skills/lean/lean-library-ingestion.md" class="fa-edit-source" data-fa-link="edit" data-src="folio-assistant-sci/skills/lean/lean-library-ingestion.md" data-repo="litlfred/folio-assistant">✎ Edit this page’s source</a></p></blockquote><h1 id="lean-library-ingestion-from-a-formal-library-to-a-textbook"><a href="#lean-library-ingestion-from-a-formal-library-to-a-textbook" class="anchor-heading" aria-labelledby="lean-library-ingestion-from-a-formal-library-to-a-textbook"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lean library ingestion: from a formal library to a textbook
+  
+  
+</h1><h2 id="what-this-is-for"><a href="#what-this-is-for" class="anchor-heading" aria-labelledby="what-this-is-for"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What this is for
+  
+  
+</h2><p>A Lean library is already a knowledge graph: modules are nodes, <code class="language-plaintext highlighter-rouge">import</code>s are
+edges, declarations are the claims, and docstrings are an author’s narration
+of them. What it lacks is a <strong>reading order</strong> and <strong>prose</strong>. This skill gives
+it both, without inventing either: the order is computed from the graph, and
+the prose is grounded in the library’s own docstrings and formal statements.</p><p><strong>Overlay, never modify</strong> (owner, 2026-12-03; general rule: cat-harness
+<a href="https://github.com/litlfred/cat-harness/blob/main/skills/kg/kg-core/content-overlay.md"><code class="language-plaintext highlighter-rouge">content-overlay</code></a>).
+The library’s <code class="language-plaintext highlighter-rouge">.lean</code> files, docstrings, <code class="language-plaintext highlighter-rouge">docs/*.yaml</code> and <code class="language-plaintext highlighter-rouge">docs/references.bib</code>
+stay byte-for-byte as upstream wrote them. Everything this skill produces
+(volumes, <code class="language-plaintext highlighter-rouge">structure.md</code>, glossary entries, narrative blocks, QA sidecars,
+excerpts) lives in an overlay beside the library under <code class="language-plaintext highlighter-rouge">folio/</code>, and points
+into it by <code class="language-plaintext highlighter-rouge">lean.ref</code> (<code class="language-plaintext highlighter-rouge">mathlib:&lt;Decl&gt;</code>) and by module path. The overlay
+reuses the existing block, glossary and library-entry schemas; it adds no
+schema of its own.</p><p>What it does not ingest: tactic frameworks, metaprogramming, linters, file IO
+and test scaffolding. For mathlib those are <code class="language-plaintext highlighter-rouge">Tactic</code>, <code class="language-plaintext highlighter-rouge">Util</code>, <code class="language-plaintext highlighter-rouge">Lean</code>,
+<code class="language-plaintext highlighter-rouge">Testing</code>, <code class="language-plaintext highlighter-rouge">Deprecated</code> and <code class="language-plaintext highlighter-rouge">Control</code>, passed as <code class="language-plaintext highlighter-rouge">--exclude</code>.</p><h2 id="steps"><a href="#steps" class="anchor-heading" aria-labelledby="steps"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Steps
+  
+  
+</h2><ol><li><p><strong>Extract the graph</strong> (Tool <code class="language-plaintext highlighter-rouge">lean-library-ingest</code>, deterministic, no build):</p><div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bun run folio-assistant-sci/scripts/lean-library-ingest.ts <span class="se">\</span>
+  <span class="nt">--root</span> &lt;lake-root&gt; <span class="nt">--lib</span> Mathlib <span class="nt">--libraries</span> <span class="se">\</span>
+  <span class="nt">--exclude</span> Tactic,Util,Lean,Testing,Deprecated,Control <span class="nt">--out</span> folio/lean-ingest
+</code></pre></div></div><p>Per library it writes <code class="language-plaintext highlighter-rouge">kg.json</code> (modules, imports, module and declaration
+docstrings, declaration headers, <code class="language-plaintext highlighter-rouge">[Key2020]</code> citations, authors, revision)
+and <code class="language-plaintext highlighter-rouge">outline.md</code>; across libraries it writes <code class="language-plaintext highlighter-rouge">libraries.md</code>, the order of
+the libraries in the treatise.</p></li><li><strong>Linearise</strong> (the same tool). The rule, stated so a reviewer can check it:
+    <ul><li><strong>libraries</strong> are ordered by the median size of their modules’
+transitive import closure, elementary first. Top-level libraries import
+from one another in both directions, so no order respects every import;
+each forward import is listed, and the narrative announces it.</li><li><strong>chapters</strong> are a library’s immediate subdirectories (a top-level file
+joins the directory of the same name), in a topological order of the
+chapter-level import DAG, ties broken by the heaviest prerequisite.</li><li><strong>sections</strong> are modules, in a topological order of the import DAG, ties
+broken elementary first (smaller closure), then by path.</li><li><strong>subsections</strong> are the headings of the module’s own docstring, less the
+conventional ones (<code class="language-plaintext highlighter-rouge">Main definitions</code>, <code class="language-plaintext highlighter-rouge">References</code>, …).</li></ul><p>The import graph is coarser than the elaborated formal graph
+(<a href="../../reference/skill-instructions/lean-formal-edges.html"><code class="language-plaintext highlighter-rouge">lean-formal-edges</code></a>): an import is a
+permission to use, not evidence of use. The outline is therefore a
+proposal, and an author may reorder within what the imports allow, writing
+down why.</p></li><li><p><strong>Choose the semantic structure: one volume per library.</strong> The import
+graph says what may come before what; it does not say what a chapter is
+about. A library’s directories are often a random assortment of results,
+so the outline of step 2 is a constraint and a fallback, not the book.
+Give each library a <strong>volume</strong> (a paper of its own) whose parts, chapters
+and sections are taken from a structure chosen on purpose, in this order
+of authority:</p><ol><li><strong>Author and editor guidance.</strong> A ruling from the folio’s owner or
+editor on how a subject is organised overrides everything below.
+Record it, dated and verbatim, in the volume’s <code class="language-plaintext highlighter-rouge">structure.md</code>.</li><li><strong>Bourbaki’s <em>Éléments de mathématique</em>, then open-access textbooks
+in the subject.</strong> Where a book of the <em>Éléments</em> covers the library,
+its table of contents is the first textbook structure to consider
+(owner, 2026-12-03: prioritise Bourbaki), cited by book, chapter and
+section. For an open-access book, ingest it into <code class="language-plaintext highlighter-rouge">library/</code> with its
+licence and provenance (<a href="evidence-gathering-and-provenance.html"><code class="language-plaintext highlighter-rouge">evidence-gathering-and-provenance</code></a>,
+<a href="document-intake.html"><code class="language-plaintext highlighter-rouge">document-intake</code></a>) and take its table of contents. For a book that is
+not open access, use its table of contents only, cited, never its text.
+Prefer a book whose order matches common teaching practice; when two
+disagree, say which you followed and why.</li><li><strong>Best-practice principles</strong>, when no source above covers a topic:
+definitions before their use, the general before the special only when
+the special is not needed to motivate it, and one subject per chapter.</li></ol><p>The library’s own curriculum maps (for mathlib <code class="language-plaintext highlighter-rouge">docs/overview.yaml</code> and
+<code class="language-plaintext highlighter-rouge">docs/undergrad.yaml</code>) are <strong>not</strong> a structural source (owner,
+2026-12-03): link them from the rendered Lean documentation, and use them
+at most as a list of candidate glossary terms.</p><p>Write <code class="language-plaintext highlighter-rouge">folio/&lt;Library&gt;/structure.md</code>: every heading with the source it
+came from, and every module of the library assigned to exactly one
+section. Within a section, modules keep the import order of step 2. A
+module no source places is listed under <strong>Unplaced</strong>, grouped by the
+import graph and flagged, so nobody mistakes a fallback for a choice.</p></li><li><p><strong>Review the structure with the owner</strong> before writing prose: the
+volume’s <code class="language-plaintext highlighter-rouge">structure.md</code>, its sources, and its Unplaced list. Revise and
+review again until it is approved. The owner may waive this review for a
+folio; record the waiver, dated and verbatim, in each <code class="language-plaintext highlighter-rouge">structure.md</code>, and
+go on to the glossary and narrative on the agent’s own judgment, keeping
+the order of authority of step 3. (Waived for the mathlib4 fork, owner,
+2026-12-03: <em>“I don’t need approval on narrative for mathlib4 just go”</em>.)</p></li><li><p><strong>Seed the glossary</strong> from the approved structure. Each mathematical
+term a section introduces becomes a defined term (<code class="language-plaintext highlighter-rouge">defines</code>) of the block
+that narrates it, with <code class="language-plaintext highlighter-rouge">lean.ref</code> set to the declaration, so other folios
+can link to it. The curriculum maps’ term-to-declaration lists may
+suggest candidates; they decide nothing.</p></li><li><strong>Narrate</strong> in the <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/voices/lean-textbook/SKILL.md"><code class="language-plaintext highlighter-rouge">lean-textbook</code></a>
+voice together with <a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-sci/skills/voices/milnor/SKILL.md"><code class="language-plaintext highlighter-rouge">milnor</code></a>. Draft each
+result from what the library already says about it, then place it:
+    <ul><li><strong>The result itself:</strong> the declaration’s docstring, its module’s
+docstring, and the formal statement (hypotheses included).</li><li><strong>The literature on the same result:</strong> Bourbaki first (owner,
+2026-12-03). When the <em>Éléments</em> states the result, ingest that
+specific statement as a fair-use excerpt (the result and only what it
+needs, never a chapter) into <code class="language-plaintext highlighter-rouge">library/</code> with its provenance (book,
+chapter, section, numbered item, edition, page) and with <strong>both the
+French original and an English translation</strong>, the translation going
+through the harness’s translation round trip. Then the <code class="language-plaintext highlighter-rouge">[Key2020]</code> references in
+the module’s <em>References</em> section, resolved through the library’s
+bibliography (for mathlib, <code class="language-plaintext highlighter-rouge">docs/references.bib</code>), and other published
+statements of the same result found with
+<a href="evidence-gathering-and-provenance.html"><code class="language-plaintext highlighter-rouge">evidence-gathering-and-provenance</code></a>. Cite them; do not restate a proof
+the library does not formalise.</li><li><strong>Its place in the volume:</strong> the section <code class="language-plaintext highlighter-rouge">structure.md</code> assigns it,
+and bridging prose that says why the results of a section belong
+together and what the next section needs from this one.</li></ul><p><strong>Weave, don’t list</strong> (owner, 2026-12-04: <em>“now reads just like a list
+… Have to [alternate] theorem and definition with [prose] that
+explains”</em>). A chapter is organised by its <strong>threads</strong> (the subjects a
+reader follows, such as “the Yoneda lemma” or “limits from products”),
+never by block kind: no section called <em>Definitions</em>, <em>Key results</em> or
+<em>Examples</em>. Inside a thread, formal blocks alternate with prose:</p><ul><li>before every definition or theorem, a paragraph saying what problem it
+answers and why the reader needs it now;</li><li>after it (after its proof, if there is one), a paragraph saying what
+it gives, how it connects to the previous result, and where it is used
+next, in this volume or another (link it);</li><li>the thread’s modules are described in connected sentences that say
+what each group of modules is <em>for</em> and how they build on one
+another, with the module named and linked inline; a bullet list of
+modules is an index, and belongs only in the chapter’s module table.
+A module whose own docstring is thin (for example a bare list of
+declarations) still gets its <em>point</em> explained: what it is used to
+prove, read off from the modules that import it.</li></ul><p>Each section is a content block whose provenance is its module;
+definitions, theorems and proofs are blocks of the <code class="language-plaintext highlighter-rouge">mathpaper</code> kinds whose
+<code class="language-plaintext highlighter-rouge">lean.ref</code> names the declaration, so the block’s formal sibling is the
+library itself and nothing is re-formalised.</p></li><li><strong>Round-trip QA</strong> (<code class="language-plaintext highlighter-rouge">lean-narrative-roundtrip</code>), two directions:
+    <ul><li><strong>Lean to narrative (coverage):</strong> every declaration a module docstring
+lists under <em>Main definitions / results / statements</em> is stated in the
+section, or excluded with a reason.</li><li><strong>Narrative to Lean (fidelity):</strong> every stated definition and result
+names a <code class="language-plaintext highlighter-rouge">lean.ref</code> that resolves at the pinned revision, and an
+independent reader, given only the formal statement, agrees the prose
+says the same thing (hypotheses included). A proof step must correspond
+to a lemma the formal proof invokes.</li></ul><p>Both directions write their verdicts into the block’s <code class="language-plaintext highlighter-rouge">.qa.json</code> sidecar,
+like every other QA criterion.</p><p><strong>Flow</strong> (Tool <code class="language-plaintext highlighter-rouge">lean-narrative-flow</code>, mechanical, run before the round
+trip): every formal block has an explanatory block of at least 25 words
+immediately before and after it; no section is titled by block kind; no
+prose block is mostly a list. It fails the chapter otherwise, and a
+volume does not go out with a failing chapter:</p><div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bun run folio-assistant-sci/scripts/lean-narrative-flow.ts <span class="nt">--folio</span> folio/&lt;slug&gt; <span class="o">[</span><span class="nt">--write</span><span class="o">]</span>
+</code></pre></div></div><p>The script checks shape, not quality: a reviewer still reads each
+bridging paragraph and asks whether it explains the <em>point</em> of the
+result it surrounds.</p></li><li><strong>Translate</strong> from the English narration (the source text), through the
+harness’s translation round trip (forward translation, back-translation,
+adjudication). A source document in another language is cited in that
+language.</li></ol><h2 id="anti-patterns"><a href="#anti-patterns" class="anchor-heading" aria-labelledby="anti-patterns"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Anti-patterns
+  
+  
+</h2><ol><li>Ordering sections alphabetically, or by directory listing.</li><li>Stating a theorem by its Lean identifier.</li><li>Re-formalising a result the library already proves: point <code class="language-plaintext highlighter-rouge">lean.ref</code> at it.</li><li>Treating the import graph as the proof graph.</li><li>Taking a library’s directory layout, or its curriculum maps, as the
+book’s structure.</li><li>A heading in <code class="language-plaintext highlighter-rouge">structure.md</code> with no source named.</li><li>Writing narrative for a volume whose structure the owner has neither
+approved nor waived review of.</li><li>Citing a Bourbaki result without its fair-use excerpt in both French and
+English, or ingesting more of the <em>Éléments</em> than the results cited.</li><li>Editing the library to carry knowledge-graph information (a tag in a
+docstring, a field in <code class="language-plaintext highlighter-rouge">overview.yaml</code>, a new file in its tree), or
+inventing a schema for the overlay when a block, glossary or library
+schema already fits.</li><li>A chapter that groups its blocks by kind (<em>Definitions</em>, <em>Key results</em>,
+<em>Examples</em>), two formal blocks with nothing between them, or a guide to
+the modules written as a bullet list: each reads as an index, not a
+paper (Tool <code class="language-plaintext highlighter-rouge">lean-narrative-flow</code> fails all three).</li></ol><h2 id="processes-that-run-this-skill"><a href="#processes-that-run-this-skill" class="anchor-heading" aria-labelledby="processes-that-run-this-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes that run this skill
+  
+  
+</h2><p>This skill has its own process: <strong><a href="../../en/cat-harness/processes/lean-library-ingestion.html">Ingest a Lean library as a textbook volume</a></strong>.</p><p><img src="../../assets/img/workflows/lean-library-ingestion.svg" alt="BPMN diagram: Ingest a Lean library as a textbook volume" style="max-width:100%" /></p><p class="bpmn-actors"><span class="bpmn-actors-label">Actors:</span> <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/ingestion-agent" title="ingestion-agent">Ingestion agent</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/editor" title="editor">Editor</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/role/authoring-agent" title="authoring-agent">Authoring agent</a></p><div class="table-wrapper"><table><thead><tr><th>process</th><th>step(s) that name it</th></tr></thead><tbody><tr><td><a href="../../en/cat-harness/processes/lean-library-ingestion.html">Ingest a Lean library as a textbook volume</a></td><td>Extract the import graph; Linearise by imports; Choose the volume’s semantic structure; List the unplaced modules; Review the volume structure; Seed the glossary; Narrate each result in its section; Round-trip and glossary checks</td></tr></tbody></table></div></main><hr><footer><p class="text-small mb-0">folio-assistant — code under the Apache License 2.0, documentation under CC BY 3.0. Generated schema and API references are rebuilt from source on every push to main.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p></footer></div></div><div class="search-overlay"></div></div></body></html>

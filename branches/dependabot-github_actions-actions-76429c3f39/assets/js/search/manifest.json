@@ -1,0 +1,206 @@
+{
+  "$schema": "folio-search-manifest/v1",
+  "source": {
+    "path": "assets/js/search-data.json",
+    "sha256": "4dea21ca160130ffc76ebbbe0a059602d4639cdc914d0fe8c2c63201290c6b6b",
+    "entries": 26811,
+    "bytes": 66315439
+  },
+  "scopes": [
+    {
+      "id": "_platform",
+      "kind": "platform",
+      "path": "assets/js/search/_platform.json",
+      "entries": 184,
+      "bytes": 299717
+    },
+    {
+      "id": "bootstrap",
+      "kind": "instance",
+      "path": "assets/js/search/bootstrap.json",
+      "entries": 7,
+      "bytes": 7396
+    },
+    {
+      "id": "cat-harness",
+      "kind": "instance",
+      "path": "assets/js/search/cat-harness.json",
+      "entries": 16307,
+      "bytes": 34714135,
+      "index": {
+        "path": "assets/js/search/cat-harness.idx.json",
+        "bytes": 93038994
+      }
+    },
+    {
+      "id": "cat-harness-tools",
+      "kind": "instance",
+      "path": "assets/js/search/cat-harness-tools.json",
+      "entries": 661,
+      "bytes": 3665185,
+      "index": {
+        "path": "assets/js/search/cat-harness-tools.idx.json",
+        "bytes": 6732460
+      }
+    },
+    {
+      "id": "fhir-harness",
+      "kind": "instance",
+      "path": "assets/js/search/fhir-harness.json",
+      "entries": 118,
+      "bytes": 5828577,
+      "index": {
+        "path": "assets/js/search/fhir-harness.idx.json",
+        "bytes": 7045323
+      }
+    },
+    {
+      "id": "folio-assistant-core",
+      "kind": "instance",
+      "path": "assets/js/search/folio-assistant-core.json",
+      "entries": 2409,
+      "bytes": 3903133,
+      "index": {
+        "path": "assets/js/search/folio-assistant-core.idx.json",
+        "bytes": 10907254
+      }
+    },
+    {
+      "id": "folio-assistant-sci",
+      "kind": "instance",
+      "path": "assets/js/search/folio-assistant-sci.json",
+      "entries": 55,
+      "bytes": 45189
+    },
+    {
+      "id": "locale-ar",
+      "kind": "locale",
+      "path": "assets/js/search/locale-ar.json",
+      "entries": 16,
+      "bytes": 99776
+    },
+    {
+      "id": "locale-es",
+      "kind": "locale",
+      "path": "assets/js/search/locale-es.json",
+      "entries": 16,
+      "bytes": 91901
+    },
+    {
+      "id": "locale-fr",
+      "kind": "locale",
+      "path": "assets/js/search/locale-fr.json",
+      "entries": 13,
+      "bytes": 37346
+    },
+    {
+      "id": "locale-ru",
+      "kind": "locale",
+      "path": "assets/js/search/locale-ru.json",
+      "entries": 13,
+      "bytes": 53519
+    },
+    {
+      "id": "locale-zh",
+      "kind": "locale",
+      "path": "assets/js/search/locale-zh.json",
+      "entries": 13,
+      "bytes": 31592
+    },
+    {
+      "id": "section-proposals",
+      "kind": "section",
+      "path": "assets/js/search/section-proposals.json",
+      "entries": 466,
+      "bytes": 1289048,
+      "index": {
+        "path": "assets/js/search/section-proposals.idx.json",
+        "bytes": 4657670
+      }
+    },
+    {
+      "id": "section-reference",
+      "kind": "section",
+      "path": "assets/js/search/section-reference.json",
+      "entries": 4782,
+      "bytes": 6529425,
+      "index": {
+        "path": "assets/js/search/section-reference.idx.json",
+        "bytes": 22008940
+      }
+    },
+    {
+      "id": "section-uml",
+      "kind": "section",
+      "path": "assets/js/search/section-uml.json",
+      "entries": 1057,
+      "bytes": 1576162,
+      "index": {
+        "path": "assets/js/search/section-uml.idx.json",
+        "bytes": 3895744
+      }
+    },
+    {
+      "id": "smart-base",
+      "kind": "instance",
+      "path": "assets/js/search/smart-base.json",
+      "entries": 187,
+      "bytes": 474729
+    },
+    {
+      "id": "smart-immunizations",
+      "kind": "instance",
+      "path": "assets/js/search/smart-immunizations.json",
+      "entries": 55,
+      "bytes": 132617
+    },
+    {
+      "id": "smart-trust",
+      "kind": "instance",
+      "path": "assets/js/search/smart-trust.json",
+      "entries": 343,
+      "bytes": 7377319,
+      "index": {
+        "path": "assets/js/search/smart-trust.idx.json",
+        "bytes": 12687459
+      }
+    },
+    {
+      "id": "smart-trust-phw",
+      "kind": "instance",
+      "path": "assets/js/search/smart-trust-phw.json",
+      "entries": 73,
+      "bytes": 136993
+    },
+    {
+      "id": "who-iris",
+      "kind": "instance",
+      "path": "assets/js/search/who-iris.json",
+      "entries": 36,
+      "bytes": 223630
+    }
+  ],
+  "remote": [
+    {
+      "id": "who-iris",
+      "kind": "id-lookup",
+      "href": "id-lookup/?index=who-iris/",
+      "entries": 53
+    }
+  ],
+  "layers": [
+    "bootstrap",
+    "bootstrap-tools",
+    "cat-harness",
+    "cat-harness-tools",
+    "fhir-harness",
+    "folio-assistant-core",
+    "folio-assistant-sci",
+    "smart-base",
+    "smart-immunizations",
+    "smart-trust",
+    "smart-trust-phw",
+    "who-iris"
+  ],
+  "kgSearch": "slices/search.html?slice=kg"
+}
