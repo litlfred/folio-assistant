@@ -8,7 +8,7 @@
     "kind": "repository",
     "id": "litlfred/folio-assistant"
   },
-  "updated_at": "2026-12-21T06:55:55.649Z",
+  "updated_at": "2026-12-22T06:49:16.425Z",
   "verdict": "findings",
   "checks": [
     {
@@ -27,7 +27,7 @@
       "measurements": [
         {
           "metric": "staging-total-bytes",
-          "value": 2921656186,
+          "value": 3009574832,
           "unit": "bytes",
           "command": "git ls-tree -r -l FETCH_HEAD:branches/<slug>"
         },
@@ -378,13 +378,13 @@
       ],
       "findings": [
         {
-          "summary": "Declared needs: could not determine for litlfred/folio-assistant, litlfred/cat-harness-tools, litlfred/bootstrap-tools, litlfred/cat-harness, litlfred/folio-assistant-sci, litlfred/folio-assistant-core, litlfred/who-iris, litlfred/bootstrap, litlfred/fhir-harness — no credentials/needs.json, so used-vs-declared is not judged.",
+          "summary": "Declared needs: could not determine for litlfred/folio-assistant, litlfred/bootstrap-tools, litlfred/folio-assistant-sci, litlfred/bootstrap, litlfred/cat-harness-tools, litlfred/cat-harness, litlfred/who-iris, litlfred/folio-assistant-core, litlfred/fhir-harness — no credentials/needs.json, so used-vs-declared is not judged.",
           "metric": "secret-needs-undetermined",
           "severity": "major",
           "action": "Author `credentials/needs.json` per the credentials proposal §2.3 (bean 9hxd); until then this is not clean."
         },
         {
-          "summary": "Expiry: no credentials/registry.json records dates for litlfred/folio-assistant, litlfred/cat-harness-tools, litlfred/cat-harness, litlfred/folio-assistant-core, litlfred/who-iris, so no expiry can be warned of.",
+          "summary": "Expiry: no credentials/registry.json records dates for litlfred/folio-assistant, litlfred/cat-harness-tools, litlfred/cat-harness, litlfred/who-iris, litlfred/folio-assistant-core, so no expiry can be warned of.",
           "metric": "secret-expiry-days",
           "severity": "minor",
           "action": "Record issue and expiry dates as credentials are added or rotated (credentials proposal §2.3, registry.json)."
@@ -434,13 +434,13 @@
         },
         {
           "metric": "git-dir-bytes",
-          "value": 1592136336,
+          "value": 1591988663,
           "unit": "bytes",
           "command": "du -sb .git"
         },
         {
           "metric": "pack-bytes",
-          "value": 1286333440,
+          "value": 1286086656,
           "unit": "bytes",
           "command": "git count-objects -v"
         },
@@ -452,7 +452,7 @@
         },
         {
           "metric": "git-dir-to-tree-ratio",
-          "value": 16.04,
+          "value": 16.03,
           "unit": "ratio",
           "command": "git-dir-bytes / tracked-tree-bytes"
         }
@@ -646,151 +646,151 @@
       ],
       "findings": [
         {
-          "summary": "`folio-assistant-hrfr` has been `in-progress` for 35 days (\"DPI-H public-comment log watcher: state at the 2026-11-15 owner check-in\").",
+          "summary": "`folio-assistant-wt3x` has been `in-progress` for 35 days (\"WHO move T3: same-owner pins, derived owner, publishing profile (code PRs)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-dthl` has been `in-progress` for 49 days (\"DTH handbooks as L2 documents on smart-ra (HRH pilot, PHC, SC, PC, SFP)\").",
+          "summary": "`folio-assistant-lgwt` has been `in-progress` for 43 days (\"Review-log watcher: standing rules, how to watch, current state (handover bean)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-qc15` has been `in-progress` for 35 days (\"qou coordinator handover 2026-11-15 (tracker qou#7735)\").",
+          "summary": "`folio-assistant-st16` has been `in-progress` for 27 days (\"Handover 2026-11-16 09:30Z: WHO smart-trust and smart-trust-demo sites\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-cysv` has been `in-progress` for 35 days (\"One DTH scaffold and seed tool in the platform (dth init), replacing per-repo copies\").",
+          "summary": "`folio-assistant-drnh` has been `in-progress` for 39 days (\"Merge-window drain to 2026-11-03 00:40Z: PRs, re-pin train, open cards (handover bean)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-k3vv` has been `in-progress` for 35 days (\"CI speed II (2026-11-05): restarts on main moves, red-main cycle, setup duplication\").",
+          "summary": "`folio-assistant-dthl` has been `in-progress` for 50 days (\"DTH handbooks as L2 documents on smart-ra (HRH pilot, PHC, SC, PC, SFP)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-wm26` has been `in-progress` for 26 days (\"WHO migration: smart-*, dth-*, who-iris to WorldHealthOrganization\").",
+          "summary": "`folio-assistant-f7ph` has been `in-progress` for 27 days (\"Project thread directory (thread ids)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-n6ny` has been `in-progress` for 38 days (\"Project memory: owner rules, facts, to-dos, cards and threads (read first)\").",
+          "summary": "`folio-assistant-wl48` has been `in-progress` for 39 days (\"Facts and references (moved from project memory 2026-11-12)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-95e7` has been `in-progress` for 33 days (\"smart-base: move skill/tool source out of .github/ and the root dirs into the KG subgraphs; .github/ keeps only generated links\").",
+          "summary": "`folio-assistant-95e7` has been `in-progress` for 34 days (\"smart-base: move skill/tool source out of .github/ and the root dirs into the KG subgraphs; .github/ keeps only generated links\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-rwmf` has been `in-progress` for 35 days (\"GOAL 4 / PLATFORM: the harness''s own reliability — gates, process, QA, merge pipeline, deployment — which every GOAL stands on\").",
+          "summary": "`folio-assistant-mm15` has been `in-progress` for 36 days (\"Merge manager handover 2026-11-15 06:35Z\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-fwtz` has been `in-progress` for 41 days (\"docs-site must rebuild when the bean branch moves (ref + concurrency)\").",
+          "summary": "`folio-assistant-rwmf` has been `in-progress` for 36 days (\"GOAL 4 / PLATFORM: the harness''s own reliability — gates, process, QA, merge pipeline, deployment — which every GOAL stands on\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-f7ph` has been `in-progress` for 26 days (\"Project thread directory (thread ids)\").",
+          "summary": "`folio-assistant-t15r` has been `in-progress` for 27 days (\"WHO move T15: smart-ra open issues and PRs copied to WorldHealthOrganization/smart-ra\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-mm15` has been `in-progress` for 35 days (\"Merge manager handover 2026-11-15 06:35Z\").",
+          "summary": "`folio-assistant-php1` has been `in-progress` for 36 days (\"Owner standing rules (moved from project memory 2026-11-12)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-t15r` has been `in-progress` for 26 days (\"WHO move T15: smart-ra open issues and PRs copied to WorldHealthOrganization/smart-ra\").",
+          "summary": "`folio-assistant-wm26` has been `in-progress` for 27 days (\"WHO migration: smart-*, dth-*, who-iris to WorldHealthOrganization\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-oiah` has been `in-progress` for 35 days (\"Biblio nav: standing 6-hourly re-pin per IG (Q-BIBNAV-2 = B)\").",
+          "summary": "`folio-assistant-v8bg` has been `in-progress` for 36 days (\"Handover 2026-11-12 09:32Z: open workstreams\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-v8bg` has been `in-progress` for 35 days (\"Handover 2026-11-12 09:32Z: open workstreams\").",
+          "summary": "`folio-assistant-g4rf` has been `in-progress` for 36 days (\"G4 red-fix: single code PRs with real new failures (2026-11-15)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-yj32` has been `in-progress` for 35 days (\"HARNESS AS INTERFACE: a harness instance''s default rendering is LHS + docs/ + a themed folio board, and it is a KG-DS management system\").",
+          "summary": "`folio-assistant-n6ny` has been `in-progress` for 39 days (\"Project memory: owner rules, facts, to-dos, cards and threads (read first)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-lgwt` has been `in-progress` for 42 days (\"Review-log watcher: standing rules, how to watch, current state (handover bean)\").",
+          "summary": "`folio-assistant-hrfr` has been `in-progress` for 36 days (\"DPI-H public-comment log watcher: state at the 2026-11-15 owner check-in\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-php1` has been `in-progress` for 35 days (\"Owner standing rules (moved from project memory 2026-11-12)\").",
+          "summary": "`folio-assistant-yj32` has been `in-progress` for 36 days (\"HARNESS AS INTERFACE: a harness instance''s default rendering is LHS + docs/ + a themed folio board, and it is a KG-DS management system\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-wl48` has been `in-progress` for 38 days (\"Facts and references (moved from project memory 2026-11-12)\").",
+          "summary": "`folio-assistant-qc15` has been `in-progress` for 36 days (\"qou coordinator handover 2026-11-15 (tracker qou#7735)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-drnh` has been `in-progress` for 38 days (\"Merge-window drain to 2026-11-03 00:40Z: PRs, re-pin train, open cards (handover bean)\").",
+          "summary": "`folio-assistant-k3vv` has been `in-progress` for 36 days (\"CI speed II (2026-11-05): restarts on main moves, red-main cycle, setup duplication\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-bsd1` has been `in-progress` for 45 days (\"BEAN STORE BEHIND ANY TOOL + STATE MACHINE STARTS ANY MODEL''S AGENT: proposal (WHO Assured AI / Gemini benchmarking context)\").",
+          "summary": "`folio-assistant-cysv` has been `in-progress` for 36 days (\"One DTH scaffold and seed tool in the platform (dth init), replacing per-repo copies\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-wt3x` has been `in-progress` for 34 days (\"WHO move T3: same-owner pins, derived owner, publishing profile (code PRs)\").",
+          "summary": "`folio-assistant-fwtz` has been `in-progress` for 42 days (\"docs-site must rebuild when the bean branch moves (ref + concurrency)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-1b7t` has been `in-progress` for 38 days (\"Decision cards: open and answered\").",
+          "summary": "`folio-assistant-1b7t` has been `in-progress` for 39 days (\"Decision cards: open and answered\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-st16` has been `in-progress` for 26 days (\"Handover 2026-11-16 09:30Z: WHO smart-trust and smart-trust-demo sites\").",
+          "summary": "`folio-assistant-bsd1` has been `in-progress` for 46 days (\"BEAN STORE BEHIND ANY TOOL + STATE MACHINE STARTS ANY MODEL''S AGENT: proposal (WHO Assured AI / Gemini benchmarking context)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
         },
         {
-          "summary": "`folio-assistant-g4rf` has been `in-progress` for 35 days (\"G4 red-fix: single code PRs with real new failures (2026-11-15)\").",
+          "summary": "`folio-assistant-oiah` has been `in-progress` for 36 days (\"Biblio nav: standing 6-hourly re-pin per IG (Q-BIBNAV-2 = B)\").",
           "metric": "bean-stale-in-progress",
           "severity": "minor",
           "action": "Ask whoever claimed it whether it is still live. If nobody answers, move it back to `todo` with a note saying the claim expired — never CLOSE a sibling's bean on staleness (closing is governed by evidence, `bean-coordination` §\"Closing a bean whose work has already landed\"), and never delete it."
@@ -851,19 +851,19 @@
       ],
       "findings": [
         {
-          "summary": "`human-todos-page-says-not-built-yet` has been open for 93 days.",
+          "summary": "`human-todos-page-says-not-built-yet` has been open for 94 days.",
           "metric": "todo-stale-days",
           "severity": "minor",
           "action": "Ask the owner whether it is still wanted. A todo records a PERSON's outstanding work, so only they can say it is finished — an agent may neither close nor remove one."
         },
         {
-          "summary": "`subagent-roles-for-the-two-judgement-agents` has been open for 93 days.",
+          "summary": "`subagent-roles-for-the-two-judgement-agents` has been open for 94 days.",
           "metric": "todo-stale-days",
           "severity": "minor",
           "action": "Ask the owner whether it is still wanted. A todo records a PERSON's outstanding work, so only they can say it is finished — an agent may neither close nor remove one."
         },
         {
-          "summary": "`what-kick-off-means-for-a-ci-watcher` has been open for 93 days.",
+          "summary": "`what-kick-off-means-for-a-ci-watcher` has been open for 94 days.",
           "metric": "todo-stale-days",
           "severity": "minor",
           "action": "Ask the owner whether it is still wanted. A todo records a PERSON's outstanding work, so only they can say it is finished — an agent may neither close nor remove one."
