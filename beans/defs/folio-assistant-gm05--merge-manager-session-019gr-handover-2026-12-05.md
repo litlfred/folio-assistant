@@ -1,3 +1,4 @@
+---
 # folio-assistant-gm05
 $schema: bean/1.0.0
 title: 'Merge-manager session 019gRX6w handover 2026-12-05: nothing in flight; 4 PRs handed back without beans'
