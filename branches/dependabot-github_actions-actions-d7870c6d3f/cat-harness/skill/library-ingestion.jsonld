@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/skill/library-ingestion.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/skill/library-ingestion",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "library-ingestion",
+      "title": "Library ingestion — the basic flow",
+      "description": "The BASIC ingestion flow every asset takes: an upload is accepted, its metadata goes into the knowledge graph, and the asset lands in `library/<slug>/` if it is materialized. The two entry points (a drop in `uploads/`, or materializing an asset a remote graph lists), what happens to the upload afterwards, and why content-type methods refine this flow from above rather than living in it. Command: `bun run cat ingest`.",
+      "inPackage": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/package/library-core"
+      ],
+      "instructionsPath": "library/skills/library-core/library-ingestion.md",
+      "instructionLines": 168,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": false,
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/directory/library-graph",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/skill/library-ingestion"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/actor/business-analyst.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/actor/business-analyst",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Actor",
+      "localId": "business-analyst",
+      "actorKind": "person",
+      "title": "Business Analyst",
+      "description": "L2 DAK component author who translates clinical guidelines into structured digital artifacts including BPMN processes, data dictionaries, decision logic, and indicators.",
+      "meta": {
+        "smartBaseAnalog": "SGAuthoring.Persona.BusinessAnalyst",
+        "lifecycle": [
+          "author",
+          "validate",
+          "test"
+        ]
+      },
+      "hasCapability": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/capability/git-push"
+      ],
+      "mayTakeRole": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/role/business-analyst",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/role/author"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/actor/business-analyst"
+    }
+  ]
+}

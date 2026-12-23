@@ -1,0 +1,69 @@
+{
+  "$ref": "#/definitions/ObservatoryProvenance",
+  "definitions": {
+    "ObservatoryProvenance": {
+      "type": "object",
+      "properties": {
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "obtainedFrom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrievedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "dublinCoreRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+-]*$"
+        },
+        "licenceStatus": {
+          "type": "string",
+          "enum": [
+            "open",
+            "stated",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "licenceNote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "edition",
+        "primaryUrl",
+        "obtainedFrom",
+        "retrievedAt",
+        "sha256",
+        "licenceStatus"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/schema/zod/trusted-data-observatory/ObservatoryProvenanceSchema.schema.json",
+  "title": "ObservatoryProvenanceSchema",
+  "description": "Generated from `ObservatoryProvenanceSchema` in schemas/trusted-data-observatory.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  }
+}

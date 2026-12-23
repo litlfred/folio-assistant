@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/role/authoring-committee.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/role/authoring-committee",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Role",
+      "prefLabel": "Authoring Committee",
+      "title": "Authoring Committee",
+      "notation": "authoring-committee",
+      "description": "The people writing a document with its editor, while it is still a working draft: contributors who give feedback through the Contributor Feedback sheet, one change set per row, in their own Blue column. They recommend; an Editor decides, through the sheet's Ready columns. Added 2026-10-31 by the owner, so the drafting sheet names a process role rather than a job title, as the public-comment sheet names the Feedback Review Committee. The lane it binds is in folio-assistant-core/processes/content/contributor-feedback.bpmn and authoring-a-document.bpmn.",
+      "sourceKind": "role-registry",
+      "actorKinds": [
+        "person"
+      ],
+      "hasSkill": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/folio-assistant-core/skill/review-sheet-script"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/role/authoring-committee"
+    }
+  ]
+}

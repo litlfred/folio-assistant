@@ -1,0 +1,44 @@
+{
+  "$ref": "#/definitions/AstPlan",
+  "definitions": {
+    "AstPlan": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "const": "ig-ast-plan/v1"
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coneFraction": {
+          "type": "number"
+        },
+        "rebuild": {
+          "type": "array",
+          "items": {}
+        },
+        "fullBuildBecause": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/fhir-harness/schema/zod/ig-ast/AstPlanSchema.schema.json",
+  "title": "AstPlanSchema",
+  "description": "Generated from `AstPlanSchema` in schemas/ig-ast.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  }
+}

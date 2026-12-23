@@ -1,0 +1,19 @@
+{
+  "$ref": "#/definitions/ClassId",
+  "definitions": {
+    "ClassId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "An ontology class id -- \"recommendation\", \"terminology-code\". Membership is checked at tier 2 against ontology/l1.json; this only rules out ids that could never be one."
+    }
+  },
+  "$id": "http://smart.who.int/base/schema/zod/graph/ClassIdSchema.schema.json",
+  "title": "ClassIdSchema",
+  "description": "Generated from `ClassIdSchema` in L1/schemas/graph.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  }
+}

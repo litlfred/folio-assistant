@@ -1,0 +1,39 @@
+{
+  "$ref": "#/definitions/RepositoryRef",
+  "definitions": {
+    "RepositoryRef": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Clone URL or path. Not required to be reachable — a Bootstrapping Agent may have been told about a repository it cannot yet fetch."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "read-from",
+            "written-to"
+          ],
+          "description": "Which part this repository plays. A flat list loses the distinction, and the distinction is the whole reason for determining them: it is where the new declaration lands."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "role"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/bootstrap-tools/schema/zod/discussion/RepositoryRefSchema.schema.json",
+  "title": "RepositoryRefSchema",
+  "description": "Generated from `RepositoryRefSchema` in schemas/discussion.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/smart-base/schema/guideline-portfolio.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/schema/guideline-portfolio.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/schema/guideline-portfolio",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "guideline-portfolio",
+      "title": "guideline-portfolio",
+      "summary": "The WHO SMART Guidelines portfolio: the umbrella knowledge graph that links",
+      "module": "schemas/guideline-portfolio.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-schemas",
+      "jsonSchema": [
+        "http://smart.who.int/base/schema/zod/guideline-portfolio/GuidelinePortfolioSchema.schema.json"
+      ]
+    }
+  ]
+}

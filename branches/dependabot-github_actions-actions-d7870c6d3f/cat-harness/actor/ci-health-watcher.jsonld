@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/actor/ci-health-watcher.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/actor/ci-health-watcher",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Actor",
+      "localId": "ci-health-watcher",
+      "actorKind": "system",
+      "title": "CI health watcher",
+      "description": "Reads whether a workflow is actually working on the default branch, and reports it. A mechanical participant in the CI process: it runs a fixed program and exercises no judgement, so anything needing a decision belongs in another lane. Its three reporting rules are the judgement-free ones — \"could not check\" is never rendered as green, a red that has not re-run in a week is flagged as possibly stale rather than as an active fire, and a red whose workflow file changed after the failing run is reported superseded. Each is a statement about evidence, not a verdict on what to do about it.",
+      "hasCapability": [],
+      "mayTakeRole": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/role/build-pipeline",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/cat-harness/role/validation-pipeline"
+      ],
+      "permissionName": [
+        "qa-reporting"
+      ],
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/actor/ci-health-watcher"
+    }
+  ]
+}

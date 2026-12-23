@@ -1,0 +1,30 @@
+{
+  "$ref": "#/definitions/MessageLink",
+  "definitions": {
+    "MessageLink": {
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "A URL or a path in the repository."
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-d7870c6d3f/bootstrap-tools/schema/zod/message/MessageLinkSchema.schema.json",
+  "title": "MessageLinkSchema",
+  "description": "Generated from `MessageLinkSchema` in schemas/message.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-d7870c6d3f",
+    "sha": "c5a07418a8a114bb291f0b945ffd5cc7de2ea62e",
+    "pr": "3245/merge",
+    "run": "51327348573"
+  }
+}
