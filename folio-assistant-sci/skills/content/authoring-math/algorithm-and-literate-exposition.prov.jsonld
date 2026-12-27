@@ -1,0 +1,42 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/content/authoring-math/algorithm-and-literate-exposition.md.",
+  "@graph": [
+    {
+      "@id": "skills/content/authoring-math/algorithm-and-literate-exposition.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/content/authoring-math/algorithm-and-literate-exposition.md#provenance-1"
+        }
+      ]
+    },
+    {
+      "@id": "skills/content/authoring-math/algorithm-and-literate-exposition.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Created 2026-12-09 from Knuth–Larrabee–Roberts `STAN-CS-88-1193` §10 (pp. 20–21, invariant-annotated algorithm presentation), §11–12 (pp. 22–29, psychological-order literate exposition, excluding `WEB`/Pascal tools), and §18–20, §38 (pp. 37–40, 93, cumulative real-data running examples and honest visual scaling).",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

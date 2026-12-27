@@ -1,0 +1,402 @@
+{
+  "$schema": "folio-voice-skill/v1",
+  "id": "knuth",
+  "title": "Knuth mathematical writing standard",
+  "description": "Twenty rules of mathematical micro-grammar, formula-prose integration, logical-role signposting, forward-chained equalities, anti-abracadabra proof modules, subscript economy, and notational mimesis derived from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, \"Mathematical Writing\" (Stanford Computer Science Report STAN-CS-88-1193, January 1988) and the companion Trent University guide \"How to write mathematics\" (2003). Composes orthogonally with `milnor`: Milnor governs paper- and proof-scale expository architecture, while Knuth governs sentence- and module-level parsing across mixed English and symbolic notation.",
+  "instructions": {
+    "file": "SKILL.md",
+    "summary": "Write, review, and audit mathematical prose in the Knuth mathematical writing voice — 20 rules, each citing the ingested CS 209 report or companion Trent guide."
+  },
+  "sources": [
+    {
+      "title": "Mathematical Writing (Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, Stanford Computer Science Report STAN-CS-88-1193, January 1988)",
+      "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+      "instance": "litlfred/folio-assistant-sci",
+      "url": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
+      "year": 1988
+    },
+    {
+      "title": "How to write mathematics (Trent University mathematical writing guide, VTeX/L, March 2003)",
+      "libraryId": "trent-university-2003-how-to-write-mathematics",
+      "instance": "litlfred/folio-assistant-sci",
+      "url": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf",
+      "year": 2003
+    }
+  ],
+  "provenance": "evidence",
+  "overlaySeverity": "minor",
+  "rules": [
+    {
+      "id": "knuth-separate-formulas-by-words",
+      "title": "K1 — Separate symbols in different formulas by words",
+      "description": "Two distinct formulas must never sit side-by-side separated only by whitespace or a comma: write 'Consider $S_q$, where $q < p$', never 'Consider $S_q$, $q < p$'. Without an English word between them, the reader's eye merges adjacent symbolic expressions into a single compound token.",
+      "category": "formatting",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Separating two inline formulas with only a comma (for example '$S_q$, $q < p$') instead of an English linking word ('where', 'for', 'with').",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "1",
+        "quote": "1. Symbols in diﬀerent formulas must be separated by words. Bad: Consider Sq, q < p. Good: Consider Sq, where q < p."
+      },
+      "patterns": [
+        {
+          "regex": "\\$[^$\\n]+\\$\\s*,\\s*\\$[^$\\n]+\\$",
+          "message": "Two inline formulas are separated only by a comma; insert an English connecting word such as 'where', 'with', or 'for' (Knuth §1.1)."
+        }
+      ]
+    },
+    {
+      "id": "knuth-no-symbol-at-sentence-start",
+      "title": "K2 — Never start a sentence with a mathematical symbol",
+      "description": "Open every sentence with an English word — typically naming the grammatical or mathematical type of the symbol ('The polynomial $x^n - a$ has $n$ distinct zeroes', never '$x^n - a$ has $n$ distinct zeroes'). Because mathematical symbols carry no sentence-initial capitalization signal, starting a sentence with a symbol blurs the boundary after the preceding period.",
+      "category": "structure",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Starting a sentence directly with an inline formula ('$x^n - a$ has...') instead of naming the object's type ('The polynomial $x^n - a$ has...').",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "1",
+        "quote": "2. Don’t start a sentence with a symbol. Bad: xn −a has n distinct zeroes. Good: The polynomial xn −a has n distinct zeroes."
+      },
+      "patterns": [
+        {
+          "regex": "(?:^|[.!?]\\s+)\\$[^$\\n]+\\$\\s+[a-z]",
+          "caseSensitive": true,
+          "message": "Sentence opens directly with an inline mathematical symbol; precede the symbol with a descriptive noun phrase (Knuth §1.2)."
+        }
+      ]
+    },
+    {
+      "id": "knuth-words-not-logic-symbols-in-prose",
+      "title": "K3 — Spell out logical connectives and quantifiers in prose",
+      "description": "Outside formulas whose subject matter is formal logic itself, replace bare symbolic shorthand (⇒, ∀, ∃, ∋, and bare '...') inside prose clauses with English words ('implies', 'for every', 'there exists', 'contains', 'and so on').",
+      "category": "register",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Dropping symbolic quantifiers or implication arrows (∀, ∃, ⇒, ∋) into English prose instead of writing 'for every', 'there exists', 'implies', or 'contains'.",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "1",
+        "quote": "3. Don’t use the symbols ... , ⇒, ∀, ∃, ∋; replace them by the corresponding words. (Except in works on logic, of course.)"
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-complete-lead-in-before-theorem",
+      "title": "K4 — End the sentence preceding a theorem or algorithm cleanly",
+      "description": "The prose lead-in immediately preceding a Theorem, Lemma, Proposition, Definition, or Algorithm block must be a complete sentence ending in a period or must end with a colon — never a dangling fragment such as 'We now have the following' broken across the block boundary.",
+      "category": "punctuation",
+      "severity": "major",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "1",
+        "quote": "4. The statement just preceding a theorem, algorithm, etc., should be a complete sentence or should end with a colon."
+      },
+      "patterns": [
+        {
+          "regex": "\\b[Tt]he following\\s*$",
+          "message": "Dangling 'the following' without a concluding noun and period or colon before a block boundary (Knuth §1.4)."
+        }
+      ]
+    },
+    {
+      "id": "knuth-self-contained-theorem-statement",
+      "title": "K5 — Keep theorem statements self-contained",
+      "description": "State the hypotheses, ambient objects, or equation cross-references needed to interpret a theorem inside the theorem statement itself ('The function $H(x)$ defined in (5) is continuous'), rather than relying on unstated ambient assumptions buried in the preceding narrative.",
+      "category": "structure",
+      "severity": "major",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "2",
+        "quote": "5. The statement of a theorem should usually be self-contained, not depending on the assumptions in the preceding text."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-dialogic-we-avoid-gratuitous-i",
+      "title": "K6 — Use dialogic 'we' ('you and me together') and avoid gratuitous 'I'",
+      "description": "Use active first-person plural 'we' where it invites the reader through a shared step ('We can now prove...'), avoiding wooden passives ('The following result can now be proved'), and avoid 'I' unless personal authorship or historical persona is the actual subject.",
+      "category": "person",
+      "severity": "minor",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "2",
+        "quote": "But this use of “we” should be used in contexts where it means “you and me together”, not a formal equivalent of “I”. Think of a dialog between author and reader. In most technical writing, “I” should be avoided, unless the author’s persona is relevant."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-that-clause-parsing-and-no-we-have-that",
+      "title": "K7 — Retain 'that' where it aids parsing, and forbid 'We have that'",
+      "description": "Follow 'assume' and 'suppose' with 'that' ('Assume that $A$ is a group') so the reader does not transiently parse the symbol as a direct object, but never write 'We have that $x = y$' (write 'We have $x = y$') and replace padded 'because of the fact that' with 'because'.",
+      "category": "register",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Writing 'We have that $x = y$' or 'because of the fact that', while omitting 'that' after 'Assume' or 'Suppose' where the clause boundary is otherwise ambiguous.",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "2",
+        "quote": "8. Don’t omit “that” when it helps the reader to parse the sentence. Bad: Assume A is a group. Good: Assume that A is a group. The words “assume” and “suppose” should usually be followed by “that” unless another “that” appears nearby. But never say “We have that x = y,” say “We have x = y.”"
+      },
+      "patterns": [
+        {
+          "regex": "\\b[Ww]e have that\\b",
+          "message": "Never write 'We have that ...'; write 'We have ...' directly (Knuth §1.8)."
+        },
+        {
+          "regex": "\\bbecause of the fact that\\b",
+          "message": "Replace padded 'because of the fact that' with 'because' (Knuth §1.8)."
+        }
+      ]
+    },
+    {
+      "id": "knuth-running-commentary-and-blah-test",
+      "title": "K8 — Tie displays together with running commentary that passes the 'blah' test",
+      "description": "Never stack a bare sequence of formulas homework-style without connecting prose. Because readers skim complex formulas on a first pass, every sentence must remain grammatical and intelligible when all non-trivial formulas are replaced by 'blah'.",
+      "category": "structure",
+      "severity": "major",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "2",
+        "quote": "10. Don’t use the style of homework papers, in which a sequence of formulas is merely listed. Tie the concepts together with a running commentary. ... 13. Many readers will skim over formulas on their ﬁrst reading of your exposition. Therefore, your sentences should ﬂow smoothly when all but the simplest formulas are replaced by “blah” or some other grunting noise."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-state-definitions-twice-complementarily",
+      "title": "K9 — State definitions twice in complementary ways and introduce every variable",
+      "description": "Pair a formal symbolic definition with a complementary verbal or structural characterization (for example, naming an index set as 'nonincreasing' or characterizing a set as the smallest subset closed under an operation), and define every variable at least informally on first appearance.",
+      "category": "methodology",
+      "severity": "minor",
+      "counterintuitive": true,
+      "commonError": "Giving a definition solely as an isolated symbolic formula without a complementary verbal characterization or without introducing every variable on first appearance.",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "2",
+        "quote": "11. Try to state things twice, in complementary ways, especially when giving a deﬁnition. This reinforces the reader’s understanding. ... All variables must be deﬁned, at least informally, when they are ﬁrst introduced."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-consistent-index-and-type-conventions",
+      "title": "K10 — Keep notation bijective, index domains consistent, and typographic strata clear",
+      "description": "Never overload one symbol for two distinct objects in the same context, and never drift casually between index letters for the same range (such as '$A_j$ for $1 \\le j \\le n$' in one paragraph and '$A_k$ for $1 \\le k \\le n$' in the next without reason). Maintain consistent typographic conventions across sets, elements, and operators.",
+      "category": "formatting",
+      "severity": "major",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "3",
+        "quote": "14. Don’t use the same notation for two diﬀerent things. Conversely, use consistent notation for the same thing when it appears in several places. For example, don’t say “Aj for 1 ≤j ≤n” in one place and “Ak for 1 ≤k ≤n” in another place unless there is a good reason."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-minimize-subscripts-no-nested-subscripts",
+      "title": "K11 — Avoid premature set indexing, double subscripts, and subscripted superscripts",
+      "description": "Do not write 'Let $X = \\{x_1, \\dots, x_n\\}$' when set membership '$x, y \\in X$' suffices: premature indexing forces double subscripts '$x_{i_m}$' on every subset. Eliminate multi-tier subscripted subscripts and subscripted superscripts by refactoring the notation around a single generic step or named map.",
+      "category": "formatting",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Indexing elements of a set prematurely ('Let $X = \\{x_1, \\dots, x_n\\}$'), which forces double subscripts '$x_{i_k}$' as soon as a subset or subsequence is taken.",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-019-homework-subscripts-and-superscripts",
+        "pages": "40",
+        "quote": "Your assignment is to take Gillman’s simpliﬁcation and produce something simpler yet. Aim for notation that needs no double subscripts or subscripted superscripts."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-spell-out-small-adjectival-numbers-capitalize-theorem-names",
+      "title": "K12 — Spell out small adjectival numbers and capitalize numbered theorem names",
+      "description": "Spell out small integers when used as English adjectives ('requires two passes', 'three generators'), keep numerals when referring to numbers as mathematical values or identifiers ('Method 2', 'increased by 2'), and capitalize numbered structural cross-references ('Theorem 1', 'Lemma 2', 'Algorithm 3').",
+      "category": "numbers",
+      "severity": "minor",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "3",
+        "quote": "18. Small numbers should be spelled out when used as adjectives, but not when used as names (i.e., when talking about numbers as numbers). Bad: The method requires 2 passes. Good: Method 2 is illustrated in Fig. 1; it requires 17 passes. ... 19. Capitalize names like Theorem 1, Lemma 2, Algorithm 3, Method 4."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-cs-orthography-and-unhyphenated-non",
+      "title": "K13 — Enforce mathematical-computing orthography and unhyphenated 'nonnegative'/'nonzero'",
+      "description": "Guard against recurring technical misspellings and write standard mathematical 'non-' predicates ('nonnegative', 'nonzero', 'nonincreasing') closed rather than hyphenated.",
+      "category": "spelling",
+      "severity": "minor",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "4",
+        "quote": "21. Some words frequently misspelled by computer scientists: implement not impliment ... The following words are no longer being hyphenated in current literature: nonnegative nonzero"
+      },
+      "terminology": [
+        {
+          "correct": "implement",
+          "incorrect": "impliment"
+        },
+        {
+          "correct": "occurrence",
+          "incorrect": "occurence"
+        },
+        {
+          "correct": "dependent",
+          "incorrect": "dependant"
+        },
+        {
+          "correct": "auxiliary",
+          "incorrect": "auxillary"
+        },
+        {
+          "correct": "feasible",
+          "incorrect": "feasable"
+        },
+        {
+          "correct": "preceding",
+          "incorrect": "preceeding"
+        },
+        {
+          "correct": "referring",
+          "incorrect": "refering"
+        },
+        {
+          "correct": "category",
+          "incorrect": "catagory"
+        },
+        {
+          "correct": "consistent",
+          "incorrect": "consistant"
+        },
+        {
+          "correct": "nonnegative",
+          "incorrect": "non-negative"
+        },
+        {
+          "correct": "nonzero",
+          "incorrect": "non-zero"
+        }
+      ]
+    },
+    {
+      "id": "knuth-restrictive-that-vs-comma-which",
+      "title": "K14 — Use 'that' for restrictive clauses and reserve 'which' for comma/preposition clauses",
+      "description": "Use 'that' to introduce restrictive defining relative clauses ('commas that aren't necessary'), reserving 'which' for non-restrictive clauses preceded by a comma, prepositional phrases ('in which', 'for which'), or interrogatives; use 'fewer' rather than 'less' for countable nouns.",
+      "category": "register",
+      "severity": "minor",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "4",
+        "quote": "22. Don’t say “which” when “that” sounds better. The general rule nowadays is to use “which” only when it is preceded by a comma or by a preposition, or when it is used interrogatively."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-no-colon-before-grammatical-display",
+      "title": "K15 — Do not insert an ungrammatical colon before a displayed equation",
+      "description": "A displayed equation is part of the grammatical sentence that surrounds it. Never place a colon after an incomplete verb or prepositional phrase such as 'let:' or 'of:' immediately before a display, and punctuate the end of the display as ordinary syntax demands.",
+      "category": "punctuation",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Placing a colon after a transitive verb or preposition immediately before a displayed formula (such as 'If $C$ and $P$ are subsets, let:' followed by a display).",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "4",
+        "quote": "23. In the example at the bottom of §2 below, note that the text preceding displayed equations (1) and (2) does not use any special punctuation. Many people would have written ... If C and P are subsets of N n, let: L(C, P) = . . . and those colons are wrong."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-opening-sentence-direct-subject-not-an-x-is-y",
+      "title": "K16 — Lead openings with the named subject, not 'An x is y' or stacked noun chains",
+      "description": "Make the opening sentence of a section or paper carry immediate momentum by putting the named subject first ('Quicksort is an important method for internal sorting, because...') rather than opening with an inverted 'An x is y' copula or stacking long chains of nouns used as adjectives.",
+      "category": "structure",
+      "severity": "minor",
+      "counterintuitive": true,
+      "commonError": "Opening a section or paper with an inverted copula ('An important method for... is...', 'A commonly used structure is...') or dense adjectival noun stacks instead of placing the subject directly in front.",
+      "source": {
+        "libraryId": "knuth-larrabee-roberts-1988-mathematical-writing",
+        "sectionId": "sec-000-minicourse-on-technical-writing",
+        "pages": "4",
+        "quote": "24. The opening paragraph should be your best paragraph, and its ﬁrst sentence should be your best sentence. ... Probably the worst way to start is with a sentence of the form “An x is y.”"
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-trent-logical-role-signposts",
+      "title": "K17 — Mark every assertion's logical role with explicit signpost phrases",
+      "description": "Never write a proof as a naked sequence of symbolic assertions. Surround symbolic fragments with complete grammatical sentences and explicit stock signposts naming whether each assertion is a hypothesis ('Assume that...', 'Let...'), a consequence ('It follows that...', 'Thus...'), a contradistinction ('However...', 'On the other hand...'), a reminder ('Recall...', 'Observe that...'), a subgoal ('We want to show that...', 'We claim that...'), or a conclusion ('We conclude that...').",
+      "category": "structure",
+      "severity": "major",
+      "source": {
+        "libraryId": "trent-university-2003-how-to-write-mathematics",
+        "sectionId": "sec-front-matter",
+        "pages": "1-2",
+        "quote": "Most important are the stock phrases which indicate the logical role which an assertion plays in your argument. ... A common mistake of novices is to write a ‘proof’ consisting of a sequence of naked mathematical assertions, with not a single word explaining their logical role."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-trent-forward-chained-equalities",
+      "title": "K18 — Chain equality proofs forward from LHS to RHS; never work backwards from the goal",
+      "description": "Prove an identity $A = B$ by transforming $A = \\dots = B$ in a single forward chain (matching Lean 4 `calc`), never by writing the target equality $A = B$ first and reducing both sides downward toward a tautology such as $1 = 1$.",
+      "category": "methodology",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Writing the target identity $A = B$ on the top line of a proof and manipulating both sides downward to $1 = 1$, which reads as assuming the conclusion and breaks on non-invertible steps.",
+      "source": {
+        "libraryId": "trent-university-2003-how-to-write-mathematics",
+        "sectionId": "sec-front-matter",
+        "pages": "2",
+        "quote": "Many novices have a bad habit of ‘proving’ an equality by writing the equality ﬁrst, and then ‘working backwards’. While this is sometimes an eﬀective problem-solving strategy, it is not a correct proof. It gives the reader the impression that you are assuming what you are trying to prove."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-trent-no-abracadabra-proof-modules",
+      "title": "K19 — State each proof module's claim upfront ('no abracadabra') and lay out nested subclaims visibly",
+      "description": "Break multi-step proofs into subroutine-like modules and open every module by stating the exact claim it establishes, forbidding the 'abracadabra' pattern of piling up unmotivated technicalities before revealing their purpose at the end. When modules nest, make the hierarchy visually explicit on the page (for example, 'Claim 1' decomposed into 'Claim 1.1', 'Claim 1.2', 'Claim 1.3').",
+      "category": "structure",
+      "severity": "major",
+      "counterintuitive": true,
+      "commonError": "Presenting a paragraph of unmotivated algebraic manipulations and announcing what was proved only in the final 'Thus we see that...' sentence ('abracadabra' exposition).",
+      "source": {
+        "libraryId": "trent-university-2003-how-to-write-mathematics",
+        "sectionId": "sec-front-matter",
+        "pages": "2-3",
+        "quote": "Each module should begin by clearly stating its goal. Avoid the ‘abracadabra’ writing style, where you ﬁrst present a confusing mass of technicalities, and then at the end, explain what it was all about. ... Often, a proof has a hierarchical structure, with submodules nested within modules. This hierarchical structure should be explicitly visible in the page layout."
+      },
+      "judgementOnly": true
+    },
+    {
+      "id": "knuth-trent-notational-mimesis-and-bound-matching",
+      "title": "K20 — Match lowercase index variables to uppercase bounds and respect notational mimesis",
+      "description": "Make notational relationships mirror mathematical relationships: match lowercase index variables to their uppercase interval or summation bounds ($j \\in [1..J]$, $k \\in [1..K]$, $n \\in [1..N]$ rather than uncorrelated letters like $r \\in [1..n]$ summed over $i = 1..k$), use drop-and-reindex rather than subsubscripts for iterated subsequences, and prefer distinct consecutive letters ($u, v, w$) over overloading one letter with competing decorations.",
+      "category": "formatting",
+      "severity": "minor",
+      "counterintuitive": true,
+      "commonError": "Pairing uncorrelated index and bound letters (such as $r \\in [1..n]$ with $\\sum_{i=1}^k \\sum_{j=1}^\\ell$) or stacking six decorations on one base letter instead of matching lowercase indices to uppercase bounds ($j = 1..J, k = 1..K$).",
+      "source": {
+        "libraryId": "trent-university-2003-how-to-write-mathematics",
+        "sectionId": "sec-001-ii-notational-mimesis",
+        "pages": "4-5",
+        "quote": "Notational relationships should reﬂect mathematical relationships. ... Use indexing variables which agree with their bounds. Reserve upper-case letters (eg. J, K, L, M, N, . . .) for the bounds of intervals or indexing sets, and then use the corresponding lower-case letters (eg. j, k, l, m, n, . . .) as indexes."
+      },
+      "judgementOnly": true
+    }
+  ]
+}

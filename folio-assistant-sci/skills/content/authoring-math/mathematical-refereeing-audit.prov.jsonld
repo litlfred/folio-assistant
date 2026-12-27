@@ -1,0 +1,42 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/content/authoring-math/mathematical-refereeing-audit.md.",
+  "@graph": [
+    {
+      "@id": "skills/content/authoring-math/mathematical-refereeing-audit.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/content/authoring-math/mathematical-refereeing-audit.md#provenance-1"
+        }
+      ]
+    },
+    {
+      "@id": "skills/content/authoring-math/mathematical-refereeing-audit.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Created 2026-12-09 from Knuth–Larrabee–Roberts `STAN-CS-88-1193` §15–17 (pp. 32–36, refereeing and Pólya's facile-generalization criterion), §38 (p. 93, lexical-coincidence ambiguities), §42 (pp. 106–111, Paul Halmos's Semantics/Syntax/Symbols/Style hierarchy), and §43 (p. 114, reader-parse-latency criterion).",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}
