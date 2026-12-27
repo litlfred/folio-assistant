@@ -1,0 +1,219 @@
+{
+  "$schema": "folio-glossary/v1",
+  "id": "estimate-status",
+  "title": "Model estimates, observations and their status",
+  "description": "The vocabulary a science folio uses when it sets a value its model computes beside a measured value. Status has two axes (owner, 2026-11-29, folio-assistant-sci#253): how the value was made (derivation status) and how well it agrees with the observation (agreement). Both are computed by `schemas/estimate-status.dmn` and recorded on a `folio-model-estimate/v1` record (`schemas/model-estimate.ts`). The uncertainty terms follow JCGM 100:2008 (GUM) and JCGM 200:2012 (VIM); the derivation-status terms are this layer's own.",
+  "hasVersion": "2026-11-29",
+  "modified": "2026-11-29",
+  "license": "CC-BY-4.0",
+  "source": "folio-assistant-sci/schemas/model-estimate.ts",
+  "terms": [
+    {
+      "id": "derivation-status",
+      "prefLabel": "derivation status",
+      "definition": "How a model estimate was obtained from the model's declared inputs: one of calibration, derived, conditional, selected or unclassified. It says nothing about how close the estimate is to the observation; that is its agreement.",
+      "related": ["agreement"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "calibration",
+      "prefLabel": "calibration",
+      "altLabel": ["calibration input", "anchor"],
+      "notation": "CAL",
+      "definition": "A measured value the model takes as one of its declared inputs, fixing a unit or a parameter. It is not a prediction, and its agreement with its own observation holds by construction.",
+      "scopeNote": "A folio declares its calibration inputs once; anything else fixed from data is a fit (see the fitting discipline, req:math-sci-discipline#no-fitting-beyond-declared-calibration). A quantity that is computed from the calibration inputs is not itself a calibration, even when it was once used as one.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "derived",
+      "prefLabel": "derived",
+      "notation": "DER",
+      "definition": "Computed from the declared calibration inputs by steps that are each proved or are exact computation, with no unproved hypothesis and no choice made by closeness to the observation.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "conditional",
+      "prefLabel": "conditional",
+      "notation": "CON",
+      "definition": "Computed from the declared calibration inputs, but resting on a stated conjecture or an unproved step, which the estimate names.",
+      "scopeNote": "A theorem proved under a hypothesis does not establish the hypothesis (req:math-sci-discipline#conditional-not-premise); the estimate stays conditional until the hypothesis itself is proved.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "selected",
+      "prefLabel": "selected",
+      "altLabel": ["fit", "selected/fit"],
+      "notation": "SEL",
+      "definition": "An object behind the estimate (a pair, a grid cell, a chart, a cutoff, a truncation order) was chosen from alternatives because it lands near the observation. This counts as a fit even when no continuous parameter is tuned.",
+      "scopeNote": "Selection takes precedence over derived and conditional: one selected ingredient makes the whole estimate selected. Close agreement of a selected estimate is not evidence of derivation.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "unclassified",
+      "prefLabel": "unclassified",
+      "notation": "UNC",
+      "definition": "No artefact in the folio decides the estimate's derivation status yet. It is shown as a visible gap, never silently as derived.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "agreement",
+      "prefLabel": "agreement",
+      "definition": "How well a model estimate matches its observation, read from the pull: by construction, within 1σ, within 3σ, discrepant, or not compared.",
+      "related": ["derivation-status", "pull"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "by-construction",
+      "prefLabel": "by construction",
+      "definition": "The estimate matches the observation because the observation was an input. It carries no evidence.",
+      "broader": ["agreement"],
+      "related": ["calibration"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "within-1-sigma",
+      "prefLabel": "within 1σ",
+      "definition": "The absolute pull is at most 1.",
+      "broader": ["agreement"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "within-3-sigma",
+      "prefLabel": "within 3σ",
+      "definition": "The absolute pull is greater than 1 and at most 3.",
+      "broader": ["agreement"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "discrepant",
+      "prefLabel": "discrepant",
+      "definition": "The absolute pull is greater than 3.",
+      "broader": ["agreement"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "not-compared",
+      "prefLabel": "not compared",
+      "definition": "No observation is set beside the estimate, or the comparison has no stated uncertainty, so no pull is computed.",
+      "broader": ["agreement"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "open",
+      "prefLabel": "open",
+      "altLabel": ["not reproduced"],
+      "definition": "The model does not yet reproduce the quantity: its estimate is discrepant, whatever its derivation status. Open is read off the two axes and is not a third status.",
+      "related": ["discrepant"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "observation",
+      "prefLabel": "observation",
+      "altLabel": ["measured value", "experimental value"],
+      "definition": "A measured value of a quantity, with its unit, its standard uncertainty (or a statement that it is exact) and its provenance: the source, its edition or locator, where the copy was obtained, and its sha256.",
+      "scopeNote": "Ingested by reference-dataset-ingestion (reference tables), trusted-data-observatory (observatory datasets) or empirical-paper-results (values reported in a paper). Values are stored as exact decimal strings.",
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "reference-value",
+      "prefLabel": "reference value",
+      "definition": "An observation taken from one named edition of a recommended-values table, such as CODATA, PDG or AME.",
+      "broader": ["observation"],
+      "source": "folio-assistant-sci/skills/data/reference-dataset-ingestion.md",
+      "status": "authored"
+    },
+    {
+      "id": "exact-value",
+      "prefLabel": "exact value",
+      "definition": "A value that is exact by definition, such as a defining constant of the SI. Its uncertainty is null, never zero, because zero would claim a measurement.",
+      "broader": ["observation"],
+      "source": "folio-assistant-sci/skills/data/reference-dataset-ingestion.md",
+      "status": "authored"
+    },
+    {
+      "id": "standard-uncertainty",
+      "prefLabel": "standard uncertainty",
+      "definition": "The uncertainty of a value expressed as a standard deviation (JCGM 100:2008, 2.3.1). Expanded intervals are converted to it with their stated coverage factor before any propagation.",
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "model-estimate",
+      "prefLabel": "model estimate",
+      "altLabel": ["prediction", "model value"],
+      "definition": "A value the model computes for a quantity, recorded with the inputs it used, its propagated uncertainty, the observation it is compared with, and its derivation status and agreement.",
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "propagated-uncertainty",
+      "prefLabel": "propagated uncertainty",
+      "definition": "The standard uncertainty an estimate inherits from the uncertainty of its inputs, u_f² = J Σ Jᵀ with J the sensitivities of f to the inputs and Σ their covariance, correlations included (JCGM 100:2008, 5.2).",
+      "scopeNote": "It measures how well the inputs are known, not whether the model is right. It is computed from the inputs alone and never sized from the residual.",
+      "broader": ["standard-uncertainty"],
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "input-floor",
+      "prefLabel": "input floor",
+      "definition": "The relative propagated uncertainty of an estimate from its calibration inputs alone. No comparison can test the model more finely than this.",
+      "broader": ["propagated-uncertainty"],
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "model-uncertainty",
+      "prefLabel": "model uncertainty",
+      "altLabel": ["truncation uncertainty"],
+      "definition": "An uncertainty the model states for its own approximations, such as a truncated series, with the bound that gives it. It is reported apart from the propagated uncertainty.",
+      "scopeNote": "A bound sized to its own miss is a fit: a model uncertainty must come from the approximation, not from the residual (req:math-sci-discipline#residual-not-decomposition).",
+      "broader": ["standard-uncertainty"],
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "residual",
+      "prefLabel": "residual",
+      "definition": "The estimate minus the observation, in the quantity's unit. The relative residual divides it by the observation.",
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "combined-uncertainty",
+      "prefLabel": "combined uncertainty",
+      "definition": "The standard uncertainty of the residual: the square root of the sum of the squares of the observation's standard uncertainty, the propagated uncertainty and any stated model uncertainty, taking any correlation between them into account.",
+      "broader": ["standard-uncertainty"],
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    },
+    {
+      "id": "pull",
+      "prefLabel": "pull",
+      "altLabel": ["z-score", "number of sigma"],
+      "definition": "The residual divided by the combined uncertainty. The estimate's agreement is read from its absolute value.",
+      "requires": ["residual", "combined-uncertainty"],
+      "source": "folio-assistant-sci/schemas/model-estimate.ts",
+      "status": "authored"
+    }
+  ]
+}
