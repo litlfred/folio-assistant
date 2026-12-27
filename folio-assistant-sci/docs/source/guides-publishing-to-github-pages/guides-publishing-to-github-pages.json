@@ -1,0 +1,42 @@
+{
+  "$schema": "block-manifest/v1",
+  "builder": "webpage",
+  "data": {
+    "slug": "guides/publishing-to-github-pages",
+    "title": "Publishing your paper to GitHub Pages",
+    "heading": "Tutorial — publishing your paper to GitHub Pages",
+    "parent": "Authoring guides",
+    "navOrder": 2,
+    "nodes": [
+      {
+        "id": "overview",
+        "block": "overview"
+      },
+      {
+        "id": "step-1-workflow-permissions",
+        "title": "Step 1 — Enable GitHub Actions workflow write permissions",
+        "block": "step-1-workflow-permissions"
+      },
+      {
+        "id": "step-2-enable-github-pages",
+        "title": "Step 2 — Enable GitHub Pages on the `gh-pages` branch",
+        "block": "step-2-enable-github-pages"
+      },
+      {
+        "id": "step-3-workflow-and-config",
+        "title": "Step 3 — Add `site-publish.yml` and `site.build` in `index.config.json`",
+        "block": "step-3-workflow-and-config"
+      },
+      {
+        "id": "step-4-published-urls",
+        "title": "Step 4 — What your published URLs will be",
+        "block": "step-4-published-urls"
+      },
+      {
+        "id": "step-5-troubleshooting",
+        "title": "Step 5 — Troubleshooting common first-time GitHub Pages pitfalls",
+        "block": "step-5-troubleshooting"
+      }
+    ]
+  }
+}

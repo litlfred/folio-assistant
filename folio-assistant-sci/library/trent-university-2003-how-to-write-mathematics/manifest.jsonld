@@ -1,0 +1,56 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant-sci/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio-assistant-sci/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "How to write mathematics",
+  "contains": [
+    "library/trent-university-2003-how-to-write-mathematics/sections/sec-front-matter",
+    "library/trent-university-2003-how-to-write-mathematics/sections/sec-000",
+    "library/trent-university-2003-how-to-write-mathematics/sections/sec-001",
+    "library/trent-university-2003-how-to-write-mathematics/sections/sec-002"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "the ingested text of the PDF (pp. 1-6, typeset with VTeX/L on 2003-03-07)",
+        "result": "no SPDX, Creative Commons, copyright notice, or author line printed in the 6-page handout",
+        "on": "2026-12-09"
+      },
+      {
+        "where": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf",
+        "result": "hosted as an instructional mathematical writing resource at The College of New Jersey (file name attributes origin to Trent University); no separate licence file",
+        "on": "2026-12-09"
+      },
+      {
+        "where": "trentu.ca public mathematics department web pages",
+        "result": "original 2003 course handout URL no longer online with licence metadata",
+        "on": "2026-12-09"
+      }
+    ],
+    "note": "Six-page mathematical writing guide ('How to write mathematics', Trent University, PDF creation date 2003-03-07), downloaded by the repository owner from mathstat.tcnj.edu."
+  },
+  "meta": {
+    "doc_id": "trent-university-2003-how-to-write-mathematics",
+    "title_source": "corroborated",
+    "title_from": "structure.json metadata.title",
+    "title_verified": true,
+    "source_file": "trent-university-2003-how-to-write-mathematics.pdf",
+    "source_sha256": "b410f1952c2408be24f3a1b4c71577495c87c7d3f2b823d3cd283c87243449d6",
+    "pages": 6,
+    "arxiv": null,
+    "doi": null,
+    "document_class": null,
+    "extractor_validated": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

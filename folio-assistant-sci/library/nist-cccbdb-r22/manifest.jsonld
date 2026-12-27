@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant-sci/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/nist-cccbdb-r22",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "NIST CCCBDB Release 22: experimental vibrational frequencies (extract)",
+  "contains": [
+    "library/nist-cccbdb-r22/blocks/table-001"
+  ],
+  "provenance": "ingested",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+        "result": "For Standard Reference Data the Secretary of Commerce may secure copyright (15 U.S.C. 290e); licence terms for a given SRD product are pointed to at nist.gov/srd. Non-SRD NIST data is generally not subject to US copyright, with a request to acknowledge NIST as the source.",
+        "on": "2026-12-11"
+      }
+    ],
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database Number 101, Release 22. Values reproduced with attribution as comparison targets.",
+    "note": "This entry is an EXTRACT of a few values, not a copy of the database: each row is cited to the query that shows it, and nothing else of the database is stored. Whether the SRD copyright notice restricts a cited extract of this size is not established here; the written terms of this SRD product were not found. For litlfred/qou the owner ruled on 2026-12-06 that NIST data published on its website is open access as a US government work (qou docs/coordination/owner-rulings.md); that ruling is recorded here and not extended to other folios. Do not grow this entry into a bulk copy without the product's terms."
+  },
+  "meta": {
+    "title_source": "extract",
+    "tabular_record": "folio-tabular-records/v1",
+    "tabular_depth": "table",
+    "use": "comparison-target"
+  }
+}

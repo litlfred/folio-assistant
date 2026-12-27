@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant-sci/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/komasa-2011-jctc",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Komasa et al. 2011: H2 and D2 rovibrational dissociation energies (extract)",
+  "contains": [
+    "library/komasa-2011-jctc/blocks/table-001"
+  ],
+  "provenance": "ingested",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [],
+    "attribution": "Komasa et al., J. Chem. Theory Comput. 7 (2011) 3105, doi:10.1021/ct200438t",
+    "note": "A handful of numerical results cited with attribution, not the article. The article's own licence was not read. These are THEORETICAL values (nonadiabatic + QED), used as comparison targets only."
+  },
+  "meta": {
+    "title_source": "extract",
+    "tabular_record": "folio-tabular-records/v1",
+    "tabular_depth": "table",
+    "use": "comparison-target"
+  }
+}

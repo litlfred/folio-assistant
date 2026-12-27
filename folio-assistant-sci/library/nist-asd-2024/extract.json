@@ -1,0 +1,217 @@
+{
+  "$schema": "folio-reference-extract/v1",
+  "title": "NIST Atomic Spectra Database v5.12: benchmark levels and lines (extract)",
+  "use": "comparison-target",
+  "source": {
+    "publisher": "NIST",
+    "database": "NIST Atomic Spectra Database (SRD 78)",
+    "edition": "ASD ver. 5.12 (2024)",
+    "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12), [Online]. Available: https://physics.nist.gov/asd [2026, December 11]. National Institute of Standards and Technology, Gaithersburg, MD.",
+    "doi": "https://doi.org/10.18434/T4W30F",
+    "primaryUrl": "https://physics.nist.gov/asd",
+    "obtainedFrom": "C I and O I levels: the ASD levels form, read through a server-side web fetch tool (physics.nist.gov is refused by the container proxy); the C I rows were read twice, in two output formats, and agree. H I lines: see each row's note.",
+    "retrievedAt": "2026-12-11",
+    "transport": "web-form-read",
+    "checks": [
+      {
+        "what": "C I ground-term levels read in HTML and CSV output",
+        "result": "identical digits",
+        "on": "2026-12-11"
+      },
+      {
+        "what": "O I ground-term levels read in CSV output, verbatim lines",
+        "result": "recorded as printed",
+        "on": "2026-12-11"
+      }
+    ]
+  },
+  "licence": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+        "result": "For Standard Reference Data the Secretary of Commerce may secure copyright (15 U.S.C. 290e); licence terms for a given SRD product are pointed to at nist.gov/srd. Non-SRD NIST data is generally not subject to US copyright, with a request to acknowledge NIST as the source.",
+        "on": "2026-12-11"
+      }
+    ],
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, NIST Atomic Spectra Database (SRD 78), ver. 5.12, https://physics.nist.gov/asd, DOI 10.18434/T4W30F. Values reproduced with attribution as comparison targets.",
+    "note": "This entry is an EXTRACT of a few values, not a copy of the database: each row is cited to the query that shows it, and nothing else of the database is stored. Whether the SRD copyright notice restricts a cited extract of this size is not established here; the written terms of this SRD product were not found. For litlfred/qou the owner ruled on 2026-12-06 that NIST data published on its website is open access as a US government work (qou docs/coordination/owner-rulings.md); that ruling is recorded here and not extended to other folios. Do not grow this entry into a bulk copy without the product's terms."
+  },
+  "rows": [
+    {
+      "slug": "c-i-2s2-2p2-3p0-level",
+      "quantity": "C I 2s2 2p2 3P_0 energy level",
+      "value": "0.0000000",
+      "uncertainty": "0.0013",
+      "unit": "cm-1",
+      "species": "C I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data"
+    },
+    {
+      "slug": "c-i-2s2-2p2-3p1-level",
+      "quantity": "C I 2s2 2p2 3P_1 energy level",
+      "value": "16.4167130",
+      "uncertainty": "0.0013",
+      "unit": "cm-1",
+      "species": "C I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data"
+    },
+    {
+      "slug": "c-i-2s2-2p2-3p2-level",
+      "quantity": "C I 2s2 2p2 3P_2 energy level",
+      "value": "43.4134567",
+      "uncertainty": "0.0013",
+      "unit": "cm-1",
+      "species": "C I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data"
+    },
+    {
+      "slug": "c-i-2s2-2p2-1d2-level",
+      "quantity": "C I 2s2 2p2 1D_2 energy level",
+      "value": "10192.657",
+      "uncertainty": "0.003",
+      "unit": "cm-1",
+      "species": "C I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data"
+    },
+    {
+      "slug": "c-i-2s2-2p2-1s0-level",
+      "quantity": "C I 2s2 2p2 1S_0 energy level",
+      "value": "21648.030",
+      "uncertainty": "0.003",
+      "unit": "cm-1",
+      "species": "C I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data"
+    },
+    {
+      "slug": "o-i-2s2-2p4-3p2-level",
+      "quantity": "O I 2s2 2p4 3P_2 energy level",
+      "value": "0.000",
+      "uncertainty": "0",
+      "unit": "cm-1",
+      "species": "O I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data",
+      "note": "the energy zero; ASD prints uncertainty 0"
+    },
+    {
+      "slug": "o-i-2s2-2p4-3p1-level",
+      "quantity": "O I 2s2 2p4 3P_1 energy level",
+      "value": "158.265",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "O I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data",
+      "note": "ASD prints no uncertainty for this level"
+    },
+    {
+      "slug": "o-i-2s2-2p4-3p0-level",
+      "quantity": "O I 2s2 2p4 3P_0 energy level",
+      "value": "226.977",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "O I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data",
+      "note": "ASD prints no uncertainty for this level"
+    },
+    {
+      "slug": "o-i-2s2-2p4-1d2-level",
+      "quantity": "O I 2s2 2p4 1D_2 energy level",
+      "value": "15867.862",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "O I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data",
+      "note": "ASD prints no uncertainty for this level"
+    },
+    {
+      "slug": "o-i-2s2-2p4-1s0-level",
+      "quantity": "O I 2s2 2p4 1S_0 energy level",
+      "value": "33792.583",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "O I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+I&units=0&format=2&output=0&page_size=15&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&submit=Retrieve+Data",
+      "note": "ASD prints no uncertainty for this level"
+    },
+    {
+      "slug": "h-i-balmer-2-3-ritz-vacuum-wavelength",
+      "quantity": "H I n=2-3 unresolved line, Ritz vacuum wavelength",
+      "value": "656.4632",
+      "uncertainty": "0.0007",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-3-observed-vacuum-wavelength",
+      "quantity": "H I n=2-3 unresolved line, observed vacuum wavelength",
+      "value": "656.460",
+      "uncertainty": "0.003",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-4-ritz-vacuum-wavelength",
+      "quantity": "H I n=2-4 unresolved line, Ritz vacuum wavelength",
+      "value": "486.2691",
+      "uncertainty": "0.0003",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-4-observed-vacuum-wavelength",
+      "quantity": "H I n=2-4 unresolved line, observed vacuum wavelength",
+      "value": "486.271",
+      "uncertainty": "0.005",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-5-ritz-vacuum-wavelength",
+      "quantity": "H I n=2-5 unresolved line, Ritz vacuum wavelength",
+      "value": "434.1691",
+      "uncertainty": "0.0003",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-5-observed-vacuum-wavelength",
+      "quantity": "H I n=2-5 unresolved line, observed vacuum wavelength",
+      "value": "434.1692",
+      "uncertainty": "0.0006",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-6-ritz-vacuum-wavelength",
+      "quantity": "H I n=2-6 unresolved line, Ritz vacuum wavelength",
+      "value": "410.28991",
+      "uncertainty": "0.00024",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    },
+    {
+      "slug": "h-i-balmer-2-6-observed-vacuum-wavelength",
+      "quantity": "H I n=2-6 unresolved line, observed vacuum wavelength",
+      "value": "410.2892",
+      "uncertainty": "0.0006",
+      "unit": "nm",
+      "species": "H I",
+      "locator": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=400&upp_w=700&unit=1 (vacuum wavelengths; full parameter URL as used by litlfred/qou PR 13582)",
+      "note": "Transcribed from the ASD lines form through the built-in browser by litlfred/qou PR 13582 (bean qou-zf1a) on 2026-12-11; the WebFetch route refused the lines form, so not independently re-read here."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/content/authoring-math/lamport-structured-proof-authoring.md.",
+  "@graph": [
+    {
+      "@id": "skills/content/authoring-math/lamport-structured-proof-authoring.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/content/authoring-math/lamport-structured-proof-authoring.md#provenance-1"
+        }
+      ]
+    },
+    {
+      "@id": "skills/content/authoring-math/lamport-structured-proof-authoring.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Created 2026-12-09 from Herb Wilf's two-extremes lecture (`STAN-CS-88-1193` §27–29, pp. 59–66), Leslie Lamport's structured-proof lecture (§31–33, pp. 69–78), and Knuth's partial-ordering rule (§38, p. 93) to bridge `.md` narrative proofs and Lean 4 `have` trees.",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}
