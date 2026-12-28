@@ -1,0 +1,36 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/cat-harness.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio/node/Task_ValidateDeclaredAsset.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/cat-harness.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio/node/Task_ValidateDeclaredAsset",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Validate the asset and provenance",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio",
+      "performedBy": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/role/validation-pipeline",
+      "inLane": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio/lane/Lane_Validate",
+      "requires": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/skill/kg-affordances"
+      ],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio#flow/Flow_StampToValidate"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/process/Process_CopyIntoFolio#flow/Flow_ValidateToWork"
+      ],
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/cat-harness/directory/processes",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/cat-harness/process/Process_CopyIntoFolio/node/Task_ValidateDeclaredAsset"
+    }
+  ]
+}

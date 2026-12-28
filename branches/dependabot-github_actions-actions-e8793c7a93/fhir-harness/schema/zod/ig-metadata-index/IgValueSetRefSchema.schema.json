@@ -1,0 +1,35 @@
+{
+  "$ref": "#/definitions/IgValueSetRef",
+  "definitions": {
+    "IgValueSetRef": {
+      "type": "object",
+      "properties": {
+        "valueSet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeSystems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "valueSet",
+        "codeSystems"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://litlfred.github.io/folio-assistant/fhir-harness/schema/zod/ig-metadata-index/IgValueSetRefSchema.schema.json",
+  "title": "IgValueSetRefSchema",
+  "description": "Generated from `IgValueSetRefSchema` in schemas/ig-metadata-index.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  }
+}

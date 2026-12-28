@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/schema/dak.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/schema/dak.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/schema/dak",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "dak",
+      "title": "dak",
+      "summary": "The **DAK** content type — a repository that is a WHO SMART Guidelines",
+      "module": "schemas/dak.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-schemas",
+      "jsonSchema": [
+        "http://smart.who.int/base/schema/zod/dak/DakComponentSourceSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/dak/DakDeclarationSchema.schema.json"
+      ]
+    }
+  ]
+}

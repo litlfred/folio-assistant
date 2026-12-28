@@ -1,0 +1,29 @@
+{
+  "$ref": "#/definitions/DakComponentSource",
+  "definitions": {
+    "DakComponentSource": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance": {}
+      },
+      "additionalProperties": {}
+    }
+  },
+  "$id": "http://smart.who.int/base/schema/zod/dak/DakComponentSourceSchema.schema.json",
+  "title": "DakComponentSourceSchema",
+  "description": "Generated from `DakComponentSourceSchema` in schemas/dak.ts, which is authoritative. Published because it is an exported Zod `*Schema` (owner ruling 2026-10-05) — which says it is reachable, not that it is stable.",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  }
+}

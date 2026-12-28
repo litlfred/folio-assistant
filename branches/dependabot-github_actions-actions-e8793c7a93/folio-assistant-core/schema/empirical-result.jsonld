@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/folio-assistant-core.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/empirical-result.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/folio-assistant-core.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/empirical-result",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "empirical-result",
+      "title": "empirical-result",
+      "summary": "Consistent KG representation and addressing for empirical results extracted",
+      "module": "schemas/empirical-result.ts",
+      "inSubgraph": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/directory/core-schemas",
+      "alternateOf": "https://litlfred.github.io/folio-assistant/folio-assistant-core/schema/empirical-result",
+      "jsonSchema": [
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/zod/empirical-result/EmpiricalLocatorSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/zod/empirical-result/EmpiricalPaperMeasurementSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/zod/empirical-result/EmpiricalResultsNodeSchema.schema.json",
+        "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/folio-assistant-core/schema/zod/empirical-result/EmpiricalUncertaintySchema.schema.json"
+      ]
+    }
+  ]
+}

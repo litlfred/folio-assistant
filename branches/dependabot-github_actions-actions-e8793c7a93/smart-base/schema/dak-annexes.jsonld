@@ -1,0 +1,28 @@
+{
+  "@context": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/smart-base.context.jsonld",
+  "@id": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/schema/dak-annexes.jsonld",
+  "partOf": "https://litlfred.github.io/folio-assistant/branches/dependabot-github_actions-actions-e8793c7a93/smart-base/smart-base.jsonld",
+  "sameAs": "http://smart.who.int/base/schema/dak-annexes.jsonld",
+  "staging": {
+    "branch": "dependabot/github_actions/actions-e8793c7a93",
+    "sha": "2cab60274e5ccc6bf7d74596028a059309542706",
+    "pr": "3250/merge",
+    "run": "52306707105"
+  },
+  "@graph": [
+    {
+      "@id": "http://smart.who.int/base/schema/dak-annexes",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Schema",
+      "name": "dak-annexes",
+      "title": "dak-annexes",
+      "summary": "The two formats of the `web-annex` kind (`typologies/web-annex.json`): a WHO",
+      "module": "schemas/dak-annexes.ts",
+      "inSubgraph": "http://smart.who.int/base/directory/smart-base-schemas",
+      "jsonSchema": [
+        "http://smart.who.int/base/schema/zod/dak-annexes/DakAnnexSheetSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/dak-annexes/DakDataDictionaryAnnexSchema.schema.json",
+        "http://smart.who.int/base/schema/zod/dak-annexes/DakSwimlaneMapSchema.schema.json"
+      ]
+    }
+  ]
+}
