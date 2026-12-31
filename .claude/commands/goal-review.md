@@ -1,5 +1,5 @@
 ---
-description: Cold start, sweep a time window of activity (sessions, beans, issues, PRs, branches, CI), and prioritise it against goals stated in the owner's words.
+description: Cold start, sweep a time window of activity (sessions, work items, issues, PRs, branches, CI), and prioritise it against goals stated in the owner's words.
 argument-hint: "[window, e.g. 4h or 1d] [-- goal 1; goal 2; goal 3]   (omit the goals to get the synopsis only)"
 allowed-tools: Bash(git*), Bash(bun*), Bash(beans*), Bash(cat-harness/scripts/*), mcp__github__list_pull_requests, mcp__github__search_pull_requests, mcp__github__pull_request_read, mcp__github__list_issues, mcp__github__issue_read, mcp__github__list_commits, mcp__github__actions_list, Agent, AskUserQuestion
 ---

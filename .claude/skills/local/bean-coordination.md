@@ -11,9 +11,9 @@ A 62-line hand-authored copy sat here until 2026-09-19. It described *itself* as
 "the generic source of truth" from which downstream repos sync, which was
 measurably wrong for the reason above, and it lacked
 §"A claim is branch-local" — the rule that a claim announces rather than
-reserves, after two sessions claimed one bean 61 seconds apart and shipped two
+reserves, after two sessions claimed one [work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) 61 seconds apart and shipped two
 PRs for it. Its `## Lifecycle of a coordinated work item`, including the rule
-that stopping mid-flight leaves the bean `in-progress` with a note on where you
+that stopping mid-flight leaves the work item `in-progress` with a note on where you
 got to, was ported into the servable copy first; nothing was dropped. Bean
 `tdmg`.
 
