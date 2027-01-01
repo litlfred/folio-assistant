@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  id="Definitions_Process_RemoteDataAccess" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:collaboration id="Collaboration_Process_RemoteDataAccess">
+    <bpmn:participant id="Participant_Process_RemoteDataAccess" name="Access remote data and record it" processRef="Process_RemoteDataAccess"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_RemoteDataAccess" name="Access remote data and record it" isExecutable="false">
+    <bpmn:documentation>Bring data from a remote authority into the knowledge graph as a checked record: find the terms, fetch (and record the route when it is not the authority), hash, declare the source format and the selection, transform, run the mechanical checks, then the blind round trip, then a narrative a person confirms. Skill: `remote-data-access`; schema `folio-remote-access/v1`. Instance: `reference-dataset-ingestion` (CODATA, AME, PDG).
+
+The mechanical checks must have RUN before anything is adjudicated (req:propose-and-cull#checks-before-adjudication); a failed check returns to the producer, never to an edit of the record.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_Process_RemoteDataAccess">
+      <bpmn:lane id="Lane_Ingest" name="Ingestion agent">
+        <bpmn:documentation>Fetches, hashes, declares, transforms and checks. Writes only through the ingest script.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="ingestion-agent"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Start_Remote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Terms</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Fetch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Hash</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Declare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Transform</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Checks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Checks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Narrative</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Blind" name="Blind checker">
+        <bpmn:documentation>A party that did not write the record.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="blind-checker"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Call_Blind</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Editor" name="Editor">
+        <bpmn:documentation>A person; the only one who can confirm a narrative.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="editor"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Entry</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Remote" name="A remote dataset&#10;is to be quoted">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Terms" name="Find the authority&#10;and its terms">
+      <bpmn:documentation>Read the publisher's page for terms of reuse and any citation requirement; search the literature and the KG for an entry that already holds the table. Record the terms in licence.json: `stated`, or `unknown` with every place searched.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Fetch" name="Fetch, and record&#10;the route">
+      <bpmn:documentation>Fetch from the authority when reachable. Otherwise use a verbatim copy from a named, versioned distribution and record `transport` and `via` (name, version, file, why). Never record the authority as the source of bytes that came from elsewhere.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Hash" name="Hash the bytes">
+      <bpmn:documentation>sha256 and byte count into `integrity`, before any parse.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Declare" name="Declare the format&#10;and the selection">
+      <bpmn:documentation>`format` as a tagged variant with its parser spec (fixed-width layout, sqlite tables, delimiter, sheets); `selection` with its language, statement, expected rows and rationale.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Transform" name="Transform to&#10;a tabular record">
+      <bpmn:documentation>Run the ingest script: values as decimal strings, never floats; write values.json, the tabular record, licence.json and the manifest. No hand edits of generated files.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="reference-dataset-ingestion"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Checks" name="Run the&#10;mechanical checks">
+      <bpmn:documentation>Hash matches, re-run reproduces the record, row count matches the selection, terms recorded, record validates, no float in any value. Each check is recorded as run, with evidence.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Checks" name="All checks ran&#10;and passed?">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Blind" name="Blind round trip" calledElement="Process_BlindRoundTrip">
+      <bpmn:documentation>A party that did not write the record reconstructs the selection and values from the record alone; a third compares that with the intent.</bpmn:documentation>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Task_Narrative" name="Draft the&#10;narrative">
+      <bpmn:documentation>What the data is about, as a `draft` narrative drafted by the agent.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="remote-data-access"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Confirm" name="Confirm or reject&#10;the narrative">
+      <bpmn:documentation>A person accepts or rejects the draft; an agent cannot confirm its own.</bpmn:documentation>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Entry" name="Entry current">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Start_Remote" targetRef="Task_Terms"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Task_Terms" targetRef="Task_Fetch"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Fetch" targetRef="Task_Hash"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Hash" targetRef="Task_Declare"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Declare" targetRef="Task_Transform"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Transform" targetRef="Task_Checks"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Checks" targetRef="GW_Checks"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="GW_Checks" targetRef="Call_Blind" name="yes"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="GW_Checks" targetRef="Task_Transform" name="no: fix at the producer"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Call_Blind" targetRef="Task_Narrative"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_Narrative" targetRef="Task_Confirm"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_Confirm" targetRef="End_Entry"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_RemoteDataAccess">
+    <bpmndi:BPMNPlane id="Plane_Process_RemoteDataAccess" bpmnElement="Collaboration_Process_RemoteDataAccess">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Process_RemoteDataAccess" isHorizontal="true"><dc:Bounds x="60" y="60" width="2130" height="510"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Ingest" bpmnElement="Lane_Ingest" isHorizontal="true"><dc:Bounds x="90" y="60" width="2100" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Blind" bpmnElement="Lane_Blind" isHorizontal="true"><dc:Bounds x="90" y="230" width="2100" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Editor" bpmnElement="Lane_Editor" isHorizontal="true"><dc:Bounds x="90" y="400" width="2100" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Remote" bpmnElement="Start_Remote"><dc:Bounds x="132" y="127" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="90" y="167" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Terms" bpmnElement="Task_Terms"><dc:Bounds x="260" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Fetch" bpmnElement="Task_Fetch"><dc:Bounds x="430" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Hash" bpmnElement="Task_Hash"><dc:Bounds x="600" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Declare" bpmnElement="Task_Declare"><dc:Bounds x="770" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Transform" bpmnElement="Task_Transform"><dc:Bounds x="940" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Checks" bpmnElement="Task_Checks"><dc:Bounds x="1110" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Checks" bpmnElement="GW_Checks"><dc:Bounds x="1315" y="120" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1280" y="167" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_Blind" bpmnElement="Call_Blind"><dc:Bounds x="1450" y="275" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Narrative" bpmnElement="Task_Narrative"><dc:Bounds x="1620" y="105" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Confirm" bpmnElement="Task_Confirm"><dc:Bounds x="1790" y="445" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Entry" bpmnElement="End_Entry"><dc:Bounds x="2002" y="467" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1960" y="507" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_0" bpmnElement="Flow_0"><di:waypoint x="168" y="145"/><di:waypoint x="260" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1"><di:waypoint x="380" y="145"/><di:waypoint x="430" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2"><di:waypoint x="550" y="145"/><di:waypoint x="600" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3"><di:waypoint x="720" y="145"/><di:waypoint x="770" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4"><di:waypoint x="890" y="145"/><di:waypoint x="940" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5"><di:waypoint x="1060" y="145"/><di:waypoint x="1110" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6"><di:waypoint x="1230" y="145"/><di:waypoint x="1315" y="145"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7"><di:waypoint x="1365" y="145"/><di:waypoint x="1510" y="145"/><di:waypoint x="1510" y="275"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8"><di:waypoint x="1340" y="170"/><di:waypoint x="1340" y="220"/><di:waypoint x="1000" y="220"/><di:waypoint x="1000" y="185"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9"><di:waypoint x="1570" y="315"/><di:waypoint x="1680" y="315"/><di:waypoint x="1680" y="105"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10"><di:waypoint x="1740" y="145"/><di:waypoint x="1850" y="145"/><di:waypoint x="1850" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11"><di:waypoint x="1910" y="485"/><di:waypoint x="2002" y="485"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

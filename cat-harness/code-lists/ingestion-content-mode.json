@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-code-list/v1",
+  "id": "ingestion-content-mode",
+  "title": "Content mode of a deep ingestion",
+  "description": "Where the content of a deeply ingested source is kept. A light ingestion has no content mode.",
+  "source": {
+    "href": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM",
+    "note": "owner, 2026-12-28: \"reference/import data content in to the KG\""
+  },
+  "codes": [
+    {
+      "code": "imported",
+      "label": "Imported",
+      "definition": "The content is stored in the knowledge graph under the schema, pinned to the edition and digest it was read from. It answers offline and does not change when the source does, so it needs a refresh rule and a licence that permits the copy."
+    },
+    {
+      "code": "by-reference",
+      "label": "By reference",
+      "definition": "The content stays at the source. The knowledge graph stores typed addresses into it (a clause and page, a table's columns, a code system and code), which a reader or a tool resolves there. It answers only while the source is reachable, and an unpinned address can change meaning."
+    }
+  ]
+}

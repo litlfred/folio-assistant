@@ -1,0 +1,90 @@
+{
+  "$schema": "folio-reference-extract/v1",
+  "title": "NIST CCCBDB Release 22: experimental vibrational frequencies (extract)",
+  "use": "comparison-target",
+  "source": {
+    "publisher": "NIST",
+    "database": "NIST Computational Chemistry Comparison and Benchmark Database (SRD 101)",
+    "edition": "Release 22, May 2022",
+    "citation": "NIST Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database Number 101, Release 22, May 2022, Editor: Russell D. Johnson III, http://cccbdb.nist.gov/ ; frequencies from G. Herzberg, Molecular Spectra and Molecular Structure II, Van Nostrand, 1945",
+    "doi": "https://doi.org/10.18434/T47C7Z",
+    "primaryUrl": "https://cccbdb.nist.gov/",
+    "obtainedFrom": "the CCCBDB experimental vibrations page for CAS 124-38-9, read through a server-side web fetch tool",
+    "retrievedAt": "2026-12-11",
+    "transport": "web-page-read"
+  },
+  "licence": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+        "result": "For Standard Reference Data the Secretary of Commerce may secure copyright (15 U.S.C. 290e); licence terms for a given SRD product are pointed to at nist.gov/srd. Non-SRD NIST data is generally not subject to US copyright, with a request to acknowledge NIST as the source.",
+        "on": "2026-12-11"
+      }
+    ],
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database Number 101, Release 22. Values reproduced with attribution as comparison targets.",
+    "note": "This entry is an EXTRACT of a few values, not a copy of the database: each row is cited to the query that shows it, and nothing else of the database is stored. Whether the SRD copyright notice restricts a cited extract of this size is not established here; the written terms of this SRD product were not found. For litlfred/qou the owner ruled on 2026-12-06 that NIST data published on its website is open access as a US government work (qou docs/coordination/owner-rulings.md); that ruling is recorded here and not extended to other folios. Do not grow this entry into a bulk copy without the product's terms."
+  },
+  "rows": [
+    {
+      "slug": "co2-mode1-fundamental",
+      "quantity": "CO2 mode 1 (sigma-g, symmetric stretch) fundamental",
+      "value": "1333",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg. CCCBDB comment: 'unperturbed value' (the Fermi dyad is not resolved here)"
+    },
+    {
+      "slug": "co2-mode1-harmonic",
+      "quantity": "CO2 mode 1 (sigma-g, symmetric stretch) harmonic frequency",
+      "value": "1351",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg."
+    },
+    {
+      "slug": "co2-mode2-fundamental",
+      "quantity": "CO2 mode 2 (sigma-u, antisymmetric stretch) fundamental",
+      "value": "2349",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg."
+    },
+    {
+      "slug": "co2-mode2-harmonic",
+      "quantity": "CO2 mode 2 (sigma-u, antisymmetric stretch) harmonic frequency",
+      "value": "2396",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg."
+    },
+    {
+      "slug": "co2-mode3-fundamental",
+      "quantity": "CO2 mode 3 (pi-u, bend) fundamental",
+      "value": "667",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg."
+    },
+    {
+      "slug": "co2-mode3-harmonic",
+      "quantity": "CO2 mode 3 (pi-u, bend) harmonic frequency",
+      "value": "672",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "CO2",
+      "locator": "https://cccbdb.nist.gov/exp2x.asp?casno=124389",
+      "note": "CCCBDB numbers the modes 1 = symmetric stretch, 2 = antisymmetric stretch, 3 = bend (not the Herzberg nu2 = bend convention). Reference 1945Herzberg."
+    }
+  ]
+}

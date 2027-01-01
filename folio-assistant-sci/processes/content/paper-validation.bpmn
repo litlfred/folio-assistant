@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns/"
+                  id="Definitions_Process_PaperValidation"
+                  targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="build-pipeline" name="Build pipeline"/>
+  <bpmn:resource id="lean-toolchain" name="Lean toolchain"/>
+  <bpmn:resource id="qc-reviewer" name="Independent QA reviewers"/>
+  <bpmn:collaboration id="Collaboration_Process_PaperValidation">
+    <bpmn:participant id="Participant_Process_PaperValidation" name="Paper Validation &amp; Six-Layer QA" processRef="Process_PaperValidation"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_PaperValidation" name="Paper Validation &amp; Six-Layer QA" isExecutable="false">
+    <bpmn:documentation>Complete six-layer validation and quality-assurance subprocess invoked by `Call_Validate` in `Process_PaperAuthoring` once the Lean build is green.
+
+1. Layer 1 — Structural, schema, cross-reference, TeX snippet &amp; classification QA (`content-validate`, Zod `.ts`, bidirectional `proofs` &lt;-&gt; `of`, `uses[]`/`cites[]`, `.jsonld`, `validate-tex`, LCC/MSC checks).
+2. Layer 2 — Lean kernel, `#print axioms`, zero `sorry`, vacuity (`lean-proof-vacuity-audit`), `erratum-pairs`, `lean-strangler`, and orphan-Lean checks.
+3. Layer 3 — Literature escalation (`cited-result-escalation`) and W3C PROV fair-use PDF snippets (`statement_snapshot.py`, ±2 surrounding paragraphs in each direction with gold margin bars on the cited statement, emitted to `prov/&lt;doc&gt;.prov.jsonld` and rolled up into `assets/library/realisations/index.json`).
+4. Layer 4 — Computational witness, Liquid `{{ ... }}` binding, 2-step SHA provenance, staleness, and precision QA (`witnessed-values`, `compute-audit`).
+5. Layer 5 — Independent blind semantic `RT1`/`RT2` equivalence and adversarial QA (`Process_FormalizedPublicationAuthoring`: blind Lean-&gt;Prose &amp; Prose-&gt;Formal spec, equivalence judge, `devils-advocate-paper`, `proof-gap-audit`, hash-pinned `*.qa.json`).
+6. Layer 6 — Knowledge Graph, per-paper Lean API UML (`lean-api-uml` / `content-graph-uml` / `uml-overview`), bibliography rollup (`realisations/index.json`), and translation QA badges (`QA`/`TR`/`KG`).
+
+Mechanical layers 1-4 run first so independent reviewers never spend a reading on a broken manuscript.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_PaperValidation">
+      <bpmn:lane id="Lane_Build" name="Build pipeline" partitionElementRef="build-pipeline">
+        <bpmn:documentation>Deterministic mechanical gates: schema, cross-refs, TeX AST, literature PROV snippets, witness staleness, KG/UML/bibliography rollup.</bpmn:documentation>
+        <bpmn:flowNodeRef>Start_Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Layer1Structural</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Layer3LiteratureProv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Layer4Witnesses</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_MechanicalGreen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Failed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Layer6KgUml</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Validated</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Lean" name="Lean toolchain" partitionElementRef="lean-toolchain">
+        <bpmn:documentation>Kernel compilation, `#print axioms` audit, zero-sorry check, vacuity guard, erratum-pairs, and strangler hygiene.</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_Layer2LeanKernel</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Reviewers" name="Independent QA reviewers" partitionElementRef="qc-reviewer">
+        <bpmn:documentation>Independent blind two-way semantic equivalence (`RT1`/`RT2`), devil's-advocate adversarial challenge, and proof-gap audit.</bpmn:documentation>
+        <bpmn:flowNodeRef>Call_Layer5BlindSemantic</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Validate" name="Lean-green&#10;manuscript">
+      <bpmn:outgoing>V01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_Layer1Structural" name="Layer 1: Schema,&#10;cross-ref &amp; TeX QA">
+      <bpmn:documentation>Validate every `.ts` manifest with Zod, bidirectional `proofs` &lt;-&gt; `of` proof links (`provable-narrative-proof`), `uses[]`/`cites[]` resolution, `&lt;stem&gt;.jsonld` nodes, `validate-tex` / `tex-snippet-validate` AST checks, and LCC/MSC classification metadata.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="content-validate"/>
+        <bootstrap.processes:skill ref="content-validation"/>
+        <bootstrap.processes:skill ref="latex-validation"/>
+        <bootstrap.processes:skill ref="math-render-check"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V01</bpmn:incoming>
+      <bpmn:outgoing>V02</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Layer2LeanKernel" name="Layer 2: Lean kernel,&#10;axioms &amp; vacuity QA">
+      <bpmn:documentation>Verify zero `sorry`, `#print axioms` footprint (only standard axioms), `lean-proof-vacuity-audit` (no `: True` or contradictory hypotheses), `erratum-pairs`, `lean-strangler` hygiene, and `no-orphan-lean`.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="proof-verification"/>
+        <bootstrap.processes:skill ref="lean-proof-vacuity-audit"/>
+        <bootstrap.processes:skill ref="lean-strangler"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V02</bpmn:incoming>
+      <bpmn:outgoing>V03</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Layer3LiteratureProv" name="Layer 3: Literature &amp;&#10;PROV ±2-para snippets">
+      <bpmn:documentation>Run `cited-result-audit.py --realisations ... --snapshots --overview`: escalate every cited external theorem, crop fair-use L1 PDF snippets with ±2 surrounding paragraphs in each direction and gold margin bars (`statement_snapshot.py`), record each snippet as a W3C PROV `prov:Entity` in `prov/&lt;doc&gt;.prov.jsonld` (`prov:wasQuotedFrom`, SHA-256, DOI/arXiv provenance), and write the `realisations/index.json` rollup for the Bibliography and paper-reader RHS citation popup.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="cited-result-escalation"/>
+        <bootstrap.processes:skill ref="evidence-gathering-and-provenance"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V03</bpmn:incoming>
+      <bpmn:outgoing>V04</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Layer4Witnesses" name="Layer 4: Witness &amp;&#10;precision QA">
+      <bpmn:documentation>Verify every quoted numeric value binds via `:val[...]` or Liquid `{{ ... }}` to a fresh, non-stale, 2-step commit-SHA-provenanced witness file within its certified precision budget.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="witnessed-values"/>
+        <bootstrap.processes:skill ref="compute-audit"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V04</bpmn:incoming>
+      <bpmn:outgoing>V05</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_MechanicalGreen" name="Layers 1-4&#10;all green?">
+      <bpmn:documentation>Deterministic gate over Layers 1-4. `yes` opens independent blind semantic and adversarial review (Layer 5); `no` stops validation and returns actionable findings to authoring.</bpmn:documentation>
+      <bpmn:incoming>V05</bpmn:incoming>
+      <bpmn:outgoing>V06</bpmn:outgoing>
+      <bpmn:outgoing>V07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Failed" name="Validation failed&#10;(fix &amp; re-run)">
+      <bpmn:incoming>V07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="Call_Layer5BlindSemantic" name="Layer 5: Blind RT1/RT2&#10;&amp; adversarial QA" calledElement="Process_FormalizedPublicationAuthoring">
+      <bpmn:documentation>Invoke `Process_FormalizedPublicationAuthoring` for per-result independent blind two-way semantic equivalence (`RT1` Lean-&gt;Prose, `RT2` Prose-&gt;Formal spec, equivalence judge), `devils-advocate-paper` adversarial challenge, `proof-gap-audit`, and hash-pinned `*.qa.json` sidecars.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="proof-narrative-lean-equivalence"/>
+        <bootstrap.processes:skill ref="devils-advocate-paper"/>
+        <bootstrap.processes:skill ref="proof-gap-audit"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V06</bpmn:incoming>
+      <bpmn:outgoing>V08</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Task_Layer6KgUml" name="Layer 6: KG, Lean UML,&#10;bib &amp; translation QA">
+      <bpmn:documentation>Refresh Knowledge Graph indices (`kg:update`), consolidate per-package and per-paper Lean API UML (`lean-api-uml`, `uml:overview`, `content:graph:uml`), verify `bibliography:page` + `realisations/index.json` + PROV snippet links, and verify translation QA badges (`QA`/`TR`/`KG`).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="graph-rendering"/>
+        <bootstrap.processes:skill ref="uml-overview"/>
+        <bootstrap.processes:skill ref="bib-qa"/>
+        <bootstrap.processes:skill ref="lean-html-docs"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>V08</bpmn:incoming>
+      <bpmn:outgoing>V09</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Validated" name="Manuscript&#10;validated">
+      <bpmn:incoming>V09</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="V01" sourceRef="Start_Validate" targetRef="Task_Layer1Structural"/>
+    <bpmn:sequenceFlow id="V02" sourceRef="Task_Layer1Structural" targetRef="Task_Layer2LeanKernel"/>
+    <bpmn:sequenceFlow id="V03" sourceRef="Task_Layer2LeanKernel" targetRef="Task_Layer3LiteratureProv"/>
+    <bpmn:sequenceFlow id="V04" sourceRef="Task_Layer3LiteratureProv" targetRef="Task_Layer4Witnesses"/>
+    <bpmn:sequenceFlow id="V05" sourceRef="Task_Layer4Witnesses" targetRef="GW_MechanicalGreen"/>
+    <bpmn:sequenceFlow id="V06" sourceRef="GW_MechanicalGreen" targetRef="Call_Layer5BlindSemantic" name="yes"/>
+    <bpmn:sequenceFlow id="V07" sourceRef="GW_MechanicalGreen" targetRef="End_Failed" name="no"/>
+    <bpmn:sequenceFlow id="V08" sourceRef="Call_Layer5BlindSemantic" targetRef="Task_Layer6KgUml"/>
+    <bpmn:sequenceFlow id="V09" sourceRef="Task_Layer6KgUml" targetRef="End_Validated"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_PaperValidation">
+    <bpmndi:BPMNPlane id="Plane_Process_PaperValidation" bpmnElement="Collaboration_Process_PaperValidation">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_PaperValidation" bpmnElement="Participant_Process_PaperValidation" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1360" height="540"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Build" bpmnElement="Lane_Build" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1330" height="220"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Lean" bpmnElement="Lane_Lean" isHorizontal="true">
+        <dc:Bounds x="70" y="260" width="1330" height="160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Reviewers" bpmnElement="Lane_Reviewers" isHorizontal="true">
+        <dc:Bounds x="70" y="420" width="1330" height="160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Validate" bpmnElement="Start_Validate">
+        <dc:Bounds x="115" y="102" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="95" y="142" width="76" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Layer1Structural" bpmnElement="Task_Layer1Structural">
+        <dc:Bounds x="190" y="80" width="140" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Layer2LeanKernel" bpmnElement="Task_Layer2LeanKernel">
+        <dc:Bounds x="360" y="300" width="140" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Layer3LiteratureProv" bpmnElement="Task_Layer3LiteratureProv">
+        <dc:Bounds x="530" y="80" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Layer4Witnesses" bpmnElement="Task_Layer4Witnesses">
+        <dc:Bounds x="715" y="80" width="140" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_MechanicalGreen" bpmnElement="GW_MechanicalGreen" isMarkerVisible="true">
+        <dc:Bounds x="895" y="95" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="880" y="55" width="80" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Failed" bpmnElement="End_Failed">
+        <dc:Bounds x="902" y="195" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="945" y="195" width="110" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_Layer5BlindSemantic" bpmnElement="Call_Layer5BlindSemantic">
+        <dc:Bounds x="980" y="460" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Layer6KgUml" bpmnElement="Task_Layer6KgUml">
+        <dc:Bounds x="1150" y="80" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Validated" bpmnElement="End_Validated">
+        <dc:Bounds x="1335" y="102" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1315" y="142" width="76" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_V01" bpmnElement="V01">
+        <di:waypoint x="151" y="120"/>
+        <di:waypoint x="190" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V02" bpmnElement="V02">
+        <di:waypoint x="260" y="160"/>
+        <di:waypoint x="260" y="340"/>
+        <di:waypoint x="360" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V03" bpmnElement="V03">
+        <di:waypoint x="500" y="340"/>
+        <di:waypoint x="605" y="340"/>
+        <di:waypoint x="605" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V04" bpmnElement="V04">
+        <di:waypoint x="680" y="120"/>
+        <di:waypoint x="715" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V05" bpmnElement="V05">
+        <di:waypoint x="855" y="120"/>
+        <di:waypoint x="895" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V06" bpmnElement="V06">
+        <di:waypoint x="945" y="120"/>
+        <di:waypoint x="1055" y="120"/>
+        <di:waypoint x="1055" y="460"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="965" y="102" width="32" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V07" bpmnElement="V07">
+        <di:waypoint x="920" y="145"/>
+        <di:waypoint x="920" y="195"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="924" y="162" width="24" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V08" bpmnElement="V08">
+        <di:waypoint x="1130" y="500"/>
+        <di:waypoint x="1225" y="500"/>
+        <di:waypoint x="1225" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_V09" bpmnElement="V09">
+        <di:waypoint x="1300" y="120"/>
+        <di:waypoint x="1335" y="120"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

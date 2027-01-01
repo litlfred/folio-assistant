@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for skills/content/authoring-math/notation-and-subscript-economy.md.",
+  "@graph": [
+    {
+      "@id": "skills/content/authoring-math/notation-and-subscript-economy.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        },
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "skills/content/authoring-math/notation-and-subscript-economy.md#provenance-1"
+        }
+      ]
+    },
+    {
+      "@id": "skills/content/authoring-math/notation-and-subscript-economy.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Created 2026-12-09 from Knuth–Larrabee–Roberts `STAN-CS-88-1193` §1.14–15 (p. 3), §20–21 (pp. 40–48, Sierpiński–Gillman subscript-elimination assignment), and §43 (p. 112, inline slashed fractions) as a pre-formalization notation skill paired with `knuth-subscript-depth-budget`.",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

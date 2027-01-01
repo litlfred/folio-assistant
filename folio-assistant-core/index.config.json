@@ -1,0 +1,131 @@
+{
+  "$schema": "folio-index-config/v1",
+  "layers": [
+    {
+      "name": "folio-assistant-core",
+      "source": {
+        "local": {
+          "at": "."
+        }
+      },
+      "site": {
+        "build": {
+          "home": "docs/index.md",
+          "keep": [
+            "v0",
+            "ns",
+            "0.1.0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cat-harness",
+      "source": {
+        "remote": {
+          "repository": "litlfred/cat-harness",
+          "ref": "d508e8f9b74628924b5b0aa921500adf943ed57d",
+          "overrides": {
+            "cat-harness": {
+              "whole": true
+            },
+            "bootstrap": {
+              "skip": true
+            },
+            "bootstrap-tools": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-12-28",
+              "ref": "d508e8f9b74628924b5b0aa921500adf943ed57d",
+              "evidence": "litlfred, 2026-12-28, Claude Code project chat: chose 'Yes, re-pin cat-harness' on the card asking 'Consent to moving core's cat-harness pin from b996378 to d508e8f (cat-harness main), recorded as your consent in core's index.config.json on PR 1028?'; session https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cat-harness-tools",
+      "source": {
+        "remote": {
+          "repository": "litlfred/cat-harness-tools",
+          "ref": "8ffa1600ea8ef2e9bcf92ff0e17d6e0c68334c71",
+          "overrides": {
+            "cat-harness-tools": {
+              "whole": true
+            },
+            "cat-harness": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-12-28",
+              "ref": "8ffa1600ea8ef2e9bcf92ff0e17d6e0c68334c71",
+              "evidence": "litlfred, 2026-12-28, Claude Code project chat: chose 'Yes, re-pin' on the card asking 'Consent to moving core's cat-harness-tools pin from 2279eab to 8ffa160 (tools main, includes 2767), recorded as your consent in core's index.config.json on PR 1028?'; session https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bootstrap",
+      "source": {
+        "remote": {
+          "repository": "litlfred/bootstrap",
+          "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
+          "overrides": {
+            "bootstrap": {
+              "whole": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-12-05",
+              "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
+              "evidence": "litlfred, 2026-12-05, Claude Code session chat: chose 'All four to main' on the card asking which core re-pin to consent to (cat-harness b996378, cat-harness-tools 2279eab, bootstrap c9be9e6, bootstrap-tools 263a19f), so #955 can use litlfred/cat-harness-tools#2636; session https://claude.ai/code/session_01TA4id51RCSxZ4NxijDwrWQ"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bootstrap-tools",
+      "source": {
+        "remote": {
+          "repository": "litlfred/bootstrap-tools",
+          "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
+          "overrides": {
+            "bootstrap-tools": {
+              "whole": true
+            },
+            "bootstrap": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-12-05",
+              "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
+              "evidence": "litlfred, 2026-12-05, Claude Code session chat: chose 'All four to main' on the card asking which core re-pin to consent to (cat-harness b996378, cat-harness-tools 2279eab, bootstrap c9be9e6, bootstrap-tools 263a19f), so #955 can use litlfred/cat-harness-tools#2636; session https://claude.ai/code/session_01TA4id51RCSxZ4NxijDwrWQ"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "harnesses": [
+    {
+      "name": "folio-assistant-core"
+    }
+  ],
+  "site": {
+    "landing": "folio-assistant-core"
+  }
+}

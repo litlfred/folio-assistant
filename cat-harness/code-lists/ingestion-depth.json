@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-code-list/v1",
+  "id": "ingestion-depth",
+  "title": "Ingestion depth",
+  "description": "How much of a source the knowledge graph can address once it is ingested, whatever kind of source it is. Separate from whether the bytes are held (the materialization state).",
+  "source": {
+    "href": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM",
+    "note": "owner, 2026-12-28: a light ingestion is metadata and provenance data; a deep ingestion creates or uses a schema to reference or import content into the knowledge graph"
+  },
+  "codes": [
+    {
+      "code": "light",
+      "label": "Light ingestion",
+      "definition": "The source is a node carrying its metadata and provenance: what it is, who publishes it, which edition, where it came from, its licence, and a digest when bytes were read. Nothing inside it can be addressed. Examples: a paper's bibliographic record; a data set's provenance record; the address and version of a FHIR terminology server."
+    },
+    {
+      "code": "deep",
+      "label": "Deep ingestion",
+      "definition": "A light ingestion whose content can also be addressed from the knowledge graph through a schema, existing or written for it. The content is either imported or reached by reference (code list ingestion-content-mode). Examples: a paper's sections and results as nodes; a data set's values addressable by name; the codes in a FHIR IG Publisher terminology cache stored as an index."
+    }
+  ]
+}

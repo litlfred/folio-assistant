@@ -1,0 +1,480 @@
+{
+  "$schema": "folio-reference-extract/v1",
+  "title": "NIST Chemistry WebBook: vibrational fundamentals and diatomic constants (extract)",
+  "use": "comparison-target",
+  "source": {
+    "publisher": "NIST",
+    "database": "NIST Chemistry WebBook (SRD 69)",
+    "edition": "WebBook SRD 69: vibrational data of Shimanouchi 1972; diatomic constants of Huber-Herzberg 1979",
+    "citation": "Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160; as served by the NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (P.J. Linstrom and W.G. Mallard, eds.), https://doi.org/10.18434/T4D303 ; Huber, K.P. and Herzberg, G., Molecular Spectra and Molecular Structure. IV. Constants of Diatomic Molecules, Van Nostrand Reinhold, 1979 (data prepared by J.W. Gallagher and R.D. Johnson III), as served by the NIST Chemistry WebBook",
+    "doi": "https://doi.org/10.18434/T4D303",
+    "primaryUrl": "https://webbook.nist.gov/chemistry/",
+    "obtainedFrom": "the WebBook species pages (Mask=800 vibrational levels, Mask=1000 diatomic constants), read through a server-side web fetch tool; see each row's note for the page copy date",
+    "retrievedAt": "2026-12-11",
+    "transport": "web-page-read"
+  },
+  "licence": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+        "result": "For Standard Reference Data the Secretary of Commerce may secure copyright (15 U.S.C. 290e); licence terms for a given SRD product are pointed to at nist.gov/srd. Non-SRD NIST data is generally not subject to US copyright, with a request to acknowledge NIST as the source.",
+        "on": "2026-12-11"
+      }
+    ],
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, NIST Chemistry WebBook, NIST Standard Reference Database Number 69, https://webbook.nist.gov. Values reproduced with attribution as comparison targets.",
+    "note": "This entry is an EXTRACT of a few values, not a copy of the database: each row is cited to the query that shows it, and nothing else of the database is stored. Whether the SRD copyright notice restricts a cited extract of this size is not established here; the written terms of this SRD product were not found. For litlfred/qou the owner ruled on 2026-12-06 that NIST data published on its website is open access as a US government work (qou docs/coordination/owner-rulings.md); that ruling is recorded here and not extended to other folios. Do not grow this entry into a bulk copy without the product's terms."
+  },
+  "rows": [
+    {
+      "slug": "h2o-nu1-gas-ir",
+      "quantity": "H2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+      "value": "3656.65",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "h2o-nu2-gas-ir",
+      "quantity": "H2O fundamental nu2 (a1, bend), gas-phase IR value",
+      "value": "1594.59",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "h2o-nu3-gas-ir",
+      "quantity": "H2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+      "value": "3755.79",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu1-gas-ir",
+      "quantity": "D2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+      "value": "2671.46",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu2-gas-ir",
+      "quantity": "D2O fundamental nu2 (a1, bend), gas-phase IR value",
+      "value": "1178.33",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu3-gas-ir",
+      "quantity": "D2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+      "value": "2788.05",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    },
+    {
+      "slug": "1h2-x-we",
+      "quantity": "1H2 X 1Sigma_g+ omega_e (Huber-Herzberg)",
+      "value": "4401.213",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-05 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h2-x-wexe",
+      "quantity": "1H2 X 1Sigma_g+ omega_e x_e (Huber-Herzberg)",
+      "value": "121.336",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-05 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h2-x-be",
+      "quantity": "1H2 X 1Sigma_g+ B_e (Huber-Herzberg)",
+      "value": "60.8530",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-05 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h2-x-ae",
+      "quantity": "1H2 X 1Sigma_g+ alpha_e (Huber-Herzberg)",
+      "value": "3.0622",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-05 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h19f-x-we",
+      "quantity": "1H19F X 1Sigma+ omega_e (Huber-Herzberg)",
+      "value": "4138.32",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H19F",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-10-18 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h19f-x-wexe",
+      "quantity": "1H19F X 1Sigma+ omega_e x_e (Huber-Herzberg)",
+      "value": "89.88",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H19F",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-10-18 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h19f-x-be",
+      "quantity": "1H19F X 1Sigma+ B_e (Huber-Herzberg)",
+      "value": "20.9557",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H19F",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-10-18 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h19f-x-ae",
+      "quantity": "1H19F X 1Sigma+ alpha_e (Huber-Herzberg)",
+      "value": "0.798",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H19F",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-10-18 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h35cl-x-we",
+      "quantity": "1H35Cl X 1Sigma+ omega_e (Huber-Herzberg)",
+      "value": "2990.9463",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H35Cl",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-07 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h35cl-x-wexe",
+      "quantity": "1H35Cl X 1Sigma+ omega_e x_e (Huber-Herzberg)",
+      "value": "52.8186",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H35Cl",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-07 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h35cl-x-be",
+      "quantity": "1H35Cl X 1Sigma+ B_e (Huber-Herzberg)",
+      "value": "10.593416",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H35Cl",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-07 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "1h35cl-x-ae",
+      "quantity": "1H35Cl X 1Sigma+ alpha_e (Huber-Herzberg)",
+      "value": "0.307181",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "1H35Cl",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-07 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o1h-x-we",
+      "quantity": "16O1H X 2Pi_i omega_e (Huber-Herzberg)",
+      "value": "3737.761",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O1H",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C3352576&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-01 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o1h-x-wexe",
+      "quantity": "16O1H X 2Pi_i omega_e x_e (Huber-Herzberg)",
+      "value": "84.8813",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O1H",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C3352576&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-01 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o1h-x-be",
+      "quantity": "16O1H X 2Pi_i B_e (Huber-Herzberg)",
+      "value": "18.9108",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O1H",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C3352576&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-01 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o1h-x-ae",
+      "quantity": "16O1H X 2Pi_i alpha_e (Huber-Herzberg)",
+      "value": "0.7242",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O1H",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C3352576&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-01 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "12c16o-x-we",
+      "quantity": "12C16O X 1Sigma+ omega_e (Huber-Herzberg)",
+      "value": "2169.81358",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "12C16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-11 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "12c16o-x-wexe",
+      "quantity": "12C16O X 1Sigma+ omega_e x_e (Huber-Herzberg)",
+      "value": "13.28831",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "12C16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-11 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "12c16o-x-be",
+      "quantity": "12C16O X 1Sigma+ B_e (Huber-Herzberg)",
+      "value": "1.93128087",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "12C16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-11 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "12c16o-x-ae",
+      "quantity": "12C16O X 1Sigma+ alpha_e (Huber-Herzberg)",
+      "value": "0.01750441",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "12C16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-11 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "14n2-x-we",
+      "quantity": "14N2 X 1Sigma_g+ omega_e (Huber-Herzberg)",
+      "value": "2358.57",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "14n2-x-wexe",
+      "quantity": "14N2 X 1Sigma_g+ omega_e x_e (Huber-Herzberg)",
+      "value": "14.324",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "14n2-x-be",
+      "quantity": "14N2 X 1Sigma_g+ B_e (Huber-Herzberg)",
+      "value": "1.998241",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "14n2-x-ae",
+      "quantity": "14N2 X 1Sigma_g+ alpha_e (Huber-Herzberg)",
+      "value": "0.017318",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o2-x-we",
+      "quantity": "16O2 X 3Sigma_g- omega_e (Huber-Herzberg)",
+      "value": "1580.193",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o2-x-wexe",
+      "quantity": "16O2 X 3Sigma_g- omega_e x_e (Huber-Herzberg)",
+      "value": "11.981",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o2-x-be",
+      "quantity": "16O2 X 3Sigma_g- B_e (Huber-Herzberg)",
+      "value": "1.4376766",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "16o2-x-ae",
+      "quantity": "16O2 X 3Sigma_g- alpha_e (Huber-Herzberg)",
+      "value": "0.01593",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "16O2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-12-10 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "19f2-x-we",
+      "quantity": "19F2 X 1Sigma_g+ omega_e (Huber-Herzberg)",
+      "value": "916.64",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "19F2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-27 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "19f2-x-wexe",
+      "quantity": "19F2 X 1Sigma_g+ omega_e x_e (Huber-Herzberg)",
+      "value": "11.236",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "19F2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-27 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "19f2-x-be",
+      "quantity": "19F2 X 1Sigma_g+ B_e (Huber-Herzberg)",
+      "value": "0.89019",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "19F2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-27 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "19f2-x-ae",
+      "quantity": "19F2 X 1Sigma_g+ alpha_e (Huber-Herzberg)",
+      "value": "0.013847",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "19F2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-27 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "35cl2-x-we",
+      "quantity": "35Cl2 X 1Sigma_g+ omega_e (Huber-Herzberg)",
+      "value": "559.72",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "35Cl2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782505&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-26 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "35cl2-x-wexe",
+      "quantity": "35Cl2 X 1Sigma_g+ omega_e x_e (Huber-Herzberg)",
+      "value": "2.675",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "35Cl2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782505&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-26 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "35cl2-x-be",
+      "quantity": "35Cl2 X 1Sigma_g+ B_e (Huber-Herzberg)",
+      "value": "0.24399",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "35Cl2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782505&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-26 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "35cl2-x-ae",
+      "quantity": "35Cl2 X 1Sigma_g+ alpha_e (Huber-Herzberg)",
+      "value": "0.00149",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "35Cl2",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782505&Mask=1000",
+      "note": "Diatomic constants table, ground-state row; page copy as served on 2026-11-26 (fetch tool cache). Huber-Herzberg print no uncertainty; footnote markers dropped."
+    },
+    {
+      "slug": "14n16o-x-wexe",
+      "quantity": "14N16O X 2Pi omega_e x_e (Huber-Herzberg)",
+      "value": "14.100",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102439&Mask=1000",
+      "note": "NOT re-read: the WebBook page's X 2Pi row lies past what the fetch tool reads. Transcribed from litlfred/qou PR 13584 (kratzer_zf3c.py), which cites WebBook SRD 69 / Huber-Herzberg; the PR does not say which spin-orbit component. Re-read before relying on it."
+    },
+    {
+      "slug": "14n16o-x-be",
+      "quantity": "14N16O X 2Pi B_e (Huber-Herzberg)",
+      "value": "1.72016",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102439&Mask=1000",
+      "note": "NOT re-read: the WebBook page's X 2Pi row lies past what the fetch tool reads. Transcribed from litlfred/qou PR 13584 (kratzer_zf3c.py), which cites WebBook SRD 69 / Huber-Herzberg; the PR does not say which spin-orbit component. Re-read before relying on it."
+    },
+    {
+      "slug": "14n16o-x-ae",
+      "quantity": "14N16O X 2Pi alpha_e (Huber-Herzberg)",
+      "value": "0.0182",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "14N16O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102439&Mask=1000",
+      "note": "NOT re-read: the WebBook page's X 2Pi row lies past what the fetch tool reads. Transcribed from litlfred/qou PR 13584 (kratzer_zf3c.py), which cites WebBook SRD 69 / Huber-Herzberg; the PR does not say which spin-orbit component. Re-read before relying on it."
+    }
+  ]
+}

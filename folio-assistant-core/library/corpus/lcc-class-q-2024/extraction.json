@@ -1,0 +1,54 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "lcc-class-q-2024",
+  "kinds": {
+    "contents": {
+      "state": "partial",
+      "note": "contents refused, page granularity instead: 1 inferred entries with mean confidence 0.00, below the 0.6 floor — too little evidence agreed",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "sections": {
+      "state": "found",
+      "count": 710,
+      "note": "one section per page",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "figures": {
+      "state": "none",
+      "count": 0,
+      "note": "0 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-27"
+    },
+    "tables": {
+      "state": "found",
+      "count": 240,
+      "note": "drafts; backend pdfplumber 0.11.11; 2 candidate(s) dropped: under two columns or no row under the header; 428 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-27"
+    },
+    "references": {
+      "state": "not-extracted",
+      "note": "../folio-assistant-core/library/corpus is not the instance's declared library directory",
+      "tool": "references-extract",
+      "at": "2026-12-27"
+    },
+    "glossary": {
+      "state": "not-extracted",
+      "note": "../folio-assistant-core/library/corpus is not the instance's declared library directory",
+      "tool": "glossary-from-source",
+      "at": "2026-12-27"
+    },
+    "footnotes": {
+      "state": "none",
+      "count": 0,
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-27"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-index-config/v1",
+  "layers": [
+    {
+      "name": "folio-assistant-sci",
+      "source": {
+        "local": {
+          "at": "."
+        }
+      },
+      "site": {
+        "build": {
+          "home": "docs/index.md",
+          "sourceSteps": [
+            "sci:site:own-docs"
+          ],
+          "siteSteps": [
+            "sci:site:guide-forwards"
+          ],
+          "links": "refuse",
+          "keep": [
+            "v0",
+            "ns",
+            "0.1.0"
+          ]
+        }
+      }
+    }
+  ],
+  "harnesses": [
+    {
+      "name": "folio-assistant-sci"
+    }
+  ],
+  "site": {
+    "landing": "folio-assistant-sci"
+  }
+}
