@@ -21,8 +21,8 @@ The skill is now three, because the one file had grown to 396 lines against a
 
 | skill | what it governs |
 |---|---|
-| [`todo-manager`](../../../cat-harness/work-plan/skills/work-plan/todo-manager.md) | bean mechanics: the CLI, the STRICT check before `beans create`, the fallback when the CLI is absent, the status vocabulary, coordination |
-| [`opening-brief`](../../../cat-harness/sdlc/skills/sdlc-core/opening-brief.md) | what you say **before** starting a bean or a topic |
+| [`todo-manager`](../../../cat-harness/work-plan/skills/work-plan/todo-manager.md) | [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) mechanics: the `beans` CLI, the STRICT check before `beans create`, the fallback when the CLI is absent, the status vocabulary, coordination |
+| [`opening-brief`](../../../cat-harness/sdlc/skills/sdlc-core/opening-brief.md) | what you say **before** starting a work item or a topic |
 | [`turn-reporting`](../../../cat-harness/sdlc/skills/sdlc-core/turn-reporting.md) | what you say **during and after** each turn, including the STRICT "next"-line rule |
 
 Same discipline as `CLAUDE.md` and `GEMINI.md`: one source of truth, thin

@@ -3,7 +3,7 @@ name: interaction-modality
 description: >
   Read BEFORE handing any decision to the person — an AskUserQuestion, a
   request_decision "Decision" card, any tappable card, an end-of-turn "next" line, a PR body or issue comment asking them to choose, or
-  a bean's `## Done when`. Covers the six parts a question must contain, the
+  a work item's `## Done when`. Covers the six parts a question must contain, the
   five-column comparison that goes in the PROSE rather than in a selection
   tool's labels, marking the recommended option, saying what happens if they
   say nothing, and the rule for when several decisions are open at once.
@@ -45,7 +45,7 @@ for the rule found only `AGENTS.md`'s summary — which is what happened on
    block the work.
 3. **Mark the recommended option and put it first.** Someone who does not want
    to decide should be able to take the first thing and be right.
-4. **Expand every identifier on first use.** A bean id, a file path, an option
+4. **Expand every identifier on first use.** A [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) id, a file path, an option
    name you coined an hour ago inside an issue: all opaque to the reader,
    and the coined name is the worst because it *feels* defined to you.
 
