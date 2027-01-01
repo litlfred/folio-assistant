@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  folio-assistant — Ingestion subprocess — a classification schedule into a
+  folio-classification-scheme/v1 file.
+
+  Source of truth: this file. Open it in bpmn.io, Camunda Modeler, or any other
+  BPMN 2.0 tool. The SVG beside it is generated from it by
+  `bun run cat render:bpmn` — never hand-edit the SVG.
+
+  The <bootstrap.processes:skill> extension on an activity names the skill that
+  implements it.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_ClassificationScheme"
+                  targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="ingestion-agent" name="Ingestion engine"/>
+  <bpmn:resource id="reviewer" name="Reviewer / SME"/>
+  <bpmn:collaboration id="Collaboration_ClassificationScheme">
+    <bpmn:participant id="Participant_ClassificationScheme" name="Ingestion subprocess — a classification schedule" processRef="Process_ClassificationScheme" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ClassificationScheme" name="Ingestion subprocess — a classification schedule" isExecutable="false">
+    <bpmn:documentation>Turn a printed classification schedule (an LCC class, MSC, Dewey) into a hierarchy a folio can file by and cite: every number, heading and note, with its place in the tree, checked word for word against the source. Method: skill classification-scheme-ingestion.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="advisory" />
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="Process_ClassificationScheme_LaneSet">
+      <bpmn:lane id="Lane_0" name="Ingestion Engine (agent, runs unattended)" partitionElementRef="ingestion-agent">
+        <bpmn:documentation>Ingests the schedule, parses it and runs every check unattended. It hands off only when a check fails for a reason the parser cannot settle: a defect in the printed source, or a reading that needs a person.</bpmn:documentation>
+        <bpmn:flowNodeRef>StartEvent_Schedule</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_IngestL1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Parse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Pass</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_File</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Filed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Reviewer (SME or editor)" partitionElementRef="reviewer">
+        <bpmn:documentation>Decides a failure the parser cannot: whether the source itself is at fault (a typo in a running head, an outline from another edition) and the finding is recorded, or the parser must change.</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_Adjudicate</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Schedule" name="Schedule PDF in uploads/">
+      <bpmn:outgoing>Flow_c1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_IngestL1" name="Ingest the schedule
+as an L1 entry">
+      <bpmn:documentation>Run the ordinary L1 ingest (`bun run cat ingest ... --promote`) with an intake.json that records the source URL and the licence, so the page text, cover and licence sit in library/&lt;slug&gt;/ like any other source. A schedule has no outline, so the entry is page-granular; the structure is the next step's job, not the ingest's.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="l1-document-ingestion" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_c1</bpmn:incoming>
+      <bpmn:outgoing>Flow_c2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Parse" name="Parse the schedule
+into concepts">
+      <bpmn:documentation>Tool lcc-schedule-structure: read word positions, place every line as a class number, a heading, a note or a running head, and write classification-scheme.json (folio-classification-scheme/v1) into the entry. Spans are computed from the tree. Every word must be accounted for (stats.coverage = 1).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="classification-scheme-ingestion" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_c2</bpmn:incoming>
+      <bpmn:incoming>Flow_c6</bpmn:incoming>
+      <bpmn:outgoing>Flow_c3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Check" name="Check the scheme
+against the source">
+      <bpmn:documentation>Tool classification-scheme-check: structure, coverage, a word-for-word round trip against the PDF, shelf order, recomputed spans, disjoint sibling ranges (catches a misfiled concept), duplicate headings (catches a heading split at a page break), note references, and concordance with the published outline. Writes classification-qa.json beside the scheme.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="classification-scheme-ingestion" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_c3</bpmn:incoming>
+      <bpmn:outgoing>Flow_c4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Pass" name="Every check
+passes?">
+      <bpmn:documentation>Answered by classification-qa.json: `pass` when every check's ok is true; `fail` otherwise. Edition drift against the outline is reported but is not a failure.</bpmn:documentation>
+      <bpmn:incoming>Flow_c4</bpmn:incoming>
+      <bpmn:outgoing>Flow_c5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_c7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Adjudicate" name="Fix the parser or
+record the source defect">
+      <bpmn:documentation>A person reads the failing items with their page numbers. A defect in the parser is fixed in the tool and the scheme re-parsed. A defect in the printed source (a misspelt running head, an outline from an older edition) is recorded where the tool can read it, never patched in the output by hand.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="classification-scheme-ingestion" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_c5</bpmn:incoming>
+      <bpmn:outgoing>Flow_c6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_File" name="Describe the entry
+and file it">
+      <bpmn:documentation>Write the entry's README (what it holds, how it was made, the check results, the licence) and name the entry in the library's graph description, so a reader finds it.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="classification-scheme-ingestion" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_c7</bpmn:incoming>
+      <bpmn:outgoing>Flow_c8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Filed" name="Scheme filed">
+      <bpmn:incoming>Flow_c8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_c1" sourceRef="StartEvent_Schedule" targetRef="Task_IngestL1" />
+    <bpmn:sequenceFlow id="Flow_c2" sourceRef="Task_IngestL1" targetRef="Task_Parse" />
+    <bpmn:sequenceFlow id="Flow_c3" sourceRef="Task_Parse" targetRef="Task_Check" />
+    <bpmn:sequenceFlow id="Flow_c4" sourceRef="Task_Check" targetRef="Gateway_Pass" />
+    <bpmn:sequenceFlow id="Flow_c5" name="fail" sourceRef="Gateway_Pass" targetRef="Task_Adjudicate" />
+    <bpmn:sequenceFlow id="Flow_c6" sourceRef="Task_Adjudicate" targetRef="Task_Parse" />
+    <bpmn:sequenceFlow id="Flow_c7" name="pass" sourceRef="Gateway_Pass" targetRef="Task_File" />
+    <bpmn:sequenceFlow id="Flow_c8" sourceRef="Task_File" targetRef="EndEvent_Filed" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ClassificationScheme">
+    <bpmndi:BPMNPlane id="Plane_ClassificationScheme" bpmnElement="Collaboration_ClassificationScheme">
+      <bpmndi:BPMNShape id="Participant_ClassificationScheme_di" bpmnElement="Participant_ClassificationScheme" isHorizontal="true"><dc:Bounds x="160" y="80" width="1290" height="400" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="190" y="80" width="1260" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="190" y="300" width="1260" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Schedule_di" bpmnElement="StartEvent_Schedule"><dc:Bounds x="282" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_IngestL1_di" bpmnElement="Task_IngestL1"><dc:Bounds x="370" y="130" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Parse_di" bpmnElement="Task_Parse"><dc:Bounds x="550" y="130" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Check_di" bpmnElement="Task_Check"><dc:Bounds x="730" y="130" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Pass_di" bpmnElement="Gateway_Pass" isMarkerVisible="true"><dc:Bounds x="910" y="165" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Adjudicate_di" bpmnElement="Task_Adjudicate"><dc:Bounds x="875" y="330" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_File_di" bpmnElement="Task_File"><dc:Bounds x="1050" y="130" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Filed_di" bpmnElement="EndEvent_Filed"><dc:Bounds x="1250" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_c1_di" bpmnElement="Flow_c1"><di:waypoint x="318" y="190" /><di:waypoint x="370" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c2_di" bpmnElement="Flow_c2"><di:waypoint x="490" y="190" /><di:waypoint x="550" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c3_di" bpmnElement="Flow_c3"><di:waypoint x="670" y="190" /><di:waypoint x="730" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c4_di" bpmnElement="Flow_c4"><di:waypoint x="850" y="190" /><di:waypoint x="910" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c5_di" bpmnElement="Flow_c5"><di:waypoint x="935" y="215" /><di:waypoint x="935" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="942" y="255" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c6_di" bpmnElement="Flow_c6"><di:waypoint x="875" y="390" /><di:waypoint x="610" y="390" /><di:waypoint x="610" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c7_di" bpmnElement="Flow_c7"><di:waypoint x="960" y="190" /><di:waypoint x="1050" y="190" /><bpmndi:BPMNLabel><dc:Bounds x="990" y="172" width="26" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c8_di" bpmnElement="Flow_c8"><di:waypoint x="1170" y="190" /><di:waypoint x="1250" y="190" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

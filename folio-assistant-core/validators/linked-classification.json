@@ -1,0 +1,10 @@
+{
+  "$schema": "folio-validator/v1",
+  "id": "linked-classification",
+  "validates": {
+    "kind": "linked-classification",
+    "family": "folio-linked-classification/v1"
+  },
+  "schema": "folio-assistant-core:schemas/linked-classification.ts#LinkedClassificationKind",
+  "rationale": "Validates a linked classification graph read from its authority's linked-data service."
+}

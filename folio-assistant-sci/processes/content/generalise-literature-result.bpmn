@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns/"
+                  id="Definitions_Process_GeneraliseLiteratureResult" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="lean-authoring-agent" name="Lean authoring agent"/>
+  <bpmn:collaboration id="Collaboration_Process_GeneraliseLiteratureResult">
+    <bpmn:participant id="Participant_Process_GeneraliseLiteratureResult" name="Generalise a literature result — a new statement that implies the paper's" processRef="Process_GeneraliseLiteratureResult"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_GeneraliseLiteratureResult" name="Generalise a literature result" isExecutable="false">
+    <bpmn:documentation>Called by `Process_FormaliseLiteratureResult` once the paper's own statement has an equivalent round-trip verdict, and callable on its own by a research agent that needs a general form of a held result. The paper's declaration is never edited: the general statement is a separate declaration, and a specialisation theorem proves (or a named hypothesis stages) that it implies the paper's statement. Attribution is recorded twice: in the narrative (what is the paper's and what is new) and formally (a PROV edge from the general node to the paper's claim node, with `Cited result:` and `-- Ref:` in both doc comments).</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_GeneraliseLiteratureResult">
+      <bpmn:lane id="Lane_Lean" name="Lean authoring agent" partitionElementRef="lean-authoring-agent">
+        <bpmn:documentation>Asks whether a general form is wanted, states it, tries its proof, stages it when the proof does not close, proves the specialisation and records provenance.</bpmn:documentation>
+        <bpmn:flowNodeRef>Start_Verified</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Generalise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_PaperOnly</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_StateGeneral</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TryGeneral</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_GeneralProved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_StageGeneral</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProveSpecialisation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RecordProvenance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Generalised</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Verified" name="Paper statement&#10;verified">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="Call_Ask" name="Ask: generalise?" calledElement="Process_AskThePerson">
+      <bpmn:documentation>The question goes to the author through `Process_AskThePerson`: chat first, then a card, with the candidate general setting (another parameter range, another setting, the folio's own objects), a recommendation and the default. The default is not to generalise.</bpmn:documentation>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="GW_Generalise" name="Generalise?">
+      <bpmn:documentation>The author's answer from the question. `no` returns with the paper's statement alone; `yes` states the general form.</bpmn:documentation>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_PaperOnly" name="Paper's&#10;statement only">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_StateGeneral" name="State the&#10;general form">
+      <bpmn:documentation>Write the general statement as a separate declaration in the folio's namespace. Its doc comment cites the paper's claim node (`Cited result:`), and says what it adds to the paper.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="formalizer"/>
+        <bootstrap.processes:skill ref="formalise-literature-result"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_TryGeneral" name="Try its&#10;proof">
+      <bpmn:documentation>Try the general proof, starting from the paper's proof where it carries over. Each attempt is appended to the general node's proof-attempt log. Compile with lean-direct and `-DautoImplicit=false`.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="formalizer"/>
+        <bootstrap.processes:skill ref="formalise-literature-result"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_GeneralProved" name="General form&#10;proved?">
+      <bpmn:documentation>Answered from the compile and `#print axioms`: no `sorry`, no `sorryAx`. `proved` sets the stage to proved; `not yet` stages it.</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_StageGeneral" name="Stage the&#10;conjecture">
+      <bpmn:documentation>The general statement becomes a named hypothesis in the KG with its stage: conjectured, attempted, proved, refuted-scope-a (this statement, as stated in this setting, does not hold; it constrains and does not exclude), or refuted-structural-b (a proved invariant forbids it in any closure; the node cites that invariant). A refutation of the general form leaves the paper's statement untouched and says which kind it is.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="lean-substantive-pass"/>
+        <bootstrap.processes:skill ref="formalise-literature-result"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ProveSpecialisation" name="Prove general&#10;implies paper">
+      <bpmn:documentation>Prove in Lean that the general statement specialises to the paper's statement. Where that cannot yet be done, the specialisation is staged as a named hypothesis too, never assumed.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="formalizer"/>
+        <bootstrap.processes:skill ref="formalise-literature-result"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_RecordProvenance" name="Record&#10;provenance">
+      <bpmn:documentation>Attribution twice. In the narrative: cite the paper, and say which part is the paper's and which is new. Formally: a `prov:wasDerivedFrom` edge from the general node to the paper's claim node in the KG, the specialisation theorem as its witness, and `-- Ref:` keys in both doc comments.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="formalise-literature-result"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Generalised" name="Generalised,&#10;attributed">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Verified" targetRef="Call_Ask"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Call_Ask" targetRef="GW_Generalise"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="GW_Generalise" targetRef="End_PaperOnly" name="no"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="GW_Generalise" targetRef="Task_StateGeneral" name="yes"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_StateGeneral" targetRef="Task_TryGeneral"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_TryGeneral" targetRef="GW_GeneralProved"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="GW_GeneralProved" targetRef="Task_ProveSpecialisation" name="proved"/>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="GW_GeneralProved" targetRef="Task_StageGeneral" name="not yet"/>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_StageGeneral" targetRef="Task_ProveSpecialisation"/>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_ProveSpecialisation" targetRef="Task_RecordProvenance"/>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_RecordProvenance" targetRef="End_Generalised"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_GeneraliseLiteratureResult">
+    <bpmndi:BPMNPlane id="Plane_Process_GeneraliseLiteratureResult" bpmnElement="Collaboration_Process_GeneraliseLiteratureResult">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_GeneraliseLiteratureResult" bpmnElement="Participant_Process_GeneraliseLiteratureResult" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="1350" height="300"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Lean" bpmnElement="Lane_Lean" isHorizontal="true">
+        <dc:Bounds x="50" y="20" width="1320" height="300"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Verified" bpmnElement="Start_Verified">
+        <dc:Bounds x="142" y="77" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_Ask" bpmnElement="Call_Ask">
+        <dc:Bounds x="240" y="35" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Generalise" bpmnElement="GW_Generalise" isMarkerVisible="true">
+        <dc:Bounds x="415" y="70" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_PaperOnly" bpmnElement="End_PaperOnly">
+        <dc:Bounds x="422" y="227" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_StateGeneral" bpmnElement="Task_StateGeneral">
+        <dc:Bounds x="520" y="35" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_TryGeneral" bpmnElement="Task_TryGeneral">
+        <dc:Bounds x="660" y="35" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_GeneralProved" bpmnElement="GW_GeneralProved" isMarkerVisible="true">
+        <dc:Bounds x="835" y="70" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_StageGeneral" bpmnElement="Task_StageGeneral">
+        <dc:Bounds x="800" y="185" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ProveSpecialisation" bpmnElement="Task_ProveSpecialisation">
+        <dc:Bounds x="940" y="35" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_RecordProvenance" bpmnElement="Task_RecordProvenance">
+        <dc:Bounds x="1080" y="35" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Generalised" bpmnElement="End_Generalised">
+        <dc:Bounds x="1262" y="77" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="178" y="95"/>
+        <di:waypoint x="240" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="360" y="95"/>
+        <di:waypoint x="415" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="440" y="120"/>
+        <di:waypoint x="440" y="227"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="465" y="95"/>
+        <di:waypoint x="520" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="640" y="95"/>
+        <di:waypoint x="660" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="780" y="95"/>
+        <di:waypoint x="835" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="885" y="95"/>
+        <di:waypoint x="940" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="860" y="120"/>
+        <di:waypoint x="860" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="920" y="245"/>
+        <di:waypoint x="1000" y="245"/>
+        <di:waypoint x="1000" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="1060" y="95"/>
+        <di:waypoint x="1080" y="95"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="1200" y="95"/>
+        <di:waypoint x="1262" y="95"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

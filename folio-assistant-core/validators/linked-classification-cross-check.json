@@ -1,0 +1,10 @@
+{
+  "$schema": "folio-validator/v1",
+  "id": "linked-classification-cross-check",
+  "validates": {
+    "kind": "linked-classification",
+    "family": "folio-linked-classification-cross-check/v1"
+  },
+  "schema": "folio-assistant-core:schemas/linked-classification.ts#LinkedClassificationCrossCheckKind",
+  "rationale": "Validates the report comparing a linked classification with the printed schedule."
+}

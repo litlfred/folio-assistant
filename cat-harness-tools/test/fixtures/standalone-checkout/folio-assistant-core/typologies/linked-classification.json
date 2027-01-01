@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-graph-typology/v1",
+  "kind": "linked-classification",
+  "title": "Linked classifications",
+  "renderable": false,
+  "holds": "content",
+  "nodeSchemas": {
+    "folio-linked-classification/v1": {},
+    "folio-classification-scheme/v1": {},
+    "folio-linked-classification-cross-check/v1": {}
+  },
+  "summary": "A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.",
+  "description": "Holds `folio-linked-classification/v1` graphs: one concept per authority record, with its IRI, notation, label, broader links, range, see and related links, scope notes, change dates, and the SHA-256 of the record it was read from. The records themselves are kept byte for byte on an orphan state branch (large data). A sync never deletes: a concept the authority stops serving stays with `status: withdrawn`. Shape in `folio-assistant-core/schemas/linked-classification.ts`; producer `scripts/lcc-lod-sync.py` (LCC).",
+  "avatar": {
+    "glyph": "M5 4h6v6H5zM13 14h6v6h-6zM8 10v7h5M16 14V7h-5",
+    "tone": 32,
+    "reads": "two catalogue cards linked across — a classification read from its authority"
+  },
+  "rationale": "Owner, 2026-12-28 (card \"Where should the class numbers come from?\", option A \"Harnessed copy, kept in sync\"): LCC comes from the LC Linked Data Service, stored as a harnessed graph in folio-assistant-core and used by the layers that file by LCC, with the printed schedule as a cross-check; MSC2020 is harnessed the same way by the layer that files mathematics by it. Large data on orphan branches (owner, same day)."
+}
