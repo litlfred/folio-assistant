@@ -8,7 +8,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "d805d686752b30ad77a67a9b96fe0b03389c46f7",
+          "ref": "16096b42d8fd95ae923bf41d56599fdd2311742b",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -18,9 +18,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "d805d686752b30ad77a67a9b96fe0b03389c46f7",
-              "evidence": "standing consent by litlfred, recorded in index.config.json (cat-harness, tools, core: 2026-11-01 Q-TRAIN-1; smart-base: 2026-11-24 'Standing, all layers'); this repin to current mains requested by the QOU project merge delegation 2026-12-05 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAxjSaSociBojzsayP6985F)"
+              "on": "2026-12-29",
+              "ref": "16096b42d8fd95ae923bf41d56599fdd2311742b",
+              "evidence": "litlfred 2026-12-29 08:24:45Z in the QOU project chat (message cmsg_011bkBLBMGfXd4kzKFRJBWKu2EoAGdYZxgv6dXG4Fw9RrE): 'First, update the cat-harness-tools pin in the folio-assistant index. It is still at 3641e0f (Dec 6), which turns gen:jsonld:check red on main and blocks cat-harness 1538 and 1539.' Re-pinned to current main inside litlfred/folio-assistant#3249 with cat-harness, core and sci (owner card 08:08:37Z 'Yes, re-pin and merge' on 3249; standing consent 2026-11-01 follows main)."
             },
             "standing": {
               "follows": "main",
@@ -46,7 +46,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
+          "ref": "6c94db5301bc26fd8d563f3e4c3a654272814207",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -56,9 +56,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-06",
-              "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
-              "evidence": "litlfred 2026-12-06T02:17Z, project chat: \"Merge and repin as me\" / \"As needed\" (cmsg_011bkBLBMGfXd4kzKFRJBWKuEdvxhUVo7P5MpPVpVMt2E6, cmsg_011bkBLBMGfXd5jVjQMZ1KMSYwnBKymyXws), plus standing re-pin consent recorded in index.config.json for this layer; re-pin to cat-harness-tools main 3641e0f, which carries #2644 (sqlite in folio-tabular-records/v1), needed because the site publish fails check:l1-complete at 71adbdd"
+              "on": "2026-12-29",
+              "ref": "6c94db5301bc26fd8d563f3e4c3a654272814207",
+              "evidence": "Owner litlfred, decision card in thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJvWmXu9n4nELm22ZdgV8XM, tapped 2026-12-29T08:08:37Z: \"Yes, re-pin and merge\" (re-pin core inside folio-assistant PR 3249 and merge it when green). Owner message cmsg_011bkBLBMGfXd4kzKFRJBWKu2EoAGdYZxgv6dXG4Fw9RrE, 2026-12-29T08:24:45Z: \"First, update the cat-harness-tools pin in the folio-assistant index.\" This re-pin moves core to 077eef5 and sci to 09cb53f, their mains carrying the lint fixes (core 991, sci 379) that keep 3249 red."
             },
             "standing": {
               "follows": "main",
@@ -75,7 +75,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "36f48ee0743c084c4ab8d01662d9d8b262491b6d",
+          "ref": "077eef5b358d4ff511979f9d83b4cf67497fd427",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -85,9 +85,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "36f48ee0743c084c4ab8d01662d9d8b262491b6d",
-              "evidence": "standing consent by litlfred recorded in index.config.json (Q-TRAIN-1, 2026-11-01); core re-pinned to 36f48ee, which carries the it()->test() typecheck fix (core#959), requested by QOU project merge delegation 2026-12-05"
+              "on": "2026-12-29",
+              "ref": "077eef5b358d4ff511979f9d83b4cf67497fd427",
+              "evidence": "Owner litlfred, decision card in thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJvWmXu9n4nELm22ZdgV8XM, tapped 2026-12-29T08:08:37Z: \"Yes, re-pin and merge\" (re-pin core inside folio-assistant PR 3249 and merge it when green). Owner message cmsg_011bkBLBMGfXd4kzKFRJBWKu2EoAGdYZxgv6dXG4Fw9RrE, 2026-12-29T08:24:45Z: \"First, update the cat-harness-tools pin in the folio-assistant index.\" This re-pin moves core to 077eef5 and sci to 09cb53f, their mains carrying the lint fixes (core 991, sci 379) that keep 3249 red."
             },
             "standing": {
               "follows": "main",
@@ -370,7 +370,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "6f78a594862aed84cd37aa5a4281e4bcbd09d7fb",
+          "ref": "09cb53f01455c34aa55f25b89c2efd33374e5dc2",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -380,13 +380,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-05",
-              "ref": "6f78a594862aed84cd37aa5a4281e4bcbd09d7fb",
-              "evidence": "standing consent by litlfred given 2026-11-01: follow `main` — Owner litlfred tapped card Q-TRAIN-1 'A. All except smart-base' on 2026-11-01 11:26:02Z in the project thread 'Run re-pins as a 2-hour train' (cmsg_017WNUkNK8kdDziPK58Pv6G9RghqtQeZR4QPwyKsTCohv3), after card Q-SPD-3 B: re-pins run as a 2-hour train (repin-train.yml, issue #2873); a person still merges each train PR.",
-              "standing": {
-                "follows": "main",
-                "consentAt": "2026-11-01"
-              }
+              "on": "2026-12-29",
+              "ref": "09cb53f01455c34aa55f25b89c2efd33374e5dc2",
+              "evidence": "Owner litlfred, decision card in thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJvWmXu9n4nELm22ZdgV8XM, tapped 2026-12-29T08:08:37Z: \"Yes, re-pin and merge\" (re-pin core inside folio-assistant PR 3249 and merge it when green). Owner message cmsg_011bkBLBMGfXd4kzKFRJBWKu2EoAGdYZxgv6dXG4Fw9RrE, 2026-12-29T08:24:45Z: \"First, update the cat-harness-tools pin in the folio-assistant index.\" This re-pin moves core to 077eef5 and sci to 09cb53f, their mains carrying the lint fixes (core 991, sci 379) that keep 3249 red."
             },
             "standing": {
               "follows": "main",
